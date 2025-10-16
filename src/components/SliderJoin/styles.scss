@@ -1,0 +1,140 @@
+.slider_course {
+  font-family: 'Open Sans', sans-serif;
+  
+  .activity-card-container {
+    position: relative;
+    padding: 0 8rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    .custom-arrow-left,
+    .custom-arrow-right {
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      z-index: 10;
+
+      &:hover {
+        transform: scale(1.1);
+        opacity: 0.8;
+      }
+    }
+
+    .custom-arrow-left {
+      position: absolute;
+      left: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+
+      &:hover {
+        transform: translateY(-50%) scale(1.1);
+      }
+    }
+
+    .custom-arrow-right {
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+
+      &:hover {
+        transform: translateY(-50%) scale(1.1);
+      }
+    }
+
+    .slick-slider {
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+
+      .slick-list {
+        padding: 20px 0 !important;
+        margin: 0;
+        overflow: visible;
+      }
+
+      .slick-track {
+        display: flex !important;
+        align-items: stretch;
+        gap: 1.5rem;
+      }
+
+      .slick-slide {
+        height: inherit;
+        display: flex !important;
+
+        > div {
+          height: 100%;
+          width: 100%;
+          display: flex;
+        }
+      }
+
+      .slick-dots {
+        bottom: -40px;
+
+        li {
+          margin: 0 7px;
+
+          button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(188, 79, 49, 0.3);
+            transition: all 0.3s ease;
+
+            &::before {
+              display: none;
+            }
+          }
+
+          &.slick-active button {
+            background: #CA4625;
+            transform: scale(1.2);
+          }
+        }
+      }
+    }
+
+    .custom-dots-wrapper {
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+
+      ul {
+        display: flex;
+        gap: 0.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .slider_course {
+    .activity-card-container {
+      padding: 0 4rem;
+
+      .custom-arrow-left,
+      .custom-arrow-right {
+        width: 40px;
+        height: 40px;
+      }
+
+      .custom-arrow-left {
+        left: 0.5rem;
+      }
+
+      .custom-arrow-right {
+        right: 0.5rem;
+      }
+    }
+  }
+}
+

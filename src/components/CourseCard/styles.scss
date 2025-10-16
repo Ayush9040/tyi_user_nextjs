@@ -1,0 +1,213 @@
+.course-card {
+  display: inline-block;
+  width: 246px;
+  position: relative;
+  flex: 1;
+
+  img {
+    object-fit: fill;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .course-card-image {
+    position: relative;
+    margin-bottom: -3.5px;
+    cursor: pointer;
+
+    .stars {
+      position: absolute;
+      display: flex;
+      justify-content: space-between;
+      width: 30%;
+      bottom: 1rem;
+      left: 2rem;
+    }
+  }
+
+  .course-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    color: #fff;
+    padding: 1rem;
+    border-radius: 0 0 12px 12px;
+    height: 335px;
+    overflow-y: hidden;
+
+    h4 {
+      height: 43px;
+      width: 100%;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    h3 {
+      font-size: 12px;
+      font-weight: 400;
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .det-label {
+      font-size: 14px;
+      font-weight: 400;
+      padding-left: 6px;
+      position: relative;
+      top: -4px;
+    }
+
+    .det-val {
+      font-size: 14px;
+      font-weight: 600;
+      position: relative;
+      top: -4px;
+    }
+
+    .course-card-dropdown {
+      border-color: blue;
+      cursor: pointer;
+      margin-top: 0;
+      position: relative;
+    }
+
+    .global-common-btn {
+      border-color: white;
+      cursor: pointer;
+      margin-top: 0;
+      position: relative;
+    }
+
+    .Button-class {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      bottom: 0rem;
+      top: 0rem;
+
+      .global-common-btn {
+        font-size: 14px;
+        padding: 0.5rem 1.25rem !important;
+        border-width: 0.1rem;
+        margin-top: 1rem !important;
+        margin-left: 0;
+      }
+
+      .enroll-nw {
+        background-color: #FFFFFF;
+        color: #CA4625;
+      }
+
+      a {
+        flex: 1;
+        display: flex;
+      }
+
+      button {
+        flex: 1;
+        font-size: 14px;
+        padding: 0.75rem 1.5rem;
+        margin-top: 0;
+        margin-left: 0;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 700;
+        border: none;
+        outline: none;
+        white-space: nowrap;
+      }
+
+      .view-details-btn {
+        background: transparent;
+        color: #fff;
+        border: 2px solid #fff;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+      }
+
+      .enroll-now-btn {
+        background-color: #FFFFFF;
+        color: #CA4625;
+        border: none;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.9);
+          transform: translateY(-2px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 620px) {
+  .course-card {
+    width: 100%;
+
+    .course-card-content {
+      height: auto;
+      .Button-class {
+        left: 0rem;
+        gap: 1rem;
+      }
+    }
+    .enroll-nw, .global-common-btn {
+      font-size: 16px !important;
+      padding: 6px 20px !important;
+    }
+  }
+  h4 {
+    font-size: 15px !important;
+    height: 70px !important;
+  }
+}
+
+.slider_course .slick-dots {
+  display: flex !important;
+  justify-content: center;
+  gap: 14px;
+}
+
+@media(max-width: 768px) {
+  .slider_course .slick-dots li {
+    margin-right: 0px !important;
+  }
+
+  .slider_course .slick-dots li button:before {
+    color: rgba(188, 79, 49, 0.5) !important;
+    width: 12px;
+    height: 12px;
+    font-size: 12px !important;
+  }
+
+  .slider_course .slick-dots li.slick-active button:before {
+    width: 16px;
+    height: 16px;
+    font-size: 16px !important;
+    color: rgba(188, 79, 49, 1) !important;
+  }
+
+  .slider_course .slick-initialized .slick-slide {
+    display: flex;
+    gap: 10px;
+  }
+
+  .course-section .course-cards .course-card {
+    width: 100% !important;
+  }
+}
