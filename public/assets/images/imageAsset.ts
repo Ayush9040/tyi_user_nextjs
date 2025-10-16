@@ -1353,6 +1353,7 @@ export const factAssets = {
   factAsset34: '/Home/Facts/1990-2000/15.jpg',
   factAsset35: '/Home/Facts/1990-2000/16.jpg',
   factAsset36: '/Home/Facts/1990-2000/17.jpg',
+  factAsset37: '/Home/Facts/1990-2000/17.jpg',
   factAsset38: '/Home/Facts/1990-2000/18.jpg',
   factAsset39: '/Home/Facts/1990-2000/19.jpg',
   factAsset40: '/Home/Facts/1990-2000/20.jpg',

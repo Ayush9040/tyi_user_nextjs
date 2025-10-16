@@ -646,7 +646,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
                   Discover the transformative power of yoga and holistic living. Our weekly newsletter is crafted for yoga lovers, wellness seekers, and anyone on a journey toward better mind-body balance.
                 </p>
 
-                <form className="newsletter-form form_detail" onSubmit={SubscribeHandle} noValidate>
+                <form className="newsletter-form" onSubmit={SubscribeHandle} noValidate>
                   <div>
                     <input
                       type="text"
@@ -720,16 +720,13 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
               <h3 className='course_slider_outer_heading'>Join Our Yoga Course</h3>
             </div>
             <div className='course_below_section'>
-              <div className='course_heading_wrapper'>
-                <h3 style={{ marginLeft: '30vw',marginBottom: '2rem' }}>Yoga Teacher Training Courses (YTTC)</h3>
-              </div>
-              <div className='course_slider_wrapper'>
-                {typeof window !== 'undefined' && isMobile ? (
-                  <SliderMobile data={courseData} title="Yoga Teacher Training Courses (YTTC)" />
-                ) : (
-                  <SliderJoin data={courseData} title="Yoga Teacher Training Courses (YTTC)" />
-                )}
-              </div>
+              <h3 className='sidebar-heading' style={{ marginLeft: '30vw', marginBottom: '2rem' }}>Yoga Teacher Training Courses (YTTC)</h3>
+              
+              {typeof window !== 'undefined' && isMobile ? (
+                <SliderMobile data={courseData} title="Yoga Teacher Training Courses (YTTC)" />
+              ) : (
+                <SliderJoin data={courseData} title="Yoga Teacher Training Courses (YTTC)" />
+              )}
 
               <div
                 className='view_courses_button'
@@ -762,84 +759,6 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
           </div>
         </div>
 
-        {/* Mobile Sidebar */}
-        {isMobile && (
-          <div className="blog-sidebar_show">
-            {/* Newsletter */}
-            <div className='newsletter-section_wrapper'>
-              <div className="newsletter-section">
-                <p className='newsletter_quote'>Feel Better Every Day with Yoga Tips</p>
-                <h3 className="sidebar-heading">Get Our Weekly Yoga & Wellness Newsletter</h3>
-                <p className="newsletter-description">
-                  Discover the transformative power of yoga and holistic living. Our weekly newsletter is crafted for yoga lovers, wellness seekers, and anyone on a journey toward better mind-body balance.
-                </p>
-
-                <form className="newsletter-form form_detail" onSubmit={SubscribeHandle} noValidate>
-                  <div>
-                    <input
-                      type="text"
-                      placeholder="Enter your email"
-                      className="newsletter-input"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-                    {message.text && (
-                      <p className={`newsletter-message ${message.type}`}>
-                        {message.text}
-                      </p>
-                    )}
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="newsletter-button"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? 'Subscribing...' : 'Subscribe'}
-                  </button>
-                </form>
-              </div>
-            </div>
-
-            {/* Related Articles */}
-            <div className="related-articles">
-              <h3 className="sidebar-heading related_text">Related Article</h3>
-              <div className="related-list">
-                {relatedBlogs.length === 0 ? (
-                  <div style={{ padding: 12, color: '#888' }}>No related articles found.</div>
-                ) : (
-                  relatedBlogs.map(blog => {
-                    const rawContent = blog.content || '';
-                    const plainText = rawContent.replace(/<[^>]*>/g, '');
-                    const shortDesc = plainText.trim().substring(0, 40);
-                    const displayDesc = shortDesc.length === 40 ? `${shortDesc}...` : shortDesc;
-
-                    return (
-                      <Link href={`/blogs/${blog.slug}`} className="related-card" key={blog._id}>
-                        <Image
-                          src={blog.coverImage || 'https://via.placeholder.com/100'}
-                          alt={blog.title}
-                          className="related-image"
-                          width={100}
-                          height={100}
-                        />
-                        <div className="related-content">
-                          <h4 className="related-title">
-                            {blog.title.length > 30 ? blog.title.slice(0, 30) + '...' : blog.title}
-                          </h4>
-                          <p className="related-desc">{displayDesc}</p>
-                          <p className="related-meta">
-                            {formatDate(blog.createdAt)}{blog.timeDuration ? ` • ${blog.timeDuration} mins` : ''}
-                          </p>
-                        </div>
-                      </Link>
-                    );
-                  })
-                )}
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Login Modal */}
         {showLoginModal && (

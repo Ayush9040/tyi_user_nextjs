@@ -83,18 +83,6 @@
             font-weight: bold;
           }
         }
-        .heading-container {
-          width: 70%;
-          .footer-content {
-            align-items: center;
-          }
-          .footer-logo {
-            img {
-              width: 90px;
-              height: 80px;
-            }
-          }
-        }
       }
     }
     .contact {
@@ -192,16 +180,12 @@
             margin: 0 auto;
           }
         }
-        .social-icons-container {
-          width: 80%;
-          margin: 0 auto;
-        }
-      }
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
+      .social-icons-container {
+        width: 80%;
         margin: 0 auto;
       }
-      .contact {
+    }
+    .contact {
         display: block;
         width: 90%;
         margin-top: 40px !important;

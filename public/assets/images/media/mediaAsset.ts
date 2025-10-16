@@ -22,5 +22,5 @@ export const fondationDayImagesData=[
 ]
 
 export const csrBmcImages =[
-  `${baseDomain}${csrBmc.bmc1}`
+  "`${baseDomain}${csrBmc.bmc1}`"
 ]

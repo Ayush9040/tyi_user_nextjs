@@ -516,7 +516,7 @@ export const nispand = (
         y1="38.21"
         x2="27.1"
         y2="38.21"
-        span
+        xlinkHref="#linear-gradient"
       />
       <linearGradient
         id="linear-gradient-3"
@@ -524,7 +524,7 @@ export const nispand = (
         y1="25.11"
         x2="29.94"
         y2="25.11"
-        span
+        xlinkHref="#linear-gradient"
       />
       <linearGradient
         id="linear-gradient-4"
@@ -532,7 +532,7 @@ export const nispand = (
         y1="27.86"
         x2="23.28"
         y2="27.86"
-        span
+        xlinkHref="#linear-gradient"
       />
       <linearGradient
         id="linear-gradient-5"
@@ -540,7 +540,7 @@ export const nispand = (
         y1="32.3"
         x2="12.64"
         y2="32.3"
-        span
+        xlinkHref="#linear-gradient"
       />
       <linearGradient
         id="linear-gradient-6"
@@ -548,7 +548,7 @@ export const nispand = (
         y1="16.37"
         x2="23.96"
         y2="16.37"
-        span
+        xlinkHref="#linear-gradient"
       />
       <linearGradient
         id="linear-gradient-7"
@@ -556,7 +556,6 @@ export const nispand = (
         y1="27.86"
         x2="37.99"
         y2="27.86"
-        span
       />
       <linearGradient
         id="linear-gradient-8"
@@ -565,7 +564,6 @@ export const nispand = (
         x2="26.14"
         y2="43.32"
         gradientTransform="translate(37.9 -4.85) rotate(45)"
-        span
       />
       <linearGradient
         id="linear-gradient-9"
@@ -573,7 +571,6 @@ export const nispand = (
         y1="16.28"
         x2="39.98"
         y2="16.28"
-        span
       />
       <linearGradient
         id="linear-gradient-10"
@@ -582,7 +579,6 @@ export const nispand = (
         x2="25.41"
         y2="46.75"
         gradientTransform="translate(40.32 -3.85) rotate(45)"
-        span
       />
       <linearGradient
         id="linear-gradient-11"
@@ -590,7 +586,6 @@ export const nispand = (
         y1="32.96"
         x2="44.22"
         y2="32.96"
-        span
       />
       <linearGradient
         id="linear-gradient-12"
@@ -598,7 +593,6 @@ export const nispand = (
         y1="32.94"
         x2="23.39"
         y2="32.94"
-        span
       />
       <linearGradient
         id="linear-gradient-13"
@@ -606,7 +600,6 @@ export const nispand = (
         y1="8.58"
         x2="31.44"
         y2="8.58"
-        span
       />
       <linearGradient
         id="linear-gradient-14"
@@ -614,7 +607,6 @@ export const nispand = (
         y1="20.73"
         x2="9.43"
         y2="20.73"
-        span
       />
       <linearGradient
         id="linear-gradient-15"
@@ -622,7 +614,6 @@ export const nispand = (
         y1="20.66"
         x2="46.24"
         y2="20.66"
-        span
       />
       <linearGradient
         id="linear-gradient-16"
@@ -630,7 +621,6 @@ export const nispand = (
         y1="32.4"
         x2="49.99"
         y2="32.4"
-        span
       />
     </defs>
     <path className="cls-1" d="M50,32.36h0Z" />
@@ -1320,7 +1310,7 @@ export const arrowIcon = (
     viewBox="0 0 50 50"
   >
     <defs>
-      <style>.b{'fill:#cc4625;'}</style>
+      <style>{'.b{fill:#cc4625;}'}</style>
     </defs>
     <polygon className="b" points=".99 0 .99 50 49.01 25 .99 0" />
   </svg>
@@ -1489,7 +1479,7 @@ export const landingLogo = (
 )
 
 export const phone = (
-  <svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" x="0px" y="0px" width="891.024px" height="891.024px" viewBox="0 0 891.024 891.024" style={{ enableBackground:'new 0 0 891.024 891.024' , verticalAlign: 'middle' }}>
+  <svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" x="0px" y="0px" width="891.024px" height="891.024px" viewBox="0 0 891.024 891.024" style={{ verticalAlign: 'middle' }}>
     <g>
       <path d="M2.8,180.875c46.6,134,144.7,286.2,282.9,424.399c138.2,138.2,290.4,236.301,424.4,282.9c18.2,6.3,38.3,1.8,52-11.8   l92.7-92.7l21.6-21.6c19.5-19.5,19.5-51.2,0-70.7l-143.5-143.4c-19.5-19.5-51.2-19.5-70.7,0l-38.899,38.9   c-20.2,20.2-52.4,22.2-75,4.6c-44.7-34.8-89-73.899-131.9-116.8c-42.9-42.9-82-87.2-116.8-131.9c-17.601-22.6-15.601-54.7,4.6-75   l38.9-38.9c19.5-19.5,19.5-51.2,0-70.7l-143.5-143.5c-19.5-19.5-51.2-19.5-70.7,0l-21.6,21.6l-92.7,92.7   C1,142.575-3.5,162.675,2.8,180.875z"/>
     </g>
