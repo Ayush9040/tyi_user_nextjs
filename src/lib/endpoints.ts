@@ -5,3 +5,4 @@ export const endpoints = {
 };
 
 export default endpoints;
+

@@ -5,6 +5,31 @@
     --foreground: #171717;
 }
 
+/* Font utility classes */
+.font-open-sans {
+    font-family: var(--font-open-sans), sans-serif;
+}
+
+.font-urbanist {
+    font-family: var(--font-urbanist), sans-serif;
+}
+
+.font-merriweather {
+    font-family: var(--font-merriweather), serif;
+}
+
+.font-poppins {
+    font-family: var(--font-poppins), sans-serif;
+}
+
+.font-geist-sans {
+    font-family: var(--font-geist-sans), sans-serif;
+}
+
+.font-geist-mono {
+    font-family: var(--font-geist-mono), monospace;
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         --background: #0a0a0a;
