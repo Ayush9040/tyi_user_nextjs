@@ -382,10 +382,10 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
 
               <div className="blog-header-section">
                 <div className="author-info-container">
-                  {blogData?.author?.[0]?.profilePicture ? (
+                  {blogData?.author?.[0]?.profilePicture && blogData.author[0].profilePicture.trim() !== '' ? (
                     <Image
                       src={blogData.author[0].profilePicture}
-                      alt={blogData.author[0].name || 'Author'}
+                      alt={blogData.author[0]?.name || 'Author'}
                       className="author-avatar"
                       width={60}
                       height={60}
@@ -681,7 +681,8 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
                   <div style={{ padding: 12, color: '#888' }}>No related articles found.</div>
                 ) : (
                   relatedBlogs.map(blog => {
-                    const rawContent = blog.content || '';
+                    // Ensure content is a string before processing
+                    const rawContent = typeof blog.content === 'string' ? blog.content : (blog.excerpt || '');
                     const plainText = rawContent.replace(/<[^>]*>/g, '');
                     const shortDesc = plainText.trim().substring(0, 40);
                     const displayDesc = shortDesc.length === 40 ? `${shortDesc}...` : shortDesc;

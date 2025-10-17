@@ -2385,7 +2385,7 @@ useEffect(() => {
     {/* First column: Main Card */}
     <div className="blog-featured-main-card">
       {featuredStories[0] && (
-        <Link href={`/${featuredStories[0].slug}`}>
+        <Link href={`/blogs/${featuredStories[0].slug}`}>
           <Image className="blog-featured-main-img" src={featuredStories[0].coverImage} alt={featuredStories[0].title} loading="lazy" width={400} height={300} unoptimized />
           <div className="blog-featured-main-content">
             <h3 className="blog-featured-main-title">{featuredStories[0].title}</h3>
@@ -2401,7 +2401,7 @@ useEffect(() => {
     {/* Second column: Side List */}
     <div className="blog-featured-side-list">
       {featuredStories.slice(1, 5).map((item, idx) => (
-        <Link href={`/${item.slug}`} className="blog-featured-side-card" key={item._id || idx}>
+        <Link href={`/blogs/${item.slug}`} className="blog-featured-side-card" key={item._id || idx}>
           <Image className="blog-featured-side-img" src={item.coverImage} alt={item.title} loading="lazy" width={200} height={150} unoptimized />
           <div className="blog-featured-side-content">
             <h4 className="blog-featured-side-title">
@@ -2429,7 +2429,7 @@ useEffect(() => {
       <div>Loading...</div>
     ) : (
       popularArticles.map((item, idx) => (
-        <Link href={`/${item.slug}`} className="blog-card blog-popular-card" key={item._id || idx}>
+        <Link href={`/blogs/${item.slug}`} className="blog-card blog-popular-card" key={item._id || idx}>
           <Image className="blog-card-img" src={item.coverImage} alt={item.title} loading="lazy" width={300} height={200} unoptimized />
           <div className="blog-card-content">
             {/* {item.categories && item.categories[0] && (
@@ -2475,7 +2475,7 @@ useEffect(() => {
     <div>No articles found for this category.</div>
   ) : (
     recentBlogs.map((item, idx) => (
-      <Link href={`/${item.slug}`} className="blog-card blog-recent-card" key={item._id || idx}>
+      <Link href={`/blogs/${item.slug}`} className="blog-card blog-recent-card" key={item._id || idx}>
         <Image className="blog-card-img" src={item.coverImage} alt={item.title} width={300} height={200} unoptimized />
         <div className="blog-card-content">
           {/* {item.categories && item.categories[0] && (
@@ -2592,7 +2592,7 @@ useEffect(() => {
               <div className="latest-researches-no-blogs">No articles found for this category.</div>
             ) : (
               categoryBlogs.map((blog) => (
-                <Link href={`/${blog?.slug}`} key={blog._id} className="latest-research-card">
+                <Link href={`/blogs/${blog?.slug}`} key={blog._id} className="latest-research-card">
                   <div className="latest-research-image">
                     <Image
                       src={blog.coverImage || `https://source.unsplash.com/random/600x400/?yoga,${blog._id}`}
