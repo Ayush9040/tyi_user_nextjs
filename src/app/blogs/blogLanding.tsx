@@ -1,7 +1,7 @@
 'use client'
 
-// app/blogs/blogLanding.tsx
-// app/blogs/blogLanding.jsx
+// app/blogs/BlogLanding.tsx
+// app/blogs/BlogLanding.jsx
 
 import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import Link from 'next/link'
@@ -9,8 +9,8 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import Pagination from 'react-js-pagination'
 import './style.scss'
-import './blogLanding.scss'
-import './latestResearches.css'
+import './BlogLanding.scss'
+import './LatestResearches.scss'
 
 // cmsBaseDomain is now passed as a prop from the server component
 
@@ -150,13 +150,13 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   const handleRecentArticlesCategorySelect = (categoryId: string) => {
     // Update only the Recent Articles state - don't affect Top Bar navigation
     setRecentArticlesCategory(categoryId);
-    
+
     // Reset pagination to page 1
     setRecentBlogsPage(1);
-    
+
     // Keep the regular layout and just update the blogs
     setContentType('regular');
-    
+
     // Immediately call API based on selection
     if (categoryId === 'all') {
       fetchRecentBlogs(null, 1, 10);
@@ -169,17 +169,19 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   const handleTopNavCategorySelect = (categoryId: string) => {
     // Update state
     setSelectedCategory(categoryId);
-    
+
     // Reset pagination to page 1
     setRecentBlogsPage(1);
-    
+
     // Change to category-specific layout
     setContentType('category-specific');
     setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-    
-    // Don't use router.push - manage state entirely on client side
-    // This prevents navigation from resetting the state
-    
+
+    // Push to URL params
+    const params = new URLSearchParams();
+    params.set('category', categoryId);
+    router.push(`/blogs?${params.toString()}`);
+
     // Call API to fetch category blogs
     fetchCategoryBlogs(categoryId, 1, 10);
   };
@@ -190,13 +192,21 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     setSelectedCategory(categoryId);
     setSelectedSubcategory(subcategoryId || null);
     setSelectedLeafCategory(leafCategoryId || null);
-    
+
     // Reset pagination to page 1
     setRecentBlogsPage(1);
-    
-    // Don't use router.push - manage state entirely on client side
-    // This prevents navigation from resetting the state
-    
+
+    // Push to URL params
+    const params = new URLSearchParams();
+    params.set('category', categoryId);
+    if (subcategoryId) {
+      params.set('subcategory', subcategoryId);
+    }
+    if (leafCategoryId) {
+      params.set('leaf', leafCategoryId);
+    }
+    router.push(`/blogs?${params.toString()}`);
+
     // Set content type and call API based on selection
     if (leafCategoryId && subcategoryId) {
       setContentType('category-specific');
@@ -229,67 +239,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  // Initialize selected category from URL parameters and handle data fetching
-  useEffect(() => {
-    if (!initialSearchParams || typeof window === 'undefined') return; // Wait for search params to be available and ensure client-side
-    
-    // Ensure initialSearchParams is a URLSearchParams object
-    if (typeof initialSearchParams.get !== 'function') {
-      console.warn('initialSearchParams is not a URLSearchParams object, using initialCategoryId only');
-      if (initialCategoryId && initialCategoryId !== selectedCategory) {
-        setSelectedCategory(initialCategoryId);
-      }
-      return;
-    }
-    
-    const categoryId = initialSearchParams.get('id') || initialCategoryId;
-    const subId = initialSearchParams.get('subId');
-    const leafId = initialSearchParams.get('leafId');
-    
-    // Update selected category immediately
-    if (categoryId !== selectedCategory) {
-      setSelectedCategory(categoryId);
-    }
-    
-    // Handle data fetching based on URL parameters
-    if (categoryId) {
-      if (leafId && subId) {
-        setContentType('category-specific');
-        setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-        setSelectedSubcategoryData(
-          categoriesData
-            .find(cat => cat._id === categoryId)
-            ?.subcategories?.find(sub => sub._id === subId) || null
-        );
-        setSelectedLeafCategoryData(
-          categoriesData
-            .find(cat => cat._id === categoryId)
-            ?.subcategories?.find(sub => sub._id === subId)
-            ?.leafCategories?.find(leaf => leaf._id === leafId) || null
-        );
-        fetchLeafCategoryBlogs(categoryId, subId, leafId);
-      } else if (subId) {
-        setContentType('category-specific');
-        setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-        setSelectedSubcategoryData(
-          categoriesData
-            .find(cat => cat._id === categoryId)
-            ?.subcategories?.find(sub => sub._id === subId) || null
-        );
-        fetchSubcategoryBlogs(categoryId, subId);
-      } else if (categoryId === 'all') {
-        setContentType('regular');
-        // For "All" category, only fetch if we don't have initial data
-        if (initialRecentBlogs.length === 0) {
-          fetchRecentBlogs(null, 1, 10);
-        }
-      } else {
-        setContentType('category-specific');
-        setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-        fetchCategoryBlogs(categoryId, 1, 10);
-      }
-    }
-  }, [initialSearchParams]);
 
   // Ensure total is set correctly on mount
   useEffect(() => {
@@ -297,7 +246,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       setRecentBlogsTotal(initialRecentBlogs.length);
     }
   }, [initialRecentBlogsTotal, initialRecentBlogs.length]);
-  
+
+
   // New state for categories from API
   const [categoriesData, setCategoriesData] = useState<Category[]>(initialCategories);
   const [categoriesLoading, setCategoriesLoading] = useState<boolean>(false);
@@ -305,14 +255,14 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   // Dynamic blog fetching state
   const [categoryBlogs, setCategoryBlogs] = useState<Blog[]>([]);
   const [categoryBlogsLoading, setCategoryBlogsLoading] = useState<boolean>(false);
-  const [categoryBlogsPagination, setCategoryBlogsPagination] = useState<PaginationState>({ page: 1, limit: 10, total: 0 }); // page 1 = 10 items
+  const [categoryBlogsPagination, setCategoryBlogsPagination] = useState<PaginationState>({ page: 1, limit: 10, total: undefined }); // page 1 = 10 items
 
   // Header menu state
   const [openMenuCatId, setOpenMenuCatId] = useState<string | null>(null);
   const [activeMenuSub, setActiveMenuSub] = useState<string | null>(null);
   const [activeMenuLeaf, setActiveMenuLeaf] = useState<string | null>(null);
   const [dropdownAlignRight, setDropdownAlignRight] = useState<DropdownAlignRight>({});
-  
+
   // Mobile menu state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [mobileMenuView, setMobileMenuView] = useState<MobileMenuViewType>('categories');
@@ -337,7 +287,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
   // In-memory cache for API calls (1 hour expiration)
   const cache = useRef<Record<string, { data: any; timestamp: number }>>({});
-  
+
   const getCachedData = (cacheKey: string) => {
     if (typeof window === 'undefined') return null; // Skip caching on server
     const now = typeof window !== 'undefined' ? Date.now() : 0;
@@ -347,7 +297,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
     return null;
   };
-  
+
   const setCachedData = (cacheKey: string, data: any) => {
     if (typeof window === 'undefined') return; // Skip caching on server
     cache.current[cacheKey] = {
@@ -399,7 +349,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   const [error, setError] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [success, setSuccess] = useState<boolean>(false);
-  
+
   // State for frontend search results
   const [searchResults, setSearchResults] = useState<Category[]>([]);
   const [isSearching, setIsSearching] = useState<boolean>(false);
@@ -411,15 +361,15 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent): void => {
       // Check if click is outside any dropdown
-      const isOutsideAllDropdowns = !Object.values(dropdownRefs.current).some(ref => 
+      const isOutsideAllDropdowns = !Object.values(dropdownRefs.current).some(ref =>
         ref && ref.contains(event.target as Node)
       );
-      
+
       // Check if click is outside any menu button
-      const isOutsideAllButtons = !menuBtnRefs.current.some(ref => 
+      const isOutsideAllButtons = !menuBtnRefs.current.some(ref =>
         ref && ref.contains(event.target as Node)
       );
-      
+
       if (isOutsideAllDropdowns && isOutsideAllButtons && openMenuCatId) {
         setOpenMenuCatId(null);
         setActiveMenuSub(null);
@@ -429,7 +379,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
     // Add event listener
     document.addEventListener('mousedown', handleClickOutside);
-    
+
     // Cleanup
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
@@ -437,122 +387,187 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   }, [openMenuCatId]);
 
   const validateEmail = (email: string): boolean => {
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return re.test(String(email).toLowerCase());
-};
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(String(email).toLowerCase());
+  };
+
+  // Initialize selected category from URL parameters and handle data fetching
+  useEffect(() => {
+    // Use client-side URL params for page reloads
+    if (typeof window === 'undefined') return;
+
+    // Get URL parameters from current URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const categoryId = urlParams.get('category') || initialCategoryId;
+    const subId = urlParams.get('subcategory');
+    const leafId = urlParams.get('leaf');
+
+    console.log('URL params on load:', { categoryId, subId, leafId });
+
+    // Update selected category immediately
+    if (categoryId && categoryId !== selectedCategory) {
+      setSelectedCategory(categoryId);
+    }
+
+    // Handle data fetching based on URL parameters
+    if (categoryId && categoryId !== 'all') {
+      console.log('Loading category data for:', categoryId);
+      
+      if (leafId && subId) {
+        console.log('Loading leaf category:', leafId);
+        setContentType('category-specific');
+        setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
+        setSelectedSubcategoryData(
+          categoriesData
+            .find(cat => cat._id === categoryId)
+            ?.subcategories?.find(sub => sub._id === subId) || null
+        );
+        setSelectedLeafCategoryData(
+          categoriesData
+            .find(cat => cat._id === categoryId)
+            ?.subcategories?.find(sub => sub._id === subId)
+            ?.leafCategories?.find(leaf => leaf._id === leafId) || null
+        );
+        fetchLeafCategoryBlogs(categoryId, subId, leafId);
+      } else if (subId) {
+        console.log('Loading subcategory:', subId);
+        setContentType('category-specific');
+        setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
+        setSelectedSubcategoryData(
+          categoriesData
+            .find(cat => cat._id === categoryId)
+            ?.subcategories?.find(sub => sub._id === subId) || null
+        );
+        fetchSubcategoryBlogs(categoryId, subId, 1, 10);
+      } else {
+        console.log('Loading category:', categoryId);
+        setContentType('category-specific');
+        setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
+        setSelectedSubcategoryData(null);
+        setSelectedLeafCategoryData(null);
+        fetchCategoryBlogs(categoryId, 1, 10);
+      }
+    } else if (categoryId === 'all') {
+        setContentType('regular');
+        // For "All" category, only fetch if we don't have initial data
+        if (initialRecentBlogs.length === 0) {
+          fetchRecentBlogs(null, 1, 10);
+        }
+      }
+  }, [categoriesData, initialCategoryId, selectedCategory, initialRecentBlogs.length]);
 
   const handleSubmitSubscribe = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
-  e.preventDefault();
-  setError('');
-  setSuccess(false);
-  
-  // Validate email exists
-  if (!email.trim()) {
-    setError('Please enter your email');
-    return;
-  }
-  
-  // Validate email format
-  if (!validateEmail(email)) {
-    setError('Please enter a valid email address');
-    return;
-  }
+    e.preventDefault();
+    setError('');
+    setSuccess(false);
 
-  setIsSubmitting(true);
-  
-  try {
-    const response = await fetch(
-      'https://tyi-test.theyogainstitute.org/auth-api/v2/ali/newslettermail',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email: email.toLowerCase() }) // Convert to lowercase before sending
-      }
-    );
-
-    const data = await response.json();
-
-    if (data.success) {
-      setSuccess(true);
-      setEmail(''); // Clear input on success
-    } else {
-      setError(data.message || 'Subscription failed. Please try again.');
+    // Validate email exists
+    if (!email.trim()) {
+      setError('Please enter your email');
+      return;
     }
-  } catch (err: any) {
-    setError('An error occurred. Please try again later.');
-  } finally {
-    setIsSubmitting(false);
-  }
-};
 
-// Function to fetch blogs for mobile subcategory
-const fetchMobileSubcategoryBlogs2 = async (categoryId: string, subCategoryId: string): Promise<void> => {
-  setMobileBlogsLoading(true);
-  try {
-    const response = await fetch(
-      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&isRecommended=true`
-    );
-    const data: ApiResponse<Blog[]> = await response.json();
-    setMobileBlogs(data.data || []);
-  } catch (error) {
-    console.error('Error fetching mobile subcategory blogs:', error);
-    setMobileBlogs([]);
-  } finally {
-    setMobileBlogsLoading(false);
-  }
-};
+    // Validate email format
+    if (!validateEmail(email)) {
+      setError('Please enter a valid email address');
+      return;
+    }
 
-// Function to fetch blogs for mobile leaf category
-const fetchMobileLeafCategoryBlogs2 = async (categoryId: string, subCategoryId: string, leafCategoryId: string): Promise<void> => {
-  setMobileBlogsLoading(true);
-  try {
-    const response = await fetch(
-      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`
-    );
-    const data: ApiResponse<Blog[]> = await response.json();
-    setMobileBlogs(data.data || []);
-  } catch (error) {
-    console.error('Error fetching mobile leaf category blogs:', error);
-    setMobileBlogs([]);
-  } finally {
-    setMobileBlogsLoading(false);
-  }
-};
+    setIsSubmitting(true);
 
-// Function to handle search
-const handleMobileSearch2 = async (query: string): Promise<void> => {
-  setSearchQuery(query);
-  if (query.length > 2) {
+    try {
+      const response = await fetch(
+        'https://tyi-test.theyogainstitute.org/auth-api/v2/ali/newslettermail',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email: email.toLowerCase() }) // Convert to lowercase before sending
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSuccess(true);
+        setEmail(''); // Clear input on success
+      } else {
+        setError(data.message || 'Subscription failed. Please try again.');
+      }
+    } catch (err: any) {
+      setError('An error occurred. Please try again later.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Function to fetch blogs for mobile subcategory
+  const fetchMobileSubcategoryBlogs2 = async (categoryId: string, subCategoryId: string): Promise<void> => {
     setMobileBlogsLoading(true);
     try {
       const response = await fetch(
-        `${cmsBaseDomain}/post/search?query=${query}&isRecommended=true`
+        `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&isRecommended=true`
       );
-      const data = await response.json();
+      const data: ApiResponse<Blog[]> = await response.json();
       setMobileBlogs(data.data || []);
-      setMobileMenuView('blogs');
     } catch (error) {
-      console.error('Error searching blogs:', error);
+      console.error('Error fetching mobile subcategory blogs:', error);
       setMobileBlogs([]);
     } finally {
       setMobileBlogsLoading(false);
     }
-  }
-};
+  };
+
+  // Function to fetch blogs for mobile leaf category
+  const fetchMobileLeafCategoryBlogs2 = async (categoryId: string, subCategoryId: string, leafCategoryId: string): Promise<void> => {
+    setMobileBlogsLoading(true);
+    try {
+      const response = await fetch(
+        `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`
+      );
+      const data: ApiResponse<Blog[]> = await response.json();
+      setMobileBlogs(data.data || []);
+    } catch (error) {
+      console.error('Error fetching mobile leaf category blogs:', error);
+      setMobileBlogs([]);
+    } finally {
+      setMobileBlogsLoading(false);
+    }
+  };
+
+  // Function to handle search
+  const handleMobileSearch2 = async (query: string): Promise<void> => {
+    setSearchQuery(query);
+    if (query.length > 2) {
+      setMobileBlogsLoading(true);
+      try {
+        const response = await fetch(
+          `${cmsBaseDomain}/post/search?query=${query}&isRecommended=true`
+        );
+        const data = await response.json();
+        setMobileBlogs(data.data || []);
+        setMobileMenuView('blogs');
+      } catch (error) {
+        console.error('Error searching blogs:', error);
+        setMobileBlogs([]);
+      } finally {
+        setMobileBlogsLoading(false);
+      }
+    }
+  };
 
   // Extract unique categories, subcategories, and leafcategories from API data
   const menuData = useMemo(() => {
     if (categoriesLoading || !categoriesData.length) {
       return [];
     }
-    
+
     return categoriesData.map(cat => {
       const validSubcategories = (cat.subcategories || []).filter(sub => {
         return sub && sub.name; // Only check if subcategory has a name
       });
-      
+
       return {
         ...cat,
         subcategories: validSubcategories
@@ -565,7 +580,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
     if (!category.subcategories || category.subcategories.length === 0) {
       return false;
     }
-    
+
     // Check if there's at least one subcategory with a name
     return category.subcategories.some(sub => sub && sub.name);
   };
@@ -576,15 +591,15 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
     try {
       // Use the passed categoryId or fall back to selectedCategoryData
       const categoryToUse = categoryId || selectedCategoryData?._id || '';
-      
+
       const domains = [
         'https://tyi-test.theyogainstitute.org/cms-api/v1',
         'https://tyi-test.theyogainstitute.org',
         'https://cms-prod-be.theyogainstitute.org/v1'
       ];
-      
+
       const endpoints = ['/post', '/posts', '/api/post'];
-      
+
       for (const domain of domains) {
         for (const endpoint of endpoints) {
           try {
@@ -598,13 +613,13 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
               },
             });
             console.log('Latest researches response status:', response.status);
-            
+
             if (response.ok) {
               const contentType = response.headers.get('content-type');
               if (contentType && contentType.includes('application/json')) {
                 const data: ApiResponse<Blog[]> = await response.json();
                 console.log('Latest researches data from', url, ':', data);
-                
+
                 setLatestResearchesBlogs(data.data || []);
                 setLatestResearchesTotal(data.total || 0);
                 return; // Success, exit the function
@@ -615,7 +630,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
           }
         }
       }
-      
+
       // If all URLs failed
       console.error('All latest researches URLs failed');
       setLatestResearchesBlogs([]);
@@ -633,7 +648,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
   const fetchCategoryBlogs = async (categoryId: string, page: number = 1, limit: number = 10): Promise<void> => {
     // Create cache key
     const cacheKey = `category_blogs_${categoryId}_${page}_${limit}`;
-    
+
     // Check cache first
     const cachedData = getCachedData(cacheKey);
     if (cachedData) {
@@ -643,7 +658,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
       setCategoryBlogsPagination(prev => ({ ...prev, total: cachedData.total }));
       return;
     }
-    
+
     setCategoryBlogsLoading(true);
     try {
       const domains = [
@@ -651,9 +666,9 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
         'https://tyi-test.theyogainstitute.org',
         'https://cms-prod-be.theyogainstitute.org/v1'
       ];
-      
+
       const endpoints = ['/post', '/posts', '/api/post'];
-      
+
       for (const domain of domains) {
         for (const endpoint of endpoints) {
           try {
@@ -667,25 +682,25 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
               },
             });
             console.log('Category blogs response status:', response.status);
-            
+
             if (response.ok) {
               const contentType = response.headers.get('content-type');
               if (contentType && contentType.includes('application/json')) {
                 const data: ApiResponse<Blog[]> = await response.json();
                 console.log('Category blogs data from', url, ':', data);
-                
+
                 const blogs = data.data || [];
                 const total = data.total || 0;
-                
+
                 // Cache the data
                 setCachedData(cacheKey, { blogs, total });
-                
+
                 setCategoryBlogs(blogs);
-      setCategoryBlogsPagination({
-        page,
-        limit,
-        total
-      });
+                setCategoryBlogsPagination({
+                  page,
+                  limit,
+                  total
+                });
                 return; // Success, exit the function
               }
             }
@@ -694,14 +709,14 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
           }
         }
       }
-      
+
       // If all URLs failed
       console.error('All category blogs URLs failed');
       setCategoryBlogs([]);
       setCategoryBlogsPagination({
         page,
         limit,
-        total: 0,
+        total: undefined,
       });
     } catch (error) {
       console.error('Error fetching category blogs:', error);
@@ -709,7 +724,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
       setCategoryBlogsPagination({
         page,
         limit,
-        total: 0,
+        total: undefined,
       });
     } finally {
       setCategoryBlogsLoading(false);
@@ -735,7 +750,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
   const fetchRecentBlogs = async (categoryId: string | null = null, page: number = 1, limit: number = 10): Promise<void> => {
     // Create cache key
     const cacheKey = `recent_blogs_${categoryId || 'all'}_${page}_${limit}`;
-    
+
     // Check cache first
     const cachedData = getCachedData(cacheKey);
     if (cachedData) {
@@ -744,7 +759,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
       setRecentBlogsTotal(cachedData.total);
       return;
     }
-    
+
     setRecentBlogsLoading(true);
     try {
       const domains = [
@@ -752,20 +767,20 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
         'https://tyi-test.theyogainstitute.org',
         'https://cms-prod-be.theyogainstitute.org/v1'
       ];
-      
+
       const endpoints = ['/post', '/posts', '/api/post'];
-      
+
       for (const domain of domains) {
         for (const endpoint of endpoints) {
           try {
             let url = `${domain}${endpoint}?page=${page}&limit=${limit}&isRecommended=true`;
-      if (categoryId && categoryId !== 'all') {
-        url += `&category=${categoryId}`;
-      }
-            
+            if (categoryId && categoryId !== 'all') {
+              url += `&category=${categoryId}`;
+            }
+
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 second timeout
-            
+
             const response = await fetch(url, {
               cache: 'no-store',
               headers: {
@@ -774,23 +789,23 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
               },
               signal: controller.signal
             });
-            
+
             clearTimeout(timeoutId);
-            
+
             if (response.ok) {
               const contentType = response.headers.get('content-type');
-              
+
               if (contentType && contentType.includes('application/json')) {
                 try {
                   const data = await response.json();
-                  
+
                   const blogs = data.data || [];
                   const total = data.count || data.total || blogs.length;
-                  
+
                   if (blogs.length > 0) {
                     // Cache the data
                     setCachedData(cacheKey, { blogs, total });
-                    
+
                     setRecentBlogs(blogs);
                     setRecentBlogsTotal(total);
                     return; // Success, exit the function
@@ -805,7 +820,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
           }
         }
       }
-      
+
       // If all URLs failed
       console.error('All recent blogs URLs failed');
       setRecentBlogs([]);
@@ -866,9 +881,9 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
     if (selectedCategory !== 'all') {
       setRecentBlogsPage(1); // Reset to page 1 when category changes
     }
-    
+
     if (recentBlogsPage > 1) {
-    fetchRecentBlogs(selectedCategory, recentBlogsPage, 10);
+      fetchRecentBlogs(selectedCategory, recentBlogsPage, 10);
     }
   }, [recentBlogsPage, selectedCategory]);
 
@@ -897,18 +912,18 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
 
   useEffect(() => {
     const checkScroll = () => {
-  if (!scrollRef.current) return;
+      if (!scrollRef.current) return;
 
-  if (scrollRef.current.scrollWidth <= scrollRef.current.offsetWidth) {
-    setCanScrollLeft(false);
-    setCanScrollRight(false);
-    return;
-  }
+      if (scrollRef.current.scrollWidth <= scrollRef.current.offsetWidth) {
+        setCanScrollLeft(false);
+        setCanScrollRight(false);
+        return;
+      }
 
-  setCanScrollLeft(scrollRef.current.scrollLeft > 0);
-  const maxScrollLeft = scrollRef.current.scrollWidth - scrollRef.current.offsetWidth;
-  setCanScrollRight(scrollRef.current.scrollLeft < maxScrollLeft - 1); // add a small margin
-};
+      setCanScrollLeft(scrollRef.current.scrollLeft > 0);
+      const maxScrollLeft = scrollRef.current.scrollWidth - scrollRef.current.offsetWidth;
+      setCanScrollRight(scrollRef.current.scrollLeft < maxScrollLeft - 1); // add a small margin
+    };
 
 
     checkScroll();
@@ -921,25 +936,25 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
   }, [menuData]);
 
   const scrollByOne = (dir: 'left' | 'right'): void => {
-  if (!scrollRef.current) return;
+    if (!scrollRef.current) return;
 
-  // Get all the visible category buttons
-  const btns = scrollRef.current.querySelectorAll('.blog-header-menu-btn');
-  if (!btns.length) return;
+    // Get all the visible category buttons
+    const btns = scrollRef.current.querySelectorAll('.blog-header-menu-btn');
+    if (!btns.length) return;
 
-  // Calculate the width of a single category button (+gap if needed)
-  const itemWidth = (btns[0] as HTMLElement)?.offsetWidth || 0;
-  const gapWidth = 17; // If you have gap between buttons, set here. If using grid/flex gap, adjust as needed.
+    // Calculate the width of a single category button (+gap if needed)
+    const itemWidth = (btns[0] as HTMLElement)?.offsetWidth || 0;
+    const gapWidth = 17; // If you have gap between buttons, set here. If using grid/flex gap, adjust as needed.
 
-  // Scroll one item at a time (+gap so alignment stays perfect)
-  const scrollAmount = itemWidth + gapWidth;
+    // Scroll one item at a time (+gap so alignment stays perfect)
+    const scrollAmount = itemWidth + gapWidth;
 
-  if (dir === 'right') {
-    scrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-  } else {
-    scrollRef.current.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-  }
-};
+    if (dir === 'right') {
+      scrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    } else {
+      scrollRef.current.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    }
+  };
 
 
   const fetchCategories = async (): Promise<void> => {
@@ -952,7 +967,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
       const data = await response.json();
       console.log('Categories data:', data);
       const categories = data;
-      
+
       const sortedCategories = categories.sort((a: Category, b: Category) => {
         if (a.name === 'Philosophy') return -1;
         if (b.name === 'Philosophy') return 1;
@@ -960,11 +975,11 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
         if (b.name === 'Latest Researches') return -1;
         return 0;
       });
-      
+
       const philosophy = sortedCategories.find((cat: Category) => cat.name === 'Philosophy');
       const latestResearches = sortedCategories.find((cat: Category) => cat.name === 'Latest Researches');
       const otherCategories = sortedCategories.filter((cat: Category) => cat.name !== 'Philosophy' && cat.name !== 'Latest Researches').reverse();
-      
+
       const finalCategories = [philosophy, ...otherCategories, latestResearches].filter(Boolean);
       setCategoriesData(finalCategories);
     } catch (error) {
@@ -1015,12 +1030,12 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
 
   // const featuredStories = blogs?.slice(0, 5) || [];
   // const popularArticles = blogs?.slice(5, 8) || [];
-  
+
   const filteredBlogs = selectedCategory === 'all'
     ? blogs
     : blogs.filter(blog =>
-        (blog.categories || []).some(cat => cat._id === selectedCategory)
-      );
+      (blog.categories || []).some(cat => cat._id === selectedCategory)
+    );
   const paginatedBlogs = filteredBlogs.slice((pagination.page - 1) * pagination.limit, pagination.page * pagination.limit);
 
   const innerNavProps = {
@@ -1040,15 +1055,15 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
     const progressiveLimit = pageNumber * 10;
     setPagination({ ...pagination, page: pageNumber, limit: progressiveLimit });
   };
-  
+
   const formatDate = useCallback((dateString: string): string => {
     if (!dateString) return '';
     try {
       const date = new Date(dateString);
       // Use consistent timezone to avoid hydration mismatch
-      const options: Intl.DateTimeFormatOptions = { 
-        year: 'numeric', 
-        month: 'short', 
+      const options: Intl.DateTimeFormatOptions = {
+        year: 'numeric',
+        month: 'short',
         day: 'numeric',
         timeZone: 'UTC' // Use UTC to ensure consistent formatting
       };
@@ -1059,104 +1074,104 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
   }, []);
 
   const fetchLeafCategoryBlogs = async (categoryId: string, subCategoryId: string, leafCategoryId: string): Promise<void> => {
-  // Create cache key
-  const cacheKey = `leaf_category_blogs_${categoryId}_${subCategoryId}_${leafCategoryId}`;
-  
-  // Check cache first
-  const cachedData = getCachedData(cacheKey);
-  if (cachedData) {
-    console.log('Using cached data for:', cacheKey);
-    setLeafCategoryBlogsLoading(false); // Set loading to false immediately
-    setLeafCategoryBlogs(cachedData.blogs);
-    return;
-  }
-  
-  setLeafCategoryBlogsLoading(true);
-  try {
-    const domains = [
-      'https://tyi-test.theyogainstitute.org/cms-api/v1',
-      'https://tyi-test.theyogainstitute.org',
-      'https://cms-prod-be.theyogainstitute.org/v1'
-    ];
-    
-    const endpoints = ['/post', '/posts', '/api/post'];
-    
-    let blogsFound = false;
-    let blogData: Blog[] = [];
-    
-    for (const domain of domains) {
-      for (const endpoint of endpoints) {
-        try {
-          const url = `${domain}${endpoint}?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`;
-          console.log('Fetching leaf category blogs from:', url);
-          const response = await fetch(url, {
-            cache: 'no-store',
-            headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json',
-            },
-          });
-          console.log('Leaf category blogs response status:', response.status);
-          
-          if (response.ok) {
-            const contentType = response.headers.get('content-type');
-            if (contentType && contentType.includes('application/json')) {
-              const data: ApiResponse<Blog[]> = await response.json();
-              console.log('Leaf category blogs data from', url, ':', data);
-              
-              blogData = data.data || [];
-              blogsFound = true;
-              break;
-            }
-          }
-        } catch (urlError) {
-          console.log('URL failed:', `${domain}${endpoint}`, urlError instanceof Error ? urlError.message : String(urlError));
-          continue;
-        }
-      }
-      if (blogsFound) break;
-    }
+    // Create cache key
+    const cacheKey = `leaf_category_blogs_${categoryId}_${subCategoryId}_${leafCategoryId}`;
 
-    if (!blogsFound || !blogData || blogData.length === 0) {
-      console.error('All leaf category blogs URLs failed or no data found');
-      // No blogs — close dropdown and show category blogs below
-      setOpenMenuCatId(null);
-      setActiveMenuSub(null);
-      setActiveMenuLeaf(null);
-      setContentType('category-specific');
-
-      // store selected category/subcategory for below page rendering
-      setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-      setSelectedSubcategoryData(
-        categoriesData
-          .find(cat => cat._id === categoryId)
-          ?.subcategories?.find(sub => sub._id === subCategoryId) || null
-      );
-
-      // Fetch subcategory blogs for the main page
-      fetchSubcategoryBlogs(categoryId, subCategoryId, 1, 10);
+    // Check cache first
+    const cachedData = getCachedData(cacheKey);
+    if (cachedData) {
+      console.log('Using cached data for:', cacheKey);
+      setLeafCategoryBlogsLoading(false); // Set loading to false immediately
+      setLeafCategoryBlogs(cachedData.blogs);
       return;
     }
 
-    // Cache the data
-    setCachedData(cacheKey, { blogs: blogData });
-    
-    setLeafCategoryBlogs(blogData);
-    
-    // Set the leaf category data for breadcrumb display
-    setSelectedLeafCategoryData(
-      categoriesData
-        .find(cat => cat._id === categoryId)
-        ?.subcategories?.find(sub => sub._id === subCategoryId)
-        ?.leafCategories?.find(leaf => leaf._id === leafCategoryId) || null
-    );
-  } catch (error) {
-    console.error('Error fetching leaf category blogs:', error);
-    setLeafCategoryBlogs([]);
-  } finally {
-    setLeafCategoryBlogsLoading(false);
-  }
-};
+    setLeafCategoryBlogsLoading(true);
+    try {
+      const domains = [
+        'https://tyi-test.theyogainstitute.org/cms-api/v1',
+        'https://tyi-test.theyogainstitute.org',
+        'https://cms-prod-be.theyogainstitute.org/v1'
+      ];
+
+      const endpoints = ['/post', '/posts', '/api/post'];
+
+      let blogsFound = false;
+      let blogData: Blog[] = [];
+
+      for (const domain of domains) {
+        for (const endpoint of endpoints) {
+          try {
+            const url = `${domain}${endpoint}?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`;
+            console.log('Fetching leaf category blogs from:', url);
+            const response = await fetch(url, {
+              cache: 'no-store',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+              },
+            });
+            console.log('Leaf category blogs response status:', response.status);
+
+            if (response.ok) {
+              const contentType = response.headers.get('content-type');
+              if (contentType && contentType.includes('application/json')) {
+                const data: ApiResponse<Blog[]> = await response.json();
+                console.log('Leaf category blogs data from', url, ':', data);
+
+                blogData = data.data || [];
+                blogsFound = true;
+                break;
+              }
+            }
+          } catch (urlError) {
+            console.log('URL failed:', `${domain}${endpoint}`, urlError instanceof Error ? urlError.message : String(urlError));
+            continue;
+          }
+        }
+        if (blogsFound) break;
+      }
+
+      if (!blogsFound || !blogData || blogData.length === 0) {
+        console.error('All leaf category blogs URLs failed or no data found');
+        // No blogs — close dropdown and show category blogs below
+        setOpenMenuCatId(null);
+        setActiveMenuSub(null);
+        setActiveMenuLeaf(null);
+        setContentType('category-specific');
+
+        // store selected category/subcategory for below page rendering
+        setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
+        setSelectedSubcategoryData(
+          categoriesData
+            .find(cat => cat._id === categoryId)
+            ?.subcategories?.find(sub => sub._id === subCategoryId) || null
+        );
+
+        // Fetch subcategory blogs for the main page
+        fetchSubcategoryBlogs(categoryId, subCategoryId, 1, 10);
+        return;
+      }
+
+      // Cache the data
+      setCachedData(cacheKey, { blogs: blogData });
+
+      setLeafCategoryBlogs(blogData);
+
+      // Set the leaf category data for breadcrumb display
+      setSelectedLeafCategoryData(
+        categoriesData
+          .find(cat => cat._id === categoryId)
+          ?.subcategories?.find(sub => sub._id === subCategoryId)
+          ?.leafCategories?.find(leaf => leaf._id === leafCategoryId) || null
+      );
+    } catch (error) {
+      console.error('Error fetching leaf category blogs:', error);
+      setLeafCategoryBlogs([]);
+    } finally {
+      setLeafCategoryBlogsLoading(false);
+    }
+  };
 
 
   // const handleDropdownOpen = (catId, btnRef) => {
@@ -1176,7 +1191,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
   //   }, 0);
   // };
 
-   const handleDropdownOpen = (catId: string, btnRef: { current: HTMLButtonElement | null }): void => {
+  const handleDropdownOpen = (catId: string, btnRef: { current: HTMLButtonElement | null }): void => {
     // Close dropdown if clicking the same category
     if (openMenuCatId === catId) {
       setOpenMenuCatId(null);
@@ -1189,7 +1204,7 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
     setOpenMenuCatId(catId);
     setActiveMenuSub(null);
     setActiveMenuLeaf(null);
-    
+
     // Calculate dropdown position
     setTimeout(() => {
       if (btnRef.current) {
@@ -1222,45 +1237,52 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
     setMobileMenuView('subcategories');
   };
 
- const handleMobileSubcategoryClick = (subcategory: Subcategory): void => {
-  setSelectedMobileSubcategory(subcategory);
+  const handleMobileSubcategoryClick = (subcategory: Subcategory): void => {
+    setSelectedMobileSubcategory(subcategory);
 
-  if (subcategory.leafCategories && subcategory.leafCategories.length > 0) {
-    setMobileMenuView('leafcategories');
-  } else {
-    // No leaf categories → close menu and load blogs in main page
-    setIsMobileMenuOpen(false);
-    setContentType('category-specific');
-    setSelectedCategoryData(selectedMobileCategory);
-    setSelectedSubcategoryData(subcategory);
-    if (selectedMobileCategory) {
-    fetchSubcategoryBlogs(selectedMobileCategory._id, subcategory._id, 1, 10);
+    if (subcategory.leafCategories && subcategory.leafCategories.length > 0) {
+      setMobileMenuView('leafcategories');
+    } else {
+      // No leaf categories → close menu and load blogs in main page
+      setIsMobileMenuOpen(false);
+      setContentType('category-specific');
+      setSelectedCategoryData(selectedMobileCategory);
+      setSelectedSubcategoryData(subcategory);
+      
+      // Push to URL params
+      if (selectedMobileCategory) {
+        const params = new URLSearchParams();
+        params.set('category', selectedMobileCategory._id);
+        params.set('subcategory', subcategory._id);
+        router.push(`/blogs?${params.toString()}`);
+        
+        fetchSubcategoryBlogs(selectedMobileCategory._id, subcategory._id, 1, 10);
+      }
     }
-  }
-};
+  };
 
 
   const handleMobileBackClick = (): void => {
-  if (mobileMenuView === 'blogs') {
-    if (selectedMobileLeafCategory) {
-      setMobileMenuView('leafcategories');
-      setSelectedMobileLeafCategory(null);
-    } else {
+    if (mobileMenuView === 'blogs') {
+      if (selectedMobileLeafCategory) {
+        setMobileMenuView('leafcategories');
+        setSelectedMobileLeafCategory(null);
+      } else {
+        setMobileMenuView('subcategories');
+        setSelectedMobileSubcategory(null);
+      }
+    } else if (mobileMenuView === 'leafcategories') {
       setMobileMenuView('subcategories');
-      setSelectedMobileSubcategory(null);
+      setSelectedMobileLeafCategory(null);
+    } else if (mobileMenuView === 'subcategories') {
+      setMobileMenuView('categories');
+      setSelectedMobileCategory(null);
+    } else if (mobileMenuView === 'search-results' || mobileMenuView === 'no-results') {
+      setMobileMenuView('categories');
+      setSearchQuery('');
+      setSearchResults([]);
     }
-  } else if (mobileMenuView === 'leafcategories') {
-    setMobileMenuView('subcategories');
-    setSelectedMobileLeafCategory(null);
-  } else if (mobileMenuView === 'subcategories') {
-    setMobileMenuView('categories');
-    setSelectedMobileCategory(null);
-  } else if (mobileMenuView === 'search-results' || mobileMenuView === 'no-results') {
-    setMobileMenuView('categories');
-    setSearchQuery('');
-    setSearchResults([]);
-  }
-};
+  };
 
 
   // Add this function before your return statement:
@@ -1283,17 +1305,19 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
       setSelectedCategory(category._id);
       setSelectedSubcategoryData(null);
       setSelectedLeafCategoryData(null);
-      
-      // Don't use router.push - manage state entirely on client side
-      // This prevents navigation from resetting the state
-      
+
+      // Push to URL params
+      const params = new URLSearchParams();
+      params.set('category', category._id);
+      router.push(`/blogs?${params.toString()}`);
+
       // Fetch category blogs
       fetchCategoryBlogs(category._id, 1, 10);
     }
   };
 
 
- const handleCategoryClickSeeAll = async (category: Category): Promise<void> => {
+  const handleCategoryClickSeeAll = async (category: Category): Promise<void> => {
     // Close all dropdowns
     setOpenMenuCatId(null);
     setActiveMenuSub(null);
@@ -1305,325 +1329,318 @@ const handleMobileSearch2 = async (query: string): Promise<void> => {
     setSelectedCategory(category._id);
     setSelectedSubcategoryData(null);
     setSelectedLeafCategoryData(null); // Clear leaf category data
-    
+
     // Update URL
     handleTopNavCategorySelect(category._id);
-    
+
     // Fetch category blogs using the optimized function
     fetchCategoryBlogs(category._id, 1, 10);
   };
 
   // Function to fetch blogs for mobile category
-const fetchMobileCategoryBlogs = async (categoryId: string): Promise<void> => {
-  setMobileBlogsLoading(true);
-  try {
-    const response = await fetch(
-      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&isRecommended=true`
-    );
-    const data: ApiResponse<Blog[]> = await response.json();
-    setMobileBlogs(data.data || []);
-  } catch (error) {
-    console.error('Error fetching mobile category blogs:', error);
-    setMobileBlogs([]);
-  } finally {
-    setMobileBlogsLoading(false);
-  }
-};
-
-// Function to fetch blogs for mobile subcategory
-const fetchMobileSubcategoryBlogs = async (categoryId: string, subCategoryId: string): Promise<void> => {
-  setMobileBlogsLoading(true);
-  try {
-    const response = await fetch(
-      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&isRecommended=true`
-    );
-    const data: ApiResponse<Blog[]> = await response.json();
-    setMobileBlogs(data.data || []);
-  } catch (error) {
-    console.error('Error fetching mobile subcategory blogs:', error);
-    setMobileBlogs([]);
-  } finally {
-    setMobileBlogsLoading(false);
-  }
-};
-
-// Function to fetch blogs for mobile leaf category
-const fetchMobileLeafCategoryBlogs = async (categoryId: string, subCategoryId: string, leafCategoryId: string): Promise<void> => {
-  setMobileBlogsLoading(true);
-  try {
-    const response = await fetch(
-      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`
-    );
-    const data: ApiResponse<Blog[]> = await response.json();
-
-    if (!data.data || data.data.length === 0) {
-      // Close mobile drawer and load category blogs in below page
-      setIsMobileMenuOpen(false);
-      setContentType('category-specific');
-
-      setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-      setSelectedSubcategoryData(
-        categoriesData
-          .find(cat => cat._id === categoryId)
-          ?.subcategories?.find(sub => sub._id === subCategoryId) || null
+  const fetchMobileCategoryBlogs = async (categoryId: string): Promise<void> => {
+    setMobileBlogsLoading(true);
+    try {
+      const response = await fetch(
+        `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&isRecommended=true`
       );
-
-      fetchSubcategoryBlogs(categoryId, subCategoryId, 1);
-      return;
+      const data: ApiResponse<Blog[]> = await response.json();
+      setMobileBlogs(data.data || []);
+    } catch (error) {
+      console.error('Error fetching mobile category blogs:', error);
+      setMobileBlogs([]);
+    } finally {
+      setMobileBlogsLoading(false);
     }
+  };
 
-    setMobileBlogs(data.data || []);
-  } catch (error) {
-    console.error('Error fetching mobile leaf category blogs:', error);
-    setMobileBlogs([]);
-  } finally {
-    setMobileBlogsLoading(false);
-  }
-};
+  // Function to fetch blogs for mobile subcategory
+  const fetchMobileSubcategoryBlogs = async (categoryId: string, subCategoryId: string): Promise<void> => {
+    setMobileBlogsLoading(true);
+    try {
+      const response = await fetch(
+        `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&isRecommended=true`
+      );
+      const data: ApiResponse<Blog[]> = await response.json();
+      setMobileBlogs(data.data || []);
+    } catch (error) {
+      console.error('Error fetching mobile subcategory blogs:', error);
+      setMobileBlogs([]);
+    } finally {
+      setMobileBlogsLoading(false);
+    }
+  };
+
+  // Function to fetch blogs for mobile leaf category
+  const fetchMobileLeafCategoryBlogs = async (categoryId: string, subCategoryId: string, leafCategoryId: string): Promise<void> => {
+    setMobileBlogsLoading(true);
+    try {
+      const response = await fetch(
+        `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`
+      );
+      const data: ApiResponse<Blog[]> = await response.json();
+
+      if (!data.data || data.data.length === 0) {
+        // Close mobile drawer and load category blogs in below page
+        setIsMobileMenuOpen(false);
+        setContentType('category-specific');
+
+        setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
+        setSelectedSubcategoryData(
+          categoriesData
+            .find(cat => cat._id === categoryId)
+            ?.subcategories?.find(sub => sub._id === subCategoryId) || null
+        );
+
+        fetchSubcategoryBlogs(categoryId, subCategoryId, 1);
+        return;
+      }
+
+      setMobileBlogs(data.data || []);
+    } catch (error) {
+      console.error('Error fetching mobile leaf category blogs:', error);
+      setMobileBlogs([]);
+    } finally {
+      setMobileBlogsLoading(false);
+    }
+  };
 
 
-// Function to handle frontend-only search
-// const handleMobileSearch = (query) => {
-//   setSearchQuery(query);
-  
-//   if (query.length === 0) {
-//     setSearchResults([]);
-//     setIsSearching(false);
-//     setMobileMenuView('categories');
-//     return;
-//   }
-  
-//   if (query.length < 2) {
-//     setSearchResults([]);
-//     setIsSearching(false);
-//     return;
-//   }
-  
-//   setIsSearching(true);
-  
-//   // Create a flat structure of all searchable items
-//   const searchableItems = [];
-  
-//   // Add categories
-//   menuData.forEach(category => {
-//     searchableItems.push({
-//       type: 'category',
-//       id: category._id,
-//       name: category.name,
-//       category: category
-//     });
-    
-//     // Add subcategories
-//     if (category.subcategories && category.subcategories.length > 0) {
-//       category.subcategories.forEach(subcategory => {
-//         if (subcategory && subcategory.name) {
-//           searchableItems.push({
-//             type: 'subcategory',
-//             id: subcategory._id,
-//             name: subcategory.name,
-//             category: category,
-//             subcategory: subcategory
-//           });
-          
-//           // Add leaf categories
-//           if (subcategory.leafCategories && subcategory.leafCategories.length > 0) {
-//             subcategory.leafCategories.forEach(leafCategory => {
-//               if (leafCategory && leafCategory.name) {
-//                 searchableItems.push({
-//                   type: 'leafcategory',
-//                   id: leafCategory._id,
-//                   name: leafCategory.name,
-//                   category: category,
-//                   subcategory: subcategory,
-//                   leafCategory: leafCategory
-//                 });
-//               }
-//             });
-//           }
-//         }
-//       });
-//     }
-//   });
-  
-//   // Filter items based on search query
-//   const filteredItems = searchableItems.filter(item => 
-//     item.name.toLowerCase().includes(query.toLowerCase())
-//   );
-  
-//   setSearchResults(filteredItems);
-//   setIsSearching(false);
-  
-//   if (filteredItems.length > 0) {
-//     setMobileMenuView('search-results');
-//   } else {
-//     setMobileMenuView('no-results');
-//   }
-// };
+  // Function to handle frontend-only search
+  // const handleMobileSearch = (query) => {
+  //   setSearchQuery(query);
+
+  //   if (query.length === 0) {
+  //     setSearchResults([]);
+  //     setIsSearching(false);
+  //     setMobileMenuView('categories');
+  //     return;
+  //   }
+
+  //   if (query.length < 2) {
+  //     setSearchResults([]);
+  //     setIsSearching(false);
+  //     return;
+  //   }
+
+  //   setIsSearching(true);
+
+  //   // Create a flat structure of all searchable items
+  //   const searchableItems = [];
+
+  //   // Add categories
+  //   menuData.forEach(category => {
+  //     searchableItems.push({
+  //       type: 'category',
+  //       id: category._id,
+  //       name: category.name,
+  //       category: category
+  //     });
+
+  //     // Add subcategories
+  //     if (category.subcategories && category.subcategories.length > 0) {
+  //       category.subcategories.forEach(subcategory => {
+  //         if (subcategory && subcategory.name) {
+  //           searchableItems.push({
+  //             type: 'subcategory',
+  //             id: subcategory._id,
+  //             name: subcategory.name,
+  //             category: category,
+  //             subcategory: subcategory
+  //           });
+
+  //           // Add leaf categories
+  //           if (subcategory.leafCategories && subcategory.leafCategories.length > 0) {
+  //             subcategory.leafCategories.forEach(leafCategory => {
+  //               if (leafCategory && leafCategory.name) {
+  //                 searchableItems.push({
+  //                   type: 'leafcategory',
+  //                   id: leafCategory._id,
+  //                   name: leafCategory.name,
+  //                   category: category,
+  //                   subcategory: subcategory,
+  //                   leafCategory: leafCategory
+  //                 });
+  //               }
+  //             });
+  //           }
+  //         }
+  //       });
+  //     }
+  //   });
+
+  //   // Filter items based on search query
+  //   const filteredItems = searchableItems.filter(item => 
+  //     item.name.toLowerCase().includes(query.toLowerCase())
+  //   );
+
+  //   setSearchResults(filteredItems);
+  //   setIsSearching(false);
+
+  //   if (filteredItems.length > 0) {
+  //     setMobileMenuView('search-results');
+  //   } else {
+  //     setMobileMenuView('no-results');
+  //   }
+  // };
 
   const [allBlogs, setAllBlogs] = useState<Blog[]>(initialAllBlogs);
 
-// All blogs are now provided as props
-// useEffect(() => {
-//   const fetchAllBlogs = async (): Promise<void> => {
-//     try {
-//       const url = `${cmsBaseDomain}/post?page=1&limit=10&isRecommended=true`;
-//       console.log('Fetching all blogs from:', url);
-//       const response = await fetch(url);
-//       console.log('All blogs response status:', response.status);
-//       const data: ApiResponse<Blog[]> = await response.json();
-//       console.log('All blogs data:', data);
-//       setAllBlogs(data.data || []);
-//     } catch (error) {
-//       console.error('Error fetching blogs:', error);
-//       setAllBlogs([]);
-//     }
-//   };
-//   
-//   fetchAllBlogs();
-// }, []);
+  // All blogs are now provided as props
+  // useEffect(() => {
+  //   const fetchAllBlogs = async (): Promise<void> => {
+  //     try {
+  //       const url = `${cmsBaseDomain}/post?page=1&limit=10&isRecommended=true`;
+  //       console.log('Fetching all blogs from:', url);
+  //       const response = await fetch(url);
+  //       console.log('All blogs response status:', response.status);
+  //       const data: ApiResponse<Blog[]> = await response.json();
+  //       console.log('All blogs data:', data);
+  //       setAllBlogs(data.data || []);
+  //     } catch (error) {
+  //       console.error('Error fetching blogs:', error);
+  //       setAllBlogs([]);
+  //     }
+  //   };
+  //   
+  //   fetchAllBlogs();
+  // }, []);
 
 
 
-// Filter categories, subcategories, and leaf categories from already loaded categoriesData
-const handleMobileSearch = (query: string): void => {
-  setSearchQuery(query);
+  // Filter categories, subcategories, and leaf categories from already loaded categoriesData
+  const handleMobileSearch = (query: string): void => {
+    setSearchQuery(query);
 
-  // Trim and lower-case the query
-  const trimmedQuery = query.trim().toLowerCase();
+    // Trim and lower-case the query
+    const trimmedQuery = query.trim().toLowerCase();
 
-  // If search is empty → reset view
-  if (!trimmedQuery) {
-    setSearchResults([]);
-    setMobileMenuView('categories');
-    return;
-  }
+    // If search is empty → reset view
+    if (!trimmedQuery) {
+      setSearchResults([]);
+      setMobileMenuView('categories');
+      return;
+    }
 
-  // Filter categories only (no subcategories/leaf/blogs)
-  const matches = categoriesData.filter(
-    (cat) => cat && typeof cat.name === 'string' && cat.name.toLowerCase().includes(trimmedQuery)
-  );
+    // Filter categories only (no subcategories/leaf/blogs)
+    const matches = categoriesData.filter(
+      (cat) => cat && typeof cat.name === 'string' && cat.name.toLowerCase().includes(trimmedQuery)
+    );
 
-  // Update results + menu view
-  setSearchResults(matches);
-  setMobileMenuView(matches.length > 0 ? 'search-results' : 'no-results');
-};
+    // Update results + menu view
+    setSearchResults(matches);
+    setMobileMenuView(matches.length > 0 ? 'search-results' : 'no-results');
+  };
 
 
 
-// useEffect(() => {
-//   if (location.state) {
-//     const { selectedCategory, contentType, selectedCategoryData } = location.state;
-//     if (selectedCategory && contentType && selectedCategoryData) {
-//       setSelectedCategory(selectedCategory);
-//       setContentType(contentType);
-//       setSelectedCategoryData(selectedCategoryData);
-//       fetchCategoryBlogs(selectedCategoryData._id);
-//     }
-//   }
-// }, [location.state]);
+  // useEffect(() => {
+  //   if (location.state) {
+  //     const { selectedCategory, contentType, selectedCategoryData } = location.state;
+  //     if (selectedCategory && contentType && selectedCategoryData) {
+  //       setSelectedCategory(selectedCategory);
+  //       setContentType(contentType);
+  //       setSelectedCategoryData(selectedCategoryData);
+  //       fetchCategoryBlogs(selectedCategoryData._id);
+  //     }
+  //   }
+  // }, [location.state]);
 
-// State variables are already declared at the top of the component
+  // State variables are already declared at the top of the component
 
-// Add this function with your other API call functions
-const fetchSubcategoryBlogs = async (categoryId: string, subcategoryId: string, page: number = 1, limit: number = 10): Promise<void> => {
-  // Create cache key
-  const cacheKey = `subcategory_blogs_${categoryId}_${subcategoryId}_${page}_${limit}`;
-  
-  // Check cache first
-  const cachedData = getCachedData(cacheKey);
-  if (cachedData) {
-    console.log('Using cached data for:', cacheKey);
-    setCategoryBlogsLoading(false); // Set loading to false immediately
-    setCategoryBlogs(cachedData.blogs);
-    setCategoryBlogsPagination(prev => ({ ...prev, total: cachedData.total }));
-    return;
-  }
-  
-  setCategoryBlogsLoading(true);
-  try {
-    const domains = [
-      'https://tyi-test.theyogainstitute.org/cms-api/v1',
-      'https://tyi-test.theyogainstitute.org',
-      'https://cms-prod-be.theyogainstitute.org/v1'
-    ];
-    
-    const endpoints = ['/post', '/posts', '/api/post'];
-    
-    for (const domain of domains) {
-      for (const endpoint of endpoints) {
-        try {
-          const url = `${domain}${endpoint}?page=${page}&limit=${limit}&category=${categoryId}&subCategory=${subcategoryId}&isRecommended=true`;
-          console.log('Fetching subcategory blogs from:', url);
-          const response = await fetch(url, {
-            cache: 'no-store',
-            headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json',
-            },
-          });
-          console.log('Subcategory blogs response status:', response.status);
-          
-          if (response.ok) {
-            const contentType = response.headers.get('content-type');
-            if (contentType && contentType.includes('application/json')) {
-              const data: ApiResponse<Blog[]> = await response.json();
-              console.log('Subcategory blogs data from', url, ':', data);
-              
-              const blogs = data.data || [];
-              const total = data.total || 0;
-              
-              // Cache the data
-              setCachedData(cacheKey, { blogs, total });
-              
-              setCategoryBlogs(blogs);
-    setCategoryBlogsPagination({
-      page,
-      limit,
-      total
-    });
-              return; // Success, exit the function
+  // Add this function with your other API call functions
+  const fetchSubcategoryBlogs = async (categoryId: string, subcategoryId: string, page: number = 1, limit: number = 10): Promise<void> => {
+    // Create cache key
+    const cacheKey = `subcategory_blogs_${categoryId}_${subcategoryId}_${page}_${limit}`;
+
+    // Check cache first
+    const cachedData = getCachedData(cacheKey);
+    if (cachedData) {
+      console.log('Using cached data for:', cacheKey);
+      setCategoryBlogsLoading(false); // Set loading to false immediately
+      setCategoryBlogs(cachedData.blogs);
+      setCategoryBlogsPagination(prev => ({ ...prev, total: cachedData.total }));
+      return;
+    }
+
+    setCategoryBlogsLoading(true);
+    try {
+      const domains = [
+        'https://tyi-test.theyogainstitute.org/cms-api/v1',
+        'https://tyi-test.theyogainstitute.org',
+        'https://cms-prod-be.theyogainstitute.org/v1'
+      ];
+
+      const endpoints = ['/post', '/posts', '/api/post'];
+
+      for (const domain of domains) {
+        for (const endpoint of endpoints) {
+          try {
+            const url = `${domain}${endpoint}?page=${page}&limit=${limit}&category=${categoryId}&subCategory=${subcategoryId}&isRecommended=true`;
+            console.log('Fetching subcategory blogs from:', url);
+            const response = await fetch(url, {
+              cache: 'no-store',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+              },
+            });
+            console.log('Subcategory blogs response status:', response.status);
+
+            if (response.ok) {
+              const contentType = response.headers.get('content-type');
+              if (contentType && contentType.includes('application/json')) {
+                const data: ApiResponse<Blog[]> = await response.json();
+                console.log('Subcategory blogs data from', url, ':', data);
+
+                const blogs = data.data || [];
+                const total = data.total || 0;
+
+                // Cache the data
+                setCachedData(cacheKey, { blogs, total });
+
+                setCategoryBlogs(blogs);
+                setCategoryBlogsPagination({
+                  page,
+                  limit,
+                  total
+                });
+                return; // Success, exit the function
+              }
             }
+          } catch (urlError) {
+            console.log('URL failed:', `${domain}${endpoint}`, urlError instanceof Error ? urlError.message : String(urlError));
+            continue;
           }
-        } catch (urlError) {
-          console.log('URL failed:', `${domain}${endpoint}`, urlError instanceof Error ? urlError.message : String(urlError));
-          continue;
         }
       }
+
+      // If all URLs failed
+      console.error('All subcategory blogs URLs failed');
+      setCategoryBlogs([]);
+      setCategoryBlogsPagination({
+        page: 1,
+        limit: 10,
+        total: undefined,
+      });
+    } catch (error) {
+      console.error('Error fetching subcategory blogs:', error);
+      setCategoryBlogs([]);
+      setCategoryBlogsPagination({
+        page: 1,
+        limit: 10,
+        total: undefined,
+      });
+    } finally {
+      setCategoryBlogsLoading(false);
     }
-    
-    // If all URLs failed
-    console.error('All subcategory blogs URLs failed');
-    setCategoryBlogs([]);
-    setCategoryBlogsPagination({
-      page: 1,
-      limit: 10,
-      total: 0,
-    });
-  } catch (error) {
-    console.error('Error fetching subcategory blogs:', error);
-    setCategoryBlogs([]);
-    setCategoryBlogsPagination({
-      page: 1,
-      limit: 10,
-      total: 0,
-    });
-  } finally {
-    setCategoryBlogsLoading(false);
-  }
-};
+  };
 
-useEffect(() => {
-  if (typeof window !== 'undefined') {
-    window.scrollTo(0, 0);
-  }
-}, []); // Runs once on component mount
-
-
-
-
-
-
-
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
+  }, []); // Runs once on component mount
 
   return (
     <>
@@ -1631,719 +1648,567 @@ useEffect(() => {
         <Helmet title={metaDataObj[location.pathname || '']?.title || ''} />
       )} */}
       <div>
-          {/* <InnerNavComponent abc={innerNavProps}/> */}
+        {/* <InnerNavComponent abc={innerNavProps}/> */}
         <div></div>
       </div>
-      
+
       {/* Header Menu Bar */}
       <div className="blog-header-menu-bar-centered">
-  <div className="blog-header-menu-bar-inner">
-    {/* Left scroll button */}
-    <button
-      className="blog-header-menu-scroll-btn left"
-      onClick={() => scrollByOne('left')}
-      aria-label="Scroll left"
-      style={{ display: canScrollLeft && menuData.length > 0 ? 'inline-flex' : 'none' }}
-    >
-      <Image src={'/images/Arrow_Left.svg'} alt="arrow-left" width={24} height={24} unoptimized />
-    </button>
-    
-    <div className="blog-header-menu-desktop-scroll" ref={scrollRef}>
-      <div className="blog-header-menu-desktop">
-        {categoriesLoading ? (
-          <div className="blog-header-menu-loading">Loading categories...</div>
-        ) : (
-          menuData.map((cat, idx) => (
-            <div
-              className={`blog-header-menu-dropdown${dropdownAlignRight[cat._id] ? ' open-right' : ''}`}
-              key={cat._id}
-            >
-              <button
-                ref={(el) => { menuBtnRefs.current[idx] = el; }}
-                className={`blog-header-menu-btn${openMenuCatId === cat._id ? ' active' : ''}${cat.subcategories && cat.subcategories.length > 0 ? ' has-dropdown' : ''}`}
-                onClick={e => {
-                  e.preventDefault();
-                  if (!cat.subcategories || cat.subcategories.length === 0) {
-                    handleCategoryClick(cat);
-                  } else if (cat.name === 'Latest Researches') {
-                    if (cat.subcategories && cat.subcategories.length > 0) {
-                      handleDropdownOpen(cat._id, { current: menuBtnRefs.current[idx] });
-                    } else {
-                      setContentType('latest-researches');
-                      setSelectedCategoryData(cat);
-                      setOpenMenuCatId(null);
-                    }
-                  } else if (cat.subcategories && cat.subcategories.length > 0) {
-                    handleDropdownOpen(cat._id, { current: menuBtnRefs.current[idx] });
-                  } else {
-                    handleTopNavCategorySelect(cat._id);
-                  }
-                }}
-              >
-                {cat.name}
-                {cat.subcategories && cat.subcategories.length > 0 && (
-                  <span className="dropdown-arrow">
-                    <Image src={'/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized />
-                  </span>
-                )}
-              </button>
-              
-              {openMenuCatId === cat._id && cat.subcategories && cat.subcategories.length > 0 && (
-                <div 
-                  className="blog-header-menu-dropdown-content-centered"
-                  ref={(el) => { dropdownRefs.current[cat._id] = el; }}
-                >
-                  <div className="blog-header-menu-dropdown-content-inner">
-                    <div className="blog-header-menu-subcat-col">
-                      {cat.subcategories.filter(sub => sub && sub.name).slice().reverse().map(sub => {
-                        const hasLeafCategories = sub.leafCategories && sub.leafCategories.length > 0;
-                        
-                        return (
-                          <div
-                            key={sub._id}
-                            className={`blog-header-menu-sub-item${activeMenuSub === sub._id ? ' active' : ''}`}
-                          onClick={async (e) => {
-  e.stopPropagation();
-  setActiveMenuSub(sub._id);
-  setActiveMenuLeaf(null);
-  
-  // If subcategory has no leaf categories, fetch blogs directly and close dropdown
-  if (!hasLeafCategories) {
-    // Close dropdown and show category-specific view
-    setOpenMenuCatId(null);
-    setContentType('category-specific');
-    setSelectedCategoryData(cat);
-    setSelectedSubcategoryData(sub);
-    setSelectedLeafCategoryData(null); // Clear leaf category data
-    fetchSubcategoryBlogs(cat._id, sub._id, 1, 10);
-  } else {
-    // Has leaf categories - just show the leaf categories section (don't load blogs yet)
-    setLeafCategoryBlogs([]);
-    setSelectedLeafCategoryData(null); // Clear previous leaf category data
-  }
-}}
-                          >
-                            <div className="blog-header-menu-sub-title">{sub.name}</div>
-                            <div className="blog-header-menu-sub-desc">{sub.desc && sub.desc.length > 35 ? `${sub.desc.substring(0, 35)}...` : sub.desc || ''}</div>
+        <div className="blog-header-menu-bar-inner">
+          {/* Left scroll button */}
+          <button
+            className="blog-header-menu-scroll-btn left"
+            onClick={() => scrollByOne('left')}
+            aria-label="Scroll left"
+            style={{ display: canScrollLeft && menuData.length > 0 ? 'inline-flex' : 'none' }}
+          >
+            <Image src={'/images/Arrow_Left.svg'} alt="arrow-left" width={24} height={24} unoptimized />
+          </button>
+
+          <div className="blog-header-menu-desktop-scroll" ref={scrollRef}>
+            <div className="blog-header-menu-desktop">
+              {categoriesLoading ? (
+                <div className="blog-header-menu-loading">Loading categories...</div>
+              ) : (
+                menuData.map((cat, idx) => (
+                  <div
+                    className={`blog-header-menu-dropdown${dropdownAlignRight[cat._id] ? ' open-right' : ''}`}
+                    key={cat._id}
+                  >
+                    <button
+                      ref={(el) => { menuBtnRefs.current[idx] = el; }}
+                      className={`blog-header-menu-btn${openMenuCatId === cat._id ? ' active' : ''}${cat.subcategories && cat.subcategories.length > 0 ? ' has-dropdown' : ''}`}
+                      onClick={e => {
+                        e.preventDefault();
+                        if (!cat.subcategories || cat.subcategories.length === 0) {
+                          handleCategoryClick(cat);
+                        } else if (cat.name === 'Latest Researches') {
+                          if (cat.subcategories && cat.subcategories.length > 0) {
+                            handleDropdownOpen(cat._id, { current: menuBtnRefs.current[idx] });
+                          } else {
+                            setContentType('latest-researches');
+                            setSelectedCategoryData(cat);
+                            setOpenMenuCatId(null);
+                          }
+                        } else if (cat.subcategories && cat.subcategories.length > 0) {
+                          handleDropdownOpen(cat._id, { current: menuBtnRefs.current[idx] });
+                        } else {
+                          handleTopNavCategorySelect(cat._id);
+                        }
+                      }}
+                    >
+                      {cat.name}
+                      {cat.subcategories && cat.subcategories.length > 0 && (
+                        <span className="dropdown-arrow">
+                          <Image src={'/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized />
+                        </span>
+                      )}
+                    </button>
+
+                    {openMenuCatId === cat._id && cat.subcategories && cat.subcategories.length > 0 && (
+                      <div
+                        className="blog-header-menu-dropdown-content-centered"
+                        ref={(el) => { dropdownRefs.current[cat._id] = el; }}
+                      >
+                        <div className="blog-header-menu-dropdown-content-inner">
+                          <div className="blog-header-menu-subcat-col">
+                            {cat.subcategories.filter(sub => sub && sub.name).slice().reverse().map(sub => {
+                              const hasLeafCategories = sub.leafCategories && sub.leafCategories.length > 0;
+
+                              return (
+                                <div
+                                  key={sub._id}
+                                  className={`blog-header-menu-sub-item${activeMenuSub === sub._id ? ' active' : ''}`}
+                                  onClick={async (e) => {
+                                    e.stopPropagation();
+                                    setActiveMenuSub(sub._id);
+                                    setActiveMenuLeaf(null);
+
+                                    // If subcategory has no leaf categories, fetch blogs directly and close dropdown
+                                    if (!hasLeafCategories) {
+                                      // Close dropdown and show category-specific view
+                                      setOpenMenuCatId(null);
+                                      setContentType('category-specific');
+                                      setSelectedCategoryData(cat);
+                                      setSelectedSubcategoryData(sub);
+                                      setSelectedLeafCategoryData(null); // Clear leaf category data
+                                      fetchSubcategoryBlogs(cat._id, sub._id, 1, 10);
+                                    } else {
+                                      // Has leaf categories - just show the leaf categories section (don't load blogs yet)
+                                      setLeafCategoryBlogs([]);
+                                      setSelectedLeafCategoryData(null); // Clear previous leaf category data
+                                    }
+                                  }}
+                                >
+                                  <div className="blog-header-menu-sub-title">{sub.name}</div>
+                                  <div className="blog-header-menu-sub-desc">{sub.desc && sub.desc.length > 35 ? `${sub.desc.substring(0, 35)}...` : sub.desc || ''}</div>
+                                </div>
+                              );
+                            })}
                           </div>
-                        );
-                      })}
-                    </div>
-                    
-                    {/* Show either leaf categories or blogs directly */}
-                    {activeMenuSub && (
-                      <>
-                        {(cat.subcategories?.find(s => s._id === activeMenuSub)?.leafCategories?.length || 0) > 0 ? (
-                          <div className="blog-header-menu-leafcat-col">
-                            <div className="blog-header-menu-leafcat-title">
-                              {cat.subcategories?.find(s => s._id === activeMenuSub)?.name}
-                            </div>
-                            {cat.subcategories?.find(s => s._id === activeMenuSub)?.leafCategories?.slice().reverse().map(leaf => (
-                              <div
-                                key={leaf._id}
-                                className={`blog-header-menu-leaf-item${activeMenuLeaf === leaf._id ? ' active' : ''}`}
-                                onClick={e => {
-                                  e.stopPropagation();
-                                  setActiveMenuLeaf(leaf._id);
-                                  fetchLeafCategoryBlogs(cat._id, activeMenuSub, leaf._id);
-                                }}
-                              >
-                                {leaf.name}
+
+                          {/* Show either leaf categories or blogs directly */}
+                          {activeMenuSub && (
+                            <>
+                              {(cat.subcategories?.find(s => s._id === activeMenuSub)?.leafCategories?.length || 0) > 0 ? (
+                                <div className="blog-header-menu-leafcat-col">
+                                  <div className="blog-header-menu-leafcat-title">
+                                    {cat.subcategories?.find(s => s._id === activeMenuSub)?.name}
+                                  </div>
+                                  {cat.subcategories?.find(s => s._id === activeMenuSub)?.leafCategories?.slice().reverse().map(leaf => (
+                                    <div
+                                      key={leaf._id}
+                                      className={`blog-header-menu-leaf-item${activeMenuLeaf === leaf._id ? ' active' : ''}`}
+                                      onClick={e => {
+                                        e.stopPropagation();
+                                        setActiveMenuLeaf(leaf._id);
+                                        setSelectedLeafCategoryData(leaf);
+                                        fetchLeafCategoryBlogs(cat._id, activeMenuSub, leaf._id);
+                                      }}
+                                    >
+                                      {leaf.name}
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <div className="blog-header-menu-blogs-col">
+                                  <div className="blog-header-menu-blogs-title">
+                                    {cat.subcategories.find(s => s._id === activeMenuSub)?.name}
+                                  </div>
+                                  {leafCategoryBlogsLoading ? (
+                                    <div className="blog-header-menu-loading">Loading blogs...</div>
+                                  ) : leafCategoryBlogs.length === 0 ? (
+                                    // No blogs → close dropdown and show category-specific
+                                    (() => {
+                                      setOpenMenuCatId(null);
+                                      setActiveMenuSub(null);
+                                      setActiveMenuLeaf(null);
+                                      setContentType('category-specific');
+                                      setSelectedCategoryData(cat);
+                                      // set subcategory/leaf data accordingly here if needed
+                                      return null;
+                                    })()
+                                  ) : (
+                                    <>
+                                      {leafCategoryBlogs.slice(0, 3).map(blog => (
+                                        <Link
+                                          href={`/blogs/${blog.slug}`}
+                                          key={blog._id}
+                                          className="blog-header-menu-blog-item"
+                                          onClick={() => {
+                                            setOpenMenuCatId(null);
+                                            setActiveMenuSub(null);
+                                            setActiveMenuLeaf(null);
+                                          }}
+                                        >
+                                          <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
+                                          <div className="blog-header-menu-blog-excerpt">
+                                            Read Article <Image src={'/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
+                                          </div>
+                                        </Link>
+                                      ))}
+
+
+                                      <div
+                                        className="blog-header-menu-seeall"
+                                        onClick={async e => {
+                                          e.preventDefault();
+                                          setOpenMenuCatId(null);
+                                          setActiveMenuSub(null);
+                                          setActiveMenuLeaf(null);
+                                          setContentType('regular');
+                                          setSelectedCategory('all');
+                                          setSelectedCategoryData(null);
+                                          setSelectedSubcategoryData(null);
+                                          setSelectedLeafCategoryData(null);
+
+                                          // Remove all URL parameters - show all blogs
+                                          router.push('/blogs');
+                                        }}
+                                      >
+                                        See all Blogs <Image src={'/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                                      </div>
+                                    </>
+                                  )}
+
+                                </div>
+                              )}
+                            </>
+                          )}
+
+                          {/* Show blogs for leaf categories */}
+                          {activeMenuLeaf && (
+                            <div className="blog-header-menu-blogs-col">
+                              <div className="blog-header-menu-blogs-title">
+                                {cat.subcategories?.find(s => s._id === activeMenuSub)?.leafCategories?.find(l => l._id === activeMenuLeaf)?.name}
                               </div>
-                            ))}
-                          </div>
-                        ) : (
-                          <div className="blog-header-menu-blogs-col">
-                            <div className="blog-header-menu-blogs-title">
-                              {cat.subcategories.find(s => s._id === activeMenuSub)?.name}
+                              {leafCategoryBlogsLoading ? (
+                                <div className="blog-header-menu-loading">Loading blogs...</div>
+                              ) : leafCategoryBlogs.length === 0 ? (
+                                // No blogs → close dropdown and show category-specific
+                                (() => {
+                                  setOpenMenuCatId(null);
+                                  setActiveMenuSub(null);
+                                  setActiveMenuLeaf(null);
+                                  setContentType('category-specific');
+                                  setSelectedCategoryData(cat);
+                                  // set subcategory/leaf data accordingly here if needed
+                                  return null;
+                                })()
+                              ) : (
+                                <>
+                                  {leafCategoryBlogs.slice(0, 3).map(blog => (
+                                    <Link
+                                      href={`/blogs/${blog.slug}`}
+                                      key={blog._id}
+                                      className="blog-header-menu-blog-item"
+                                      onClick={() => {
+                                        setOpenMenuCatId(null);
+                                        setActiveMenuSub(null);
+                                        setActiveMenuLeaf(null);
+                                      }}
+                                    >
+                                      <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
+                                      <div className="blog-header-menu-blog-excerpt">
+                                        Read Article <Image src={'/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
+                                      </div>
+                                    </Link>
+                                  ))}
+
+                                  <div
+                                    className="blog-header-menu-seeall"
+                                    onClick={async e => {
+                                      e.preventDefault();
+                                      setOpenMenuCatId(null);
+                                      setActiveMenuSub(null);
+                                      setActiveMenuLeaf(null);
+                                      setContentType('regular');
+                                      setSelectedCategory('all');
+                                      setSelectedCategoryData(null);
+                                      setSelectedSubcategoryData(null);
+                                      setSelectedLeafCategoryData(null);
+
+                                      // Remove all URL parameters - show all blogs
+                                      router.push('/blogs');
+                                    }}
+                                  >
+                                    See all Blogs <Image src={'/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                                  </div>
+                                </>
+                              )}
+
                             </div>
-                            {leafCategoryBlogsLoading ? (
-  <div className="blog-header-menu-loading">Loading blogs...</div>
-) : leafCategoryBlogs.length === 0 ? (
-  // No blogs → close dropdown and show category-specific
-  (() => {
-    setOpenMenuCatId(null);
-    setActiveMenuSub(null);
-    setActiveMenuLeaf(null);
-    setContentType('category-specific');
-    setSelectedCategoryData(cat);
-    // set subcategory/leaf data accordingly here if needed
-    return null;
-  })()
-) : (
-  <>
-    {leafCategoryBlogs.slice(0, 3).map(blog => (
-      <Link
-        href={`/${blog.slug}`}
-        key={blog._id}
-        className="blog-header-menu-blog-item"
-        onClick={() => {
-          setOpenMenuCatId(null);
-          setActiveMenuSub(null);
-          setActiveMenuLeaf(null);
-        }}
-      >
-        <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
-        <div className="blog-header-menu-blog-excerpt">
-          Read Article <Image src={'/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
-        </div>
-      </Link>
-    ))}
-
-
-    <div
-      className="blog-header-menu-seeall"
-      onClick={async e => {
-        e.preventDefault();
-        setOpenMenuCatId(null);
-        setActiveMenuSub(null);
-        setActiveMenuLeaf(null);
-        setContentType('category-specific');
-        setSelectedCategoryData(cat);
-        // if this is subcategory level:
-        setSelectedSubcategoryData(cat.subcategories?.find(s => s._id === activeMenuSub) || null);
-        if (activeMenuSub) {
-        await fetchSubcategoryBlogs(cat._id, activeMenuSub, 1, 10);
-        }
-        // if this is leaf category level, replace above with fetchLeafCategoryBlogs(...)
-      }}
-    >
-      See all Blogs <Image src={'/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
-    </div>
-  </>
-)}
-
-                          </div>
-                        )}
-                      </>
-                    )}
-                    
-                    {/* Show blogs for leaf categories */}
-                    {activeMenuLeaf && (
-                      <div className="blog-header-menu-blogs-col">
-                        <div className="blog-header-menu-blogs-title">
-                          {cat.subcategories?.find(s => s._id === activeMenuSub)?.leafCategories?.find(l => l._id === activeMenuLeaf)?.name}
+                          )}
                         </div>
-                        {leafCategoryBlogsLoading ? (
-  <div className="blog-header-menu-loading">Loading blogs...</div>
-) : leafCategoryBlogs.length === 0 ? (
-  // No blogs → close dropdown and show category-specific
-  (() => {
-    setOpenMenuCatId(null);
-    setActiveMenuSub(null);
-    setActiveMenuLeaf(null);
-    setContentType('category-specific');
-    setSelectedCategoryData(cat);
-    // set subcategory/leaf data accordingly here if needed
-    return null;
-  })()
-) : (
-  <>
-    {leafCategoryBlogs.slice(0, 3).map(blog => (
-      <Link
-        href={`/${blog.slug}`}
-        key={blog._id}
-        className="blog-header-menu-blog-item"
-        onClick={() => {
-          setOpenMenuCatId(null);
-          setActiveMenuSub(null);
-          setActiveMenuLeaf(null);
-        }}
-      >
-        <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
-        <div className="blog-header-menu-blog-excerpt">
-          Read Article <Image src={'/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
-        </div>
-      </Link>
-    ))}
-
-    <div
-      className="blog-header-menu-seeall"
-      onClick={async e => {
-        e.preventDefault();
-        setOpenMenuCatId(null);
-        setActiveMenuSub(null);
-        setActiveMenuLeaf(null);
-        setContentType('category-specific');
-        setSelectedCategoryData(cat);
-        // if this is subcategory level:
-        setSelectedSubcategoryData(cat.subcategories?.find(s => s._id === activeMenuSub) || null);
-        if (activeMenuSub) {
-        await fetchSubcategoryBlogs(cat._id, activeMenuSub, 1, 10);
-        }
-        // if this is leaf category level, replace above with fetchLeafCategoryBlogs(...)
-      }}
-    >
-      See all Blogs <Image src={'/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
-    </div>
-  </>
-)}
-
                       </div>
                     )}
                   </div>
-                </div>
+                ))
               )}
             </div>
-          ))
-        )}
+          </div>
+
+          {/* Right scroll button */}
+          <button
+            className="blog-header-menu-scroll-btn right"
+            onClick={() => scrollByOne('right')}
+            aria-label="Scroll right"
+            style={{ display: canScrollRight && menuData.length > 0 ? 'inline-flex' : 'none' }}
+          >
+            <Image src={'/images/Arrow_Right.svg'} alt="arrow-right" width={24} height={24} unoptimized />
+          </button>
+        </div>
       </div>
-    </div>
-    
-    {/* Right scroll button */}
-    <button
-      className="blog-header-menu-scroll-btn right"
-      onClick={() => scrollByOne('right')}
-      aria-label="Scroll right"
-      style={{ display: canScrollRight && menuData.length > 0 ? 'inline-flex' : 'none' }}
-    >
-      <Image src={'/images/Arrow_Right.svg'} alt="arrow-right" width={24} height={24} unoptimized />
-    </button>
-  </div>
-</div>
-      
+
       {/* Mobile Navigation */}
       <div className="blog-header-menu-mobile">
         <button className="blog-header-menu-mobile-btn" onClick={handleMobileMenuOpen}>
           All category <span className="dropdown-arrow"><Image src={'/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized /></span>
         </button>
       </div>
-      
       {/* Mobile Menu Modal/Drawer */}
-     {/* Mobile Menu Modal/Drawer */}
-{/* {isMobileMenuOpen && (
-  <div className="mobile-menu-overlay" onClick={handleMobileMenuClose}>
-    <div className="mobile-menu-drawer" onClick={(e) => e.stopPropagation()}>
-      {mobileMenuView !== 'categories' && (
-        <button className="mobile-menu-back" onClick={handleMobileBackClick}>
-          ← Back
-        </button>
-      )}
-      
-      <div className="mobile-menu-header">
-        <div className="mobile-menu-title">
-          {mobileMenuView === 'categories' && 'All category'}
-          {mobileMenuView === 'subcategories' && selectedMobileCategory?.name}
-          {mobileMenuView === 'blogs' && selectedMobileSubcategory?.name}
-          {mobileMenuView === 'leafcategories' && selectedMobileLeafCategory?.name}
-        </div>
-        <button className="mobile-menu-close" onClick={handleMobileMenuClose}>
-          ✕
-        </button>
-      </div>
-      
-      {mobileMenuView === 'categories' && (
-        <div className="mobile-menu-search">
-          <input 
-            type="text" 
-            placeholder="Search blogs" 
-            className="mobile-search-input" 
-            onChange={(e) => handleMobileSearch(e.target.value)}
-          />
-          <button className="mobile-search-btn">Search</button>
-        </div>
-      )}
-      
-      <div className="mobile-menu-content">
-        {mobileMenuView === 'categories' && (
-          <div className="mobile-categories-list">
-            {categoriesLoading ? (
-              <div className="mobile-menu-loading">Loading categories...</div>
-            ) : (
-              menuData.map(cat => (
-                <div 
-                  key={cat._id} 
-                  className="mobile-category-item"
-                  onClick={() => {
-                    if (cat.name === 'Latest Researches') {
-                      if (cat.subcategories && cat.subcategories.length > 0) {
-                        handleMobileCategoryClick(cat);
-                      } else {
-                        setContentType('latest-researches');
-                        setSelectedCategoryData(cat);
-                        setIsMobileMenuOpen(false);
-                      }
-                    } else if (cat.subcategories && cat.subcategories.length > 0) {
-                      handleMobileCategoryClick(cat);
-                    } else {
-                      handleTopNavCategorySelect(cat._id);
-                      setIsMobileMenuOpen(false);
+      {isMobileMenuOpen && (
+        <div className="mobile-menu-overlay" onClick={handleMobileMenuClose}>
+          <div className="mobile-menu-drawer" onClick={(e) => e.stopPropagation()}>
+            {/* Back button - show on all views except categories */}
+            {mobileMenuView !== 'categories' && (
+              <button
+                className="mobile-menu-back"
+                onClick={handleMobileBackClick}
+                style={{
+                  marginBottom: mobileMenuView === 'leafcategories' ? '10px' : '0'
+                }}
+              >
+                <Image
+                  src={'/images/icon_mob_back_custom.svg'}
+                  alt="Back"
+                  className="mobile-menu-back-icon"
+                  width={24}
+                  height={24}
+                  unoptimized
+                />
+              </button>
+            )}
+
+            {/* Header with title and close button (only on categories view) */}
+            <div className="mobile-menu-header">
+              <div className="mobile-menu-title">
+                {mobileMenuView === 'categories' && 'All Categories'}
+                {mobileMenuView === 'subcategories' && selectedMobileCategory?.name}
+                {mobileMenuView === 'leafcategories' && selectedMobileSubcategory?.name}
+                {mobileMenuView === 'blogs' && (
+                  selectedMobileLeafCategory?.name || selectedMobileSubcategory?.name || selectedMobileCategory?.name
+                )}
+                {mobileMenuView === 'search-results' && 'Search Results'}
+                {mobileMenuView === 'no-results' && 'No Results Found'}
+              </div>
+
+              {/* Close button - only shown on categories view */}
+              {mobileMenuView === 'categories' && (
+                <button className="mobile-menu-close" onClick={handleMobileMenuClose}>
+                  ✕
+                </button>
+              )}
+            </div>
+
+            {/* Search input with search button - only shown on categories view */}
+            {mobileMenuView === 'categories' && (
+              <div className="mobile-menu-search">
+                <input
+                  type="text"
+                  placeholder="Search blogs..."
+                  className="mobile-search-input"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyPress={(e) => {
+                    if (e.key === 'Enter') {
+                      handleMobileSearch(searchQuery);
                     }
                   }}
+                />
+                <button
+                  className="mobile-search-btn"
+                  onClick={() => handleMobileSearch(searchQuery)}
                 >
-                  <span className="mobile-category-name">{cat.name}</span>
-                  {cat.subcategories && cat.subcategories.length > 0 && (
-                    <span className="mobile-category-arrow">→</span>
+                  Search
+                </button>
+              </div>
+            )}
+
+            {/* Content area */}
+            <div className="mobile-menu-content other_leaf_one">
+              {/* Categories view */}
+              {mobileMenuView === 'categories' && (
+                <div className="mobile-categories-list">
+                  {categoriesLoading ? (
+                    <div className="mobile-menu-loading">Loading categories...</div>
+                  ) : (
+                    menuData.map(cat => (
+                      <div
+                        key={cat._id}
+                        className="mobile-category-item"
+                        onClick={() => {
+                          if (cat.name === 'Latest Researches') {
+                            if (cat.subcategories?.length > 0) {
+                              handleMobileCategoryClick(cat);
+                            } else {
+                              fetchLatestResearches(1, 10, cat._id);
+                              setContentType('latest-researches');
+                              setSelectedCategoryData(cat);
+                              setIsMobileMenuOpen(false);
+                            }
+                          } else if (cat.subcategories?.length > 0) {
+                            handleMobileCategoryClick(cat);
+                          } else {
+                            setIsMobileMenuOpen(false);
+                            setContentType('category-specific');
+                            setSelectedCategoryData(cat);
+                            setSelectedCategory(cat._id);
+                            
+                            // Push to URL params
+                            const params = new URLSearchParams();
+                            params.set('category', cat._id);
+                            router.push(`/blogs?${params.toString()}`);
+                            
+                            fetchCategoryBlogs(cat._id, 1, 10);
+                          }
+                        }}
+                      >
+                        <span className="mobile-category-name">{cat.name}</span>
+                        {cat.subcategories?.length > 0 && (
+                          <span className="mobile-category-arrow">
+                            <Image src={'/images/Icon_mob_menu.svg'} alt=">" width={16} height={16} unoptimized />
+                          </span>
+                        )}
+                      </div>
+                    ))
                   )}
                 </div>
-              ))
-            )}
-          </div>
-        )}
-        
-        {mobileMenuView === 'subcategories' && selectedMobileCategory && (
-          <div className="mobile-subcategories-list">
-            {selectedMobileCategory.subcategories.filter(sub => sub && sub.name).map(sub => (
-              <div 
-                key={sub._id} 
-                className="mobile-subcategory-item"
-                onClick={() => {
-                  if (sub.leafCategories && sub.leafCategories.length > 0) {
-                    setSelectedMobileSubcategory(sub);
-                    setMobileMenuView('leafcategories');
-                  } else {
-                    // If no leaf categories, fetch blogs directly for this subcategory
-                    fetchMobileSubcategoryBlogs(selectedMobileCategory._id, sub._id);
-                    setMobileMenuView('blogs');
-                  }
-                }}
-              >
-                <span className="mobile-subcategory-name">{sub.name}</span>
-                {sub.leafCategories && sub.leafCategories.length > 0 && (
-                  <span className="mobile-subcategory-arrow">→</span>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-        
-        {mobileMenuView === 'leafcategories' && selectedMobileSubcategory && (
-          <div className="mobile-leafcategories-list">
-            {selectedMobileSubcategory.leafCategories.map(leaf => (
-              <div
-                key={leaf._id}
-                className="mobile-leafcategory-item"
-                onClick={() => {
-                  fetchMobileLeafCategoryBlogs(selectedMobileCategory._id, selectedMobileSubcategory._id, leaf._id);
-                  setSelectedMobileLeafCategory(leaf);
-                  setMobileMenuView('blogs');
-                }}
-              >
-                <span className="mobile-leafcategory-name">{leaf.name}</span>
-                <span className="mobile-leafcategory-arrow">→</span>
-              </div>
-            ))}
-          </div>
-        )}
-        
-        {mobileMenuView === 'blogs' && (
-          <div className="mobile-blogs-list">
-            {mobileBlogsLoading ? (
-              <div className="mobile-menu-loading">Loading blogs...</div>
-            ) : mobileBlogs.length === 0 ? (
-              <div className="mobile-no-blogs">No blogs found</div>
-            ) : (
-              mobileBlogs.map(blog => (
-                <Link 
-                  href={`/${blog.slug}`} 
-                  key={blog._id} 
-                  className="mobile-blog-item"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <div className="mobile-blog-title">{blog.title}</div>
-                  <div className="mobile-blog-link">Read Article →</div>
-                </Link>
-              ))
-            )}
-            {mobileBlogs.length > 0 && (
-              <Link 
-                href={
-                  selectedMobileLeafCategory 
-                    ? `/blogs?category=${selectedMobileCategory?._id}&subCategory=${selectedMobileSubcategory?._id}&leafCategory=${selectedMobileLeafCategory._id}`
-                    : selectedMobileSubcategory
-                      ? `/blogs?category=${selectedMobileCategory?._id}&subCategory=${selectedMobileSubcategory._id}`
-                      : `/blogs?category=${selectedMobileCategory?._id}`
-                } 
-                className="mobile-see-all-blogs"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                See all Blogs →
-              </Link>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
-  </div>
-)} */}
+              )}
 
-        {/* Mobile Menu Modal/Drawer */}
-{isMobileMenuOpen && (
-  <div className="mobile-menu-overlay" onClick={handleMobileMenuClose}>
-    <div className="mobile-menu-drawer" onClick={(e) => e.stopPropagation()}>
-      {/* Back button - show on all views except categories */}
-      {mobileMenuView !== 'categories' && (
-        <button 
-          className="mobile-menu-back" 
-          onClick={handleMobileBackClick}
-          style={{
-            marginBottom: mobileMenuView === 'leafcategories' ? '10px' : '0'
-          }}
-        >
-          <Image 
-            src={'/images/icon_mob_back_custom.svg'} 
-            alt="Back" 
-            className="mobile-menu-back-icon"
-            width={24}
-            height={24}
-            unoptimized
-          />
-        </button>
-      )}
+              {/* Subcategories view */}
+              {mobileMenuView === 'subcategories' && selectedMobileCategory && (
+                <div className="mobile-subcategories-list">
+                  {(selectedMobileCategory.subcategories || [])
+                    .filter(sub => sub && sub.name)
+                    .map(sub => (
+                      <div
+                        key={sub._id}
+                        className="mobile-subcategory-item"
+                        onClick={() => handleMobileSubcategoryClick(sub)}
+                      >
+                        <span className="mobile-subcategory-name">{sub.name}</span>
+                        {(sub.leafCategories?.length || 0) > 0 && (
+                          <span className="mobile-subcategory-arrow">
+                            <Image src={'/images/icon_mob_menu.svg'} alt=">" width={16} height={16} unoptimized />
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                </div>
+              )}
 
-      {/* Header with title and close button (only on categories view) */}
-      <div className="mobile-menu-header">
-        <div className="mobile-menu-title">
-          {mobileMenuView === 'categories' && 'All Categories'}
-          {mobileMenuView === 'subcategories' && selectedMobileCategory?.name}
-          {mobileMenuView === 'leafcategories' && selectedMobileSubcategory?.name}
-          {mobileMenuView === 'blogs' && (
-            selectedMobileLeafCategory?.name || selectedMobileSubcategory?.name || selectedMobileCategory?.name
-          )}
-          {mobileMenuView === 'search-results' && 'Search Results'}
-          {mobileMenuView === 'no-results' && 'No Results Found'}
-        </div>
-        
-        {/* Close button - only shown on categories view */}
-        {mobileMenuView === 'categories' && (
-          <button className="mobile-menu-close" onClick={handleMobileMenuClose}>
-            ✕
-          </button>
-        )}
-      </div>
 
-      {/* Search input with search button - only shown on categories view */}
-      {mobileMenuView === 'categories' && (
-        <div className="mobile-menu-search">
-          <input 
-            type="text" 
-            placeholder="Search blogs..." 
-            className="mobile-search-input" 
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onKeyPress={(e) => {
-              if (e.key === 'Enter') {
-                handleMobileSearch(searchQuery);
-              }
-            }}
-          />
-          <button 
-            className="mobile-search-btn"
-            onClick={() => handleMobileSearch(searchQuery)}
-          >
-            Search
-          </button>
-        </div>
-      )}
+              {/* Leaf categories view */}
+              {mobileMenuView === 'leafcategories' && selectedMobileSubcategory && (
+                <div className="mobile-leafcategories-list">
+                  {/* <div className="mobile-leafcategories-header">
+              {selectedMobileSubcategory.name}
+            </div> */}
+                  {(selectedMobileSubcategory.leafCategories || []).map(leaf => (
+                    <div
+                      key={leaf._id}
+                      className="mobile-leafcategory-item"
+                      onClick={() => {
+                        if (selectedMobileCategory && selectedMobileSubcategory) {
+                          fetchMobileLeafCategoryBlogs(
+                            selectedMobileCategory._id,
+                            selectedMobileSubcategory._id,
+                            leaf._id
+                          );
+                        }
+                        setSelectedMobileLeafCategory(leaf);
+                        setMobileMenuView('blogs');
+                      }}
+                    >
+                      <span className="mobile-leafcategory-name">{leaf.name}</span>
+                      <span className="mobile-leafcategory-arrow">
+                        <Image src={'/images/icon_mob_menu.svg'} alt=">" width={16} height={16} unoptimized />
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
-      {/* Content area */}
-      <div className="mobile-menu-content other_leaf_one">
-        {/* Categories view */}
-        {mobileMenuView === 'categories' && (
-          <div className="mobile-categories-list">
-            {categoriesLoading ? (
-              <div className="mobile-menu-loading">Loading categories...</div>
-            ) : (
-              menuData.map(cat => (
-                <div 
-                  key={cat._id} 
-                  className="mobile-category-item"
-                  onClick={() => {
-                    if (cat.name === 'Latest Researches') {
-                      if (cat.subcategories?.length > 0) {
-                        handleMobileCategoryClick(cat);
-                      } else {
-                        fetchLatestResearches(1, 10, cat._id);
-                        setContentType('latest-researches');
-                        setSelectedCategoryData(cat);
+              {/* Blogs view (used for both category blogs and search results) */}
+              {(mobileMenuView === 'blogs') && (
+                <div className="mobile-blogs-list">
+                  {mobileBlogsLoading ? (
+                    <div className="mobile-menu-loading">Loading blogs...</div>
+                  ) : mobileBlogs.length === 0 ? (
+                    <div className="mobile-no-blogs">No articles found</div>
+                  ) : (
+                    <>
+                      {/* Show only first 3 blogs */}
+                      {mobileBlogs.slice(0, 3).map(blog => (
+                        <Link
+                          href={`/blogs/${blog.slug}`}
+                          key={blog._id}
+                          className="mobile-blog-item"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          <div className="mobile-blog-title">{blog.title}</div>
+                          <div className="mobile-blog-link">Read Article <Image src={'/images/read_article_mobile_icon.svg'} alt="" width={16} height={16} unoptimized /></div>
+                        </Link>
+                      ))}
+
+                      {/* Show "See all" link if more than 3 blogs */}
+                      {mobileBlogs.length > 3 && (
+                        <div
+                          className="mobile-see-all-blogs"
+                          onClick={() => {
+                            setIsMobileMenuOpen(false);
+                            setContentType('category-specific');
+
+                            if (selectedMobileLeafCategory && selectedMobileCategory && selectedMobileSubcategory) {
+                              setSelectedCategoryData(selectedMobileCategory);
+                              setSelectedSubcategoryData(selectedMobileSubcategory);
+                              fetchLeafCategoryBlogs(
+                                selectedMobileCategory._id,
+                                selectedMobileSubcategory._id,
+                                selectedMobileLeafCategory._id
+                              );
+                            } else if (selectedMobileSubcategory && selectedMobileCategory) {
+                              setSelectedCategoryData(selectedMobileCategory);
+                              setSelectedSubcategoryData(selectedMobileSubcategory);
+                              fetchSubcategoryBlogs(
+                                selectedMobileCategory._id,
+                                selectedMobileSubcategory._id,
+                                1
+                              );
+                            } else if (selectedMobileCategory) {
+                              setSelectedCategoryData(selectedMobileCategory);
+                              fetchCategoryBlogs(selectedMobileCategory._id, 1);
+                            }
+                          }}
+                        >
+                          See all blogs <Image src={'/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                        </div>
+                      )}
+
+                    </>
+                  )}
+                </div>
+              )}
+
+              {mobileMenuView === 'search-results' && (
+                <div className="mobile-search-results-list">
+                  {searchResults.map((cat) => (
+                    <div
+                      key={cat._id}
+                      className="mobile-search-result-item"
+                      onClick={() => {
                         setIsMobileMenuOpen(false);
-                      }
-                    } else if (cat.subcategories?.length > 0) {
-                      handleMobileCategoryClick(cat);
-                    } else {
-                       setIsMobileMenuOpen(false);
                         setContentType('category-specific');
                         setSelectedCategoryData(cat);
                         setSelectedCategory(cat._id);
                         fetchCategoryBlogs(cat._id, 1, 10);
-                    }
-                  }}
-                >
-                  <span className="mobile-category-name">{cat.name}</span>
-                  {cat.subcategories?.length > 0 && (
-                    <span className="mobile-category-arrow">
-                      <Image src={'/images/Icon_mob_menu.svg'} alt=">" width={16} height={16} unoptimized />
-                    </span>
-                  )}
+                      }}
+
+                    >
+                      {cat.name}
+                    </div>
+                  ))}
                 </div>
-              ))
-            )}
-          </div>
-        )}
+              )}
 
-        {/* Subcategories view */}
-      {mobileMenuView === 'subcategories' && selectedMobileCategory && (
-  <div className="mobile-subcategories-list">
-    {(selectedMobileCategory.subcategories || [])
-      .filter(sub => sub && sub.name)
-      .map(sub => (
-        <div 
-          key={sub._id} 
-          className="mobile-subcategory-item"
-          onClick={() => handleMobileSubcategoryClick(sub)}
-        >
-          <span className="mobile-subcategory-name">{sub.name}</span>
-          {(sub.leafCategories?.length || 0) > 0 && (
-            <span className="mobile-subcategory-arrow">
-              <Image src={'/images/icon_mob_menu.svg'} alt=">" width={16} height={16} unoptimized />
-            </span>
-          )}
+
+
+
+
+              {/* No results view */}
+              {mobileMenuView === 'no-results' && (
+                <div className="mobile-no-results-container">
+                  <div className="mobile-no-results-message">
+                    No category found for {searchQuery}
+                  </div>
+                  <div className="mobile-no-results-suggestion">
+                    Try searching with another category name
+                  </div>
+                </div>
+              )}
+
+            </div>
+          </div>
         </div>
-      ))}
-  </div>
-)}
+      )}
 
-
-        {/* Leaf categories view */}
-        {mobileMenuView === 'leafcategories' && selectedMobileSubcategory && (
-          <div className="mobile-leafcategories-list">
-            {/* <div className="mobile-leafcategories-header">
-              {selectedMobileSubcategory.name}
-            </div> */}
-            {(selectedMobileSubcategory.leafCategories || []).map(leaf => (
-              <div
-                key={leaf._id}
-                className="mobile-leafcategory-item"
-                onClick={() => {
-                  if (selectedMobileCategory && selectedMobileSubcategory) {
-                  fetchMobileLeafCategoryBlogs(
-                    selectedMobileCategory._id, 
-                    selectedMobileSubcategory._id, 
-                    leaf._id
-                  );
-                  }
-                  setSelectedMobileLeafCategory(leaf);
-                  setMobileMenuView('blogs');
-                }}
-              >
-                <span className="mobile-leafcategory-name">{leaf.name}</span>
-                <span className="mobile-leafcategory-arrow">
-                  <Image src={'/images/icon_mob_menu.svg'} alt=">" width={16} height={16} unoptimized />
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Blogs view (used for both category blogs and search results) */}
-       {(mobileMenuView === 'blogs') && (
-  <div className="mobile-blogs-list">
-    {mobileBlogsLoading ? (
-      <div className="mobile-menu-loading">Loading blogs...</div>
-    ) : mobileBlogs.length === 0 ? (
-      <div className="mobile-no-blogs">No articles found</div>
-    ) : (
-      <>
-        {/* Show only first 3 blogs */}
-        {mobileBlogs.slice(0, 3).map(blog => (
-          <Link 
-            href={`/${blog.slug}`} 
-            key={blog._id} 
-            className="mobile-blog-item"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <div className="mobile-blog-title">{blog.title}</div>
-            <div className="mobile-blog-link">Read Article <Image src={'/images/read_article_mobile_icon.svg'} alt="" width={16} height={16} unoptimized /></div>
-          </Link>
-        ))}
-        
-        {/* Show "See all" link if more than 3 blogs */}
-        {mobileBlogs.length > 3 && (
-  <div 
-    className="mobile-see-all-blogs"
-    onClick={() => {
-      setIsMobileMenuOpen(false);
-      setContentType('category-specific');
-
-      if (selectedMobileLeafCategory && selectedMobileCategory && selectedMobileSubcategory) {
-        setSelectedCategoryData(selectedMobileCategory);
-        setSelectedSubcategoryData(selectedMobileSubcategory);
-        fetchLeafCategoryBlogs(
-          selectedMobileCategory._id,
-          selectedMobileSubcategory._id,
-          selectedMobileLeafCategory._id
-        );
-      } else if (selectedMobileSubcategory && selectedMobileCategory) {
-        setSelectedCategoryData(selectedMobileCategory);
-        setSelectedSubcategoryData(selectedMobileSubcategory);
-        fetchSubcategoryBlogs(
-          selectedMobileCategory._id,
-          selectedMobileSubcategory._id,
-          1
-        );
-      } else if (selectedMobileCategory) {
-        setSelectedCategoryData(selectedMobileCategory);
-        fetchCategoryBlogs(selectedMobileCategory._id, 1);
-      }
-    }}
-  >
-    See all blogs <Image src={'/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
-  </div>
-)}
-
-      </>
-    )}
-  </div>
-)}
-
-{mobileMenuView === 'search-results' && (
-  <div className="mobile-search-results-list">
-    {searchResults.map((cat) => (
-      <div
-        key={cat._id}
-        className="mobile-search-result-item"
-        onClick={() => {
-  setIsMobileMenuOpen(false);
-  setContentType('category-specific');
-  setSelectedCategoryData(cat);
-  setSelectedCategory(cat._id);
-  fetchCategoryBlogs(cat._id, 1, 10);
-}}
-
-      >
-        {cat.name}
-      </div>
-    ))}
-  </div>
-)}
-
-
-
-        
-
-        {/* No results view */}
-        {mobileMenuView === 'no-results' && (
-  <div className="mobile-no-results-container">
-    <div className="mobile-no-results-message">
-      No category found for {searchQuery}
-    </div>
-    <div className="mobile-no-results-suggestion">
-      Try searching with another category name
-    </div>
-  </div>
-)}
-
-      </div>
-    </div>
-  </div>
-)}
-      
       {/* Hero Section: Only show on main blog home page */}
       {contentType === 'regular' && (
         <div className={`blog-hero-section`}>
           {/* LCP Image - optimized for performance */}
-          <Image 
-            src="/images/blog_desktop.svg" 
+          <Image
+            src="/images/blog_desktop.svg"
             alt="Yoga Resources and insights"
             className="blog-hero-bg-image blog-hero-bg-desktop"
             priority
@@ -2352,8 +2217,8 @@ useEffect(() => {
             fetchPriority="high"
             unoptimized={false}
           />
-          <Image 
-            src="/images/blog_mobile.svg" 
+          <Image
+            src="/images/blog_mobile.svg"
             alt="Yoga Resources and insights"
             className="blog-hero-bg-image blog-hero-bg-mobile"
             priority
@@ -2374,83 +2239,83 @@ useEffect(() => {
           </div>
         </div>
       )}
-      
+
       {/* Regular content */}
       {contentType === 'regular' && (
         <div className="blog-page-new">
           {/* Featured Stories Section */}
           <div className="blog-featured-section">
-  <h2 className="blog-section-title">Featured Stories</h2>
-  <div className="blog-featured-grid">
-    {/* First column: Main Card */}
-    <div className="blog-featured-main-card">
-      {featuredStories[0] && (
-        <Link href={`/blogs/${featuredStories[0].slug}`}>
-          <Image className="blog-featured-main-img" src={featuredStories[0].coverImage} alt={featuredStories[0].title} loading="lazy" width={400} height={300} unoptimized />
-          <div className="blog-featured-main-content">
-            <h3 className="blog-featured-main-title">{featuredStories[0].title}</h3>
-            <p className="blog-featured-main-excerpt">{featuredStories[0].excerpt}</p>
-            <div className="blog-featured-main-meta">
-              <span>{formatDate(featuredStories[0].createdAt)}</span>
-              {featuredStories[0].timeDuration && <span> • {featuredStories[0].timeDuration} mins</span>}
+            <h2 className="blog-section-title">Featured Stories</h2>
+            <div className="blog-featured-grid">
+              {/* First column: Main Card */}
+              <div className="blog-featured-main-card">
+                {featuredStories[0] && (
+                  <Link href={`/blogs/${featuredStories[0].slug}`}>
+                    <Image className="blog-featured-main-img" src={featuredStories[0].coverImage} alt={featuredStories[0].title} loading="lazy" width={400} height={300} unoptimized />
+                    <div className="blog-featured-main-content">
+                      <h3 className="blog-featured-main-title">{featuredStories[0].title}</h3>
+                      <p className="blog-featured-main-excerpt">{featuredStories[0].excerpt}</p>
+                      <div className="blog-featured-main-meta">
+                        <span>{formatDate(featuredStories[0].createdAt)}</span>
+                        {featuredStories[0].timeDuration && <span> • {featuredStories[0].timeDuration} mins</span>}
+                      </div>
+                    </div>
+                  </Link>
+                )}
+              </div>
+              {/* Second column: Side List */}
+              <div className="blog-featured-side-list">
+                {featuredStories.slice(1, 5).map((item, idx) => (
+                  <Link href={`/blogs/${item.slug}`} className="blog-featured-side-card" key={item._id || idx}>
+                    <Image className="blog-featured-side-img" src={item.coverImage} alt={item.title} loading="lazy" width={200} height={150} unoptimized />
+                    <div className="blog-featured-side-content">
+                      <h4 className="blog-featured-side-title">
+                        {truncateText(item.title, 40)}
+                      </h4>
+                      <p className="blog-featured-side-desc">
+                        {truncateText(item.excerpt, 40)}
+                      </p>
+                      <div className="blog-featured-side-meta">
+                        <span>{formatDate(item.createdAt)}</span>
+                        {item.timeDuration && <span> • {item.timeDuration} mins</span>}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
-        </Link>
-      )}
-    </div>
-    {/* Second column: Side List */}
-    <div className="blog-featured-side-list">
-      {featuredStories.slice(1, 5).map((item, idx) => (
-        <Link href={`/blogs/${item.slug}`} className="blog-featured-side-card" key={item._id || idx}>
-          <Image className="blog-featured-side-img" src={item.coverImage} alt={item.title} loading="lazy" width={200} height={150} unoptimized />
-          <div className="blog-featured-side-content">
-            <h4 className="blog-featured-side-title">
-  {truncateText(item.title, 40)}
-</h4>
-<p className="blog-featured-side-desc">
-  {truncateText(item.excerpt, 40)}
-</p>
-            <div className="blog-featured-side-meta">
-              <span>{formatDate(item.createdAt)}</span>
-              {item.timeDuration && <span> • {item.timeDuration} mins</span>}
-            </div>
-          </div>
-        </Link>
-      ))}
-    </div>
-  </div>
-</div>
-          
+
           {/* Popular Articles Section */}
-         <div className="blog-popular-section">
-  <h2 className="blog-section-title">Popular Articles</h2>
-  <div className="blog-popular-list">
-    {popularArticlesLoading ? (
-      <div>Loading...</div>
-    ) : (
-      popularArticles.map((item, idx) => (
-        <Link href={`/blogs/${item.slug}`} className="blog-card blog-popular-card" key={item._id || idx}>
-          <Image className="blog-card-img" src={item.coverImage} alt={item.title} loading="lazy" width={300} height={200} unoptimized />
-          <div className="blog-card-content">
-            {/* {item.categories && item.categories[0] && (
+          <div className="blog-popular-section">
+            <h2 className="blog-section-title">Popular Articles</h2>
+            <div className="blog-popular-list">
+              {popularArticlesLoading ? (
+                <div>Loading...</div>
+              ) : (
+                popularArticles.map((item, idx) => (
+                  <Link href={`/blogs/${item.slug}`} className="blog-card blog-popular-card" key={item._id || idx}>
+                    <Image className="blog-card-img" src={item.coverImage} alt={item.title} loading="lazy" width={300} height={200} unoptimized />
+                    <div className="blog-card-content">
+                      {/* {item.categories && item.categories[0] && (
               <span className="blog-card-category">{item.categories[0].name}</span>
             )} */}
-            <h3 className="blog-card-title">{truncateText(item.title, 40)}</h3>
-            <p className="blog-card-excerpt">{truncateText(item.excerpt, 40)}</p>
-            <div className="blog-card-meta">
-              <span>{formatDate(item.createdAt)}</span>
-              {item.timeDuration && <span> • {item.timeDuration} mins</span>}
+                      <h3 className="blog-card-title">{truncateText(item.title, 40)}</h3>
+                      <p className="blog-card-excerpt">{truncateText(item.excerpt, 40)}</p>
+                      <div className="blog-card-meta">
+                        <span>{formatDate(item.createdAt)}</span>
+                        {item.timeDuration && <span> • {item.timeDuration} mins</span>}
+                      </div>
+                    </div>
+                  </Link>
+                ))
+              )}
             </div>
           </div>
-        </Link>
-      ))
-    )}
-  </div>
-</div>
-          
+
           {/* Recent Articles Section */}
           <div className="blog-recent-section">
-            <h2 className="blog-section-title" style={{borderBottom: '0px'}}>Recent Articles</h2>
+            <h2 className="blog-section-title" style={{ borderBottom: '0px' }}>Recent Articles</h2>
             <div className="blog-tags">
               <button
                 className={`blog-tag${recentArticlesCategory === 'all' ? ' active' : ''}`}
@@ -2468,103 +2333,103 @@ useEffect(() => {
                 </button>
               ))}
             </div>
-           <div className="blog-recent-list" ref={blogGridRef}>
-  {recentBlogsLoading ? (
-    <div>Loading...</div>
-  ) : recentBlogs.length === 0 ? (
-    <div>No articles found for this category.</div>
-  ) : (
-    recentBlogs.map((item, idx) => (
-      <Link href={`/blogs/${item.slug}`} className="blog-card blog-recent-card" key={item._id || idx}>
-        <Image className="blog-card-img" src={item.coverImage} alt={item.title} width={300} height={200} unoptimized />
-        <div className="blog-card-content">
-          {/* {item.categories && item.categories[0] && (
+            <div className="blog-recent-list" ref={blogGridRef}>
+              {recentBlogsLoading ? (
+                <div>Loading...</div>
+              ) : recentBlogs.length === 0 ? (
+                <div>No articles found for this category.</div>
+              ) : (
+                recentBlogs.map((item, idx) => (
+                  <Link href={`/blogs/${item.slug}`} className="blog-card blog-recent-card" key={item._id || idx}>
+                    <Image className="blog-card-img" src={item.coverImage} alt={item.title} width={300} height={200} unoptimized />
+                    <div className="blog-card-content">
+                      {/* {item.categories && item.categories[0] && (
             <span className="blog-card-category">{item.categories[0].name}</span>
           )} */}
-          <h3 className="blog-card-title">{truncateText(item.title, 40)}</h3>
-          <p className="blog-card-excerpt">{truncateText(item.excerpt, 40)}</p>
-          <div className="blog-card-meta">
-            <span>{formatDate(item.createdAt)}</span>
-            {item.timeDuration && <span> • {item.timeDuration} mins</span>}
-          </div>
-        </div>
-      </Link>
-    ))
-  )}
-</div>
+                      <h3 className="blog-card-title">{truncateText(item.title, 40)}</h3>
+                      <p className="blog-card-excerpt">{truncateText(item.excerpt, 40)}</p>
+                      <div className="blog-card-meta">
+                        <span>{formatDate(item.createdAt)}</span>
+                        {item.timeDuration && <span> • {item.timeDuration} mins</span>}
+                      </div>
+                    </div>
+                  </Link>
+                ))
+              )}
+            </div>
             {/* Pagination */}
             {recentBlogs.length > 0 && (
-              <div className="blog-pagination" style={{marginTop: '30px', marginBottom: '30px'}}>
-              <Pagination
-                activePage={recentBlogsPage}
-                itemsCountPerPage={10}
+              <div className="blog-pagination" style={{ marginTop: '30px', marginBottom: '30px' }}>
+                <Pagination
+                  activePage={recentBlogsPage}
+                  itemsCountPerPage={10}
                   totalItemsCount={recentBlogsTotal > 0 ? recentBlogsTotal : recentBlogs.length}
-                pageRangeDisplayed={5}
-                onChange={setRecentBlogsPage}
-                innerClass="pagination-list"
-                itemClass="pagination-item"
-                linkClass="pagination-link"
-              />
-            </div>
+                  pageRangeDisplayed={5}
+                  onChange={setRecentBlogsPage}
+                  innerClass="pagination-list"
+                  itemClass="pagination-item"
+                  linkClass="pagination-link"
+                />
+              </div>
             )}
           </div>
-          
+
           {/* Newsletter Signup */}
-           <div className="blog-newsletter-section">
-      <div className="newsletter-box">
-        <h3>Join Our Yoga Community</h3>
-        <div className="newsletter-box-desc">
-          <p>Subscribe to our newsletter and get the latest updates on yoga practices, wellness tips, and exclusive content delivered to your inbox.</p>
-        </div>
-        
-          <form className="newsletter-form" onSubmit={handleSubmitSubscribe} noValidate>
-  <div>
-    <input 
-      type="email" 
-      className="newsletter-input" 
-      placeholder="Enter your email address"
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-      // Prevent default browser validation
-    />
-    <button 
-      className="newsletter-btn" 
-      type="submit"
-      disabled={isSubmitting}
-    >
-      {isSubmitting ? 'Subscribing...' : 'Subscribe'}
-    </button>
-  </div>
-  {error && <div className="newsletter-error">{error}</div>}
-  {success && <div className="newsletter-success" style={{  fontSize: '14px', color: 'red', textAlign: 'left'}}>Subscription successful!</div>}
-</form>
-          
-          
-       
-      </div>
-    </div>
+          <div className="blog-newsletter-section">
+            <div className="newsletter-box">
+              <h3>Join Our Yoga Community</h3>
+              <div className="newsletter-box-desc">
+                <p>Subscribe to our newsletter and get the latest updates on yoga practices, wellness tips, and exclusive content delivered to your inbox.</p>
+              </div>
+
+              <form className="newsletter-form" onSubmit={handleSubmitSubscribe} noValidate>
+                <div>
+                  <input
+                    type="email"
+                    className="newsletter-input"
+                    placeholder="Enter your email address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  // Prevent default browser validation
+                  />
+                  <button
+                    className="newsletter-btn"
+                    type="submit"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Subscribing...' : 'Subscribe'}
+                  </button>
+                </div>
+                {error && <div className="newsletter-error">{error}</div>}
+                {success && <div className="newsletter-success" style={{ fontSize: '14px', color: 'red', textAlign: 'left' }}>Subscription successful!</div>}
+              </form>
+
+
+
+            </div>
+          </div>
         </div>
       )}
-      
+
       {/* Category-specific content */}
       {contentType === 'category-specific' && (
         <div className="latest-researches-container">
           <div className='Heading_guide'>
             <span onClick={() => {
-            setContentType('regular'); // Reset to default view
-            setSelectedCategory('all'); // Reset category filter (optional)
-            setSelectedCategoryData(null); // Clear selected category data
-            setSelectedSubcategoryData(null); // Clear selected subcategory data
-            setSelectedLeafCategoryData(null); // Clear selected leaf category data
-            router.push('/blogs'); // Navigate to /blogs route
-            // Force fetch data after navigation
-            setTimeout(() => {
-              if (initialRecentBlogs.length === 0) {
-                fetchRecentBlogs(null, 1, 10);
-              }
-            }, 100);
-    }}
-    style={{ cursor: 'pointer' }}>Home</span>
+              setContentType('regular'); // Reset to default view
+              setSelectedCategory('all'); // Reset category filter (optional)
+              setSelectedCategoryData(null); // Clear selected category data
+              setSelectedSubcategoryData(null); // Clear selected subcategory data
+              setSelectedLeafCategoryData(null); // Clear selected leaf category data
+              router.push('/blogs'); // Navigate to /blogs route
+              // Force fetch data after navigation
+              setTimeout(() => {
+                if (initialRecentBlogs.length === 0) {
+                  fetchRecentBlogs(null, 1, 10);
+                }
+              }, 100);
+            }}
+              style={{ cursor: 'pointer' }}>Home</span>
             <Image src={'/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
             <span>{selectedCategoryData?.name}</span>
             {selectedSubcategoryData && (
@@ -2583,7 +2448,7 @@ useEffect(() => {
           <div className="latest-researches-header">
             <h1 className="latest-researches-title">{selectedCategoryData?.name}</h1>
           </div>
-          
+
           {/* Research Cards Grid */}
           <div className="latest-researches-grid">
             {categoryBlogsLoading ? (
@@ -2618,56 +2483,59 @@ useEffect(() => {
               ))
             )}
           </div>
-          
-          {/* Pagination */}
-          {categoryBlogsPagination.total && categoryBlogsPagination.total > 10 && (
-            <div className="pagination-container">
-              <Pagination
-                activePage={categoryBlogsPagination.page}
-                itemsCountPerPage={10}
-                totalItemsCount={categoryBlogsPagination.total}
-                pageRangeDisplayed={5}
-                onChange={handleCategoryPageChange}
-                itemClass="page-item"
-                linkClass="page-link"
-                activeClass="active"
-                activeLinkClass="active-link"
-              />
-            </div>
-          )}
-          
+
+          {/* Pagination - Temporarily disabled to fix "0" display issue */}
+          {/* {categoryBlogsPagination.total &&
+            typeof categoryBlogsPagination.total === 'number' &&
+            categoryBlogsPagination.total > 10 &&
+            categoryBlogs.length > 0 && (
+              <div className="pagination-container">
+                <Pagination
+                  activePage={categoryBlogsPagination.page}
+                  itemsCountPerPage={10}
+                  totalItemsCount={categoryBlogsPagination.total}
+                  pageRangeDisplayed={5}
+                  onChange={handleCategoryPageChange}
+                  itemClass="page-item"
+                  linkClass="page-link"
+                  activeClass="active"
+                  activeLinkClass="active-link"
+                />
+              </div>
+            )} */}
+
           {/* Newsletter Subscription */}
-           <div className="blog-newsletter-section">
-      <div className="newsletter-box">
-        <h3>Join Our Yoga Community</h3>
-        <div className="newsletter-box-desc">
-          <p>Subscribe to our newsletter and get the latest updates on yoga practices, wellness tips, and exclusive content delivered to your inbox.</p>
-        </div>
-     
-          <form className="newsletter-form" onSubmit={handleSubmitSubscribe} noValidate>
-  <div>
-    <input 
-      type="email" 
-      className="newsletter-input" 
-      placeholder="Enter your email address"
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-      // Prevent default browser validation
-    />
-    <button 
-      className="newsletter-btn" 
-      type="submit"
-      disabled={isSubmitting}
-    >
-      {isSubmitting ? 'Subscribing...' : 'Subscribe'}
-    </button>
-  </div>
-  {error && <div className="newsletter-error">{error}</div>}
-  {success && <div className="newsletter-success" style={{textAlign: 'left', color: 'red'}}>Subscription successful!</div>}
-</form>
-       
-      </div>
-    </div>
+          <div className="blog-newsletter-section">
+            <div className="newsletter-box">
+              <h3>Join Our Yoga Community</h3>
+              <div className="newsletter-box-desc">
+                <p>Subscribe to our newsletter and get the latest updates on yoga practices, wellness tips, and exclusive content delivered to your inbox.</p>
+              </div>
+
+              <form className="newsletter-form" onSubmit={handleSubmitSubscribe} noValidate>
+                <div>
+                  <input
+                    type="email"
+                    className="newsletter-input"
+                    placeholder="Enter your email address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  // Prevent default browser validation
+                  />
+                  <button
+                    className="newsletter-btn"
+                    type="submit"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Subscribing...' : 'Subscribe'}
+                  </button>
+                </div>
+                {error && <div className="newsletter-error">{error}</div>}
+                {success && <div className="newsletter-success" style={{ textAlign: 'left', color: 'red' }}>Subscription successful!</div>}
+              </form>
+
+            </div>
+          </div>
         </div>
       )}
 
@@ -2676,27 +2544,27 @@ useEffect(() => {
         <div className="latest-researches-container">
           <div className='Heading_guide'>
             <span onClick={() => {
-            setContentType('regular'); // Reset to default view
-            setSelectedCategory('all'); // Reset category filter (optional)
-            setSelectedCategoryData(null); // Clear selected category data
-            setSelectedSubcategoryData(null); // Clear selected subcategory data
-            setSelectedLeafCategoryData(null); // Clear selected leaf category data
-            router.push('/blogs'); // Navigate to /blogs route
-            // Force fetch data after navigation
-            setTimeout(() => {
-              if (initialRecentBlogs.length === 0) {
-                fetchRecentBlogs(null, 1, 10);
-              }
-            }, 100);
-    }}
-    style={{ cursor: 'pointer' }}>Home</span>
+              setContentType('regular'); // Reset to default view
+              setSelectedCategory('all'); // Reset category filter (optional)
+              setSelectedCategoryData(null); // Clear selected category data
+              setSelectedSubcategoryData(null); // Clear selected subcategory data
+              setSelectedLeafCategoryData(null); // Clear selected leaf category data
+              router.push('/blogs'); // Navigate to /blogs route
+              // Force fetch data after navigation
+              setTimeout(() => {
+                if (initialRecentBlogs.length === 0) {
+                  fetchRecentBlogs(null, 1, 10);
+                }
+              }, 100);
+            }}
+              style={{ cursor: 'pointer' }}>Home</span>
             <Image src={'/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
             <span>{selectedCategoryData?.name}</span>
           </div>
           <div className="latest-researches-header">
             <h1 className="latest-researches-title">Latest Researches</h1>
           </div>
-          
+
           {/* Research Cards Grid */}
           <div className="latest-researches-grid">
             {latestResearchesLoading ? (
@@ -2705,7 +2573,7 @@ useEffect(() => {
               <div className="latest-researches-no-blogs">No articles found for this category.</div>
             ) : (
               latestResearchesBlogs.map((blog) => (
-                <Link href={`/${blog?.slug}`} key={blog._id} className="latest-research-card">
+                <Link href={`/blogs/${blog?.slug}`} key={blog._id} className="latest-research-card">
                   <div className="latest-research-image">
                     <Image
                       src={blog.coverImage || `https://source.unsplash.com/random/600x400/?yoga,${blog._id}`}
@@ -2748,40 +2616,40 @@ useEffect(() => {
             </div>
           )}
           {/* Newsletter Subscription */}
-           <div className="blog-newsletter-section">
-      <div className="newsletter-box">
-        <h3>Join Our Yoga Community</h3>
-        <div className="newsletter-box-desc">
-          <p>Subscribe to our newsletter and get the latest updates on yoga practices, wellness tips, and exclusive content delivered to your inbox.</p>
-        </div>
-        
-          <form className="newsletter-form" onSubmit={handleSubmitSubscribe} noValidate>
-  <div>
-    <input 
-      type="email" 
-      className="newsletter-input" 
-      placeholder="Enter your email address"
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-      // Prevent default browser validation
-    />
-    <button 
-      className="newsletter-btn" 
-      type="submit"
-      disabled={isSubmitting}
-    >
-      {isSubmitting ? 'Subscribing...' : 'Subscribe'}
-    </button>
-  </div>
-  {error && <div className="newsletter-error">{error}</div>}
-  {success && <div className="newsletter-success" style={{textAlign: 'left', color: 'red'}}>Subscription successful!</div>}
-</form>
-      
-      </div>
-    </div>
+          <div className="blog-newsletter-section">
+            <div className="newsletter-box">
+              <h3>Join Our Yoga Community</h3>
+              <div className="newsletter-box-desc">
+                <p>Subscribe to our newsletter and get the latest updates on yoga practices, wellness tips, and exclusive content delivered to your inbox.</p>
+              </div>
+
+              <form className="newsletter-form" onSubmit={handleSubmitSubscribe} noValidate>
+                <div>
+                  <input
+                    type="email"
+                    className="newsletter-input"
+                    placeholder="Enter your email address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  // Prevent default browser validation
+                  />
+                  <button
+                    className="newsletter-btn"
+                    type="submit"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Subscribing...' : 'Subscribe'}
+                  </button>
+                </div>
+                {error && <div className="newsletter-error">{error}</div>}
+                {success && <div className="newsletter-success" style={{ textAlign: 'left', color: 'red' }}>Subscription successful!</div>}
+              </form>
+
+            </div>
+          </div>
         </div>
       )}
-      
+
       {/* <Footer /> */}
     </>
   );

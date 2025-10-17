@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Comment out 'output' for standard hosting (Vercel, Netlify)
+  // output: 'standalone', // Only use for Docker/containerized deployments
+  
   images: {
+    // Uncomment the line below if images still don't load after deployment
+    unoptimized: true, // Disables Next.js Image Optimization
+    
     remotePatterns: [
       {
         protocol: 'https',
