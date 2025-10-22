@@ -16,16 +16,16 @@ const geistMono = Geist_Mono({
 const openSans = Open_Sans({
   variable: "--font-open-sans",
   subsets: ["latin"],
-  weight: ["400", "600", "700"], // Reduced weights for faster loading
+  weight: ["300", "400", "500", "600", "700", "800"], // All weights needed
   display: "swap",
   preload: true,
 });
- 
+
 // Urbanist font with multiple weights - optimized for performance
 const urbanist = Urbanist({
   variable: "--font-urbanist",
   subsets: ["latin"],
-  weight: ["400", "600", "700"], // Reduced weights for faster loading
+  weight: ["300", "400", "500", "600", "700", "800"], // All weights needed
   display: "swap",
   preload: true,
 });
