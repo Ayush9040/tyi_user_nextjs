@@ -1,12 +1,74 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import './PsycotherapyLanding.scss';
+import Footer from '@/components/Footer';
+
+// Testimonials data structure
+const testimonialsData = [
+  {
+    id: 1,
+    text: "I am a Doctor, this initiative of TYI has been a boon in times of COVID. We haven't slept or woken up hungry. This is truly a Blessing.",
+    name: "Anjali Gupta",
+    designation: "Doctor",
+    image: "/assets/images/testimonial-person-231c05.png",
+    rating: 5
+  },
+  {
+    id: 2,
+    text: "The yoga psychotherapy sessions have transformed my approach to mental health. The holistic integration of mind, body, and energy healing is truly remarkable.",
+    name: "Dr. Priya Sharma",
+    designation: "Psychologist",
+    image: "/assets/images/testimonial-person-231c05.png",
+    rating: 4
+  },
+  {
+    id: 3,
+    text: "TYI's approach to counselling goes beyond traditional therapy. The combination of yoga and psychotherapy has helped me find inner peace and emotional balance.",
+    name: "Rajesh Kumar",
+    designation: "Teacher",
+    image: "/assets/images/testimonial-person-231c05.png",
+    rating: 5
+  },
+  {
+    id: 4,
+    text: "The holistic approach at TYI has been life-changing. The integration of yoga, meditation, and psychotherapy has helped me overcome anxiety and find my true self.",
+    name: "Sarah Johnson",
+    designation: "Marketing Manager",
+    image: "/assets/images/testimonial-person-231c05.png",
+    rating: 3
+  },
+  {
+    id: 5,
+    text: "As a healthcare professional, I was skeptical about yoga psychotherapy, but TYI's evidence-based approach has proven to be incredibly effective for my patients.",
+    name: "Dr. Michael Chen",
+    designation: "Psychiatrist",
+    image: "/assets/images/testimonial-person-231c05.png",
+    rating: 4
+  }
+];
+
+// Dynamic Stars Component
+const StarRating = ({ rating }: { rating: number }) => {
+  return (
+    <div className="star-rating">
+      {[...Array(5)].map((_, index) => (
+        <span
+          key={index}
+          className={`star ${index < rating ? 'filled' : 'empty'}`}
+        >
+          ★
+        </span>
+      ))}
+    </div>
+  );
+};
 
 export default function PsycotherapyLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [openApproach, setOpenApproach] = useState<number>(0);
+  const [currentTestimonial, setCurrentTestimonial] = useState<number>(0);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -16,7 +78,26 @@ export default function PsycotherapyLanding() {
     setOpenApproach(openApproach === index ? -1 : index);
   };
 
+  // Testimonials slider functionality
+  const nextTestimonial = () => {
+    setCurrentTestimonial((prev) => (prev + 1) % testimonialsData.length);
+  };
+
+  const goToTestimonial = (index: number) => {
+    setCurrentTestimonial(index);
+  };
+
+  // Auto-play testimonials every 2 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextTestimonial();
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
+    <>
     <div className="psychotherapy-landing">
       {/* Decorative Top */}
       <div className="decorative-top">
@@ -36,44 +117,36 @@ export default function PsycotherapyLanding() {
       {/* Why Choose Section */}
       <section className="why-choose-section">
         <div className="section-header">
-          <h2 className="section-title">Why Choose the  Healing with Yoga  </h2>
-          <div className="title-underline">
-            <Image src="/assets/images/underline-1.svg" alt="" width={409} height={3} />
+          <h2 className="section-title">
+            <span className="title-text-black">Why Choose the</span>
+          
+            
+          
+          </h2>
+
+          <div className='section_styling'>
+          <span className="title-text-orange"> Healing with Yoga</span>
           </div>
+         
         </div>
         <div className="cards-container">
           <div className="why-card">
             <div className="card-icon">
-              <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-                <rect width="64" height="64" fill="white"/>
-                <path d="M20.49 0.18H43.51V39.37H20.49V0.18Z" stroke="black" strokeWidth="2"/>
-                <path d="M27.8 6.44V33.28" stroke="#CA4625" strokeWidth="2"/>
-                <path d="M0 18.7H64V57.61H0V18.7Z" fill="black"/>
-              </svg>
+              <Image src="/assets/images/yoga-psychotherapy-icon.svg" alt="Yoga Psychotherapy" width={64} height={64} />
             </div>
             <h3 className="card-title">Yoga Psychotherapy Programs</h3>
             <p className="card-description">Decode blind spots, rebalance emotions, and heal beyond labels with holistic mind-body-energy practices.</p>
           </div>
           <div className="why-card">
             <div className="card-icon">
-              <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-                <rect width="64" height="64" fill="white"/>
-                <circle cx="32" cy="32" r="28" stroke="black" strokeWidth="2"/>
-                <path d="M32 4V60" stroke="#CA4625" strokeWidth="2"/>
-                <circle cx="32" cy="32" r="12" fill="black"/>
-              </svg>
+              <Image src="/assets/images/advanced-modules-icon.svg" alt="Advanced Modules" width={64} height={64} />
             </div>
             <h3 className="card-title">Advanced Modules</h3>
             <p className="card-description">Deepen self-growth through Swadhyaya and Chakra Psychology, reprogramming patterns and unlocking potentials.</p>
           </div>
           <div className="why-card">
             <div className="card-icon">
-              <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-                <rect width="64" height="64" fill="white"/>
-                <path d="M12 28L32 8L52 28" stroke="black" strokeWidth="2"/>
-                <path d="M16 24V56H48V24" stroke="black" strokeWidth="2"/>
-                <rect x="24" y="40" width="16" height="16" fill="#CA4625"/>
-              </svg>
+              <Image src="/assets/images/personal-counselling-icon.svg" alt="Personal Counselling" width={64} height={64} />
             </div>
             <h3 className="card-title">Personal Counselling Sessions</h3>
             <p className="card-description">One-on-one guidance to ease stress, heal relationships, and build resilience with yogic wisdom.</p>
@@ -84,10 +157,12 @@ export default function PsycotherapyLanding() {
       {/* Highlight Section */}
       <section className="highlight-section">
         <div className="section-header">
-          <h2 className="section-title">Highlight of  Transmissive Sessions</h2>
-          <div className="title-underline">
-            <Image src="/assets/images/underline-2.svg" alt="" width={496} height={3} />
+          <h2 className="section-title">Highlight of  </h2>
+          
+          <div className='section_styling'>
+          <span className="title-text-orange"> Transmissive Sessions </span>
           </div>
+         
         </div>
 
         <div className="highlight-content">
@@ -225,10 +300,12 @@ export default function PsycotherapyLanding() {
       {/* What Makes TYI's Approach Section */}
       <section className="approach-features-section">
         <div className="section-header">
-          <h2 className="section-title">What makes TYI's Approach to Counselling & Psychotherapy</h2>
-          <div className="title-underline">
-            <Image src="/assets/images/underline-3.svg" alt="" width={645} height={3} />
+          <h2 className="section-title">What makes TYI's Approach to </h2>
+
+          <div className='section_styling'>
+          <span className="title-text-orange">Counselling & Psychotherapy </span>
           </div>
+         
         </div>
         <div className="features-grid">
           <div className="features-row">
@@ -294,9 +371,10 @@ export default function PsycotherapyLanding() {
       {/* Unique Approach Section */}
       <section className="unique-approach-section">
         <div className="section-header">
-          <h2 className="section-title">TYI's Unique Approach</h2>
-          <div className="title-underline orange">
-            <Image src="/assets/images/underline-4.svg" alt="" width={197} height={3} />
+          <h2 className="section-title">TYI's Unique </h2>
+
+          <div className='section_styling'>
+          <span className="title-text-orange">Approach</span>
           </div>
         </div>
         <div className="approach-content">
@@ -307,24 +385,18 @@ export default function PsycotherapyLanding() {
             <div className={`accordion-item ${openApproach === 0 ? 'active' : ''}`} onClick={() => toggleApproach(0)}>
               <div className="accordion-header">
                 <h3>Initial Exploration & Diagnosis</h3>
-                <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                  <path d="M2.5 2.5L27.5 27.5M27.5 27.5V2.5M27.5 27.5H2.5" stroke="black" strokeWidth="2"/>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 9L12 15L18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
               {openApproach === 0 && (
                 <div className="accordion-content">
                   <div className="content-item">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                      <circle cx="20" cy="20" r="19" stroke="black" strokeWidth="1"/>
-                      <path d="M15 20L18 23L25 16" stroke="black" strokeWidth="2"/>
-                    </svg>
+                   <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Consultation & Assessment — Initial counselling session + Integral Chakra Psychology questionnaire to identify personality patterns and stress factors</p>
                   </div>
                   <div className="content-item">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                      <circle cx="20" cy="20" r="19" stroke="black" strokeWidth="1"/>
-                      <path d="M15 20L18 23L25 16" stroke="black" strokeWidth="2"/>
-                    </svg>
+                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Self-Inquiry (Swadhyaya) — Detailed self-exploration to understand inner layers and bring awareness to thought–emotion–energy links.</p>
                   </div>
                 </div>
@@ -333,24 +405,18 @@ export default function PsycotherapyLanding() {
             <div className={`accordion-item ${openApproach === 1 ? 'active' : ''}`} onClick={() => toggleApproach(1)}>
               <div className="accordion-header">
                 <h3>Healing & Integration</h3>
-                <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                  <path d="M2.5 2.5L27.5 27.5M27.5 27.5V2.5M27.5 27.5H2.5" stroke="black" strokeWidth="2"/>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 9L12 15L18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
               {openApproach === 1 && (
                 <div className="accordion-content">
                   <div className="content-item">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                      <circle cx="20" cy="20" r="19" stroke="black" strokeWidth="1"/>
-                      <path d="M15 20L18 23L25 16" stroke="black" strokeWidth="2"/>
-                    </svg>
+                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Yogic Healing Sessions — Guided practices combining Asana, Pranayama, and meditation to release stored emotions and restore energy balance.</p>
                   </div>
                   <div className="content-item">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                      <circle cx="20" cy="20" r="19" stroke="black" strokeWidth="1"/>
-                      <path d="M15 20L18 23L25 16" stroke="black" strokeWidth="2"/>
-                    </svg>
+                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Energy Rebalancing — Chakra-based techniques to harmonize subtle energies and support holistic well-being.</p>
                   </div>
                 </div>
@@ -359,24 +425,18 @@ export default function PsycotherapyLanding() {
             <div className={`accordion-item ${openApproach === 2 ? 'active' : ''}`} onClick={() => toggleApproach(2)}>
               <div className="accordion-header">
                 <h3>Personal Transformation & Growth</h3>
-                <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                  <path d="M2.5 2.5L27.5 27.5M27.5 27.5V2.5M27.5 27.5H2.5" stroke="black" strokeWidth="2"/>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 9L12 15L18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
               {openApproach === 2 && (
                 <div className="accordion-content">
                   <div className="content-item">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                      <circle cx="20" cy="20" r="19" stroke="black" strokeWidth="1"/>
-                      <path d="M15 20L18 23L25 16" stroke="black" strokeWidth="2"/>
-                    </svg>
+                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Ongoing Support — Regular follow-ups to sustain progress, address new challenges, and deepen your practice.</p>
                   </div>
                   <div className="content-item">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                      <circle cx="20" cy="20" r="19" stroke="black" strokeWidth="1"/>
-                      <path d="M15 20L18 23L25 16" stroke="black" strokeWidth="2"/>
-                    </svg>
+                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Empowerment Tools — Personalized practices and techniques to maintain emotional balance and continue your journey of self-discovery.</p>
                   </div>
                 </div>
@@ -389,33 +449,70 @@ export default function PsycotherapyLanding() {
       {/* Testimonials Section */}
       <section className="testimonials-section">
         <div className="section-header">
-          <h2 className="section-title">Stories of  Healing & Transformation</h2>
-          <div className="title-underline orange">
-            <Image src="/assets/images/underline-5.svg" alt="" width={512} height={3} />
+          <h2 className="section-title">
+            <span className="title-text-black">Stories of </span>
+            
+          </h2>
+          <div className='section_styling'>
+          <span className="title-text-orange"> Healing & Transformation</span>
           </div>
+      
         </div>
         <div className="testimonials-slider">
-          <div className="testimonial-card">
-            <div className="testimonial-content">
-              <div className="stars">
-                <Image src="/assets/images/stars.svg" alt="5 stars" width={155} height={31} />
+          <div className="slider-container">
+            <div className="slider-wrapper">
+              <div className="slider-track">
+                {testimonialsData.map((testimonial, index) => {
+                  // Calculate the position relative to current
+                  let position = index - currentTestimonial;
+
+                  // Handle wrapping for the carousel effect
+                  if (position < -1) position = testimonialsData.length - Math.abs(position);
+                  if (position > 1) position = position - testimonialsData.length;
+
+                  return (
+                    <div
+                      key={index}
+                      className={`slide ${position === 0 ? 'active' : position === -1 ? 'prev' : position === 1 ? 'next' : ''}`}
+                    >
+                      <div className="testimonial-card">
+                        <div className="testimonial-content">
+                          <div className="stars">
+                            <StarRating rating={testimonial.rating} />
+                          </div>
+                          <p className="testimonial-text">
+                            {testimonial.text}
+                          </p>
+                          <div className="testimonial-author">
+                            <strong>{testimonial.name}</strong>
+                            <span>{testimonial.designation}</span>
+                          </div>
+                          <div className="quote-mark">
+                            <img src="/assets/images/ci_double.svg" alt="" width={100} height={100} />
+                          </div>
+                          <div className="what-they-say">what are they say?</div>
+                        </div>
+                        <div className="testimonial-image">
+                          <Image src={testimonial.image} alt={testimonial.name} width={309} height={459} />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-              <p className="testimonial-text">
-                "I am a Doctor, this initiative of TYI has been a boon in times of COVID. We haven't slept or woken up hungry. This is truly a Blessing."
-              </p>
-              <div className="testimonial-author">
-                <strong>Anjali Gupta</strong>
-                <span>Doctor</span>
+            </div>
+
+            {testimonialsData.length > 1 && (
+              <div className="pagination">
+                {testimonialsData.map((_, index) => (
+                  <div
+                    key={index}
+                    className={`pagination-dot ${index === currentTestimonial ? 'active' : ''}`}
+                    onClick={() => goToTestimonial(index)}
+                  />
+                ))}
               </div>
-              <div className="quote-mark">❝</div>
-              <div className="what-they-say">what are they say?</div>
-            </div>
-            <div className="testimonial-image">
-              <Image src="/assets/images/testimonial-person-231c05.png" alt="Anjali Gupta" width={309} height={459} />
-            </div>
-          </div>
-          <div className="testimonial-indicators">
-            <Image src="/assets/images/indicators.svg" alt="Indicators" width={22} height={10} />
+            )}
           </div>
         </div>
       </section>
@@ -518,7 +615,9 @@ for personalized guidance and support.</p>
           </div>
         </div>
       </section>
-
+     
     </div>
+     <Footer />
+     </>
   );
 }
