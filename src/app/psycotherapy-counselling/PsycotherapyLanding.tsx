@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import './PsycotherapyLanding.scss';
 import Footer from '@/components/Footer';
 
@@ -66,6 +67,7 @@ const StarRating = ({ rating }: { rating: number }) => {
 };
 
 export default function PsycotherapyLanding() {
+  const router = useRouter();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [openApproach, setOpenApproach] = useState<number>(0);
   const [currentTestimonial, setCurrentTestimonial] = useState<number>(0);
@@ -85,6 +87,22 @@ export default function PsycotherapyLanding() {
 
   const goToTestimonial = (index: number) => {
     setCurrentTestimonial(index);
+  };
+
+  // Scroll to highlight section
+  const scrollToHighlight = () => {
+    const element = document.getElementById('highlight-section');
+    if (element) {
+      element.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  };
+
+  // Navigate to psychotherapy detail page
+  const navigateToDetail = () => {
+    router.push('/psychotherapy-detail');
   };
 
   // Auto-play testimonials every 3 seconds
@@ -110,7 +128,7 @@ export default function PsycotherapyLanding() {
         <div className="hero-content">
           <h1 className="hero-title">Yoga Psychotherapy and Counselling</h1>
           <p className="hero-subtitle">Emotions, Energy & Body Healing</p>
-          <button className="cta-button">Start your Journey</button>
+          <button className="cta-button" onClick={scrollToHighlight}>Start your Journey</button>
         </div>
       </section>
 
@@ -155,7 +173,7 @@ export default function PsycotherapyLanding() {
       </section>
 
       {/* Highlight Section */}
-      <section className="highlight-section">
+      <section id="highlight-section" className="highlight-section">
         <div className="section-header">
           <h2 className="section-title">Highlight of  </h2>
           
@@ -176,12 +194,12 @@ export default function PsycotherapyLanding() {
                   <p className="detail-description">
                     In the ever-changing journey of life, challenges are inevitable—be it in career, health, relationships, or personal growth. The turbulence of modern living calls for effective strategies to find stability amidst uncertainty, clarity in confusion, and resilience in adversity. 
                   </p>
-                  <a href="#" className="know-more-link">
+                  <button className="know-more-link" onClick={navigateToDetail}>
                     Know More
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                       <path d="M4.67 11.33L11.33 4.67M11.33 4.67V11.33M11.33 4.67H4.67" stroke="#CA4625" strokeWidth="1.6"/>
                     </svg>
-                  </a>
+                  </button>
                 </div>
                 <div className="sessions-available">
                   <h4 className="sessions-title">Available Sessions:</h4>
@@ -230,12 +248,12 @@ export default function PsycotherapyLanding() {
                   <p className="detail-description">
                     Embark on a transformative journey towards sustainable mental and holistic wellness through a balanced approach that combines guided self-inquiry focused Yoga sessions, subconscious programming and energy rebalancing techniques.  
                   </p>
-                  <a href="#" className="know-more-link">
+                  <button className="know-more-link" onClick={navigateToDetail}>
                     Know More
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                       <path d="M4.67 11.33L11.33 4.67M11.33 4.67V11.33M11.33 4.67H4.67" stroke="#CA4625" strokeWidth="1.6"/>
                     </svg>
-                  </a>
+                  </button>
                 </div>
                 <div className="sessions-available">
                   <h4 className="sessions-title">Available Sessions:</h4>
