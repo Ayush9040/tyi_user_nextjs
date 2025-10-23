@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start -p 5500",
-    "lint": "eslint"
+    "lint": "eslint",
+    "convert-webp": "node convert-to-webp.js"
   },
   "dependencies": {
     "next": "15.5.3",

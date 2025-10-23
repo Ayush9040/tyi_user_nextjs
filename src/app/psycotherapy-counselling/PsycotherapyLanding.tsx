@@ -12,7 +12,7 @@ const testimonialsData = [
     text: "I am a Doctor, this initiative of TYI has been a boon in times of COVID. We haven't slept or woken up hungry. This is truly a Blessing.",
     name: "Anjali Gupta",
     designation: "Doctor",
-    image: "/assets/images/testimonial-person-231c05.png",
+    image: "/assets/images/testimonial-person.webp",
     rating: 5
   },
   {
@@ -20,7 +20,7 @@ const testimonialsData = [
     text: "The yoga psychotherapy sessions have transformed my approach to mental health. The holistic integration of mind, body, and energy healing is truly remarkable.",
     name: "Dr. Priya Sharma",
     designation: "Psychologist",
-    image: "/assets/images/testimonial-person-231c05.png",
+    image: "/assets/images/testimonial-person.webp",
     rating: 4
   },
   {
@@ -28,7 +28,7 @@ const testimonialsData = [
     text: "TYI's approach to counselling goes beyond traditional therapy. The combination of yoga and psychotherapy has helped me find inner peace and emotional balance.",
     name: "Rajesh Kumar",
     designation: "Teacher",
-    image: "/assets/images/testimonial-person-231c05.png",
+    image: "/assets/images/testimonial-person.webp",
     rating: 5
   },
   {
@@ -36,7 +36,7 @@ const testimonialsData = [
     text: "The holistic approach at TYI has been life-changing. The integration of yoga, meditation, and psychotherapy has helped me overcome anxiety and find my true self.",
     name: "Sarah Johnson",
     designation: "Marketing Manager",
-    image: "/assets/images/testimonial-person-231c05.png",
+    image: "/assets/images/testimonial-person.webp",
     rating: 3
   },
   {
@@ -44,7 +44,7 @@ const testimonialsData = [
     text: "As a healthcare professional, I was skeptical about yoga psychotherapy, but TYI's evidence-based approach has proven to be incredibly effective for my patients.",
     name: "Dr. Michael Chen",
     designation: "Psychiatrist",
-    image: "/assets/images/testimonial-person-231c05.png",
+    image: "/assets/images/testimonial-person.webp",
     rating: 4
   }
 ];
@@ -87,11 +87,11 @@ export default function PsycotherapyLanding() {
     setCurrentTestimonial(index);
   };
 
-  // Auto-play testimonials every 2 seconds
+  // Auto-play testimonials every 3 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       nextTestimonial();
-    }, 2000);
+    }, 3000);
 
     return () => clearInterval(interval);
   }, []);
@@ -100,9 +100,9 @@ export default function PsycotherapyLanding() {
     <>
     <div className="psychotherapy-landing">
       {/* Decorative Top */}
-      <div className="decorative-top">
+      {/* <div className="decorative-top">
         <Image src="/assets/images/decorative-top.svg" alt="" width={1296} height={38} />
-      </div>
+      </div> */}
 
       {/* Hero Section */}
       <section className="hero-section">
@@ -118,14 +118,14 @@ export default function PsycotherapyLanding() {
       <section className="why-choose-section">
         <div className="section-header">
           <h2 className="section-title">
-            <span className="title-text-black">Why Choose the</span>
+            <span className="title-text-black">Why Choose the </span>
           
             
           
           </h2>
 
           <div className='section_styling'>
-          <span className="title-text-orange"> Healing with Yoga</span>
+          <span className="title-text-orange">Healing with Yoga</span>
           </div>
          
         </div>
@@ -174,12 +174,12 @@ export default function PsycotherapyLanding() {
                 <div className="detail-block">
                   <p className="detail-subtitle">A Pathway to Inner Balance and Holistic Well-being</p>
                   <p className="detail-description">
-                    In the ever-changing journey of life, challenges are inevitable—be it in career, health, relationships, or personal growth. The turbulence of modern living calls for effective strategies to find stability amidst uncertainty, clarity in confusion, and resilience in adversity.
+                    In the ever-changing journey of life, challenges are inevitable—be it in career, health, relationships, or personal growth. The turbulence of modern living calls for effective strategies to find stability amidst uncertainty, clarity in confusion, and resilience in adversity. 
                   </p>
                   <a href="#" className="know-more-link">
                     Know More
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M4.67 4.67L11.33 11.33M11.33 11.33V4.67M11.33 11.33H4.67" stroke="#CA4625" strokeWidth="1.6"/>
+                      <path d="M4.67 11.33L11.33 4.67M11.33 4.67V11.33M11.33 4.67H4.67" stroke="#CA4625" strokeWidth="1.6"/>
                     </svg>
                   </a>
                 </div>
@@ -188,11 +188,11 @@ export default function PsycotherapyLanding() {
                   <div className="session-items">
                     <div className="session-item">
                       <span>Single Consultation</span>
-                      <button className="view-details">View details</button>
+                      {/* <button className="view-details">View details</button> */}
                     </div>
                     <div className="session-item">
                       <span>Extended Consultation</span>
-                      <button className="view-details">View details</button>
+                      {/* <button className="view-details">View details</button> */}
                     </div>
                   </div>
                 </div>
@@ -208,32 +208,32 @@ export default function PsycotherapyLanding() {
                 <button className="book-now-button">
                   Book Now
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4.67 4.67L11.33 11.33M11.33 11.33V4.67M11.33 11.33H4.67" stroke="white" strokeWidth="1.6"/>
+                    <path d="M4.67 11.33L11.33 4.67M11.33 4.67V11.33M11.33 4.67H4.67" stroke="white" strokeWidth="1.6"/>
                   </svg>
                 </button>
               </div>
             </div>
             <div className="highlight-image">
-              <Image src="/assets/images/personal-counselling.png" alt="Personal Counselling" width={759} height={536} />
+              <Image src="/assets/images/personal-counselling.webp" alt="Personal Counselling" width={759} height={536} />
             </div>
           </div>
 
           {/* Yoga Psychotherapy Program */}
           <div className="highlight-item reverse">
-            <div className="highlight-image">
-              <Image src="/assets/images/yoga-psychotherapy.png" alt="Yoga Psychotherapy" width={759} height={633} />
+            <div className="highlight-image highlight-image-second">
+              <Image src="/assets/images/yoga-psychotherapy.webp" alt="Yoga Psychotherapy" width={759} height={633} />
             </div>
             <div className="highlight-text">
               <h3 className="highlight-title">Yoga Psychotherapy Program </h3>
               <div className="highlight-details">
                 <div className="detail-block">
                   <p className="detail-description">
-                    Embark on a transformative journey towards sustainable mental and holistic wellness through a balanced approach that combines guided self-inquiry focused Yoga sessions, subconscious programming and energy rebalancing techniques.
+                    Embark on a transformative journey towards sustainable mental and holistic wellness through a balanced approach that combines guided self-inquiry focused Yoga sessions, subconscious programming and energy rebalancing techniques.  
                   </p>
                   <a href="#" className="know-more-link">
                     Know More
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M4.67 4.67L11.33 11.33M11.33 11.33V4.67M11.33 11.33H4.67" stroke="#CA4625" strokeWidth="1.6"/>
+                      <path d="M4.67 11.33L11.33 4.67M11.33 4.67V11.33M11.33 4.67H4.67" stroke="#CA4625" strokeWidth="1.6"/>
                     </svg>
                   </a>
                 </div>
@@ -244,7 +244,7 @@ export default function PsycotherapyLanding() {
                       <div className="level-header">
                         <span>Level 1 – Certificate Program in Psychotherapy</span>
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path d="M4.82 6.5L11.17 10.18" stroke="black" strokeWidth="1.6"/>
+                          <path d="M4 6L8 10L12 6" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                       </div>
                       <div className="level-modules">
@@ -268,7 +268,7 @@ export default function PsycotherapyLanding() {
                       <div className="level-header">
                         <span>Level 2 – Higher Diploma in Yoga Psychotherapy & Counselling</span>
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path d="M4.82 6.5L11.17 10.18" stroke="black" strokeWidth="1.6"/>
+                          <path d="M4 6L8 10L12 6" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                       </div>
                     </div>
@@ -288,7 +288,7 @@ export default function PsycotherapyLanding() {
                 <button className="book-now-button">
                   Book Now
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4.67 4.67L11.33 11.33M11.33 11.33V4.67M11.33 11.33H4.67" stroke="white" strokeWidth="1.6"/>
+                    <path d="M4.67 11.33L11.33 4.67M11.33 4.67V11.33M11.33 4.67H4.67" stroke="white" strokeWidth="1.6"/>
                   </svg>
                 </button>
               </div>
@@ -311,25 +311,25 @@ export default function PsycotherapyLanding() {
           <div className="features-row">
             <div className="feature-card">
               <div className="feature-content-wrapper">
-                <div className="feature-image">
-                  <Image src="/assets/images/approach-1-19af5c.png" alt="Self-Awareness" width={134} height={158} />
-                </div>
-                <div className="feature-text">
-                  <h3 className="feature-title">Cultivate Self-Awareness & Emotional Clarity</h3>
-                  <p className="feature-description">Builds self-awareness, clarity, and healthier coping mechanisms.</p>
-                </div>
+              <div className="feature-image">
+                  <Image src="/assets/images/approach-1.webp" alt="Self-Awareness" width={134} height={158} />
+              </div>
+              <div className="feature-text">
+                <h3 className="feature-title">Cultivate Self-Awareness & Emotional Clarity</h3>
+                <p className="feature-description">Builds self-awareness, clarity, and healthier coping mechanisms.</p>
+              </div>
               </div>
               <div className="feature-divider"></div>
             </div>
             <div className="feature-card">
               <div className="feature-content-wrapper">
-                <div className="feature-image">
-                  <Image src="/assets/images/approach-2-27a242.png" alt="Safe Space" width={123} height={153} />
-                </div>
-                <div className="feature-text">
-                  <h3 className="feature-title">Safe & Confidential Space</h3>
-                  <p className="feature-description">Provides a safe, confidential space to share thoughts and emotions.</p>
-                </div>
+              <div className="feature-image">
+                  <Image src="/assets/images/approach-2.webp" alt="Safe Space" width={123} height={153} />
+              </div>
+              <div className="feature-text">
+                <h3 className="feature-title">Safe & Confidential Space</h3>
+                <p className="feature-description">Provides a safe, confidential space to share thoughts and emotions.</p>
+              </div>
               </div>
               <div className="feature-divider"></div>
             </div>
@@ -337,25 +337,25 @@ export default function PsycotherapyLanding() {
           <div className="features-row">
             <div className="feature-card">
               <div className="feature-content-wrapper">
-                <div className="feature-image">
-                  <Image src="/assets/images/approach-3-3f0f78.png" alt="Mind-Body" width={137} height={153} />
-                </div>
-                <div className="feature-text">
-                  <h3 className="feature-title">Mind-Body Integration</h3>
-                  <p className="feature-description">Integrates mind-body correction for holistic transformation.</p>
-                </div>
+              <div className="feature-image">
+                  <Image src="/assets/images/approach-3.webp" alt="Mind-Body" width={137} height={153} />
+              </div>
+              <div className="feature-text">
+                <h3 className="feature-title">Mind-Body Integration</h3>
+                <p className="feature-description">Integrates mind-body correction for holistic transformation.</p>
+              </div>
               </div>
               <div className="feature-divider"></div>
             </div>
             <div className="feature-card">
               <div className="feature-content-wrapper">
-                <div className="feature-image">
-                  <Image src="/assets/images/approach-4-97348c.png" alt="Emotional Healing" width={116} height={153} />
-                </div>
-                <div className="feature-text">
-                  <h3 className="feature-title">Emotional Healing & Mental well-being</h3>
-                  <p className="feature-description">Promotes emotional healing and long-term mental well-being</p>
-                </div>
+              <div className="feature-image">
+                  <Image src="/assets/images/approach-4.webp" alt="Emotional Healing" width={116} height={153} />
+              </div>
+              <div className="feature-text">
+                <h3 className="feature-title">Emotional Healing & Mental well-being</h3>
+                <p className="feature-description">Promotes emotional healing and long-term mental well-being</p>
+              </div>
               </div>
               <div className="feature-divider"></div>
             </div>
@@ -379,7 +379,7 @@ export default function PsycotherapyLanding() {
         </div>
         <div className="approach-content">
           <div className="approach-image">
-            <Image src="/assets/images/unique-approach.png" alt="Unique Approach" width={443} height={560} />
+            <Image src="/assets/images/unique-approach-opt.webp" alt="Unique Approach" width={443} height={560} />
           </div>
           <div className="approach-accordion">
             <div className={`accordion-item ${openApproach === 0 ? 'active' : ''}`} onClick={() => toggleApproach(0)}>
@@ -475,32 +475,32 @@ export default function PsycotherapyLanding() {
                       key={index}
                       className={`slide ${position === 0 ? 'active' : position === -1 ? 'prev' : position === 1 ? 'next' : ''}`}
                     >
-                      <div className="testimonial-card">
-                        <div className="testimonial-content">
-                          <div className="stars">
+          <div className="testimonial-card">
+            <div className="testimonial-content">
+              <div className="stars">
                             <StarRating rating={testimonial.rating} />
-                          </div>
-                          <p className="testimonial-text">
+              </div>
+              <p className="testimonial-text">
                             {testimonial.text}
-                          </p>
-                          <div className="testimonial-author">
+              </p>
+              <div className="testimonial-author">
                             <strong>{testimonial.name}</strong>
                             <span>{testimonial.designation}</span>
                           </div>
                           <div className="quote-mark">
                             <img src="/assets/images/ci_double.svg" alt="" width={100} height={100} />
-                          </div>
+              </div>
                           <div className="what-they-say">what are they say?</div>
-                        </div>
-                        <div className="testimonial-image">
+            </div>
+            <div className="testimonial-image">
                           <Image src={testimonial.image} alt={testimonial.name} width={309} height={459} />
                         </div>
                       </div>
                     </div>
                   );
                 })}
-              </div>
             </div>
+          </div>
 
             {testimonialsData.length > 1 && (
               <div className="pagination">
@@ -597,25 +597,26 @@ export default function PsycotherapyLanding() {
             <p>Our friendly team is here to help you plan the perfect retreat experience. Get in touch
 for personalized guidance and support.</p>
           </div>
+
+<div className="line_question"></div> 
+
           <div className="contact-buttons">
             <button className="contact-btn primary">
-              <svg width="21" height="21" viewBox="0 0 21 21" fill="none">
-                <path d="M18.5 13.5V16.5C18.5 17.6 17.6 18.5 16.5 18.5H13.5" stroke="white" strokeWidth="2"/>
-                <path d="M2.5 7.5V4.5C2.5 3.4 3.4 2.5 4.5 2.5H7.5" stroke="white" strokeWidth="2"/>
+            <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M11.052 13.4065C11.2299 13.4882 11.4303 13.5068 11.6202 13.4594C11.8101 13.412 11.9781 13.3013 12.0967 13.1455L12.4025 12.745C12.5629 12.5311 12.771 12.3575 13.0102 12.2379C13.2494 12.1183 13.5131 12.056 13.7805 12.056H16.3644C16.8212 12.056 17.2593 12.2375 17.5824 12.5605C17.9054 12.8836 18.0869 13.3217 18.0869 13.7786V16.3624C18.0869 16.8193 17.9054 17.2574 17.5824 17.5804C17.2593 17.9035 16.8212 18.085 16.3644 18.085C12.2527 18.085 8.30944 16.4516 5.40206 13.5442C2.49468 10.6368 0.861328 6.69359 0.861328 2.58193C0.861328 2.12508 1.04281 1.68694 1.36585 1.3639C1.6889 1.04086 2.12704 0.859375 2.58389 0.859375H5.16773C5.62458 0.859375 6.06272 1.04086 6.38576 1.3639C6.7088 1.68694 6.89028 2.12508 6.89028 2.58193V5.16577C6.89028 5.43319 6.82802 5.69694 6.70843 5.93612C6.58884 6.17531 6.4152 6.38337 6.20126 6.54382L5.79818 6.84613C5.64006 6.96686 5.52862 7.13861 5.48277 7.33219C5.43693 7.52578 5.45951 7.72926 5.54669 7.90809C6.72378 10.2989 8.65972 12.2324 11.052 13.4065Z" stroke="white" stroke-width="1.72256" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               Call us: +91 7710969588
             </button>
-            <button className="contact-btn secondary">
-              <svg width="21" height="21" viewBox="0 0 21 21" fill="none">
-                <rect x="3" y="5" width="15" height="11" stroke="black" strokeWidth="2"/>
-                <path d="M3 5L10.5 11L18 5" stroke="black" strokeWidth="2"/>
+            <button className="contact-btn secondary" style={{color: '#CA4625'}}>
+            <svg width="21" height="15" viewBox="0 0 21 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M18.8533 0H1.8167C0.812953 0 0 0.817999 0 1.8167V12.7169C0 13.7215 0.818928 14.5336 1.8167 14.5336H18.8533C19.8486 14.5336 20.67 13.725 20.67 12.7169V1.8167C20.67 0.819775 19.8603 0 18.8533 0ZM18.5989 1.21113L11.6196 8.15363C11.2765 8.49678 10.8203 8.68572 10.335 8.68572C9.84974 8.68572 9.39355 8.49674 9.04926 8.1525L2.07112 1.21113H18.5989ZM1.21113 12.4704V2.06397L6.44476 7.27003L1.21113 12.4704ZM2.07188 13.3225L7.30345 8.12416L8.194 9.01002C8.7659 9.58192 9.52625 9.89685 10.335 9.89685C11.1438 9.89685 11.9041 9.58192 12.4749 9.01115L13.3665 8.12416L18.5981 13.3225H2.07188ZM19.4589 12.4704L14.2252 7.27003L19.4589 2.06397V12.4704Z" fill="#CA4625" />
               </svg>
               Email: info@alibagretreat.com
             </button>
           </div>
         </div>
       </section>
-     
+
     </div>
      <Footer />
      </>
