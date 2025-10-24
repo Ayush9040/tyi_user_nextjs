@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 import './styles.scss'
 import {
   copyright,
@@ -25,9 +26,11 @@ const Footer = () => {
       <div className="logo-description">
         <div className="logo">
           <a href="https://theyogainstitute.org/">
-            <img
+            <Image
               src={`${baseDomain}${homeAssets.homeAsset70}`}
               alt="footer logo"
+              width={150}
+              height={60}
             />
           </a>
         </div>

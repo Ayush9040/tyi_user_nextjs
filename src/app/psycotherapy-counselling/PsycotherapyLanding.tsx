@@ -328,7 +328,7 @@ export default function PsycotherapyLanding() {
       {/* What Makes TYI's Approach Section */}
       <section className="approach-features-section">
         <div className="section-header">
-          <h2 className="section-title">What makes TYI's Approach to </h2>
+          <h2 className="section-title">What makes TYI&apos;s Approach to </h2>
 
           <div className='section_styling'>
           <span className="title-text-orange">Counselling & Psychotherapy </span>
@@ -399,7 +399,7 @@ export default function PsycotherapyLanding() {
       {/* Unique Approach Section */}
       <section className="unique-approach-section">
         <div className="section-header">
-          <h2 className="section-title">TYI's Unique </h2>
+          <h2 className="section-title">TYI&apos;s Unique </h2>
 
           <div className='section_styling'>
           <span className="title-text-orange">Approach</span>
