@@ -105,6 +105,16 @@ export default function PsycotherapyLanding() {
     router.push('/psychotherapy-detail');
   };
 
+  // Navigate to external enrollment page for Personal Counselling
+  const navigateToEnrollment = () => {
+    window.open('https://theyogainstitute.org/enrollment/swadhyaya-and-Emo-Energy-reset-basic', '_blank');
+  };
+
+  // Navigate to external enrollment page for Yoga Psychotherapy
+  const navigateToPsychotherapyEnrollment = () => {
+    window.open('https://theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling', '_blank');
+  };
+
   // Auto-play testimonials every 3 seconds
   useEffect(() => {
     const interval = setInterval(() => {
@@ -223,7 +233,7 @@ export default function PsycotherapyLanding() {
                     <span className="benefit-tag">Personal growth</span>
                   </div>
                 </div>
-                <button className="book-now-button">
+                <button className="book-now-button" onClick={navigateToEnrollment}>
                   Book Now
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M4.67 11.33L11.33 4.67M11.33 4.67V11.33M11.33 4.67H4.67" stroke="white" strokeWidth="1.6"/>
@@ -303,7 +313,7 @@ export default function PsycotherapyLanding() {
                     <span className="benefit-tag">Stress Relief</span>
                   </div>
                 </div>
-                <button className="book-now-button">
+                <button className="book-now-button" onClick={navigateToPsychotherapyEnrollment}>
                   Book Now
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M4.67 11.33L11.33 4.67M11.33 4.67V11.33M11.33 4.67H4.67" stroke="white" strokeWidth="1.6"/>
@@ -410,11 +420,11 @@ export default function PsycotherapyLanding() {
               {openApproach === 0 && (
                 <div className="accordion-content">
                   <div className="content-item">
-                   <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
+                   <Image src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Consultation & Assessment — Initial counselling session + Integral Chakra Psychology questionnaire to identify personality patterns and stress factors</p>
                   </div>
                   <div className="content-item">
-                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Self-Inquiry (Swadhyaya) — Detailed self-exploration to understand inner layers and bring awareness to thought–emotion–energy links.</p>
                   </div>
                 </div>
@@ -430,11 +440,11 @@ export default function PsycotherapyLanding() {
               {openApproach === 1 && (
                 <div className="accordion-content">
                   <div className="content-item">
-                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Yogic Healing Sessions — Guided practices combining Asana, Pranayama, and meditation to release stored emotions and restore energy balance.</p>
                   </div>
                   <div className="content-item">
-                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Energy Rebalancing — Chakra-based techniques to harmonize subtle energies and support holistic well-being.</p>
                   </div>
                 </div>
@@ -450,11 +460,11 @@ export default function PsycotherapyLanding() {
               {openApproach === 2 && (
                 <div className="accordion-content">
                   <div className="content-item">
-                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Ongoing Support — Regular follow-ups to sustain progress, address new challenges, and deepen your practice.</p>
                   </div>
                   <div className="content-item">
-                  <img src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/assets/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Empowerment Tools — Personalized practices and techniques to maintain emotional balance and continue your journey of self-discovery.</p>
                   </div>
                 </div>
@@ -506,7 +516,7 @@ export default function PsycotherapyLanding() {
                             <span>{testimonial.designation}</span>
                           </div>
                           <div className="quote-mark">
-                            <img src="/assets/images/ci_double.svg" alt="" width={100} height={100} />
+                            <Image src="/assets/images/ci_double.svg" alt="" width={100} height={100} />
               </div>
                           <div className="what-they-say">what are they say?</div>
             </div>

@@ -17,6 +17,31 @@ export default function PsychotherapyDetail() {
         setCurrentSlide(slideIndex);
     };
 
+    // Navigate to enrollment page for Basic Module
+    const navigateToBasicEnrollment = () => {
+        window.open('https://theyogainstitute.org/enrollment/swadhyaya-and-Emo-Energy-reset-basic', '_blank');
+    };
+
+    // Navigate to enrollment page for Higher Diploma
+    const navigateToDiplomaEnrollment = () => {
+        window.open('https://theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling', '_blank');
+    };
+
+    // Navigate to enrollment page for Advanced Module
+    const navigateToAdvancedEnrollment = () => {
+        window.open('https://theyogainstitute.org/enrollment/integral-chakra-psychology-advanced-module', '_blank');
+    };
+
+    // Navigate to enrollment page for Combined Modules
+    const navigateToCombinedEnrollment = () => {
+        window.open('https://theyogainstitute.org/enrollment/combined-basic-module-advanced-module', '_blank');
+    };
+
+    // Navigate to enrollment page for Level 1 and Level 2 Combined
+    const navigateToLevelsCombinedEnrollment = () => {
+        window.open('https://theyogainstitute.org/enrollment/level-1-and-level-2-combined', '_blank');
+    };
+
     useEffect(() => {
         const indicator = document.querySelector('.tab-indicator') as HTMLElement;
         if (indicator) {
@@ -241,7 +266,7 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button">Book Now <span className="arrow-icon">
+                                        <button className="book-now-button" onClick={navigateToBasicEnrollment}>Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
@@ -266,7 +291,7 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button">Book Now <span className="arrow-icon">
+                                        <button className="book-now-button" onClick={navigateToAdvancedEnrollment}>Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
@@ -289,7 +314,7 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button">Book Now <span className="arrow-icon">
+                                        <button className="book-now-button" onClick={navigateToCombinedEnrollment}>Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
@@ -343,7 +368,7 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button">Book Now <span className="arrow-icon">
+                                        <button className="book-now-button" onClick={navigateToDiplomaEnrollment}>Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
@@ -440,7 +465,7 @@ export default function PsychotherapyDetail() {
                                     </div>
                                 </div>
                                 <div className="module-actions">
-                                    <button className="book-now-button">Book Now <span className="arrow-icon">
+                                    <button className="book-now-button" onClick={navigateToLevelsCombinedEnrollment}>Book Now <span className="arrow-icon">
                                         <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
