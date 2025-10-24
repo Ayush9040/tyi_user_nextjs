@@ -251,7 +251,7 @@ export default function CounsellingDetail() {
                                 <div className="module-content">
                                     <h3 className="module-title">Conscious Thought Energy</h3>
                                     <p className="module-description">
-                                        It is important to understand that thoughts aren't true in reality. Every thought is like a suggestion. How we respond to our thoughts is what defines our emotional state and ultimately our relationship with ourselves and others.
+                                        It is important to understand that thoughts aren&apos;t true in reality. Every thought is like a suggestion. How we respond to our thoughts is what defines our emotional state and ultimately our relationship with ourselves and others.
                                     </p>
                                 </div>
                             </div>
@@ -269,7 +269,7 @@ export default function CounsellingDetail() {
                                 <div className="module-content">
                                     <h3 className="module-title">Subconscious Thought Energy</h3>
                                     <p className="module-description">
-                                        We don't notice that the majority of our thoughts are shaped from our past experiences. These patterns affect how we connect and communicate in our relationships today.
+                                        We don&apos;t notice that the majority of our thoughts are shaped from our past experiences. These patterns affect how we connect and communicate in our relationships today.
                                     </p>
                                 </div>
                             </div>
@@ -321,7 +321,7 @@ export default function CounsellingDetail() {
                             </div>
 
                             <div className="modules-list">
-                                <h4 className="whats-included">What's Included:</h4>
+                                <h4 className="whats-included">What&apos;s Included:</h4>
 
                                 <div className="module-item">
                                     <div className="module-details">
