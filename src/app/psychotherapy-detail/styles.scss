@@ -1778,3 +1778,536 @@
         }
     }
 }
+
+// Enhanced mobile responsive styles for psychotherapy-detail
+@media (max-width: 768px) {
+    .psychotherapy-detail-container {
+        .hero-section {
+            margin: 0 20px 30px 20px;
+            padding: 40px 0;
+
+            .hero-content {
+                .hero-text {
+                    .hero-main-title {
+                        font-size: 40px;
+                    }
+
+                    .hero-highlight-title {
+                        font-size: 40px;
+                    }
+
+                    .hero-description {
+                        font-size: 18px;
+                        line-height: 26px;
+                        max-width: 100%;
+                    }
+
+                    .cta-button {
+                        width: 100%;
+                        padding: 17px 87px;
+                        font-size: 18px;
+                        font-weight: 700;
+                    }
+                }
+
+                .hero-image {
+                    .image-card {
+                        .hero-img {
+                            height: 300px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .programs-section {
+            margin: 0 20px 30px 20px;
+            padding: 30px 0;
+
+            .programs-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .program-cards-wrapper {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .program-card {
+                padding: 20px;
+
+                .card-header {
+                    .module-name {
+                        font-size: 18px;
+                        margin-bottom: 12px;
+                    }
+
+                    .completion-info {
+                        font-size: 14px;
+                        margin-bottom: 15px;
+                    }
+                }
+
+                .card-body {
+                    .module-description {
+                        font-size: 14px;
+                        line-height: 1.5;
+                        margin-bottom: 15px;
+                    }
+                }
+
+                .card-footer {
+                    .price-info {
+                        .current-price {
+                            font-size: 24px;
+                        }
+                    }
+
+                    .book-now-button {
+                        padding: 15px 30px;
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+
+        .why-choose-section {
+            margin: 0 20px 30px 20px;
+            padding: 36px;
+
+            .why-choose-title {
+                font-size: 28px;
+                margin-bottom: 26px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .feature-card {
+                .feature-title {
+                    font-size: 16px;
+                }
+
+                .feature-description {
+                    font-size: 13px;
+                }
+            }
+        }
+
+        .curriculum-section {
+            margin: 0 20px 30px 20px;
+            padding: 30px 0;
+
+            .curriculum-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .curriculum-tabs {
+                margin-bottom: 30px;
+            }
+
+            .module-detail-card {
+                .module-header {
+                    padding: 20px;
+
+                    .module-title {
+                        font-size: 20px;
+                    }
+
+                    .module-subtitle {
+                        font-size: 16px;
+                    }
+
+                    .module-tag {
+                        font-size: 14px;
+                        padding: 4px 16px;
+                    }
+                }
+
+                .module-footer {
+                    padding: 0 20px 20px 20px;
+
+                    .book-now-button {
+                        padding: 15px 30px;
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+
+        .how-it-works-section {
+            margin: 0 20px 30px 20px;
+            padding: 30px 0;
+
+            .how-it-works-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .slider-container {
+                .slider-wrapper {
+                    .slider-track {
+                        .slide {
+                            .slide-card {
+                                margin: 0 10px;
+
+                                .card-image {
+                                    height: 200px;
+                                }
+
+                                .card-content {
+                                    padding: 20px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .faq-section {
+            margin: 0 20px 30px 20px;
+            padding: 30px 0;
+
+            .faq-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .faq-list {
+                gap: 12px;
+
+                .faq-item {
+                    .faq-question {
+                        padding: 20px;
+
+                        .question-text {
+                            font-size: 14px;
+                        }
+                    }
+
+                    .faq-answer {
+                        padding: 0 20px 20px 20px;
+
+                        p {
+                            font-size: 14px;
+                            line-height: 1.5;
+                        }
+                    }
+                }
+            }
+        }
+
+        .questions-section {
+            margin: 0 20px 30px 20px;
+            padding: 30px 0;
+
+            .questions-title {
+                font-size: 28px;
+                margin-bottom: 20px;
+            }
+
+            .questions-description {
+                font-size: 16px;
+                line-height: 1.5;
+                margin-bottom: 30px;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                gap: 15px;
+
+                .call-button, .email-button {
+                    width: 100%;
+                    padding: 15px 30px;
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .psychotherapy-detail-container {
+        .hero-section {
+            padding: 20px 0;
+            margin: 0 15px 20px 15px;
+
+            .hero-content {
+                flex-direction: column;
+                gap: 20px;
+
+                .hero-text {
+                    .hero-main-title {
+                        font-size: 28px;
+                    }
+
+                    .hero-highlight-title {
+                        font-size: 28px;
+                    }
+
+                    .hero-description {
+                        font-size: 14px;
+                        line-height: 22px;
+                    }
+
+                    .cta-button {
+                        padding: 15px 30px;
+                        font-size: 16px;
+                    }
+                }
+
+                .hero-image {
+                    .image-card {
+                        margin: 0 20px;
+                        
+                        .hero-img {
+                            height: 250px;
+                            width: 94vw;
+                            max-width: none;
+                        }
+                    }
+                }
+            }
+        }
+
+        .programs-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px 0;
+
+            .programs-title {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .program-card {
+                padding: 0;
+                border: 1px solid #CA4625;
+
+                .card-header {
+                    padding: 30px 30px 20px 30px;
+                    margin: 0;
+                    border-radius: 16px 16px 0 0;
+                    background-color: #FFF5EE;
+
+                    .module-name {
+                        font-size: 16px;
+                    }
+
+                    .completion-info {
+                        font-size: 12px;
+                    }
+                }
+
+                .card-body {
+                    padding: 15px;
+
+                    .module-description {
+                        font-size: 12px;
+                    }
+                }
+
+                .card-footer {
+                    padding: 0 15px 15px 15px;
+
+                    .price-info {
+                        .current-price {
+                            font-size: 20px;
+                        }
+                    }
+
+                    .book-now-button {
+                        padding: 12px 25px;
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+
+        .why-choose-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px;
+            margin-top: -20px;
+
+            .why-choose-title {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .feature-card {
+                .feature-title {
+                    font-size: 14px;
+                }
+
+                .feature-description {
+                    font-size: 11px;
+                }
+            }
+        }
+
+        .curriculum-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px 0;
+
+            .curriculum-title {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .module-detail-card {
+                padding: 0;
+                margin: 0;
+
+                .module-header {
+                    padding: 15px;
+                    margin: 0;
+                    background-color: #FFF5EE;
+                    border-radius: 16px 16px 0 0;
+
+                    .module-title {
+                        font-size: 18px;
+                    }
+
+                    .module-subtitle {
+                        font-size: 14px;
+                    }
+
+                    .module-tag {
+                        font-size: 12px;
+                        padding: 4px 12px;
+                    }
+                }
+
+                .module-footer {
+                    padding: 0 15px 15px 15px;
+
+                    .book-now-button {
+                        padding: 12px 25px;
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+
+        .how-it-works-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px 0;
+
+            .how-it-works-title {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .slider-container {
+                .slider-wrapper {
+                    .slider-track {
+                        .slide {
+                            .slide-card {
+                                margin: 0 5px;
+
+                                .card-image {
+                                    height: 180px;
+                                }
+
+                                .card-content {
+                                    padding: 15px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .faq-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px 0;
+
+            .faq-title {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .faq-item {
+                .faq-question {
+                    padding: 15px;
+
+                    .question-text {
+                        font-size: 13px;
+                    }
+                }
+
+                .faq-answer {
+                    padding: 0 15px 15px 15px;
+
+                    p {
+                        font-size: 12px;
+                    }
+                }
+            }
+        }
+
+        .questions-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px 0;
+            margin-top: -30px;
+
+            .questions-title {
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+
+            .questions-description {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+
+            .contact-buttons {
+                .call-button, .email-button {
+                    padding: 12px 25px;
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}
+
+// Global dark mode protection for all pages
+@media (prefers-color-scheme: dark) {
+    // Override any automatic dark mode changes across the entire project
+    * {
+        color-scheme: light !important;
+    }
+
+    // Ensure all text remains as specified
+    h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, label {
+        color: inherit !important;
+    }
+
+    // Ensure all backgrounds remain as specified
+    body, html, main, section, article, aside, nav, header, footer {
+        background-color: inherit !important;
+    }
+
+    // Ensure all borders remain as specified
+    * {
+        border-color: inherit !important;
+    }
+
+    // Ensure all buttons maintain their styling
+    button, .button, .btn {
+        background-color: inherit !important;
+        color: inherit !important;
+        border-color: inherit !important;
+    }
+
+    // Ensure all cards and containers maintain their styling
+    .card, .container, .wrapper, .section {
+        background-color: inherit !important;
+        border-color: inherit !important;
+    }
+}

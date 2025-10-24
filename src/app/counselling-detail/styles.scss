@@ -89,7 +89,8 @@
                     border: none;
 
                     .hero-img {
-                        width: 480px;
+                        width: 100%;
+                        max-width: 480px;
                         height: 466px;
                         object-fit: cover;
                         display: block;
@@ -1482,10 +1483,12 @@
         }
 
         .how-change-section {
-            margin: 0 20px 30px 20px;
-            padding: 30px 0;
+            margin: 0 0 30px 0;
+            padding: 30px 20px;
 
             .how-change-container {
+                text-align: center;
+
                 .how-change-title {
                     font-size: 28px;
                     margin-bottom: 20px;
@@ -1501,6 +1504,9 @@
 
                     .change-module {
                         gap: 25px;
+                        align-items: center;
+                        margin-left: 0 !important;
+                        margin-right: 0 !important;
 
                         .module-image {
                             .module-img {
@@ -1509,6 +1515,8 @@
                         }
 
                         .module-content {
+                            text-align: center;
+
                             .module-title {
                                 font-size: 20px;
                                 margin-bottom: 12px;
@@ -1548,34 +1556,203 @@
                 }
             }
         }
+
+        .programs-section {
+            margin: 0 20px 30px 20px;
+            padding: 30px 0;
+
+            .programs-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .program-cards-wrapper {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .program-card {
+                padding: 20px;
+
+                .card-header {
+                    .module-name {
+                        font-size: 18px;
+                        margin-bottom: 12px;
+                    }
+
+                    .completion-info {
+                        font-size: 14px;
+                        margin-bottom: 15px;
+                    }
+                }
+
+                .card-body {
+                    .module-description {
+                        font-size: 14px;
+                        line-height: 1.5;
+                        margin-bottom: 15px;
+                    }
+
+                    .whats-included {
+                        font-size: 16px;
+                        margin-bottom: 12px;
+                    }
+
+                    .modules-list {
+                        .module-item {
+                            border-top: none;
+                            border-bottom: none;
+                            padding-top: 0;
+                            padding-bottom: 0;
+
+                            .module-details {
+                                .module-name {
+                                    font-size: 14px;
+                                }
+
+                                .module-description {
+                                    font-size: 12px;
+                                    line-height: 1.4;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .card-footer {
+                    .price-info {
+                        .current-price {
+                            font-size: 24px;
+                        }
+
+                        .availability {
+                            font-size: 14px;
+                        }
+                    }
+
+                    .book-now-button {
+                        padding: 15px 30px;
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+
+        .conditions-section {
+            margin: 0 20px 30px 20px;
+            padding: 20px;
+
+            .conditions-title {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+
+            .conditions-text {
+                font-size: 14px;
+                line-height: 1.4;
+            }
+        }
+
+        .faq-section {
+            margin: 0 20px 30px 20px;
+            padding: 30px 0;
+
+            .faq-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .faq-list {
+                gap: 12px;
+
+                .faq-item {
+                    .faq-question {
+                        padding: 20px;
+
+                        .question-text {
+                            font-size: 14px;
+                        }
+                    }
+
+                    .faq-answer {
+                        padding: 0 20px 20px 20px;
+
+                        p {
+                            font-size: 14px;
+                            line-height: 1.5;
+                        }
+                    }
+                }
+            }
+        }
+
+        .questions-section {
+            margin: 0 20px 30px 20px;
+            padding: 30px 0;
+
+            .questions-title {
+                font-size: 28px;
+                margin-bottom: 20px;
+            }
+
+            .questions-description {
+                font-size: 16px;
+                line-height: 1.5;
+                margin-bottom: 30px;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                gap: 15px;
+
+                .call-button, .email-button {
+                    width: 100%;
+                    padding: 15px 30px;
+                    font-size: 16px;
+                }
+            }
+        }
     }
 }
 
 @media (max-width: 480px) {
     .psychotherapy-detail-container {
         .hero-section {
-            padding: 30px 0;
+            padding: 20px 0;
+            margin: 0 15px 20px 15px;
 
             .hero-content {
+                flex-direction: column;
+                gap: 20px;
+
                 .hero-text {
                     .hero-main-title {
-                        font-size: 32px;
+                        font-size: 28px;
                     }
 
                     .hero-highlight-title {
-                        font-size: 32px;
+                        font-size: 28px;
                     }
 
                     .hero-description {
+                        font-size: 14px;
+                        line-height: 22px;
+                    }
+
+                    .cta-button {
+                        padding: 15px 30px;
                         font-size: 16px;
-                        line-height: 24px;
                     }
                 }
 
                 .hero-image {
                     .image-card {
+                        margin: 0 20px;
+                        
                         .hero-img {
                             height: 250px;
+                            width: 94vw;
+                            max-width: none;
                         }
                     }
                 }
@@ -1583,28 +1760,43 @@
         }
 
         .what-is-section {
+            margin: 0 15px 20px 15px;
             padding: 20px;
 
             .what-is-container {
                 .what-is-title {
-                    font-size: 24px;
-                    margin-bottom: 25px;
+                    font-size: 22px;
+                    margin-bottom: 20px;
                 }
 
                 .what-is-content {
-                    gap: 25px;
+                    flex-direction: column;
+                    gap: 20px;
+
+                    .what-is-image {
+                        flex: none;
+                        order: 2;
+
+                        .what-is-img {
+                            height: 300px;
+                            width: 92vw;
+                        }
+                    }
 
                     .what-is-text {
-                        gap: 18px;
+                        flex: none;
+                        order: 1;
+                        gap: 15px;
 
                         .what-is-point {
                             .point-title {
-                                font-size: 16px;
-                                margin-bottom: 10px;
+                                font-size: 15px;
+                                margin-bottom: 4px;
+                                line-height: 1.2;
                             }
 
                             .point-description {
-                                font-size: 13px;
+                                font-size: 12px;
                                 line-height: 1.4;
                             }
                         }
@@ -1612,5 +1804,269 @@
                 }
             }
         }
+
+        .programs-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px 0;
+
+            .programs-title {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .program-card {
+                padding: 0;
+                border: 1px solid #CA4625;
+
+                .card-header {
+                    padding: 30px 30px 20px 30px;
+                    margin: 0;
+                    border-radius: 16px 16px 0 0;
+
+                    .module-name {
+                        font-size: 16px;
+                    }
+
+                    .completion-info {
+                        font-size: 12px;
+                    }
+                }
+
+                .card-body {
+                    padding: 15px;
+
+                    .module-description {
+                        font-size: 12px;
+                    }
+
+                    .whats-included {
+                        font-size: 14px;
+                    }
+                }
+
+                .card-footer {
+                    padding: 0 15px 15px 15px;
+
+                    .price-info {
+                        .current-price {
+                            font-size: 20px;
+                        }
+
+                        .availability {
+                            font-size: 12px;
+                        }
+                    }
+
+                    .book-now-button {
+                        padding: 12px 25px;
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+
+        .why-choose-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px;
+
+            .why-choose-title {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .feature-card {
+                .feature-title {
+                    font-size: 14px;
+                }
+
+                .feature-description {
+                    font-size: 11px;
+                }
+            }
+        }
+
+        .conditions-section {
+            margin: 0 0 20px 0;
+            padding: 15px;
+            width: 98vw;
+
+            .conditions-title {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+
+            .conditions-text {
+                font-size: 12px;
+            }
+        }
+
+        .faq-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px 0;
+
+            .faq-title {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .faq-item {
+                .faq-question {
+                    padding: 15px;
+
+                    .question-text {
+                        font-size: 13px;
+                    }
+                }
+
+                .faq-answer {
+                    padding: 0 15px 15px 15px;
+
+                    p {
+                        font-size: 12px;
+                    }
+                }
+            }
+        }
+
+        .questions-section {
+            margin: 0 15px 20px 15px;
+            padding: 20px 0;
+
+            .questions-title {
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+
+            .questions-description {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+
+            .contact-buttons {
+                .call-button, .email-button {
+                    padding: 12px 25px;
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}
+
+// Dark mode compatibility - ensure colors don't change in dark themed browsers
+@media (prefers-color-scheme: dark) {
+    .psychotherapy-detail-container {
+        // Override any automatic dark mode color changes
+        * {
+            color-scheme: light !important;
+        }
+
+        // Ensure background colors remain as specified
+        .hero-section,
+        .what-is-section,
+        .programs-section,
+        .why-choose-section,
+        .how-change-section,
+        .conditions-section,
+        .faq-section,
+        .questions-section {
+            background-color: inherit !important;
+        }
+
+        // Ensure text colors remain as specified
+        .hero-main-title,
+        .hero-highlight-title,
+        .hero-description,
+        .what-is-title,
+        .programs-title,
+        .why-choose-title,
+        .conditions-title,
+        .faq-title,
+        .questions-title,
+        .module-name,
+        .module-title,
+        .point-title,
+        .feature-title,
+        .question-text,
+        .conditions-text,
+        .module-description,
+        .point-description,
+        .feature-description,
+        .faq-answer p,
+        .questions-description {
+            color: inherit !important;
+        }
+
+        // Ensure button colors remain as specified
+        .cta-button,
+        .book-now-button,
+        .call-button,
+        .email-button {
+            background-color: inherit !important;
+            color: inherit !important;
+            border-color: inherit !important;
+        }
+
+        // Ensure card backgrounds remain as specified
+        .program-card,
+        .feature-card,
+        .faq-item {
+            background-color: inherit !important;
+            border-color: inherit !important;
+        }
+
+        // Ensure specific section colors remain as specified
+        .why-choose-section {
+            background-color: #FFF5EE !important;
+            border: 1px solid #CA4625 !important;
+        }
+
+        .feature-card {
+            background-color: white !important;
+            border: 1px solid #CA4625 !important;
+        }
+
+        .feature-title {
+            color: #000000 !important;
+        }
+
+        .feature-description {
+            color: #333333 !important;
+        }
+    }
+}
+
+// Global dark mode protection for all pages
+@media (prefers-color-scheme: dark) {
+    // Override any automatic dark mode changes across the entire project
+    * {
+        color-scheme: light !important;
+    }
+
+    // Ensure all text remains as specified
+    h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, label {
+        color: inherit !important;
+    }
+
+    // Ensure all backgrounds remain as specified
+    body, html, main, section, article, aside, nav, header, footer {
+        background-color: inherit !important;
+    }
+
+    // Ensure all borders remain as specified
+    * {
+        border-color: inherit !important;
+    }
+
+    // Ensure all buttons maintain their styling
+    button, .button, .btn {
+        background-color: inherit !important;
+        color: inherit !important;
+        border-color: inherit !important;
+    }
+
+    // Ensure all cards and containers maintain their styling
+    .card, .container, .wrapper, .section {
+        background-color: inherit !important;
+        border-color: inherit !important;
     }
 }

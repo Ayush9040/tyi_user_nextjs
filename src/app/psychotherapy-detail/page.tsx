@@ -191,9 +191,22 @@ export default function PsychotherapyDetail() {
         }
     ];
 
-    // Calculate visible slides (2.5 slides visible)
-    const slidesToShow = 2.5;
-    const slideWidth = 100 / slidesToShow; // 40% per slide
+    // Calculate visible slides (2.5 slides visible on desktop, 1 on mobile)
+    const [isMobile, setIsMobile] = useState(false);
+    
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth <= 480);
+        };
+        
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+    
+    const slidesToShow = isMobile ? 1 : 2.5;
+    const slideWidth = 100 / slidesToShow; // 40% per slide on desktop, 100% on mobile
     const maxSlides = Math.ceil(sliderData.length / 2); // Move 2 slides at a time
 
     const currentModule = moduleData[activeTab as keyof typeof moduleData];
