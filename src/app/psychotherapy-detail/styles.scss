@@ -14,6 +14,7 @@
     display: flex;
     flex-direction: column;
     font-family: 'Urbanist', sans-serif;
+    background: #ffffff;
 
     main {
         flex: 1;
@@ -2273,41 +2274,5 @@
                 }
             }
         }
-    }
-}
-
-// Global dark mode protection for all pages
-@media (prefers-color-scheme: dark) {
-    // Override any automatic dark mode changes across the entire project
-    * {
-        color-scheme: light !important;
-    }
-
-    // Ensure all text remains as specified
-    h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, label {
-        color: inherit !important;
-    }
-
-    // Ensure all backgrounds remain as specified
-    body, html, main, section, article, aside, nav, header, footer {
-        background-color: inherit !important;
-    }
-
-    // Ensure all borders remain as specified
-    * {
-        border-color: inherit !important;
-    }
-
-    // Ensure all buttons maintain their styling
-    button, .button, .btn {
-        background-color: inherit !important;
-        color: inherit !important;
-        border-color: inherit !important;
-    }
-
-    // Ensure all cards and containers maintain their styling
-    .card, .container, .wrapper, .section {
-        background-color: inherit !important;
-        border-color: inherit !important;
     }
 }

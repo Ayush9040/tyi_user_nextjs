@@ -14,6 +14,7 @@
     display: flex;
     flex-direction: column;
     font-family: 'Urbanist', sans-serif;
+    background: #ffffff;
 
     main {
         flex: 1;
@@ -1949,124 +1950,5 @@
                 }
             }
         }
-    }
-}
-
-// Dark mode compatibility - ensure colors don't change in dark themed browsers
-@media (prefers-color-scheme: dark) {
-    .psychotherapy-detail-container {
-        // Override any automatic dark mode color changes
-        * {
-            color-scheme: light !important;
-        }
-
-        // Ensure background colors remain as specified
-        .hero-section,
-        .what-is-section,
-        .programs-section,
-        .why-choose-section,
-        .how-change-section,
-        .conditions-section,
-        .faq-section,
-        .questions-section {
-            background-color: inherit !important;
-        }
-
-        // Ensure text colors remain as specified
-        .hero-main-title,
-        .hero-highlight-title,
-        .hero-description,
-        .what-is-title,
-        .programs-title,
-        .why-choose-title,
-        .conditions-title,
-        .faq-title,
-        .questions-title,
-        .module-name,
-        .module-title,
-        .point-title,
-        .feature-title,
-        .question-text,
-        .conditions-text,
-        .module-description,
-        .point-description,
-        .feature-description,
-        .faq-answer p,
-        .questions-description {
-            color: inherit !important;
-        }
-
-        // Ensure button colors remain as specified
-        .cta-button,
-        .book-now-button,
-        .call-button,
-        .email-button {
-            background-color: inherit !important;
-            color: inherit !important;
-            border-color: inherit !important;
-        }
-
-        // Ensure card backgrounds remain as specified
-        .program-card,
-        .feature-card,
-        .faq-item {
-            background-color: inherit !important;
-            border-color: inherit !important;
-        }
-
-        // Ensure specific section colors remain as specified
-        .why-choose-section {
-            background-color: #FFF5EE !important;
-            border: 1px solid #CA4625 !important;
-        }
-
-        .feature-card {
-            background-color: white !important;
-            border: 1px solid #CA4625 !important;
-        }
-
-        .feature-title {
-            color: #000000 !important;
-        }
-
-        .feature-description {
-            color: #333333 !important;
-        }
-    }
-}
-
-// Global dark mode protection for all pages
-@media (prefers-color-scheme: dark) {
-    // Override any automatic dark mode changes across the entire project
-    * {
-        color-scheme: light !important;
-    }
-
-    // Ensure all text remains as specified
-    h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, label {
-        color: inherit !important;
-    }
-
-    // Ensure all backgrounds remain as specified
-    body, html, main, section, article, aside, nav, header, footer {
-        background-color: inherit !important;
-    }
-
-    // Ensure all borders remain as specified
-    * {
-        border-color: inherit !important;
-    }
-
-    // Ensure all buttons maintain their styling
-    button, .button, .btn {
-        background-color: inherit !important;
-        color: inherit !important;
-        border-color: inherit !important;
-    }
-
-    // Ensure all cards and containers maintain their styling
-    .card, .container, .wrapper, .section {
-        background-color: inherit !important;
-        border-color: inherit !important;
     }
 }
