@@ -107,12 +107,12 @@ export default function PsycotherapyLanding() {
 
   // Navigate to external enrollment page for Personal Counselling
   const navigateToEnrollment = () => {
-    window.open('https://theyogainstitute.org/enrollment/swadhyaya-and-Emo-Energy-reset-basic', '_blank');
+    window.open('https://tyi-test.theyogainstitute.org/enrollment/swadhyaya-and-emo-energy-reset-basic', '_blank');
   };
 
   // Navigate to external enrollment page for Yoga Psychotherapy
   const navigateToPsychotherapyEnrollment = () => {
-    window.open('https://theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling', '_blank');
+    window.open('https://tyi-test.theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling', '_blank');
   };
 
   // Auto-play testimonials every 3 seconds
@@ -127,10 +127,6 @@ export default function PsycotherapyLanding() {
   return (
     <>
     <div className="psychotherapy-landing">
-      {/* Decorative Top */}
-      {/* <div className="decorative-top">
-        <Image src="/assets/images/decorative-top.svg" alt="" width={1296} height={38} />
-      </div> */}
 
       {/* Hero Section */}
       <section className="hero-section">

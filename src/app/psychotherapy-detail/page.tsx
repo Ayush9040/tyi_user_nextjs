@@ -17,29 +17,37 @@ export default function PsychotherapyDetail() {
         setCurrentSlide(slideIndex);
     };
 
+    // Handle Book Now button click
+    const handleBookNow = () => {
+        const currentModule = moduleData[activeTab as keyof typeof moduleData];
+        if (currentModule && currentModule.url) {
+            window.open(currentModule.url, '_blank');
+        }
+    };
+
     // Navigate to enrollment page for Basic Module
     const navigateToBasicEnrollment = () => {
-        window.open('https://theyogainstitute.org/enrollment/swadhyaya-and-Emo-Energy-reset-basic', '_blank');
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/swadhyaya-and-emo-energy-reset-basic', '_blank');
     };
 
     // Navigate to enrollment page for Higher Diploma
     const navigateToDiplomaEnrollment = () => {
-        window.open('https://theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling', '_blank');
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling', '_blank');
     };
 
     // Navigate to enrollment page for Advanced Module
     const navigateToAdvancedEnrollment = () => {
-        window.open('https://theyogainstitute.org/enrollment/integral-chakra-psychology-advanced-module', '_blank');
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/integral-chakra-psychology-advanced-module', '_blank');
     };
 
     // Navigate to enrollment page for Combined Modules
     const navigateToCombinedEnrollment = () => {
-        window.open('https://theyogainstitute.org/enrollment/combined-basic-module-advanced-module', '_blank');
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/combined-basic-module-advanced-module', '_blank');
     };
 
     // Navigate to enrollment page for Level 1 and Level 2 Combined
     const navigateToLevelsCombinedEnrollment = () => {
-        window.open('https://theyogainstitute.org/enrollment/level-1-and-level-2-combined', '_blank');
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/level-1-and-level-2-combined', '_blank');
     };
 
     useEffect(() => {
@@ -76,7 +84,8 @@ export default function PsychotherapyDetail() {
                 { title: "Learning Introspection", desc: "Superficial vs Deeper Problems" },
                 { title: "Practicing Samyama", desc: "The master technique for successful creations" }
             ],
-            price: "₹19,000 (Basic Module Charges)"
+            price: "₹19,000 (Basic Module Charges)",
+            url: "https://tyi-test.theyogainstitute.org/enrollment/swadhyaya-and-emo-energy-reset-basic"
         },
         advanced: {
             title: "Advanced Psychotherapy Techniques",
@@ -101,7 +110,8 @@ export default function PsychotherapyDetail() {
                 { title: "Research in Yoga Therapy", desc: "Evidence-based practice" },
                 { title: "Supervision and Mentoring", desc: "Guiding other practitioners" }
             ],
-            price: "₹30,000 (Advanced Module Charges)"
+            price: "₹30,000 (Advanced Module Charges)",
+            url: "https://tyi-test.theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling"
         },
         diploma: {
             title: "Higher Diploma in Yoga Psychotherapy",
@@ -124,7 +134,8 @@ export default function PsychotherapyDetail() {
                 { title: "Professional Networking", desc: "Building professional relationships" },
                 { title: "Certification Process", desc: "Final assessment and certification" }
             ],
-            price: "₹45,000 (Complete Diploma Program)"
+            price: "₹45,000 (Complete Diploma Program)",
+            url: "https://tyi-test.theyogainstitute.org/enrollment/level-1-and-level-2-combined"
         }
     };
 
@@ -696,7 +707,7 @@ export default function PsychotherapyDetail() {
 
                             <div className="module-footer">
                                 <div className="module-price">{currentModule.price}</div>
-                                <button className="book-now-button">
+                                <button className="book-now-button" onClick={handleBookNow}>
                                     Book Now
                                     <span className="arrow-icon"> <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
