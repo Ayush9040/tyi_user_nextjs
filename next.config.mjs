@@ -2,7 +2,11 @@
 const nextConfig = {
   // Comment out 'output' for standard hosting (Vercel, Netlify)
   // output: 'standalone', // Only use for Docker/containerized deployments
-  
+
+  basePath: '/psychotherapy-counselling',
+  assetPrefix: '/psychotherapy-counselling',
+  trailingSlash: false,
+
   images: {
     // Uncomment the line below if images still don't load after deployment
     unoptimized: true, // Disables Next.js Image Optimization

@@ -57,6 +57,22 @@ export default function PsychotherapyDetail() {
         }
     }, [activeTab]);
 
+     // Auto-scroll to programs section if hash is present in URL
+     useEffect(() => {
+        const hash = window.location.hash;
+        if (hash === '#programs-section') {
+            setTimeout(() => {
+                const element = document.getElementById('programs-section');
+                if (element) {
+                    element.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }, 100); // Small delay to ensure page is loaded
+        }
+    }, []);
+
     const moduleData = {
         basic: {
             title: "Swadhyaya & Emo-Energy Reset",
@@ -249,7 +265,7 @@ export default function PsychotherapyDetail() {
                 </section>
 
                 {/* Yoga Psychotherapy Programs Section */}
-                <section className="programs-section ">
+                <section id="programs-section" className="programs-section ">
                     <div className="programs-header">
                         <h2 className="programs-title">Yoga Psychotherapy Programs</h2>
                         <p className="programs-subtitle">

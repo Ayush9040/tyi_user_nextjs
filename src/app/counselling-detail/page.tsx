@@ -116,6 +116,22 @@ export default function CounsellingDetail() {
         
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
+
+    // Auto-scroll to programs section if hash is present in URL
+    useEffect(() => {
+        const hash = window.location.hash;
+        if (hash === '#programs-section') {
+            setTimeout(() => {
+                const element = document.getElementById('programs-section');
+                if (element) {
+                    element.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }, 100); // Small delay to ensure page is loaded
+        }
+    }, []);
     
     const slidesToShow = isMobile ? 1 : 2.5;
     const slideWidth = 100 / slidesToShow; // 40% per slide on desktop, 100% on mobile
@@ -309,7 +325,7 @@ export default function CounsellingDetail() {
                 </section>
 
                 {/* Yoga Psychotherapy Programs Section */}
-                <section className="programs-section ">
+                <section id="programs-section" className="programs-section ">
                     <div className="programs-header">
                         <h2 className="programs-title">Personal Counselling Sessions</h2>
                         <p className="programs-subtitle">
