@@ -134,9 +134,10 @@ export default function CounsellingDetail() {
         }
     }, []);
     
-    const slidesToShow = isMobile ? 1 : 2.5;
+    const slidesToShow = isMobile ? 1.2 : 2.5;
     const slideWidth = 100 / slidesToShow; // 40% per slide on desktop, 100% on mobile
-    const maxSlides = Math.ceil(sliderData.length / 2); // Move 2 slides at a time
+    const slidesToMove = isMobile ? 1 : 2; // Move 1 slide on mobile, 2 on desktop
+    const maxSlides = Math.ceil(sliderData.length / slidesToMove);
 
     return (
         <div className="psychotherapy-detail-page">
@@ -149,7 +150,20 @@ export default function CounsellingDetail() {
                             <p className="hero-description">
                                 A holistic approach to restore emotional balance, enhance self-awareness, and build resilience through mindful living.
                             </p>
-                            <button className="cta-button">View Programs</button>
+                            <button 
+                                className="cta-button"
+                                onClick={() => {
+                                    const element = document.getElementById('programs-section');
+                                    if (element) {
+                                        element.scrollIntoView({ 
+                                            behavior: 'smooth',
+                                            block: 'start'
+                                        });
+                                    }
+                                }}
+                            >
+                                View Programs
+                            </button>
                         </div>
                         <div className="hero-image">
                             <div className="image-card">
@@ -326,7 +340,7 @@ export default function CounsellingDetail() {
                 </section>
 
                 {/* Yoga Psychotherapy Programs Section */}
-                <section id="programs-section" className="programs-section ">
+                <section className="programs-section ">
                     <div className="programs-header">
                         <h2 className="programs-title">Personal Counselling Sessions</h2>
                         <p className="programs-subtitle">
@@ -334,7 +348,7 @@ export default function CounsellingDetail() {
                         </p>
                     </div>
 
-                    <div className="program-cards-wrapper">
+                    <div className="program-cards-wrapper" id="programs-section" >
                         {/* Single Consultation Card */}
                         <div className="program-card level-1">
                             <div className="card-header">
@@ -583,7 +597,7 @@ export default function CounsellingDetail() {
                             <div className="slider-wrapper">
                                 <div
                                     className="slider-track"
-                                    style={{ transform: `translateX(-${currentSlide * (slideWidth * 2)}%)` }}
+                                    style={{ transform: `translateX(-${currentSlide * (slideWidth * slidesToMove)}%)` }}
                                 >
                                     {sliderData.map((slide, index) => (
                                         <div
