@@ -14,7 +14,7 @@ const testimonialsData = [
     text: "I am a Doctor, this initiative of TYI has been a boon in times of COVID. We haven't slept or woken up hungry. This is truly a Blessing.",
     name: "Anjali Gupta",
     designation: "Doctor",
-    image: "/psychotherapy-counselling/images/testimonial-person.webp",
+    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
     rating: 5
   },
   {
@@ -22,7 +22,7 @@ const testimonialsData = [
     text: "The yoga psychotherapy sessions have transformed my approach to mental health. The holistic integration of mind, body, and energy healing is truly remarkable.",
     name: "Dr. Priya Sharma",
     designation: "Psychologist",
-    image: "/psychotherapy-counselling/images/testimonial-person.webp",
+    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
     rating: 4
   },
   {
@@ -30,7 +30,7 @@ const testimonialsData = [
     text: "TYI's approach to counselling goes beyond traditional therapy. The combination of yoga and psychotherapy has helped me find inner peace and emotional balance.",
     name: "Rajesh Kumar",
     designation: "Teacher",
-    image: "/psychotherapy-counselling/images/testimonial-person.webp",
+    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
     rating: 5
   },
   {
@@ -38,7 +38,7 @@ const testimonialsData = [
     text: "The holistic approach at TYI has been life-changing. The integration of yoga, meditation, and psychotherapy has helped me overcome anxiety and find my true self.",
     name: "Sarah Johnson",
     designation: "Marketing Manager",
-    image: "/psychotherapy-counselling/images/testimonial-person.webp",
+    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
     rating: 3
   },
   {
@@ -46,7 +46,7 @@ const testimonialsData = [
     text: "As a healthcare professional, I was skeptical about yoga psychotherapy, but TYI's evidence-based approach has proven to be incredibly effective for my patients.",
     name: "Dr. Michael Chen",
     designation: "Psychiatrist",
-    image: "/psychotherapy-counselling/images/testimonial-person.webp",
+    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
     rating: 4
   }
 ];
@@ -157,21 +157,21 @@ export default function PsycotherapyLanding() {
         <div className="cards-container">
           <div className="why-card">
             <div className="card-icon">
-              <Image src="/psychotherapy-counselling/images/yoga-psychotherapy-icon.svg" alt="Yoga Psychotherapy" width={64} height={64} />
+              <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/yoga-psychotherapy-icon.svg" alt="Yoga Psychotherapy" width={64} height={64} />
             </div>
             <h3 className="card-title">Yoga Psychotherapy Programs</h3>
             <p className="card-description">Decode blind spots, rebalance emotions, and heal beyond labels with holistic mind-body-energy practices.</p>
           </div>
           <div className="why-card">
             <div className="card-icon">
-              <Image src="/psychotherapy-counselling/images/advanced-modules-icon.svg" alt="Advanced Modules" width={64} height={64} />
+              <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/advanced-modules-icon.svg" alt="Advanced Modules" width={64} height={64} />
             </div>
             <h3 className="card-title">Advanced Modules</h3>
             <p className="card-description">Deepen self-growth through Swadhyaya and Chakra Psychology, reprogramming patterns and unlocking potentials.</p>
           </div>
           <div className="why-card">
             <div className="card-icon">
-              <Image src="/psychotherapy-counselling/images/personal-counselling-icon.svg" alt="Personal Counselling" width={64} height={64} />
+              <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/personal-counselling-icon.svg" alt="Personal Counselling" width={64} height={64} />
             </div>
             <h3 className="card-title">Personal Counselling Sessions</h3>
             <p className="card-description">One-on-one guidance to ease stress, heal relationships, and build resilience with yogic wisdom.</p>
@@ -239,14 +239,14 @@ export default function PsycotherapyLanding() {
               </div>
             </div>
             <div className="highlight-image">
-              <Image src="/psychotherapy-counselling/images/personal-counselling.webp" alt="Personal Counselling" width={759} height={536} />
+              <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/personal-counselling.webp" alt="Personal Counselling" width={759} height={536} />
             </div>
           </div>
 
           {/* Yoga Psychotherapy Program */}
           <div className="highlight-item reverse">
             <div className="highlight-image highlight-image-second">
-              <Image src="/psychotherapy-counselling/images/yoga-psychotherapy.webp" alt="Yoga Psychotherapy" width={759} height={633} />
+              <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/yoga-psychotherapy.webp" alt="Yoga Psychotherapy" width={759} height={633} />
             </div>
             <div className="highlight-text">
               <h3 className="highlight-title">Yoga Psychotherapy Program </h3>
@@ -344,7 +344,7 @@ export default function PsycotherapyLanding() {
             <div className="feature-card">
               <div className="feature-content-wrapper">
               <div className="feature-image">
-                  <Image src="/psychotherapy-counselling/images/approach-1.webp" alt="Self-Awareness" width={134} height={158} />
+                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/approach-1.webp" alt="Self-Awareness" width={134} height={158} />
               </div>
               <div className="feature-text">
                 <h3 className="feature-title">Cultivate Self-Awareness & Emotional Clarity</h3>
@@ -356,7 +356,7 @@ export default function PsycotherapyLanding() {
             <div className="feature-card">
               <div className="feature-content-wrapper">
               <div className="feature-image">
-                  <Image src="/psychotherapy-counselling/images/approach-2.webp" alt="Safe Space" width={123} height={153} />
+                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/approach-2.webp" alt="Safe Space" width={123} height={153} />
               </div>
               <div className="feature-text">
                 <h3 className="feature-title">Safe & Confidential Space</h3>
@@ -370,7 +370,7 @@ export default function PsycotherapyLanding() {
             <div className="feature-card">
               <div className="feature-content-wrapper">
               <div className="feature-image">
-                  <Image src="/psychotherapy-counselling/images/approach-3.webp" alt="Mind-Body" width={137} height={153} />
+                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/approach-3.webp" alt="Mind-Body" width={137} height={153} />
               </div>
               <div className="feature-text">
                 <h3 className="feature-title">Mind-Body Integration</h3>
@@ -382,7 +382,7 @@ export default function PsycotherapyLanding() {
             <div className="feature-card">
               <div className="feature-content-wrapper">
               <div className="feature-image">
-                  <Image src="/psychotherapy-counselling/images/approach-4.webp" alt="Emotional Healing" width={116} height={153} />
+                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/approach-4.webp" alt="Emotional Healing" width={116} height={153} />
               </div>
               <div className="feature-text">
                 <h3 className="feature-title">Emotional Healing & Mental well-being</h3>
@@ -397,7 +397,7 @@ export default function PsycotherapyLanding() {
 
       {/* Bottom Background Image */}
       <div className="bottom-bg-image">
-        <Image src="/psychotherapy-counselling/images/bottom-bg.png" alt="" width={1441} height={362} />
+        <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/bottom-bg.png" alt="" width={1441} height={362} />
       </div>
 
       {/* Unique Approach Section */}
@@ -411,7 +411,7 @@ export default function PsycotherapyLanding() {
         </div>
         <div className="approach-content">
           <div className="approach-image">
-            <Image src="/psychotherapy-counselling/images/unique-approach-opt.webp" alt="Unique Approach" width={443} height={560} />
+            <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/unique-approach-opt.webp" alt="Unique Approach" width={443} height={560} />
           </div>
           <div className="approach-accordion">
             <div className={`accordion-item ${openApproach === 0 ? 'active' : ''}`} onClick={() => toggleApproach(0)}>
@@ -424,11 +424,11 @@ export default function PsycotherapyLanding() {
               {openApproach === 0 && (
                 <div className="accordion-content">
                   <div className="content-item">
-                   <Image src="/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
+                   <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Consultation & Assessment — Initial counselling session + Integral Chakra Psychology questionnaire to identify personality patterns and stress factors</p>
                   </div>
                   <div className="content-item">
-                  <Image src="/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Self-Inquiry (Swadhyaya) — Detailed self-exploration to understand inner layers and bring awareness to thought–emotion–energy links.</p>
                   </div>
                 </div>
@@ -444,11 +444,11 @@ export default function PsycotherapyLanding() {
               {openApproach === 1 && (
                 <div className="accordion-content">
                   <div className="content-item">
-                  <Image src="/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Yogic Healing Sessions — Guided practices combining Asana, Pranayama, and meditation to release stored emotions and restore energy balance.</p>
                   </div>
                   <div className="content-item">
-                  <Image src="/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Energy Rebalancing — Chakra-based techniques to harmonize subtle energies and support holistic well-being.</p>
                   </div>
                 </div>
@@ -464,11 +464,11 @@ export default function PsycotherapyLanding() {
               {openApproach === 2 && (
                 <div className="accordion-content">
                   <div className="content-item">
-                  <Image src="/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Ongoing Support — Regular follow-ups to sustain progress, address new challenges, and deepen your practice.</p>
                   </div>
                   <div className="content-item">
-                  <Image src="/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
+                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
                     <p>Empowerment Tools — Personalized practices and techniques to maintain emotional balance and continue your journey of self-discovery.</p>
                   </div>
                 </div>
@@ -520,7 +520,7 @@ export default function PsycotherapyLanding() {
                             <span>{testimonial.designation}</span>
                           </div>
                           <div className="quote-mark">
-                            <Image src="/psychotherapy-counselling/images/ci_double.svg" alt="" width={100} height={100} />
+                            <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/ci_double.svg" alt="" width={100} height={100} />
               </div>
                           <div className="what-they-say">what are they say?</div>
             </div>

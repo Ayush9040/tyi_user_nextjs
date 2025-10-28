@@ -4,7 +4,6 @@ const nextConfig = {
   // output: 'standalone', // Only use for Docker/containerized deployments
 
   basePath: '/psychotherapy-counselling',
-  assetPrefix: '/psychotherapy-counselling',
   trailingSlash: false,
 
   images: {
