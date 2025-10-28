@@ -46,61 +46,61 @@ export default function CounsellingDetail() {
             id: 1,
             title: "Get An In Depth Evaluation",
             description: "Undergo a formal assessment conducted by a qualified psychiatrist during your intake session, and receive a comprehensive evaluation and diagnosis to gain a deeper understanding of yourself. This process helps identify underlying emotional, cognitive, or behavioral patterns influencing your well-being.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         },
         {
             id: 2,
             title: "Personalized Treatment Plan",
             description: "Based on your evaluation, our experienced therapists will create a customized treatment plan that combines traditional psychotherapy techniques with yogic principles. This holistic approach addresses your unique needs and goals for healing and personal growth.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         },
         {
             id: 3,
             title: "Ongoing Support & Guidance",
             description: "Receive continuous support throughout your journey with regular sessions, progress monitoring, and adjustments to your treatment plan as needed. Our team is committed to your long-term well-being and personal transformation.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         },
         {
             id: 4,
             title: "Integration & Maintenance",
             description: "Learn practical techniques and strategies to maintain your progress and integrate your healing into daily life. Develop sustainable practices that support your continued growth and emotional well-being beyond the therapy sessions.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         },
         {
             id: 5,
             title: "Mindfulness & Meditation",
             description: "Develop mindfulness practices and meditation techniques that help you stay present and aware. These tools provide a foundation for emotional regulation and stress management in your daily life.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         },
         {
             id: 6,
             title: "Breathing Techniques",
             description: "Master various breathing exercises and pranayama techniques that can be used to manage anxiety, stress, and emotional overwhelm. These practices offer immediate relief and long-term benefits.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         },
         {
             id: 7,
             title: "Body Awareness & Movement",
             description: "Learn to connect with your body through gentle movement, yoga postures, and body awareness exercises. This somatic approach helps release stored tension and trauma.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         },
         {
             id: 8,
             title: "Cognitive Restructuring",
             description: "Work on identifying and changing negative thought patterns that contribute to emotional distress. Learn to reframe limiting beliefs and develop healthier perspectives.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         },
         {
             id: 9,
             title: "Emotional Regulation",
             description: "Develop skills to recognize, understand, and manage your emotions effectively. Learn healthy coping strategies and emotional expression techniques.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         },
         {
             id: 10,
             title: "Life Integration & Growth",
             description: "Apply all learned techniques to create lasting positive changes in your relationships, work, and personal life. Develop a sustainable practice for continued growth and well-being.",
-            image: "/test-slider.webp"
+            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
         }
     ];
 
@@ -154,7 +154,7 @@ export default function CounsellingDetail() {
                         <div className="hero-image">
                             <div className="image-card">
                                 <Image
-                                    src="/images/counselling-hero.webp"
+                                    src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-hero.webp"
                                     alt="People meditating on mountain during sunset"
                                     className="hero-img"
                                     width={480}
@@ -172,7 +172,7 @@ export default function CounsellingDetail() {
                         <div className="what-is-content">
                             <div className="what-is-image">
                                 <Image
-                                    src="/images/counselling-what.webp"
+                                    src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-what.webp"
                                     alt="Two women meditating together"
                                     className="what-is-img"
                                     width={600}
@@ -271,7 +271,7 @@ export default function CounsellingDetail() {
                             <div className="change-module">
                                 <div className="module-image">
                                     <Image
-                                        src="/images/counselling-1.webp"
+                                        src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-1.webp"
                                         alt="Woman in yoga pose"
                                         width={600}
                                         height={400}
@@ -289,7 +289,7 @@ export default function CounsellingDetail() {
                             <div className="change-module reverse">
                                 <div className="module-image">
                                     <Image
-                                        src="/images/counselling-2.webp"
+                                        src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-2.webp"
                                         alt="Woman meditating"
                                         width={600}
                                         height={400}
@@ -307,7 +307,7 @@ export default function CounsellingDetail() {
                             <div className="change-module">
                                 <div className="module-image">
                                     <Image
-                                        src="/images/counselling-3.webp"
+                                        src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-3.webp"
                                         alt="Man in yoga pose"
                                         width={600}
                                         height={400}
