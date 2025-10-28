@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Footer from '@/components/Footer'
 import './styles.scss'
+import Link from 'next/link'
 
 export default function CounsellingDetail() {
     const [currentSlide, setCurrentSlide] = useState(0);
@@ -426,11 +427,11 @@ export default function CounsellingDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button">Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href='https://tyi-test.theyogainstitute.org/enrollment/single-consultation'>Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
-                                        </span></button>
+                                        </span></Link>
                                         <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
                                     </div>
                                 </div>
@@ -529,11 +530,11 @@ export default function CounsellingDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button">Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/extended-consultation">Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
-                                        </span></button>
+                                        </span></Link>
                                         <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
                                     </div>
                                 </div>

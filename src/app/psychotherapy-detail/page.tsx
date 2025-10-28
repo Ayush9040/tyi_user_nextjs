@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Footer from '@/components/Footer'
 import './styles.scss'
+import Link from 'next/link'
 
 export default function PsychotherapyDetail() {
     const [activeTab, setActiveTab] = useState('basic');
@@ -306,11 +307,11 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button" onClick={navigateToBasicEnrollment}>Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/swadhyaya-and-emo-energy-reset-basic">Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
-                                        </span></button>
+                                        </span></Link>
                                         <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
                                     </div>
                                 </div>
@@ -331,11 +332,11 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button" onClick={navigateToAdvancedEnrollment}>Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/integral-chakra-psychology-advanced-module">Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
-                                        </span></button>
+                                        </span></Link>
                                         <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
                                     </div>
                                 </div>
@@ -354,11 +355,11 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button" onClick={navigateToCombinedEnrollment}>Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/combined-basic-module-advanced-module">Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
-                                        </span></button>
+                                        </span></Link>
                                         <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
                                     </div>
                                 </div>
@@ -408,11 +409,11 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <button className="book-now-button" onClick={navigateToDiplomaEnrollment}>Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling">Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
-                                        </span></button>
+                                        </span></Link>
                                         <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
                                     </div>
                                 </div>
@@ -505,11 +506,11 @@ export default function PsychotherapyDetail() {
                                     </div>
                                 </div>
                                 <div className="module-actions">
-                                    <button className="book-now-button" onClick={navigateToLevelsCombinedEnrollment}>Book Now <span className="arrow-icon">
+                                    <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/level-1-and-level-2-combined">Book Now <span className="arrow-icon">
                                         <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
-                                    </span></button>
+                                    </span></Link>
                                     <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
                                 </div>
                             </div>
@@ -723,12 +724,12 @@ export default function PsychotherapyDetail() {
 
                             <div className="module-footer">
                                 <div className="module-price">{currentModule.price}</div>
-                                <button className="book-now-button" onClick={handleBookNow}>
+                                <Link className="book-now-button" href={currentModule.url}>
                                     Book Now
                                     <span className="arrow-icon"> <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                     </svg></span>
-                                </button>
+                                </Link>
                             </div>
                         </div>
                     </div>
