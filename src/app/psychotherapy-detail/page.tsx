@@ -18,6 +18,14 @@ export default function PsychotherapyDetail() {
         setCurrentSlide(slideIndex);
     };
 
+    // Ensure curriculum tabs start from the left position
+    useEffect(() => {
+        const curriculumTabs = document.querySelector('.curriculum-tabs');
+        if (curriculumTabs) {
+            curriculumTabs.scrollLeft = 0;
+        }
+    }, []);
+
     // Handle Book Now button click
     const handleBookNow = () => {
         const currentModule = moduleData[activeTab as keyof typeof moduleData];
@@ -58,14 +66,14 @@ export default function PsychotherapyDetail() {
         }
     }, [activeTab]);
 
-     // Auto-scroll to programs section if hash is present in URL
-     useEffect(() => {
+    // Auto-scroll to programs section if hash is present in URL
+    useEffect(() => {
         const hash = window.location.hash;
         if (hash === '#programs-section') {
             setTimeout(() => {
                 const element = document.getElementById('programs-section');
                 if (element) {
-                    element.scrollIntoView({ 
+                    element.scrollIntoView({
                         behavior: 'smooth',
                         block: 'start'
                     });
@@ -221,21 +229,22 @@ export default function PsychotherapyDetail() {
 
     // Calculate visible slides (2.5 slides visible on desktop, 1 on mobile)
     const [isMobile, setIsMobile] = useState(false);
-    
+
     useEffect(() => {
         const checkMobile = () => {
             setIsMobile(window.innerWidth <= 480);
         };
-        
+
         checkMobile();
         window.addEventListener('resize', checkMobile);
-        
+
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
-    
-    const slidesToShow = isMobile ? 1 : 2.5;
+
+    const slidesToShow = isMobile ? 1.2 : 2.5;
     const slideWidth = 100 / slidesToShow; // 40% per slide on desktop, 100% on mobile
-    const maxSlides = Math.ceil(sliderData.length / 2); // Move 2 slides at a time
+    const slidesToMove = isMobile ? 1 : 2; // Move 1 slide on mobile, 2 on desktop
+    const maxSlides = Math.ceil(sliderData.length / slidesToMove);
 
     const currentModule = moduleData[activeTab as keyof typeof moduleData];
     return (
@@ -249,7 +258,16 @@ export default function PsychotherapyDetail() {
                             <p className="hero-description">
                                 Decode your blind spots and understand yourself beyond diagnostic labels. Work on deeper reasons for problems to find relief in multiple external symptoms.
                             </p>
-                            <button className="cta-button">View Programs</button>
+                            <button className="cta-button"
+                                onClick={() => {
+                                    const element = document.getElementById('programs-section');
+                                    if (element) {
+                                        element.scrollIntoView({
+                                            behavior: 'smooth',
+                                            block: 'start'
+                                        });
+                                    }
+                                }}>View Programs</button>
                         </div>
                         <div className="hero-image">
                             <div className="image-card">
@@ -274,7 +292,7 @@ export default function PsychotherapyDetail() {
                         </p>
                     </div>
 
-                    <div className="program-cards-wrapper">
+                    <div className="program-cards-wrapper" id="programs-section">
                         {/* Level 1 Card */}
                         <div className="program-card level-1">
                             <div className="card-header">
