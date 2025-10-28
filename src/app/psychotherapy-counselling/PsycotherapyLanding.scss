@@ -829,11 +829,15 @@
   }
 
   /* Testimonials Section */
-  .testimonials-section {
+    .testimonials-section {
     padding: 45px 80px;
     background: #ffffff;
     position: relative;
     z-index: 1;
+
+    @media screen and (max-width: 768px) {
+      padding: 30px 20px;
+    }
 
     .section-header {
       max-width: 731.58px;
@@ -862,6 +866,26 @@
       align-items: center;
       gap: 45px;
 
+      // Desktop styles - ensure horizontal carousel
+      @media screen and (min-width: 769px) {
+        .slider-container {
+          .slider-wrapper {
+            .slider-track {
+              display: flex !important;
+              flex-direction: row !important;
+              justify-content: center !important;
+              height: 517px !important;
+              position: relative !important;
+              mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%) !important;
+              -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%) !important;
+              overflow: hidden !important;
+              gap: 0 !important;
+              align-items: flex-end !important;
+            }
+          }
+        }
+      }
+
       .slider-container {
         position: relative;
         width: 100%;
@@ -875,6 +899,7 @@
 
           .slider-track {
             display: flex;
+            flex-direction: row;
             justify-content: center;
             height: 517px;
             position: relative;
@@ -1089,60 +1114,84 @@
 
      
 
-      // Mobile responsive styles - show only one slide at a time
+      // Mobile responsive styles - Figma carousel with sliding functionality
       @media screen and (max-width: 768px) {
         .slider-container {
+          // height: 160px !important; // Match Figma height
+          
           .slider-wrapper {
+            height: 160px !important;
+            overflow: visible !important; // Allow side cards to be visible
+            
             .slider-track {
-              height: auto;
-              mask-image: none;
-              -webkit-mask-image: none;
-              overflow: hidden;
+              height: 160px !important;
+              mask-image: none !important;
+              -webkit-mask-image: none !important;
+              overflow: visible !important; // Allow side cards to be visible
+              display: flex !important;
+              flex-direction: row !important;
+              gap: 20px !important; // Figma gap between cards
+              align-items: flex-end !important; // Align cards to bottom
+              padding: 0 20px !important; // Add padding for side visibility
+              position: relative !important;
+              justify-content: center !important;
 
               .slide {
-                position: absolute;
-                width: 100%;
-                height: auto;
-                opacity: 0;
-                transform: translateX(100%);
-                transition: all 0.5s ease;
+                position: absolute !important;
+                width: 227px !important; // Fixed card width
+                height: auto !important;
+                opacity: 0 !important;
+                transform: translateX(100%) scale(0.85) !important; // Start off-screen and scaled
+                transition: all 0.5s ease !important;
+                left: 50% !important;
+                margin-left: -113.5px !important; // Center the card (227px / 2)
 
                 &.active {
-                  position: relative;
-                  opacity: 1;
-                  transform: translateX(0);
-                  z-index: 10;
+                  position: absolute !important;
+                  opacity: 1 !important;
+                  transform: translateX(0) scale(1.2) !important; // Center and full size
+                  z-index: 10 !important;
                 }
 
                 &.prev {
-                  transform: translateX(-100%);
-                  opacity: 0;
+                  position: absolute !important;
+                  opacity: 0.7 !important;
+                  transform: translateX(-120%) scale(0.85) !important; // Left side, scaled down
+                  z-index: 5 !important;
                 }
 
                 &.next {
-                  transform: translateX(100%);
-                  opacity: 0;
+                  position: absolute !important;
+                  opacity: 0.7 !important;
+                  transform: translateX(120%) scale(0.85) !important; // Right side, scaled down
+                  z-index: 5 !important;
                 }
 
                 .testimonial-card {
-                  flex-direction: column;
-                  height: auto;
-                  width: 100%;
-                  max-width: 100%;
-                  margin: 0 auto;
+                  flex-direction: row;
+                  height: 140px; // Figma height
+                  width: 227px; // Figma width (133px content + 94px image)
+                  margin: 0;
+                  border-radius: 5.4px; // Figma border radius
+                  overflow: hidden;
+                  box-shadow: 0px 15.87px 33.77px 0px rgba(21, 21, 21, 0.15); // Figma shadow
 
                   .testimonial-content {
-                    padding: 20px;
-                    gap: 8px;
+                    width: 133px; // Figma content width
+                    height: 140px; // Figma content height
+                    padding: 2.7px 2.7px 2.7px 16.2px; // Figma padding
+                    gap: 2.7px; // Figma gap
                     position: relative;
+                    background: #FFF5EE;
+                    border-radius: 5.4px 0 0 5.4px;
 
                     .quote-mark {
                       position: absolute;
-                      left: 20px;
-                      top: 10px;
-                      font-size: 80px;
+                      left: 16.2px;
+                      top: 6.2px;
+                      font-size: 28px; // Smaller quote mark as requested
                       color: #F8F2EC;
-                      opacity: 0.3;
+                      opacity: 0.12; // Figma opacity
                       line-height: 1;
                       z-index: 1;
                       font-family: serif;
@@ -1150,28 +1199,28 @@
 
                     .stars {
                       display: flex;
-                      gap: 4px;
-                      padding: 0 0 12px 0;
-                      margin-bottom: 6px;
+                      gap: 2px;
+                      padding: 0 0 2px 0;
+                      margin-bottom: 1px;
 
                       .star-rating {
                         display: flex;
-                        gap: 4px;
+                        gap: 2px;
                         align-items: center;
 
                         .star {
-                          width: 20px;
-                          height: 20px;
+                          width: 12px;
+                          height: 12px;
                           display: flex;
                           align-items: center;
                           justify-content: center;
-                          font-size: 18px;
+                          font-size: 10px;
                           line-height: 1;
                           transition: all 0.2s ease;
 
                           &.filled {
                             color: #FFD700;
-                            text-shadow: 0 0 2px rgba(255, 215, 0, 0.3);
+                            text-shadow: 0 0 1px rgba(255, 215, 0, 0.3);
                           }
 
                           &.empty {
@@ -1182,33 +1231,60 @@
                     }
 
                     .testimonial-text {
-                      font-size: 14px;
+                      font-size: 4.7px;
+                      line-height: 1.4em;
+                      font-family: 'Urbanist', sans-serif;
+                      font-weight: 500;
                       max-width: 100%;
                       position: relative;
                       z-index: 2;
+                      margin: 0 0 3px 0;
+                      color: #333333;
                     }
 
                     .testimonial-author {
+                      gap: 2px;
+                      padding: 0;
+
                       strong {
-                        font-size: 16px;
+                        font-size: 6px;
+                        font-weight: 800;
+                        font-family: 'Urbanist', sans-serif;
+                        color: #000000;
                       }
 
                       span {
-                        font-size: 13px;
+                        font-size: 5px;
+                        font-family: 'Urbanist', sans-serif;
+                        font-weight: 500;
+                        color: #333333;
                       }
+                    }
+
+                    .what-they-say {
+                      position: absolute;
+                      right: 8px;
+                      bottom: 8px;
+                      font-size: 18px;
+                      line-height: 0.8em;
+                      color: #F8F2EC;
+                      opacity: 0.3;
+                      z-index: 1;
+                      font-weight: 300;
                     }
                   }
 
                   .testimonial-image {
-                    width: 100%;
-                    height: 250px;
+                    width: 94px; // Figma image width
+                    height: 140px; // Figma image height
+                    flex-shrink: 0;
 
                     img {
                       width: 100%;
                       height: 100%;
                       object-fit: cover;
-                      object-position: center top;
-                      border-radius: 0 0 20px 20px;
+                      object-position: center;
+                      border-radius: 0 5.4px 5.4px 0; // Figma border radius
                     }
                   }
                 }
@@ -1217,10 +1293,38 @@
           }
 
           .pagination {
-            position: relative;
-            top: auto;
-            transform: none;
-            margin-top: 20px;
+            position: relative !important;
+            top: auto !important;
+            transform: none !important;
+            margin-top: 35px !important;
+            gap: 6px !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            z-index: 20 !important; // Ensure pagination is visible
+
+            .pagination-dot {
+              width: 6px !important;
+              height: 6px !important;
+              border-radius: 50% !important;
+              background-color: #FFBBA8 !important;
+              cursor: pointer !important;
+              transition: all 0.3s ease !important;
+              border: none !important;
+              display: block !important; // Ensure dots are visible
+
+              &.active {
+                width: 8px !important;
+                height: 8px !important;
+                background-color: #CE380E !important;
+                box-shadow: 0 0 0 1px rgba(206, 56, 14, 0.2) !important;
+              }
+
+              &:hover {
+                background-color: #CE380E !important;
+                transform: scale(1.1) !important;
+              }
+            }
           }
         }
       }
@@ -1701,5 +1805,13 @@
 
   .psychotherapy-landing .testimonials-section .testimonials-slider .slider-container .slider-wrapper .slider-track .slide .testimonial-card .testimonial-image img {
     object-fit: contain;
+  }
+
+  .psychotherapy-landing .testimonials-section .section-header {
+    margin-bottom: -12px;
+  }
+
+  .psychotherapy-landing .testimonials-section {
+    padding-bottom: 15px;
   }
 }

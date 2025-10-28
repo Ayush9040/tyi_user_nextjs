@@ -520,8 +520,8 @@ export default function PsycotherapyLanding() {
                             <span>{testimonial.designation}</span>
                           </div>
                           <div className="quote-mark">
-                            <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/ci_double.svg" alt="" width={100} height={100} />
-              </div>
+                            <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/ci_double.svg" alt="" width={28} height={31} />
+                          </div>
                           <div className="what-they-say">what are they say?</div>
             </div>
             <div className="testimonial-image">
