@@ -169,61 +169,61 @@ export default function PsychotherapyDetail() {
             id: 1,
             title: "Get An In Depth Evaluation",
             description: "Undergo a formal assessment conducted by a qualified psychiatrist during your intake session, and receive a comprehensive evaluation and diagnosis to gain a deeper understanding of yourself. This process helps identify underlying emotional, cognitive, or behavioral patterns influencing your well-being.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
         },
         {
             id: 2,
             title: "Personalized Treatment Plan",
             description: "Based on your evaluation, our experienced therapists will create a customized treatment plan that combines traditional psychotherapy techniques with yogic principles. This holistic approach addresses your unique needs and goals for healing and personal growth.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-5.webp"
         },
         {
             id: 3,
             title: "Ongoing Support & Guidance",
             description: "Receive continuous support throughout your journey with regular sessions, progress monitoring, and adjustments to your treatment plan as needed. Our team is committed to your long-term well-being and personal transformation.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3.webp"
         },
         {
             id: 4,
             title: "Integration & Maintenance",
             description: "Learn practical techniques and strategies to maintain your progress and integrate your healing into daily life. Develop sustainable practices that support your continued growth and emotional well-being beyond the therapy sessions.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
         },
         {
             id: 5,
             title: "Mindfulness & Meditation",
             description: "Develop mindfulness practices and meditation techniques that help you stay present and aware. These tools provide a foundation for emotional regulation and stress management in your daily life.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+          image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-5.webp"
         },
         {
             id: 6,
             title: "Breathing Techniques",
             description: "Master various breathing exercises and pranayama techniques that can be used to manage anxiety, stress, and emotional overwhelm. These practices offer immediate relief and long-term benefits.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+           image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3.webp"
         },
         {
             id: 7,
             title: "Body Awareness & Movement",
             description: "Learn to connect with your body through gentle movement, yoga postures, and body awareness exercises. This somatic approach helps release stored tension and trauma.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+             image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
         },
         {
             id: 8,
             title: "Cognitive Restructuring",
             description: "Work on identifying and changing negative thought patterns that contribute to emotional distress. Learn to reframe limiting beliefs and develop healthier perspectives.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-5.webp"
         },
         {
             id: 9,
             title: "Emotional Regulation",
             description: "Develop skills to recognize, understand, and manage your emotions effectively. Learn healthy coping strategies and emotional expression techniques.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+          image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3.webp"
         },
         {
             id: 10,
             title: "Life Integration & Growth",
             description: "Apply all learned techniques to create lasting positive changes in your relationships, work, and personal life. Develop a sustainable practice for continued growth and well-being.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
         }
     ];
 
@@ -696,7 +696,7 @@ export default function PsychotherapyDetail() {
                                         {currentModule.syllabus.slice(0, Math.ceil(currentModule.syllabus.length / 2)).map((item, index) => (
                                             <div key={index} className="syllabus-item">
                                                 <span className="checkmark"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <g clip-path="url(#clip0_1040_5828)">
+                                                    <g clipPath="url(#clip0_1040_5828)">
                                                         <path d="M20.7308 9.50865C21.165 11.6398 20.8555 13.8555 19.8539 15.7861C18.8523 17.7167 17.2191 19.2456 15.2267 20.1178C13.2342 20.99 11.003 21.1528 8.90506 20.579C6.80713 20.0053 4.9693 18.7296 3.69807 16.9648C2.42683 15.2 1.79903 13.0528 1.91935 10.8811C2.03968 8.70948 2.90086 6.64471 4.35928 5.03116C5.8177 3.41761 7.7852 2.3528 9.93368 2.01431C12.0822 1.67582 14.2817 2.08411 16.1656 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
                                                         <path d="M8.55811 10.4608L11.4107 13.3134L20.9194 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
                                                     </g>
@@ -719,7 +719,7 @@ export default function PsychotherapyDetail() {
                                         {currentModule.syllabus.slice(Math.ceil(currentModule.syllabus.length / 2)).map((item, index) => (
                                             <div key={index} className="syllabus-item">
                                                 <span className="checkmark"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <g clip-path="url(#clip0_1040_5828)">
+                                                    <g clipPath="url(#clip0_1040_5828)">
                                                         <path d="M20.7308 9.50865C21.165 11.6398 20.8555 13.8555 19.8539 15.7861C18.8523 17.7167 17.2191 19.2456 15.2267 20.1178C13.2342 20.99 11.003 21.1528 8.90506 20.579C6.80713 20.0053 4.9693 18.7296 3.69807 16.9648C2.42683 15.2 1.79903 13.0528 1.91935 10.8811C2.03968 8.70948 2.90086 6.64471 4.35928 5.03116C5.8177 3.41761 7.7852 2.3528 9.93368 2.01431C12.0822 1.67582 14.2817 2.08411 16.1656 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
                                                         <path d="M8.55811 10.4608L11.4107 13.3134L20.9194 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
                                                     </g>
