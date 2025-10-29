@@ -20,24 +20,61 @@ export default function CounsellingDetail() {
 
     const faqData = [
         {
-            question: "What is personal counselling?",
-            answer: "Personal counselling is a collaborative process where you work with a trained professional to explore your thoughts, feelings, and behaviors in a confidential setting. It helps you gain deeper insights into your patterns, challenges, and strengths."
+            question: "What is Yoga Psychotherapy Program (YPtP)? Why should we register for the entire program, when have the facility to complete it step-wise as Module 1 and 2?",
+            answer: `The Yoga Psychology Programs have been designed in a way so that the participant is taken to a step-wise increasing level of self-awareness, mainly as a process of learning. Here, participants have the option to attend the two modules at their own leisure or time availability; which is often necessary.
+However, there are cases where the participant would be suffering from severe anxiety, depression or other related health issues such as diabetes, hypertension, hypothyroidism, auto-immune conditions, etc. The participants desire to overcome these maladies is strong, but in such cases, it is important that they complete the entire curriculum to complete the process of self-healing. But often, getting busy in other commitments, the participants duty towards oneself takes a back seat and the healing remains incomplete.
+Registering for the entire Yoga Psychotherapy Program is a responsible commitment that the participant takes to fulfill the duties towards oneself.`
         },
         {
-            question: "Who can benefit from counselling?",
-            answer: "Anyone experiencing mild to moderate anxiety, stress, relationship issues, or life transitions can benefit from counselling. It's particularly helpful for those seeking to improve their emotional well-being and develop better coping strategies."
+            question: "Is there any difference between the content of Yoga Psychotherapy Program for those who are attending it for the certification or for therapy?",
+            answer: `NO. the content will be the same. The only difference will be with regards to the commitment towards the training program and the yoga practice sessions which have to be done simultaneously.`
         },
         {
-            question: "How is personal counselling different from psychotherapy?",
-            answer: "Personal counselling typically focuses on specific issues and life challenges, while psychotherapy delves deeper into underlying patterns and mental health conditions. Counselling is often shorter-term and more solution-focused."
+            question: "Will I be able to join level 2 after Yoga Psychotherapy Program?",
+            answer: `YES. All participants who have successfully completed the Yoga Psychotherapy program will be eligible to join the Level 2 (Higher Diploma in Yoga Psychotherapy & Counselling). The other eligibility, with regards to the Yoga TTC Certification also remains the same, for receiving the level 3 certificate.`
         },
         {
-            question: "Is everything I share kept confidential?",
-            answer: "Yes, all sessions are completely confidential. Your privacy is protected, and information shared during counselling sessions will not be disclosed to anyone without your explicit consent, except in rare cases involving safety concerns."
+            question: "Is Yoga Psychotherapy Program a certificate course?",
+            answer: `Yes. Participants will be receiving a certificate with the title of 'Assistant Yoga Psychotherapist' after successful completion of the Yoga Psychotherapy Program that includes; Module 1 (Swadhyaya & Emo-Energy Reset) and Module 2 (Integral Chakra Psychology).`
         },
         {
-            question: "How do I book a session?",
-            answer: "You can book a session by clicking the 'Book Now' button on any of our consultation packages, or contact us directly via phone or email. We offer both online and offline sessions to accommodate your preferences."
+            question: "Will the entire course be done online?",
+            answer: `YES. The present Yoga Psychotherapy Curriculum is being majorly conducted online to enable participants from abroad to attend the same. The offline batch if scheduled will be announced as and then.
+Those interested in attending offline 5-day (on campus) batch can let us know regarding the same. Please click here to know about your interest to attend the offline batch.
+If you are interested in organizing the Module 1 sessions at your venue, or your organisation (minimum 20 participants), please click here.`
+        },
+        {
+            question: "Are there any assignments/HW to be done in these courses?",
+            answer: `YES. Assignments necessary for the learning process and introspection will be given to the participants during the course of the program.`
+        },
+        {
+            question: "What if miss a session in any course in between? What then?",
+            answer: `100% attendance is compulsory for the Module 1 program. If the participant misses out any day, they will have to attend the next batch by paying 50% fees. They will also not be able to attend the module 2 program till they have completed the previous program.
+Minimum 80% attendance is compulsory for the Module 2 & Level II program. Days 1-2-3 are however compulsory for these 2 programs since an introduction to the concept of will be given in these sessions.`
+        },
+        {
+            question: "What is the minimum attendance requirement for certificate?",
+            answer: `Mentioned above.`
+        },
+        {
+            question: "Is there any pre-requisite for Yoga Psychotherapy Program?",
+            answer: `No, there is no pre-requisite to join the Yoga Psychotherapy Program. However, to receive the certification for module 1, you need to be minimum 10th pass.`
+        },
+        {
+            question: "I have done the Emo-Energy Reset/ Swadhyaya (or both) program before? Do I now have to attend the entire Program now, or will I be allowed to attend only what I have missed earlier",
+            answer: `You will be allowed to attend only the program that you have not attended earlier. Please connect to our coordinator for further guidance on +91 8369667701`
+        },
+        {
+            question: "I have already done Swadhyay and Emo? Can I do Level 2 in Yoga Psychotherapy Curriculum? If yes how do I pay as there is one link of 33,000rs?",
+            answer: `The registration link only for Module 2 (Integral Chakra Psychology) will be provided on request only to those who have successfully completed the Module 1 (Emo-Energy Reset & Swadhyaya) earlier – within a period of 12 months (from the last program). Please connect with our coordinator on +91 8369667701 to receive this registration link.`
+        },
+        {
+            question: "Do you conduct the Yoga Psychotherapy Programs in any other languages?",
+            answer: `As of now we are conducting the programs in English.
+The Swadhyaya program however, can as of now be also conducted in other Indian languages – Hindi & Marathi
+The Emo-Energy Reset Workshop can be conducted in Italian and German language.
+If you would want any of these two programs to be conducted in a language of your choice, please do let us know. The programs will be organised only if there are sufficient numbers of participants for the same (min. 15).
+To enquire for the same please click here.`
         }
     ];
 
@@ -46,75 +83,75 @@ export default function CounsellingDetail() {
             id: 1,
             title: "Get An In Depth Evaluation",
             description: "Undergo a formal assessment conducted by a qualified psychiatrist during your intake session, and receive a comprehensive evaluation and diagnosis to gain a deeper understanding of yourself. This process helps identify underlying emotional, cognitive, or behavioral patterns influencing your well-being.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
         },
         {
             id: 2,
             title: "Personalized Treatment Plan",
             description: "Based on your evaluation, our experienced therapists will create a customized treatment plan that combines traditional psychotherapy techniques with yogic principles. This holistic approach addresses your unique needs and goals for healing and personal growth.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(2).webp"
         },
         {
             id: 3,
             title: "Ongoing Support & Guidance",
             description: "Receive continuous support throughout your journey with regular sessions, progress monitoring, and adjustments to your treatment plan as needed. Our team is committed to your long-term well-being and personal transformation.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_01.webp"
         },
         {
             id: 4,
             title: "Integration & Maintenance",
             description: "Learn practical techniques and strategies to maintain your progress and integrate your healing into daily life. Develop sustainable practices that support your continued growth and emotional well-being beyond the therapy sessions.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
         },
         {
             id: 5,
             title: "Mindfulness & Meditation",
             description: "Develop mindfulness practices and meditation techniques that help you stay present and aware. These tools provide a foundation for emotional regulation and stress management in your daily life.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(2).webp"
         },
         {
             id: 6,
             title: "Breathing Techniques",
             description: "Master various breathing exercises and pranayama techniques that can be used to manage anxiety, stress, and emotional overwhelm. These practices offer immediate relief and long-term benefits.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_01.webp"
         },
         {
             id: 7,
             title: "Body Awareness & Movement",
             description: "Learn to connect with your body through gentle movement, yoga postures, and body awareness exercises. This somatic approach helps release stored tension and trauma.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
         },
         {
             id: 8,
             title: "Cognitive Restructuring",
             description: "Work on identifying and changing negative thought patterns that contribute to emotional distress. Learn to reframe limiting beliefs and develop healthier perspectives.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(2).webp"
         },
         {
             id: 9,
             title: "Emotional Regulation",
             description: "Develop skills to recognize, understand, and manage your emotions effectively. Learn healthy coping strategies and emotional expression techniques.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_01.webp"
         },
         {
             id: 10,
             title: "Life Integration & Growth",
             description: "Apply all learned techniques to create lasting positive changes in your relationships, work, and personal life. Develop a sustainable practice for continued growth and well-being.",
-            image: "/psychotherapy-counselling/psychotherapy-counselling/images/test-slider.webp"
+            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
         }
     ];
 
     // Calculate visible slides (2.5 slides visible on desktop, 1 on mobile)
     const [isMobile, setIsMobile] = useState(false);
-    
+
     useEffect(() => {
         const checkMobile = () => {
             setIsMobile(window.innerWidth <= 480);
         };
-        
+
         checkMobile();
         window.addEventListener('resize', checkMobile);
-        
+
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
 
@@ -125,7 +162,7 @@ export default function CounsellingDetail() {
             setTimeout(() => {
                 const element = document.getElementById('programs-section');
                 if (element) {
-                    element.scrollIntoView({ 
+                    element.scrollIntoView({
                         behavior: 'smooth',
                         block: 'start'
                     });
@@ -133,7 +170,7 @@ export default function CounsellingDetail() {
             }, 100); // Small delay to ensure page is loaded
         }
     }, []);
-    
+
     const slidesToShow = isMobile ? 1.2 : 2.5;
     const slideWidth = 100 / slidesToShow; // 40% per slide on desktop, 100% on mobile
     const slidesToMove = isMobile ? 1 : 2; // Move 1 slide on mobile, 2 on desktop
@@ -150,12 +187,12 @@ export default function CounsellingDetail() {
                             <p className="hero-description">
                                 A holistic approach to restore emotional balance, enhance self-awareness, and build resilience through mindful living.
                             </p>
-                            <button 
+                            <button
                                 className="cta-button"
                                 onClick={() => {
                                     const element = document.getElementById('programs-section');
                                     if (element) {
-                                        element.scrollIntoView({ 
+                                        element.scrollIntoView({
                                             behavior: 'smooth',
                                             block: 'start'
                                         });
@@ -186,7 +223,8 @@ export default function CounsellingDetail() {
                         <div className="what-is-content">
                             <div className="what-is-image">
                                 <Image
-                                    src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-what.webp"
+                                    // src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-what.webp"
+                                    src={"https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3_2.webp"}
                                     alt="Two women meditating together"
                                     className="what-is-img"
                                     width={600}
@@ -285,7 +323,8 @@ export default function CounsellingDetail() {
                             <div className="change-module">
                                 <div className="module-image">
                                     <Image
-                                        src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-1.webp"
+                                        // src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-1.webp"
+                                        src={"https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-2_1.png"}
                                         alt="Woman in yoga pose"
                                         width={600}
                                         height={400}
@@ -321,7 +360,8 @@ export default function CounsellingDetail() {
                             <div className="change-module">
                                 <div className="module-image">
                                     <Image
-                                        src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-3.webp"
+                                        // src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-3.webp"
+                                        src={"https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-4_1.webp"}
                                         alt="Man in yoga pose"
                                         width={600}
                                         height={400}
@@ -589,7 +629,7 @@ export default function CounsellingDetail() {
                         <div className="section-header">
                             <h2 className="section-title">How Personal Counselling At TYI Works</h2>
                             <p className="section-subtitle">
-                            Comprehensive training schedule designed to accommodate working professionals with flexible morning and evening sessions.
+                                Comprehensive training schedule designed to accommodate working professionals with flexible morning and evening sessions.
                             </p>
                         </div>
 
@@ -646,14 +686,14 @@ export default function CounsellingDetail() {
                         <div className="faq-list">
                             {faqData.map((faq, index) => (
                                 <div key={index} className={`faq-item ${openFAQ === index ? 'active' : ''}`}>
-                                    <button 
+                                    <button
                                         className="faq-question"
                                         onClick={() => handleFAQToggle(index)}
                                     >
                                         <span className="question-text">{faq.question}</span>
                                         <span className={`faq-icon ${openFAQ === index ? 'open' : ''}`}>
                                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                                <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         </span>
                                     </button>
