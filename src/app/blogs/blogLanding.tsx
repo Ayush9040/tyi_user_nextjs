@@ -2045,26 +2045,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             )}
           </div>
 
-          {/* Pagination - Temporarily disabled to fix "0" display issue */}
-          {/* {categoryBlogsPagination.total &&
-            typeof categoryBlogsPagination.total === 'number' &&
-            categoryBlogsPagination.total > 10 &&
-            categoryBlogs.length > 0 && (
-              <div className="pagination-container">
-                <Pagination
-                  activePage={categoryBlogsPagination.page}
-                  itemsCountPerPage={10}
-                  totalItemsCount={categoryBlogsPagination.total}
-                  pageRangeDisplayed={5}
-                  onChange={handleCategoryPageChange}
-                  itemClass="page-item"
-                  linkClass="page-link"
-                  activeClass="active"
-                  activeLinkClass="active-link"
-                />
-              </div>
-            )} */}
-
           {/* Newsletter Subscription */}
           <div className="blog-newsletter-section">
             <div className="newsletter-box">

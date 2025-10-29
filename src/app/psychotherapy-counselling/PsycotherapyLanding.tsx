@@ -11,44 +11,44 @@ import Footer from '@/components/Footer';
 const testimonialsData = [
   {
     id: 1,
-    text: "I am a Doctor, this initiative of TYI has been a boon in times of COVID. We haven't slept or woken up hungry. This is truly a Blessing.",
-    name: "Anjali Gupta",
-    designation: "Doctor",
-    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
+    text: "It was a very effective program for me. I understood that there are no problems in life. I feel very confident to be able to achieve whatever goals I create for myself.",
+    name: "Mukund Bhagat",
+    designation: "Yoga teacher",
+    image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_as.png",
     rating: 5
   },
   {
     id: 2,
-    text: "The yoga psychotherapy sessions have transformed my approach to mental health. The holistic integration of mind, body, and energy healing is truly remarkable.",
-    name: "Dr. Priya Sharma",
-    designation: "Psychologist",
-    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
-    rating: 4
+    text: "This counselling course is excellent. This course has helped me to introspect and understand the problems that have been irritating me. I have found my solutions and have been able to come out my problems. Sir, your teaching is excellent and has helped me to understand counselling nicely. Thank you.",
+    name: "Mrs. Bharati Maniar",
+    designation: "Senior Yoga Teacher and Trainer",
+    image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_12.png",
+    rating: 5
   },
   {
     id: 3,
-    text: "TYI's approach to counselling goes beyond traditional therapy. The combination of yoga and psychotherapy has helped me find inner peace and emotional balance.",
-    name: "Rajesh Kumar",
-    designation: "Teacher",
-    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
+    text: "I had joined this course for the purpose of self – development and after completing it, have really started feeling strong from inside. Confidence levels have gone up and have started taking decisions, which I was hesitant about earlier. I would like to thank sir for this positive change.",
+    name: "Mrs. Rajani Tarhare",
+    designation: "Yoga Trainer",
+    image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1121.png",
     rating: 5
   },
   {
     id: 4,
-    text: "The holistic approach at TYI has been life-changing. The integration of yoga, meditation, and psychotherapy has helped me overcome anxiety and find my true self.",
-    name: "Sarah Johnson",
-    designation: "Marketing Manager",
-    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
-    rating: 3
+    text: "The course was very good. It got us aware of our own selves more and also gave us many solutions to our own problems. I liked the various ‘homework’s’ given to us and we really developed as a better individual after that.",
+    name: "Dr. Mansi  D. Cholera",
+    designation: "Homoeopathic physician",
+    image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_1231.png",
+    rating: 5
   },
-  {
-    id: 5,
-    text: "As a healthcare professional, I was skeptical about yoga psychotherapy, but TYI's evidence-based approach has proven to be incredibly effective for my patients.",
-    name: "Dr. Michael Chen",
-    designation: "Psychiatrist",
-    image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
-    rating: 4
-  }
+  // {
+  //   id: 5,
+  //   text: "It was a very effective program for me. I understood that there are no problems in life. I feel very confident to be able to achieve whatever goals I create for myself.",
+  //   name: "Mukund Bhagat",
+  //   designation: "Yoga teacher",
+  //   image: "/psychotherapy-counselling/psychotherapy-counselling/images/testimonial-person.webp",
+  //   rating: 4
+  // }
 ];
 
 // Dynamic Stars Component
@@ -246,7 +246,7 @@ export default function PsycotherapyLanding() {
           {/* Yoga Psychotherapy Program */}
           <div className="highlight-item reverse">
             <div className="highlight-image highlight-image-second">
-              <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/yoga-psychotherapy.webp" alt="Yoga Psychotherapy" width={759} height={633} />
+              <Image src="https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1.webp" alt="Yoga Psychotherapy" width={759} height={633} />
             </div>
             <div className="highlight-text">
               <h3 className="highlight-title">Yoga Psychotherapy Program </h3>
@@ -344,7 +344,7 @@ export default function PsycotherapyLanding() {
             <div className="feature-card">
               <div className="feature-content-wrapper">
               <div className="feature-image">
-                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/approach-1.webp" alt="Self-Awareness" width={134} height={158} />
+                  <Image src="https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/PG-image/gemini_generated_image_aore5uaore5uaore-removebg-preview49cad87d-9dcf-4c38-9ca5-ab85c3e0d3a6.png" alt="Self-Awareness" width={134} height={158} />
               </div>
               <div className="feature-text">
                 <h3 className="feature-title">Cultivate Self-Awareness & Emotional Clarity</h3>
@@ -356,7 +356,7 @@ export default function PsycotherapyLanding() {
             <div className="feature-card">
               <div className="feature-content-wrapper">
               <div className="feature-image">
-                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/approach-2.webp" alt="Safe Space" width={123} height={153} />
+                  <Image src="https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Gemini_Generated_Image_sonbxhsonbxhsonb-removebg-preview.png" alt="Safe Space" width={134} height={158} />
               </div>
               <div className="feature-text">
                 <h3 className="feature-title">Safe & Confidential Space</h3>
@@ -370,7 +370,7 @@ export default function PsycotherapyLanding() {
             <div className="feature-card">
               <div className="feature-content-wrapper">
               <div className="feature-image">
-                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/approach-3.webp" alt="Mind-Body" width={137} height={153} />
+                  <Image src="https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Gemini_Generated_Image_qqyxlfqqyxlfqqyx-removebg-preview.png" alt="Mind-Body" width={137} height={153} />
               </div>
               <div className="feature-text">
                 <h3 className="feature-title">Mind-Body Integration</h3>
@@ -382,7 +382,7 @@ export default function PsycotherapyLanding() {
             <div className="feature-card">
               <div className="feature-content-wrapper">
               <div className="feature-image">
-                  <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/approach-4.webp" alt="Emotional Healing" width={116} height={153} />
+                  <Image src="https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Gemini_Generated_Image_pwrdcnpwrdcnpwrd-removebg-preview.png" alt="Emotional Healing" width={116} height={153} />
               </div>
               <div className="feature-text">
                 <h3 className="feature-title">Emotional Healing & Mental well-being</h3>
@@ -411,7 +411,7 @@ export default function PsycotherapyLanding() {
         </div>
         <div className="approach-content">
           <div className="approach-image">
-            <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/unique-approach-opt.webp" alt="Unique Approach" width={443} height={560} />
+            <Image src="https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3_1_1.png" alt="Unique Approach" width={443} height={560} />
           </div>
           <div className="approach-accordion">
             <div className={`accordion-item ${openApproach === 0 ? 'active' : ''}`} onClick={() => toggleApproach(0)}>
@@ -425,11 +425,11 @@ export default function PsycotherapyLanding() {
                 <div className="accordion-content">
                   <div className="content-item">
                    <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
-                    <p>Consultation & Assessment — Initial counselling session + Integral Chakra Psychology questionnaire to identify personality patterns and stress factors</p>
+                    <p>Through counselling and guided assessment, we explore your personality patterns, energy flow, and root causes of stress.</p>
                   </div>
                   <div className="content-item">
                   <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
-                    <p>Self-Inquiry (Swadhyaya) — Detailed self-exploration to understand inner layers and bring awareness to thought–emotion–energy links.</p>
+                    <p>Swadhyaya-based exploration helps diagnose inner blocks by linking thoughts, emotions, and energy for deeper self-awareness.</p>
                   </div>
                 </div>
               )}
@@ -445,11 +445,11 @@ export default function PsycotherapyLanding() {
                 <div className="accordion-content">
                   <div className="content-item">
                   <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
-                    <p>Yogic Healing Sessions — Guided practices combining Asana, Pranayama, and meditation to release stored emotions and restore energy balance.</p>
+                    <p>Emotional and energy rebalancing practices help restore harmony and inner stability using yogic tools and breath awareness.</p>
                   </div>
                   <div className="content-item">
                   <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
-                    <p>Energy Rebalancing — Chakra-based techniques to harmonize subtle energies and support holistic well-being.</p>
+                    <p>Integration happens as mind, body, and energy align—bringing calm focus, emotional balance, and clarity in daily living.</p>
                   </div>
                 </div>
               )}
@@ -465,11 +465,11 @@ export default function PsycotherapyLanding() {
                 <div className="accordion-content">
                   <div className="content-item">
                   <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
-                    <p>Ongoing Support — Regular follow-ups to sustain progress, address new challenges, and deepen your practice.</p>
+                    <p>Integral Chakra Psychology reveals hidden potentials and patterns, helping you evolve with empathy and self-mastery.</p>
                   </div>
                   <div className="content-item">
                   <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/Frame_icon.svg" alt="" width={32} height={32} />
-                    <p>Empowerment Tools — Personalized practices and techniques to maintain emotional balance and continue your journey of self-discovery.</p>
+                    <p>Transformation is nurtured through continuous self-awareness, empowering balanced growth and inner fulfilment.</p>
                   </div>
                 </div>
               )}
@@ -557,66 +557,177 @@ export default function PsycotherapyLanding() {
         <div className="faq-list">
           <div className={`faq-item ${openFaq === 0 ? 'active' : ''}`} onClick={() => toggleFaq(0)}>
             <div className="faq-question">
-              <span>What is Counselling & Psychotherapy?</span>
+              <span>What is Yoga Psychotherapy Program (YPtP)? Why should we register for the entire program, when have the facility to complete it step-wise as Module 1 and 2?</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
               </svg>
             </div>
             {openFaq === 0 && (
               <div className="faq-answer">
-                <p>Answer content goes here...</p>
+                <p>The Yoga Psychology Programs have been designed in a way so that the participant is taken to a step-wise increasing level of self-awareness, mainly as a process of learning. Here, participants have the option to attend the two modules at their own leisure or time availability; which is often necessary.<br />
+However, there are cases where the participant would be suffering from severe anxiety, depression or other related health issues such as diabetes, hypertension, hypothyroidism, auto-immune conditions, etc. The participants desire to overcome these maladies is strong, but in such cases, it is important that they complete the entire curriculum to complete the process of self-healing. But often, getting busy in other commitments, the participants duty towards oneself takes a back seat and the healing remains incomplete.<br/>
+Registering for the entire Yoga Psychotherapy Program is a responsible commitment that the participant takes to fulfill the duties towards oneself.
+</p>
               </div>
             )}
           </div>
           <div className={`faq-item ${openFaq === 1 ? 'active' : ''}`} onClick={() => toggleFaq(1)}>
             <div className="faq-question">
-              <span>Who can benefit from these sessions?</span>
+              <span>Is there any difference between the content of Yoga Psychotherapy Program for those who are attending it for the certification or for therapy?</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
               </svg>
             </div>
             {openFaq === 1 && (
               <div className="faq-answer">
-                <p>Answer content goes here...</p>
+                <p>NO. the content will be the same. The only difference will be with regards to the commitment towards the training program and the yoga practice sessions which have to be done simultaneously.</p>
               </div>
             )}
           </div>
           <div className={`faq-item ${openFaq === 2 ? 'active' : ''}`} onClick={() => toggleFaq(2)}>
             <div className="faq-question">
-              <span>How are online sessions conducted?</span>
+              <span>Will I be able to join level 2 after Yoga Psychotherapy Program?</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
               </svg>
             </div>
             {openFaq === 2 && (
               <div className="faq-answer">
-                <p>Answer content goes here...</p>
+                <p>YES. All participants who have successfully completed the Yoga Psychotherapy program will be eligible to join the Level 2 (Higher Diploma in Yoga Psychotherapy & Counselling). The other eligibility, with regards to the Yoga TTC Certification also remains the same, for receiving the level 3 certificate.</p>
               </div>
             )}
           </div>
           <div className={`faq-item ${openFaq === 3 ? 'active' : ''}`} onClick={() => toggleFaq(3)}>
             <div className="faq-question">
-              <span>Is confidentiality guaranteed?</span>
+              <span>Is Yoga Psychotherapy Program a certificate course?</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
               </svg>
             </div>
             {openFaq === 3 && (
               <div className="faq-answer">
-                <p>Answer content goes here...</p>
+                <p>Yes. Participants will be receiving a certificate with the title of ‘Assistant Yoga Psychotherapist’ after successful completion of the Yoga Psychotherapy Program that includes; Module 1 (Swadhyaya & Emo-Energy Reset) and Module 2 (Integral Chakra Psychology).</p>
               </div>
             )}
           </div>
           <div className={`faq-item ${openFaq === 4 ? 'active' : ''}`} onClick={() => toggleFaq(4)}>
             <div className="faq-question">
-              <span>Do I need any prior experience with therapy or yoga?</span>
+              <span>Will the entire course be done online?</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
               </svg>
             </div>
             {openFaq === 4 && (
               <div className="faq-answer">
-                <p>Answer content goes here...</p>
+                <p>YES. The present Yoga Psychotherapy Curriculum is being majorly conducted online to enable participants from abroad to attend the same. The offline batch if scheduled will be announced as and then.<br />
+Those interested in attending offline 5-day (on campus) batch can let us know regarding the same. Please click here to know about your interest to attend the offline batch.<br />
+If you are interested in organizing the Module 1 sessions at your venue, or your organisation (minimum 20 participants), please click here.
+</p>
+              </div>
+            )}
+          </div>
+          <div className={`faq-item ${openFaq === 5 ? 'active' : ''}`} onClick={() => toggleFaq(5)}>
+            <div className="faq-question">
+              <span>Are there any assignments/HW to be done in these courses?</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
+              </svg>
+            </div>
+            {openFaq === 5 && (
+              <div className="faq-answer">
+                <p>YES. Assignments necessary for the learning process and introspection will be given to the participants during the course of the program.
+</p>
+              </div>
+            )}
+          </div>
+          <div className={`faq-item ${openFaq === 6 ? 'active' : ''}`} onClick={() => toggleFaq(6)}>
+            <div className="faq-question">
+              <span>What if miss a session in any course in between? What then?</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
+              </svg>
+            </div>
+            {openFaq === 6 && (
+              <div className="faq-answer">
+                <p>100% attendance is compulsory for the Module 1 program. If the participant misses out any day, they will have to attend the next batch by paying 50% fees. They will also not be able to attend the module 2 program till they have completed the previous program. <br />
+Minimum 80% attendance is compulsory for the Module 2 & Level II program. Days 1-2-3 are however compulsory for these 2 programs since an introduction to the concept of will be given in these sessions.
+
+</p>
+              </div>
+            )}
+          </div>
+          <div className={`faq-item ${openFaq === 7 ? 'active' : ''}`} onClick={() => toggleFaq(7)}>
+            <div className="faq-question">
+              <span>What is the minimum attendance requirement for certificate?</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
+              </svg>
+            </div>
+            {openFaq === 7 && (
+              <div className="faq-answer">
+                <p>Mentioned above.
+</p>
+              </div>
+            )}
+          </div>
+          <div className={`faq-item ${openFaq === 8 ? 'active' : ''}`} onClick={() => toggleFaq(8)}>
+            <div className="faq-question">
+              <span>Is there any pre-requisite for Yoga Psychotherapy Program?</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
+              </svg>
+            </div>
+            {openFaq === 8 && (
+              <div className="faq-answer">
+                <p>No, there is no pre-requisite to join the Yoga Psychotherapy Program. However, to receive the certification for module 1, you need to be minimum 10th pass.
+</p>
+              </div>
+            )}
+          </div>
+          <div className={`faq-item ${openFaq === 9 ? 'active' : ''}`} onClick={() => toggleFaq(9)}>
+            <div className="faq-question">
+              <span>I have done the Emo-Energy Reset/ Swadhyaya (or both) program before? Do I now have to attend the entire Program now, or will I be allowed to attend only what I have missed earlier</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
+              </svg>
+            </div>
+            {openFaq === 9 && (
+              <div className="faq-answer">
+                <p>You will be allowed to attend only the program that you have not attended earlier. Please connect to our coordinator for further guidance on +91 8369667701
+</p>
+              </div>
+            )}
+          </div>
+          <div className={`faq-item ${openFaq === 10 ? 'active' : ''}`} onClick={() => toggleFaq(10)}>
+            <div className="faq-question">
+              <span>I have already done Swadhyay and Emo? Can I do Level 2 in Yoga Psychotherapy Curriculum? If yes how do I pay as there is one link of 33,000rs?</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
+              </svg>
+            </div>
+            {openFaq === 10 && (
+              <div className="faq-answer">
+                <p>The registration link only for Module 2 (Integral Chakra Psychology) will be provided on request only to those who have successfully completed the Module 1 (Emo-Energy Reset & Swadhyaya) earlier – within a period of 12 months (from the last program). Please connect with our coordinator on +91 8369667701 to receive this registration link.
+</p>
+              </div>
+            )}
+          </div>
+          <div className={`faq-item ${openFaq === 11 ? 'active' : ''}`} onClick={() => toggleFaq(11)}>
+            <div className="faq-question">
+              <span>Do you conduct the Yoga Psychotherapy Programs in any other languages?</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#333333" strokeWidth="1.33"/>
+              </svg>
+            </div>
+            {openFaq === 11 && (
+              <div className="faq-answer">
+                <p>As of now we are conducting the programs in English. <br />
+The Swadhyaya program however, can as of now be also conducted in other Indian languages – Hindi & Marathi<br />
+The Emo-Energy Reset Workshop can be conducted in Italian and German language.
+If you would want any of these two programs to be conducted in a language of your choice, please do let us know. The programs will be organised only if there are sufficient numbers of participants for the same (min. 15). <br />
+To enquire for the same please click here.
+
+</p>
               </div>
             )}
           </div>
