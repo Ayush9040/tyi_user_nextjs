@@ -126,13 +126,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   searchParams: initialSearchParams,
   initialCategoryId = 'all'
 }) => {
-  const [pagination, setPagination] = useState<PaginationState>({ page: 1, limit: 10 }); // page 1 = 10 items
-  // Mock data for now - replace with actual Redux state when available
+  const [pagination, setPagination] = useState<PaginationState>({ page: 1, limit: 10 }); 
   const blogs: Blog[] = [];
   const blog: Blog | null = null;
   const router = useRouter();
-  // Use searchParams from props (server-rendered)
-  // const dispatch = useDispatch();
+ 
 
   // Category state - initialize with server-side category
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategoryId);
@@ -186,59 +184,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     fetchCategoryBlogs(categoryId, 1, 10);
   };
 
-  // Function to handle dropdown category/subcategory/leaf selection (changes layout)
-  const handleDropdownCategorySelect = (categoryId: string, subcategoryId?: string, leafCategoryId?: string) => {
-    // Update state
-    setSelectedCategory(categoryId);
-    setSelectedSubcategory(subcategoryId || null);
-    setSelectedLeafCategory(leafCategoryId || null);
-
-    // Reset pagination to page 1
-    setRecentBlogsPage(1);
-
-    // Push to URL params
-    const params = new URLSearchParams();
-    params.set('category', categoryId);
-    if (subcategoryId) {
-      params.set('subcategory', subcategoryId);
-    }
-    if (leafCategoryId) {
-      params.set('leaf', leafCategoryId);
-    }
-    router.push(`/blogs?${params.toString()}`);
-
-    // Set content type and call API based on selection
-    if (leafCategoryId && subcategoryId) {
-      setContentType('category-specific');
-      setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-      setSelectedSubcategoryData(
-        categoriesData
-          .find(cat => cat._id === categoryId)
-          ?.subcategories?.find(sub => sub._id === subcategoryId) || null
-      );
-      setSelectedLeafCategoryData(
-        categoriesData
-          .find(cat => cat._id === categoryId)
-          ?.subcategories?.find(sub => sub._id === subcategoryId)
-          ?.leafCategories?.find(leaf => leaf._id === leafCategoryId) || null
-      );
-      fetchLeafCategoryBlogs(categoryId, subcategoryId, leafCategoryId);
-    } else if (subcategoryId) {
-      setContentType('category-specific');
-      setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-      setSelectedSubcategoryData(
-        categoriesData
-          .find(cat => cat._id === categoryId)
-          ?.subcategories?.find(sub => sub._id === subcategoryId) || null
-      );
-      fetchSubcategoryBlogs(categoryId, subcategoryId, 1, 10);
-    } else {
-      setContentType('category-specific');
-      setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-      fetchCategoryBlogs(categoryId, 1, 10);
-    }
-  };
-
 
   // Ensure total is set correctly on mount
   useEffect(() => {
@@ -282,8 +227,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   const [recentBlogsLoading, setRecentBlogsLoading] = useState<boolean>(false);
   const [recentBlogsTotal, setRecentBlogsTotal] = useState<number>(initialRecentBlogsTotal || initialRecentBlogs.length);
   const [recentBlogsPage, setRecentBlogsPage] = useState<number>(1);
-
-  // Initial data logging removed for performance
 
   // In-memory cache for API calls (1 hour expiration)
   const cache = useRef<Record<string, { data: any; timestamp: number }>>({});
@@ -352,7 +295,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
   // State for frontend search results
   const [searchResults, setSearchResults] = useState<Category[]>([]);
-  const [isSearching, setIsSearching] = useState<boolean>(false);
 
   const blogGridRef = useRef<HTMLDivElement>(null);
 
@@ -502,61 +444,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  // Function to fetch blogs for mobile subcategory
-  const fetchMobileSubcategoryBlogs2 = async (categoryId: string, subCategoryId: string): Promise<void> => {
-    setMobileBlogsLoading(true);
-    try {
-      const response = await fetch(
-        `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&isRecommended=true`
-      );
-      const data: ApiResponse<Blog[]> = await response.json();
-      setMobileBlogs(data.data || []);
-    } catch (error) {
-      console.error('Error fetching mobile subcategory blogs:', error);
-      setMobileBlogs([]);
-    } finally {
-      setMobileBlogsLoading(false);
-    }
-  };
-
-  // Function to fetch blogs for mobile leaf category
-  const fetchMobileLeafCategoryBlogs2 = async (categoryId: string, subCategoryId: string, leafCategoryId: string): Promise<void> => {
-    setMobileBlogsLoading(true);
-    try {
-      const response = await fetch(
-        `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`
-      );
-      const data: ApiResponse<Blog[]> = await response.json();
-      setMobileBlogs(data.data || []);
-    } catch (error) {
-      console.error('Error fetching mobile leaf category blogs:', error);
-      setMobileBlogs([]);
-    } finally {
-      setMobileBlogsLoading(false);
-    }
-  };
-
-  // Function to handle search
-  const handleMobileSearch2 = async (query: string): Promise<void> => {
-    setSearchQuery(query);
-    if (query.length > 2) {
-      setMobileBlogsLoading(true);
-      try {
-        const response = await fetch(
-          `${cmsBaseDomain}/post/search?query=${query}&isRecommended=true`
-        );
-        const data = await response.json();
-        setMobileBlogs(data.data || []);
-        setMobileMenuView('blogs');
-      } catch (error) {
-        console.error('Error searching blogs:', error);
-        setMobileBlogs([]);
-      } finally {
-        setMobileBlogsLoading(false);
-      }
-    }
-  };
-
   // Extract unique categories, subcategories, and leafcategories from API data
   const menuData = useMemo(() => {
     if (categoriesLoading || !categoriesData.length) {
@@ -574,16 +461,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       };
     });
   }, [categoriesData, categoriesLoading]);
-
-  // Helper function to check if a category should have dropdown functionality
-  const hasValidSubcategories = (category: Category): boolean => {
-    if (!category.subcategories || category.subcategories.length === 0) {
-      return false;
-    }
-
-    // Check if there's at least one subcategory with a name
-    return category.subcategories.some(sub => sub && sub.name);
-  };
 
   // Function to fetch blogs for "Latest Researches" with pagination
   const fetchLatestResearches = async (page: number = 1, limit: number = 10, categoryId: string | null = null): Promise<void> => {
@@ -731,21 +608,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  // Function to handle category selection for non-dropdown categories
-  const handleCategorySelection = (category: Category): void => {
-    setContentType('category-specific');
-    setSelectedCategoryData(category);
-    setSelectedCategory(category._id);
-    fetchCategoryBlogs(category._id, 1);
-  };
-
-  // Handle pagination for category-specific blogs
-  const handleCategoryPageChange = (pageNumber: number): void => {
-    if (selectedCategoryData) {
-      fetchCategoryBlogs(selectedCategoryData._id, pageNumber, 10);
-    }
-  };
-
   // Fetch blogs for selected category (Recent Articles section)
   const fetchRecentBlogs = async (categoryId: string | null = null, page: number = 1, limit: number = 10): Promise<void> => {
     // Create cache key
@@ -834,44 +696,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  // Fetch featured stories from API
-  const fetchFeaturedStories = async (): Promise<void> => {
-    setFeaturedStoriesLoading(true);
-    try {
-      const url = `${cmsBaseDomain}/post?page=1&limit=5&feature=true&isRecommended=true`;
-      console.log('Fetching featured stories from:', url);
-      const response = await fetch(url);
-      console.log('Featured stories response status:', response.status);
-      const data: ApiResponse<Blog[]> = await response.json();
-      console.log('Featured stories data:', data);
-      setFeaturedStories(data.data || []);
-    } catch (error) {
-      console.error('Error fetching featured stories:', error);
-      setFeaturedStories([]);
-    } finally {
-      setFeaturedStoriesLoading(false);
-    }
-  };
-
-  // Fetch popular blogs from API
-  const fetchPopularArticles = async (): Promise<void> => {
-    setPopularArticlesLoading(true);
-    try {
-      const url = `${cmsBaseDomain}/post?page=1&limit=3&popular=true&isRecommended=true`;
-      console.log('Fetching popular articles from:', url);
-      const response = await fetch(url);
-      console.log('Popular articles response status:', response.status);
-      const data: ApiResponse<Blog[]> = await response.json();
-      console.log('Popular articles data:', data);
-      setPopularArticles(data.data || []);
-    } catch (error) {
-      console.error('Error fetching popular articles:', error);
-      setPopularArticles([]);
-    } finally {
-      setPopularArticlesLoading(false);
-    }
-  };
-
   const truncateText = useCallback((text: string, maxLength: number): string => {
     return text.length > maxLength ? `${text.substring(0, maxLength)}...` : text;
   }, []);
@@ -900,15 +724,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       fetchCategoryBlogs(selectedCategoryData._id, categoryBlogsPagination.page, 10);
     }
   }, [categoryBlogsPagination.page, contentType, selectedCategoryData]);
-
-  // Featured stories and popular articles are now provided as props
-  // useEffect(() => {
-  //   fetchFeaturedStories();
-  // }, []);
-
-  // useEffect(() => {
-  //   fetchPopularArticles();
-  // }, []);
 
   useEffect(() => {
     const checkScroll = () => {
@@ -956,40 +771,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-
-  const fetchCategories = async (): Promise<void> => {
-    try {
-      setCategoriesLoading(true);
-      const url = `${cmsBaseDomain}/category?_t=${typeof window !== 'undefined' ? Date.now() : 'server'}`;
-      console.log('Fetching categories from:', url);
-      const response = await fetch(url);
-      console.log('Categories response status:', response.status);
-      const data = await response.json();
-      console.log('Categories data:', data);
-      const categories = data;
-
-      const sortedCategories = categories.sort((a: Category, b: Category) => {
-        if (a.name === 'Philosophy') return -1;
-        if (b.name === 'Philosophy') return 1;
-        if (a.name === 'Latest Researches') return 1;
-        if (b.name === 'Latest Researches') return -1;
-        return 0;
-      });
-
-      const philosophy = sortedCategories.find((cat: Category) => cat.name === 'Philosophy');
-      const latestResearches = sortedCategories.find((cat: Category) => cat.name === 'Latest Researches');
-      const otherCategories = sortedCategories.filter((cat: Category) => cat.name !== 'Philosophy' && cat.name !== 'Latest Researches').reverse();
-
-      const finalCategories = [philosophy, ...otherCategories, latestResearches].filter(Boolean);
-      setCategoriesData(finalCategories);
-    } catch (error) {
-      console.error('Error fetching categories:', error);
-      setCategoriesData([]);
-    } finally {
-      setCategoriesLoading(false);
-    }
-  };
-
   const uniqueCategories = React.useMemo(() => {
     const map = new Map();
     (blogs || []).forEach((blog: Blog) => {
@@ -1002,40 +783,13 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     return Array.from(map.values());
   }, [blogs]);
 
-  const getBlogsForLeaf = (leafId: string, categoryId: string, subcategoryId: string): Blog[] =>
-    (blogs || []).filter((blog: Blog) => {
-      const hasCategory = (blog.categories || []).some((cat: Category) => cat._id === categoryId);
-      const hasSubcategory = (blog.subcategories || []).some((sub: Subcategory) => sub._id === subcategoryId);
-      const hasLeafCategory = (blog.leafCategories || []).some((leaf: LeafCategory) => leaf._id === leafId);
-      return hasCategory && hasSubcategory && hasLeafCategory;
-    });
-
-  // useEffect(() => {
-  //   dispatch(fetchBlogsData(pagination));
-  // }, [dispatch, pagination]);
-
-  // Categories are now provided as props
-  // useEffect(() => {
-  //   fetchCategories();
-  // }, []);
-
-  // This useEffect was causing interference with category-specific pages
-  // Removed to prevent conflicts between Top Bar navigation and Recent Articles section
-  // useEffect(() => {
-  //   // Only fetch if category was changed by user interaction, not on initial load
-  //   if (selectedCategory && selectedCategory !== 'all') {
-  //   fetchRecentBlogs(selectedCategory, 1, 10);
-  //   }
-  // }, [selectedCategory]);
-
-  // const featuredStories = blogs?.slice(0, 5) || [];
-  // const popularArticles = blogs?.slice(5, 8) || [];
 
   const filteredBlogs = selectedCategory === 'all'
     ? blogs
     : blogs.filter(blog =>
       (blog.categories || []).some(cat => cat._id === selectedCategory)
     );
+
   const paginatedBlogs = filteredBlogs.slice((pagination.page - 1) * pagination.limit, pagination.page * pagination.limit);
 
   const innerNavProps = {
@@ -1048,12 +802,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       innerTitle: cat.name.toLowerCase(),
       title: cat.name
     }))
-  };
-
-  const handlePageChange = (pageNumber: number): void => {
-    // Calculate progressive limit: page 1 = 10, page 2 = 20, page 3 = 30, etc.
-    const progressiveLimit = pageNumber * 10;
-    setPagination({ ...pagination, page: pageNumber, limit: progressiveLimit });
   };
 
   const formatDate = useCallback((dateString: string): string => {
@@ -1172,24 +920,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       setLeafCategoryBlogsLoading(false);
     }
   };
-
-
-  // const handleDropdownOpen = (catId, btnRef) => {
-  //   setOpenMenuCatId(openMenuCatId === catId ? null : catId);
-  //   setActiveMenuSub(null);
-  //   setActiveMenuLeaf(null);
-  //   setTimeout(() => {
-  //     if (btnRef.current) {
-  //       const btnRect = btnRef.current.getBoundingClientRect();
-  //       const dropdownWidth = 900;
-  //       if (btnRect.left + dropdownWidth > window.innerWidth) {
-  //         setDropdownAlignRight(prev => ({ ...prev, [catId]: true }));
-  //       } else {
-  //         setDropdownAlignRight(prev => ({ ...prev, [catId]: false }));
-  //       }
-  //     }
-  //   }, 0);
-  // };
 
   const handleDropdownOpen = (catId: string, btnRef: { current: HTMLButtonElement | null }): void => {
     // Close dropdown if clicking the same category
@@ -1316,61 +1046,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-
-  const handleCategoryClickSeeAll = async (category: Category): Promise<void> => {
-    // Close all dropdowns
-    setOpenMenuCatId(null);
-    setActiveMenuSub(null);
-    setActiveMenuLeaf(null);
-
-    // Fetch blogs for the category
-    setContentType('category-specific');
-    setSelectedCategoryData(category);
-    setSelectedCategory(category._id);
-    setSelectedSubcategoryData(null);
-    setSelectedLeafCategoryData(null); // Clear leaf category data
-
-    // Update URL
-    handleTopNavCategorySelect(category._id);
-
-    // Fetch category blogs using the optimized function
-    fetchCategoryBlogs(category._id, 1, 10);
-  };
-
-  // Function to fetch blogs for mobile category
-  const fetchMobileCategoryBlogs = async (categoryId: string): Promise<void> => {
-    setMobileBlogsLoading(true);
-    try {
-      const response = await fetch(
-        `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&isRecommended=true`
-      );
-      const data: ApiResponse<Blog[]> = await response.json();
-      setMobileBlogs(data.data || []);
-    } catch (error) {
-      console.error('Error fetching mobile category blogs:', error);
-      setMobileBlogs([]);
-    } finally {
-      setMobileBlogsLoading(false);
-    }
-  };
-
-  // Function to fetch blogs for mobile subcategory
-  const fetchMobileSubcategoryBlogs = async (categoryId: string, subCategoryId: string): Promise<void> => {
-    setMobileBlogsLoading(true);
-    try {
-      const response = await fetch(
-        `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&isRecommended=true`
-      );
-      const data: ApiResponse<Blog[]> = await response.json();
-      setMobileBlogs(data.data || []);
-    } catch (error) {
-      console.error('Error fetching mobile subcategory blogs:', error);
-      setMobileBlogs([]);
-    } finally {
-      setMobileBlogsLoading(false);
-    }
-  };
-
   // Function to fetch blogs for mobile leaf category
   const fetchMobileLeafCategoryBlogs = async (categoryId: string, subCategoryId: string, leafCategoryId: string): Promise<void> => {
     setMobileBlogsLoading(true);
@@ -1405,106 +1080,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-
-  // Function to handle frontend-only search
-  // const handleMobileSearch = (query) => {
-  //   setSearchQuery(query);
-
-  //   if (query.length === 0) {
-  //     setSearchResults([]);
-  //     setIsSearching(false);
-  //     setMobileMenuView('categories');
-  //     return;
-  //   }
-
-  //   if (query.length < 2) {
-  //     setSearchResults([]);
-  //     setIsSearching(false);
-  //     return;
-  //   }
-
-  //   setIsSearching(true);
-
-  //   // Create a flat structure of all searchable items
-  //   const searchableItems = [];
-
-  //   // Add categories
-  //   menuData.forEach(category => {
-  //     searchableItems.push({
-  //       type: 'category',
-  //       id: category._id,
-  //       name: category.name,
-  //       category: category
-  //     });
-
-  //     // Add subcategories
-  //     if (category.subcategories && category.subcategories.length > 0) {
-  //       category.subcategories.forEach(subcategory => {
-  //         if (subcategory && subcategory.name) {
-  //           searchableItems.push({
-  //             type: 'subcategory',
-  //             id: subcategory._id,
-  //             name: subcategory.name,
-  //             category: category,
-  //             subcategory: subcategory
-  //           });
-
-  //           // Add leaf categories
-  //           if (subcategory.leafCategories && subcategory.leafCategories.length > 0) {
-  //             subcategory.leafCategories.forEach(leafCategory => {
-  //               if (leafCategory && leafCategory.name) {
-  //                 searchableItems.push({
-  //                   type: 'leafcategory',
-  //                   id: leafCategory._id,
-  //                   name: leafCategory.name,
-  //                   category: category,
-  //                   subcategory: subcategory,
-  //                   leafCategory: leafCategory
-  //                 });
-  //               }
-  //             });
-  //           }
-  //         }
-  //       });
-  //     }
-  //   });
-
-  //   // Filter items based on search query
-  //   const filteredItems = searchableItems.filter(item => 
-  //     item.name.toLowerCase().includes(query.toLowerCase())
-  //   );
-
-  //   setSearchResults(filteredItems);
-  //   setIsSearching(false);
-
-  //   if (filteredItems.length > 0) {
-  //     setMobileMenuView('search-results');
-  //   } else {
-  //     setMobileMenuView('no-results');
-  //   }
-  // };
-
   const [allBlogs, setAllBlogs] = useState<Blog[]>(initialAllBlogs);
-
-  // All blogs are now provided as props
-  // useEffect(() => {
-  //   const fetchAllBlogs = async (): Promise<void> => {
-  //     try {
-  //       const url = `${cmsBaseDomain}/post?page=1&limit=10&isRecommended=true`;
-  //       console.log('Fetching all blogs from:', url);
-  //       const response = await fetch(url);
-  //       console.log('All blogs response status:', response.status);
-  //       const data: ApiResponse<Blog[]> = await response.json();
-  //       console.log('All blogs data:', data);
-  //       setAllBlogs(data.data || []);
-  //     } catch (error) {
-  //       console.error('Error fetching blogs:', error);
-  //       setAllBlogs([]);
-  //     }
-  //   };
-  //   
-  //   fetchAllBlogs();
-  // }, []);
 
 
 
@@ -1532,21 +1108,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     setMobileMenuView(matches.length > 0 ? 'search-results' : 'no-results');
   };
 
-
-
-  // useEffect(() => {
-  //   if (location.state) {
-  //     const { selectedCategory, contentType, selectedCategoryData } = location.state;
-  //     if (selectedCategory && contentType && selectedCategoryData) {
-  //       setSelectedCategory(selectedCategory);
-  //       setContentType(contentType);
-  //       setSelectedCategoryData(selectedCategoryData);
-  //       fetchCategoryBlogs(selectedCategoryData._id);
-  //     }
-  //   }
-  // }, [location.state]);
-
-  // State variables are already declared at the top of the component
 
   // Add this function with your other API call functions
   const fetchSubcategoryBlogs = async (categoryId: string, subcategoryId: string, page: number = 1, limit: number = 10): Promise<void> => {
@@ -1662,7 +1223,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             aria-label="Scroll left"
             style={{ display: canScrollLeft && menuData.length > 0 ? 'inline-flex' : 'none' }}
           >
-            <Image src={'/images/Arrow_Left.svg'} alt="arrow-left" width={24} height={24} unoptimized />
+            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Left.svg'} alt="arrow-left" width={24} height={24} unoptimized />
           </button>
 
           <div className="blog-header-menu-desktop-scroll" ref={scrollRef}>
@@ -1700,7 +1261,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                       {cat.name}
                       {cat.subcategories && cat.subcategories.length > 0 && (
                         <span className="dropdown-arrow">
-                          <Image src={'/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized />
+                          <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized />
                         </span>
                       )}
                     </button>
@@ -1803,7 +1364,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                         >
                                           <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
                                           <div className="blog-header-menu-blog-excerpt">
-                                            Read Article <Image src={'/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
+                                            Read Article <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
                                           </div>
                                         </Link>
                                       ))}
@@ -1826,7 +1387,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                           router.push('/blogs');
                                         }}
                                       >
-                                        See all Blogs <Image src={'/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                                        See all Blogs <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
                                       </div>
                                     </>
                                   )}
@@ -1870,7 +1431,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                     >
                                       <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
                                       <div className="blog-header-menu-blog-excerpt">
-                                        Read Article <Image src={'/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
+                                        Read Article <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
                                       </div>
                                     </Link>
                                   ))}
@@ -1892,7 +1453,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                       router.push('/blogs');
                                     }}
                                   >
-                                    See all Blogs <Image src={'/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                                    See all Blogs <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
                                   </div>
                                 </>
                               )}
@@ -1915,7 +1476,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             aria-label="Scroll right"
             style={{ display: canScrollRight && menuData.length > 0 ? 'inline-flex' : 'none' }}
           >
-            <Image src={'/images/Arrow_Right.svg'} alt="arrow-right" width={24} height={24} unoptimized />
+            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="arrow-right" width={24} height={24} unoptimized />
           </button>
         </div>
       </div>
@@ -1923,7 +1484,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       {/* Mobile Navigation */}
       <div className="blog-header-menu-mobile">
         <button className="blog-header-menu-mobile-btn" onClick={handleMobileMenuOpen}>
-          All category <span className="dropdown-arrow"><Image src={'/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized /></span>
+          All category <span className="dropdown-arrow"><Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized /></span>
         </button>
       </div>
       {/* Mobile Menu Modal/Drawer */}
@@ -2152,7 +1713,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                             }
                           }}
                         >
-                          See all blogs <Image src={'/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                          See all blogs <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
                         </div>
                       )}
 
@@ -2208,7 +1769,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         <div className={`blog-hero-section`}>
           {/* LCP Image - optimized for performance */}
           <Image
-            src="/images/blog_desktop.svg"
+            src="/psychotherapy-counselling/psychotherapy-counselling/images/blog_desktop.svg"
             alt="Yoga Resources and insights"
             className="blog-hero-bg-image blog-hero-bg-desktop"
             priority
@@ -2218,7 +1779,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             unoptimized={false}
           />
           <Image
-            src="/images/blog_mobile.svg"
+            src="/psychotherapy-counselling/psychotherapy-counselling/images/blog_mobile.svg"
             alt="Yoga Resources and insights"
             className="blog-hero-bg-image blog-hero-bg-mobile"
             priority
@@ -2430,17 +1991,17 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
               }, 100);
             }}
               style={{ cursor: 'pointer' }}>Home</span>
-            <Image src={'/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
             <span>{selectedCategoryData?.name}</span>
             {selectedSubcategoryData && (
               <>
-                <Image src={'/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+                <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
                 <span>{selectedSubcategoryData.name}</span>
               </>
             )}
             {selectedLeafCategoryData && (
               <>
-                <Image src={'/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+                <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
                 <span>{selectedLeafCategoryData.name}</span>
               </>
             )}
@@ -2558,7 +2119,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
               }, 100);
             }}
               style={{ cursor: 'pointer' }}>Home</span>
-            <Image src={'/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
             <span>{selectedCategoryData?.name}</span>
           </div>
           <div className="latest-researches-header">

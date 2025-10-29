@@ -1041,6 +1041,11 @@
             line-height: 1;
                     z-index: 1;
                     font-family: serif;
+
+            .quote-mark-image {
+              width: 28px;
+              height: 31px;
+            }
           }
 
           .what-they-say {
@@ -1138,13 +1143,13 @@
 
               .slide {
                 position: absolute !important;
-                width: 227px !important; // Fixed card width
+                width: 240px !important; // Fixed card width
                 height: auto !important;
                 opacity: 0 !important;
                 transform: translateX(100%) scale(0.85) !important; // Start off-screen and scaled
                 transition: all 0.5s ease !important;
-                left: 50% !important;
-                margin-left: -113.5px !important; // Center the card (227px / 2)
+                left: 16% !important;
+                // margin-left: -113.5px !important; // Center the card (227px / 2)
 
                 &.active {
                   position: absolute !important;
@@ -1170,7 +1175,7 @@
                 .testimonial-card {
                   flex-direction: row;
                   height: 140px; // Figma height
-                  width: 227px; // Figma width (133px content + 94px image)
+                  width: 250px; // Figma width (133px content + 94px image)
                   margin: 0;
                   border-radius: 5.4px; // Figma border radius
                   overflow: hidden;
@@ -1178,7 +1183,7 @@
 
                   .testimonial-content {
                     width: 133px; // Figma content width
-                    height: 140px; // Figma content height
+                    height: 150px; // Figma content height
                     padding: 2.7px 2.7px 2.7px 16.2px; // Figma padding
                     gap: 2.7px; // Figma gap
                     position: relative;
@@ -1190,11 +1195,17 @@
                       left: 16.2px;
                       top: 6.2px;
                       font-size: 28px; // Smaller quote mark as requested
-                      color: #F8F2EC;
+                      // color: #F8F2EC;
                       opacity: 0.12; // Figma opacity
                       line-height: 1;
                       z-index: 1;
                       font-family: serif;
+
+                      .quote-mark-image {
+                        width: 16px;
+                        height: 16px;
+                        margin-bottom: 2px;
+                      }
                     }
 
                     .stars {
@@ -1231,7 +1242,7 @@
                     }
 
                     .testimonial-text {
-                      font-size: 4.7px;
+                      font-size: 8px;
                       line-height: 1.4em;
                       font-family: 'Urbanist', sans-serif;
                       font-weight: 500;
@@ -1247,14 +1258,14 @@
                       padding: 0;
 
                       strong {
-                        font-size: 6px;
+                        font-size: 10px;
                         font-weight: 800;
                         font-family: 'Urbanist', sans-serif;
                         color: #000000;
                       }
 
                       span {
-                        font-size: 5px;
+                        font-size: 8px;
                         font-family: 'Urbanist', sans-serif;
                         font-weight: 500;
                         color: #333333;
@@ -1296,7 +1307,7 @@
             position: relative !important;
             top: auto !important;
             transform: none !important;
-            margin-top: 35px !important;
+            margin-top: 45px !important;
             gap: 6px !important;
             display: flex !important;
             justify-content: center !important;
