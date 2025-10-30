@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Footer from '@/components/Footer'
 import './styles.scss'
 import Link from 'next/link'
+import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endPoints'
 
 export default function PsychotherapyDetail() {
     const [activeTab, setActiveTab] = useState('basic');
@@ -118,7 +119,7 @@ export default function PsychotherapyDetail() {
                 { title: "Practicing Samyama", desc: "The master technique for successful creations" }
             ],
             price: "₹19,000 (Basic Module Charges)",
-            url: "https://tyi-test.theyogainstitute.org/enrollment/swadhyaya-and-emo-energy-reset-basic"
+            url: "swadhyaya-and-emo-energy-reset-basic"
         },
         advanced: {
             title: "Advanced Psychotherapy Techniques",
@@ -144,7 +145,7 @@ export default function PsychotherapyDetail() {
                 { title: "Supervision and Mentoring", desc: "Guiding other practitioners" }
             ],
             price: "₹30,000 (Advanced Module Charges)",
-            url: "https://tyi-test.theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling"
+            url: "higher-diploma-in-yoga-psychotherapy-Counselling"
         },
         diploma: {
             title: "Higher Diploma in Yoga Psychotherapy",
@@ -168,7 +169,7 @@ export default function PsychotherapyDetail() {
                 { title: "Certification Process", desc: "Final assessment and certification" }
             ],
             price: "₹45,000 (Complete Diploma Program)",
-            url: "https://tyi-test.theyogainstitute.org/enrollment/level-1-and-level-2-combined"
+            url: "level-1-and-level-2-combined"
         }
     };
 
@@ -258,6 +259,9 @@ export default function PsychotherapyDetail() {
     return (
         <div className="psychotherapy-detail-page">
             <main className="psychotherapy-detail-container">
+            <div className='logo_wrapper_lotus'>
+                <a href={BASE_URL_LOGO}><svg fill="#CA4625" xmlns="http://www.w3.org/2000/svg" width="80px" height="80px" id="Layer_1" data-name="Layer 1" viewBox="0 0 50 50"><path d="M42.63,30.24a14.29,14.29,0,0,0-6.48.42,2.13,2.13,0,0,0-1.06.69,12.52,12.52,0,0,1-2.53,2.17.36.36,0,0,0-.17.49A29.15,29.15,0,0,1,33.07,37c.12.57,0,.72-.55.68a10.92,10.92,0,0,1-5.8-1.85A8.07,8.07,0,0,1,25,33.91a8.11,8.11,0,0,1-5.84,3.49,17.85,17.85,0,0,1-1.93.24c-.32,0-.42-.12-.37-.41a20.55,20.55,0,0,1,.69-3.11c.1-.29.09-.5-.19-.67a6.72,6.72,0,0,1-1.93-1.62,4.7,4.7,0,0,0-3-1.53,18.22,18.22,0,0,0-4-.22,6.18,6.18,0,0,0-.85.11c-.3,0-.2.22-.11.38a18.91,18.91,0,0,0,1.69,2.5,18.31,18.31,0,0,0,5.3,4.33,1.25,1.25,0,0,1,.24.16l.18.15a6.14,6.14,0,0,1-2.16.24A15.83,15.83,0,0,1,6,37,12.85,12.85,0,0,1,.17,32.92a.46.46,0,0,1,.06-.76,13.77,13.77,0,0,1,4.63-2.67c.36-.13.43-.3.29-.63a18.51,18.51,0,0,1-1.28-5.07c-.07-.6-.06-1.19-.09-1.78,0-.26,0-.4.35-.44a18.45,18.45,0,0,1,3.86,0,15.08,15.08,0,0,1,2.75.48c.28.07.37-.06.37-.34q0-1.05,0-2.1A36.26,36.26,0,0,1,11.7,15c0-.21.13-.36.49-.29A18.31,18.31,0,0,1,18,16.82c.07,0,.15.13.28.06a18.25,18.25,0,0,1,1.09-4.38c.19-.48.4-.58.9-.36a17.15,17.15,0,0,1,4.5,2.7c.2.17.28.05.42-.06a17.72,17.72,0,0,1,4.73-2.73c.25-.09.37-.14.51.19a15.79,15.79,0,0,1,1.16,4.16,3.26,3.26,0,0,0,.16.51,16.77,16.77,0,0,1,2.83-1.37,33.35,33.35,0,0,1,3.29-.92c.24-.06.31.05.35.3a34,34,0,0,1,.6,5.24c0,.47,0,.94,0,1.41s0,.54.51.41a20.88,20.88,0,0,1,6-.51c.26,0,.51.12.79.13s.2.34.18.51a23.88,23.88,0,0,1-.73,4.68A15.25,15.25,0,0,1,44.75,29c-.11.22-.13.4.21.5a14.84,14.84,0,0,1,4.91,2.84c.24.2.09.34,0,.46a12.28,12.28,0,0,1-3.27,3,15.85,15.85,0,0,1-6.09,2.14,12.12,12.12,0,0,1-3.85,0,5.87,5.87,0,0,0-1.11,0c-.17,0-.37-.07-.4-.16s.14-.24.28-.32a18.4,18.4,0,0,0,4.72-3.61A16.92,16.92,0,0,0,42.63,30.24ZM23.44,28.78A4,4,0,0,0,21.35,30a11.59,11.59,0,0,0-2.83,5.64c-.12.49,0,.49.38.39a12.32,12.32,0,0,0,2.44-.76,4.52,4.52,0,0,0,2.9-4.1c0-.59.27-.91.75-.89s.63.41.66.88a4.25,4.25,0,0,0,1.5,3.14A8.17,8.17,0,0,0,31,36c.43.09.48,0,.39-.35A14.17,14.17,0,0,0,30,31.91a6.69,6.69,0,0,0-3.11-3,1,1,0,0,0-.84,0,2.11,2.11,0,0,1-1.43.18A7.3,7.3,0,0,0,23.44,28.78ZM19,27.41A3.82,3.82,0,0,0,19,27a20.68,20.68,0,0,1-.89-5.63c0-.77,0-1.55,0-2.32a.74.74,0,0,0-.38-.7,13.69,13.69,0,0,0-3.53-1.7c-.39-.13-.86-.42-1.18-.31s-.22.73-.29,1.12a19.57,19.57,0,0,0-.3,4.18c0,.36-.13.91.36,1.1A16.57,16.57,0,0,1,19,27.41Zm11.84-.05c.42-.15.52-.54.77-.8A15.71,15.71,0,0,1,37,22.75a.65.65,0,0,0,.47-.64,30.8,30.8,0,0,0-.36-5.51c0-.24-.13-.36-.47-.27a15.82,15.82,0,0,0-4,1.66c-.87.52-.88.5-.76,1.49,0,.12,0,.24,0,.35a23.33,23.33,0,0,1-.13,2.36,16.73,16.73,0,0,1-.28,2.44C31.37,25.55,31.08,26.43,30.87,27.36ZM20.68,28.81a4.43,4.43,0,0,1,1.51-1c.27-.13.19-.27.09-.46a3.25,3.25,0,0,1,0-3A2.93,2.93,0,0,1,26.52,23a3.5,3.5,0,0,1,1.19,4.26c-.07.15-.33.33,0,.47.58.29,1.08.69,1.68,1.05a18.28,18.28,0,0,0-.29-3.58,16.18,16.18,0,0,0-1.22-4,14.71,14.71,0,0,0-2.62-4c-.19-.22-.34-.26-.55,0a16.48,16.48,0,0,0-2.9,4.76A15.84,15.84,0,0,0,20.68,28.81ZM13.05,29c-.06-.15-.1-.26-.15-.36a13.11,13.11,0,0,1-1.56-4.79c0-.25-.2-.27-.39-.34a15.17,15.17,0,0,0-5.14-.69c-.56,0-.71.18-.64.68a25.73,25.73,0,0,0,1.28,4.95c.17.49.47.48.83.41a13.33,13.33,0,0,1,3.89-.13C11.78,28.83,12.4,29,13.05,29Zm31.69-6.14a16.57,16.57,0,0,0-5.52.53.79.79,0,0,0-.66.71,14.33,14.33,0,0,1-1.73,4.92l2-.29a12.88,12.88,0,0,1,3.67.09c.76.11.84.1,1.09-.59A17.75,17.75,0,0,0,44.74,22.89ZM39.33,36.61c.76-.12,1.53-.2,2.28-.38A12.85,12.85,0,0,0,47.8,33c.21-.21.32-.35,0-.56a17.13,17.13,0,0,0-3.12-1.63c-.54-.2-.78-.05-1,.43A19.93,19.93,0,0,1,39.33,36.61Zm-28.66,0a1.73,1.73,0,0,0-.24-.28,17.18,17.18,0,0,1-4.36-5.41c-.14-.26-.29-.29-.55-.2a14.5,14.5,0,0,0-3.35,1.71c-.33.22-.34.32-.06.59A12.57,12.57,0,0,0,6.2,35.58,16.49,16.49,0,0,0,10.67,36.6Zm7.47-4.24a16,16,0,0,1,1-1.74.57.57,0,0,0,0-.77,17.81,17.81,0,0,0-3.63-4,11.25,11.25,0,0,0-2.7-1.64A12.67,12.67,0,0,0,18.14,32.36Zm19-8.06c-.09,0-.14,0-.17,0l-.89.5A15.75,15.75,0,0,0,30.75,30a.35.35,0,0,0,0,.46c.3.5.59,1,.85,1.55.13.26.29.27.48.12a20,20,0,0,0,1.78-1.54,13,13,0,0,0,2.55-3.83A9.62,9.62,0,0,0,37.16,24.3Zm-6.94-.49a27.29,27.29,0,0,0,.31-4.6c0-.37-.11-.72-.13-1.08a15.36,15.36,0,0,0-.73-4c-.11-.33-.22-.43-.56-.25a24.21,24.21,0,0,0-2.9,1.81c-.28.2-.12.32,0,.49a15.61,15.61,0,0,1,2.54,3.65A18.65,18.65,0,0,1,30.22,23.81Zm-10.54-.15a25.32,25.32,0,0,1,1.25-3.35,16.44,16.44,0,0,1,2.74-4.12c.19-.22.19-.33,0-.49a15.21,15.21,0,0,0-3-1.85c-.19-.08-.28-.08-.36.17a24.11,24.11,0,0,0-.92,6c-.05.67.18,1.33.12,2S19.67,23.08,19.68,23.66Zm3.63,2.2c0,.95.82,1.92,1.63,1.88A1.93,1.93,0,0,0,25,23.91,1.87,1.87,0,0,0,23.31,25.86Z"></path></svg></a>
+            </div>
                 <section className="hero-section">
                     <div className="hero-content">
                         <div className="hero-text">
@@ -333,7 +337,7 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/swadhyaya-and-emo-energy-reset-basic">Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/swadhyaya-and-emo-energy-reset-basic`}>Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
@@ -358,7 +362,7 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/integral-chakra-psychology-advanced-module">Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/integral-chakra-psychology-advanced-module`}>Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
@@ -381,7 +385,7 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/combined-basic-module-advanced-module">Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/combined-basic-module-advanced-module`}>Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
@@ -435,7 +439,7 @@ export default function PsychotherapyDetail() {
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling">Book Now <span className="arrow-icon">
+                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/higher-diploma-in-yoga-psychotherapy-Counselling`}>Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
@@ -532,7 +536,7 @@ export default function PsychotherapyDetail() {
                                     </div>
                                 </div>
                                 <div className="module-actions">
-                                    <Link className="book-now-button" href="https://tyi-test.theyogainstitute.org/enrollment/level-1-and-level-2-combined">Book Now <span className="arrow-icon">
+                                    <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/level-1-and-level-2-combined`}>Book Now <span className="arrow-icon">
                                         <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
@@ -750,7 +754,7 @@ export default function PsychotherapyDetail() {
 
                             <div className="module-footer">
                                 <div className="module-price">{currentModule.price}</div>
-                                <Link className="book-now-button" href={currentModule.url}>
+                                <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/${currentModule.url}`}>
                                     Book Now
                                     <span className="arrow-icon"> <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
