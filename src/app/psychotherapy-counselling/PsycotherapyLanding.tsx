@@ -291,18 +291,20 @@ export default function PsycotherapyLanding() {
                         </div>
                       )}
                     </div>
-                    <div className={`level-item ${openLevel === 1 ? 'active' : ''}`} onClick={() => toggleLevel(1)}>
+                    <div className={`level-item ${openLevel === 1 ? 'active' : ''}`} 
+                    // onClick={() => toggleLevel(1)}
+                    >
                       <div className="level-header">
                         <span>Level 2 – Higher Diploma in Yoga Psychotherapy & Counselling</span>
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={openLevel === 1 ? 'rotated' : ''}>
+                        {/* <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={openLevel === 1 ? 'rotated' : ''}>
                           <path d="M4 6L8 10L12 6" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
+                        </svg> */}
                       </div>
-                      {openLevel === 1 && (
+                      {/* {openLevel === 1 && (
                         <div className="level-modules">
                           <p style={{padding: '10px', fontSize: '14px'}}>coming soon...</p>
                         </div>
-                      )}
+                      )} */}
                     </div>
                   </div>
                 </div>

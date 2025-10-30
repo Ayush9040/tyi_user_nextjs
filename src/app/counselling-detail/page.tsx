@@ -9,6 +9,14 @@ import Link from 'next/link'
 export default function CounsellingDetail() {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [openFAQ, setOpenFAQ] = useState<number | null>(null);
+    const [isDesktop, setIsDesktop] = useState(false);
+
+    useEffect(() => {
+        const handleResize = () => setIsDesktop(window.innerWidth > 768);
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     const handleSlideChange = (slideIndex: number) => {
         setCurrentSlide(slideIndex);
@@ -81,64 +89,64 @@ To enquire for the same please click here.`
     const sliderData = [
         {
             id: 1,
-            title: "Get An In Depth Evaluation",
-            description: "Undergo a formal assessment conducted by a qualified psychiatrist during your intake session, and receive a comprehensive evaluation and diagnosis to gain a deeper understanding of yourself. This process helps identify underlying emotional, cognitive, or behavioral patterns influencing your well-being.",
+            title: "Assessment & Dialogue",
+            description: "Each session begins with a detailed assessment and open conversation to identify life challenges, emotional states, and personal growth needs.",
             image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
         },
         {
             id: 2,
-            title: "Personalized Treatment Plan",
-            description: "Based on your evaluation, our experienced therapists will create a customized treatment plan that combines traditional psychotherapy techniques with yogic principles. This holistic approach addresses your unique needs and goals for healing and personal growth.",
+            title: "Mind–Body–Energy Alignment",
+            description: "Yogic techniques like breathwork, meditation, and focused introspection help restore balance across the physical, emotional, and mental dimensions.",
             image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(2).webp"
         },
         {
             id: 3,
-            title: "Ongoing Support & Guidance",
-            description: "Receive continuous support throughout your journey with regular sessions, progress monitoring, and adjustments to your treatment plan as needed. Our team is committed to your long-term well-being and personal transformation.",
+            title: "Action Plan for Change",
+            description: "Clients receive practical tools, self-reflection exercises, and lifestyle suggestions to continue their progress independently and sustain inner stability.",
             image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_01.webp"
         },
-        {
-            id: 4,
-            title: "Integration & Maintenance",
-            description: "Learn practical techniques and strategies to maintain your progress and integrate your healing into daily life. Develop sustainable practices that support your continued growth and emotional well-being beyond the therapy sessions.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
-        },
-        {
-            id: 5,
-            title: "Mindfulness & Meditation",
-            description: "Develop mindfulness practices and meditation techniques that help you stay present and aware. These tools provide a foundation for emotional regulation and stress management in your daily life.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(2).webp"
-        },
-        {
-            id: 6,
-            title: "Breathing Techniques",
-            description: "Master various breathing exercises and pranayama techniques that can be used to manage anxiety, stress, and emotional overwhelm. These practices offer immediate relief and long-term benefits.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_01.webp"
-        },
-        {
-            id: 7,
-            title: "Body Awareness & Movement",
-            description: "Learn to connect with your body through gentle movement, yoga postures, and body awareness exercises. This somatic approach helps release stored tension and trauma.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
-        },
-        {
-            id: 8,
-            title: "Cognitive Restructuring",
-            description: "Work on identifying and changing negative thought patterns that contribute to emotional distress. Learn to reframe limiting beliefs and develop healthier perspectives.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(2).webp"
-        },
-        {
-            id: 9,
-            title: "Emotional Regulation",
-            description: "Develop skills to recognize, understand, and manage your emotions effectively. Learn healthy coping strategies and emotional expression techniques.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_01.webp"
-        },
-        {
-            id: 10,
-            title: "Life Integration & Growth",
-            description: "Apply all learned techniques to create lasting positive changes in your relationships, work, and personal life. Develop a sustainable practice for continued growth and well-being.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
-        }
+        // {
+        //     id: 4,
+        //     title: "Integration & Maintenance",
+        //     description: "Learn practical techniques and strategies to maintain your progress and integrate your healing into daily life. Develop sustainable practices that support your continued growth and emotional well-being beyond the therapy sessions.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
+        // },
+        // {
+        //     id: 5,
+        //     title: "Mindfulness & Meditation",
+        //     description: "Develop mindfulness practices and meditation techniques that help you stay present and aware. These tools provide a foundation for emotional regulation and stress management in your daily life.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(2).webp"
+        // },
+        // {
+        //     id: 6,
+        //     title: "Breathing Techniques",
+        //     description: "Master various breathing exercises and pranayama techniques that can be used to manage anxiety, stress, and emotional overwhelm. These practices offer immediate relief and long-term benefits.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_01.webp"
+        // },
+        // {
+        //     id: 7,
+        //     title: "Body Awareness & Movement",
+        //     description: "Learn to connect with your body through gentle movement, yoga postures, and body awareness exercises. This somatic approach helps release stored tension and trauma.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
+        // },
+        // {
+        //     id: 8,
+        //     title: "Cognitive Restructuring",
+        //     description: "Work on identifying and changing negative thought patterns that contribute to emotional distress. Learn to reframe limiting beliefs and develop healthier perspectives.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(2).webp"
+        // },
+        // {
+        //     id: 9,
+        //     title: "Emotional Regulation",
+        //     description: "Develop skills to recognize, understand, and manage your emotions effectively. Learn healthy coping strategies and emotional expression techniques.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_01.webp"
+        // },
+        // {
+        //     id: 10,
+        //     title: "Life Integration & Growth",
+        //     description: "Apply all learned techniques to create lasting positive changes in your relationships, work, and personal life. Develop a sustainable practice for continued growth and well-being.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_4.png"
+        // }
     ];
 
     // Calculate visible slides (2.5 slides visible on desktop, 1 on mobile)
@@ -401,7 +409,7 @@ To enquire for the same please click here.`
                                 </div>
                                 <h3 className="program-title">Single Consultation</h3>
                                 <p className="program-subtitle">Comprehensive assessment and guidance session</p>
-                                <p className="upcoming-date">Upcoming Date : 1 Nov</p>
+                                {/* <p className="upcoming-date">Upcoming Date : 1 Nov</p> */}
                             </div>
 
                             <div className="modules-list">
@@ -486,7 +494,7 @@ To enquire for the same please click here.`
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         </span></Link>
-                                        <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
+                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
                                     </div>
                                 </div>
                             </div>
@@ -504,7 +512,7 @@ To enquire for the same please click here.`
                                 </div>
                                 <h3 className="program-title">Consultation + 3 Session Package</h3>
                                 <p className="program-subtitle">Comprehensive counselling with follow-up support</p>
-                                <p className="upcoming-date">Upcoming Date : 1 Nov</p>
+                                {/* <p className="upcoming-date">Upcoming Date : 1 Nov</p> */}
                             </div>
 
                             <div className="modules-list">
@@ -589,7 +597,7 @@ To enquire for the same please click here.`
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         </span></Link>
-                                        <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
+                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
                                     </div>
                                 </div>
                             </div>
@@ -643,7 +651,8 @@ To enquire for the same please click here.`
                                         <div
                                             key={slide.id}
                                             className="slide"
-                                            style={{ width: `${slideWidth}%` }}
+                                            // style={{ width: `${slideWidth}%` }}
+                                            style={{ width: isDesktop ? '33.5%' : `${slideWidth}%` }}
                                         >
                                             <div className="slide-card">
                                                 <div className="card-image">

@@ -9,6 +9,14 @@ import Link from 'next/link'
 export default function PsychotherapyDetail() {
     const [activeTab, setActiveTab] = useState('basic');
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [isDesktop, setIsDesktop] = useState(false);
+
+    useEffect(() => {
+        const handleResize = () => setIsDesktop(window.innerWidth > 768);
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     const handleTabClick = (tab: string) => {
         setActiveTab(tab);
@@ -167,64 +175,64 @@ export default function PsychotherapyDetail() {
     const sliderData = [
         {
             id: 1,
-            title: "Get An In Depth Evaluation",
-            description: "Undergo a formal assessment conducted by a qualified psychiatrist during your intake session, and receive a comprehensive evaluation and diagnosis to gain a deeper understanding of yourself. This process helps identify underlying emotional, cognitive, or behavioral patterns influencing your well-being.",
+            title: "Self-Inquiry",
+            description: "The process begins with deep self-reflection to identify subconscious patterns and emotional blocks, helping you understand how thoughts, emotions, and energy shape your life.",
             image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
         },
         {
             id: 2,
-            title: "Personalized Treatment Plan",
-            description: "Based on your evaluation, our experienced therapists will create a customized treatment plan that combines traditional psychotherapy techniques with yogic principles. This holistic approach addresses your unique needs and goals for healing and personal growth.",
+            title: "Recode Behaviour",
+            description: "Through Integral Chakra Psychology, we explore how energy centers influence emotions and behaviour - unlocking hidden potentials and nurturing emotional intelligence.",
             image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-5.webp"
         },
         {
             id: 3,
-            title: "Ongoing Support & Guidance",
-            description: "Receive continuous support throughout your journey with regular sessions, progress monitoring, and adjustments to your treatment plan as needed. Our team is committed to your long-term well-being and personal transformation.",
+            title: "Self & Professional Development",
+            description: "Participants learn practical tools for continuous growth - cultivating balance, empathy, and clarity to enhance both personal well-being and professional effectiveness.",
             image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3.webp"
         },
-        {
-            id: 4,
-            title: "Integration & Maintenance",
-            description: "Learn practical techniques and strategies to maintain your progress and integrate your healing into daily life. Develop sustainable practices that support your continued growth and emotional well-being beyond the therapy sessions.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
-        },
-        {
-            id: 5,
-            title: "Mindfulness & Meditation",
-            description: "Develop mindfulness practices and meditation techniques that help you stay present and aware. These tools provide a foundation for emotional regulation and stress management in your daily life.",
-          image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-5.webp"
-        },
-        {
-            id: 6,
-            title: "Breathing Techniques",
-            description: "Master various breathing exercises and pranayama techniques that can be used to manage anxiety, stress, and emotional overwhelm. These practices offer immediate relief and long-term benefits.",
-           image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3.webp"
-        },
-        {
-            id: 7,
-            title: "Body Awareness & Movement",
-            description: "Learn to connect with your body through gentle movement, yoga postures, and body awareness exercises. This somatic approach helps release stored tension and trauma.",
-             image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
-        },
-        {
-            id: 8,
-            title: "Cognitive Restructuring",
-            description: "Work on identifying and changing negative thought patterns that contribute to emotional distress. Learn to reframe limiting beliefs and develop healthier perspectives.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-5.webp"
-        },
-        {
-            id: 9,
-            title: "Emotional Regulation",
-            description: "Develop skills to recognize, understand, and manage your emotions effectively. Learn healthy coping strategies and emotional expression techniques.",
-          image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3.webp"
-        },
-        {
-            id: 10,
-            title: "Life Integration & Growth",
-            description: "Apply all learned techniques to create lasting positive changes in your relationships, work, and personal life. Develop a sustainable practice for continued growth and well-being.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
-        }
+        // {
+        //     id: 4,
+        //     title: "Integration & Maintenance",
+        //     description: "Learn practical techniques and strategies to maintain your progress and integrate your healing into daily life. Develop sustainable practices that support your continued growth and emotional well-being beyond the therapy sessions.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
+        // },
+        // {
+        //     id: 5,
+        //     title: "Mindfulness & Meditation",
+        //     description: "Develop mindfulness practices and meditation techniques that help you stay present and aware. These tools provide a foundation for emotional regulation and stress management in your daily life.",
+        //   image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-5.webp"
+        // },
+        // {
+        //     id: 6,
+        //     title: "Breathing Techniques",
+        //     description: "Master various breathing exercises and pranayama techniques that can be used to manage anxiety, stress, and emotional overwhelm. These practices offer immediate relief and long-term benefits.",
+        //    image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3.webp"
+        // },
+        // {
+        //     id: 7,
+        //     title: "Body Awareness & Movement",
+        //     description: "Learn to connect with your body through gentle movement, yoga postures, and body awareness exercises. This somatic approach helps release stored tension and trauma.",
+        //      image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
+        // },
+        // {
+        //     id: 8,
+        //     title: "Cognitive Restructuring",
+        //     description: "Work on identifying and changing negative thought patterns that contribute to emotional distress. Learn to reframe limiting beliefs and develop healthier perspectives.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-5.webp"
+        // },
+        // {
+        //     id: 9,
+        //     title: "Emotional Regulation",
+        //     description: "Develop skills to recognize, understand, and manage your emotions effectively. Learn healthy coping strategies and emotional expression techniques.",
+        //   image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-3.webp"
+        // },
+        // {
+        //     id: 10,
+        //     title: "Life Integration & Growth",
+        //     description: "Apply all learned techniques to create lasting positive changes in your relationships, work, and personal life. Develop a sustainable practice for continued growth and well-being.",
+        //     image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(1).webp"
+        // }
     ];
 
     // Calculate visible slides (2.5 slides visible on desktop, 1 on mobile)
@@ -305,7 +313,7 @@ export default function PsychotherapyDetail() {
                                 </div>
                                 <h3 className="program-title">Certificate Program in Psychotherapy</h3>
                                 <p className="program-subtitle">Foundation in Self-Healing & Transformation</p>
-                                <p className="upcoming-date">Upcoming Date : 1 Nov</p>
+                            
                             </div>
 
                             <div className="modules-list">
@@ -330,7 +338,7 @@ export default function PsychotherapyDetail() {
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         </span></Link>
-                                        <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
+                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
                                     </div>
                                 </div>
 
@@ -355,7 +363,7 @@ export default function PsychotherapyDetail() {
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         </span></Link>
-                                        <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
+                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
                                     </div>
                                 </div>
 
@@ -378,7 +386,7 @@ export default function PsychotherapyDetail() {
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         </span></Link>
-                                        <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
+                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
                                     </div>
                                 </div>
                             </div>
@@ -407,8 +415,8 @@ export default function PsychotherapyDetail() {
                                     </div>
                                 </div>
                                 <p className="module-name">Higher Diploma in Yoga Psychotherapy & Counselling</p>
-                                <p className="program-subtitle">Foundation in Self-Healing & Transformation</p>
-                                <p className="upcoming-date">Upcoming Date : 1 Nov</p>
+                                <p className="program-subtitle">Professional Diploma in Holistic Healing</p>
+                                {/* <p className="upcoming-date">Upcoming Date : 1 Nov</p> */}
                             </div>
 
                             <div className="modules-list">
@@ -422,7 +430,7 @@ export default function PsychotherapyDetail() {
                                         </span>
                                         <div className="text-content">
                                             <h4 className="module-title">Higher Diploma in Yoga Psychotherapy & Counselling</h4>
-                                            <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
+                                            <p className="module-description">Professional Diploma in Holistic Healing </p>
                                             <p className="module-price">₹45,000</p>
                                         </div>
                                     </div>
@@ -432,7 +440,7 @@ export default function PsychotherapyDetail() {
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         </span></Link>
-                                        <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
+                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
                                     </div>
                                 </div>
 
@@ -504,7 +512,7 @@ export default function PsychotherapyDetail() {
                                 </div>
                             </div>
                             <p className="module-name">Combined Level 1 & Level 2 Programs</p>
-                            <p className="program-subtitle">Foundation in Self-Healing & Transformation</p>
+                            <p className="program-subtitle"></p>
                             {/* <p className="upcoming-date">Upcoming Date : 1 Nov</p> */}
                         </div>
 
@@ -520,7 +528,7 @@ export default function PsychotherapyDetail() {
                                     <div className="text-content">
                                         <h4 className="module-title">Combined Module</h4>
                                         <p className="module-name">Certificate Program in Psychotherapy (Level 1) + Higher Diploma in Yoga Psychotherapy & Counselling</p>
-                                        <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
+                                        {/* <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p> */}
                                     </div>
                                 </div>
                                 <div className="module-actions">
@@ -529,7 +537,7 @@ export default function PsychotherapyDetail() {
                                             <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
                                     </span></Link>
-                                    <p className="module-upcoming-date">Upcoming Date : 1 Nov</p>
+                                    {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
                                 </div>
                             </div>
                         </div>
@@ -774,7 +782,9 @@ export default function PsychotherapyDetail() {
                                         <div
                                             key={slide.id}
                                             className="slide"
-                                            style={{ width: `${slideWidth}%` }}
+                                            // style={{ width: `${slideWidth}%` }}
+                                            style={{ width: isDesktop ? '33.5%' : `${slideWidth}%` }}
+
                                         >
                                             <div className="slide-card">
                                                 <div className="card-image">
