@@ -97,13 +97,13 @@ To enquire for the same please click here.`
             id: 2,
             title: "Mind–Body–Energy Alignment",
             description: "Yogic techniques like breathwork, meditation, and focused introspection help restore balance across the physical, emotional, and mental dimensions.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1+(2).webp"
+            image: "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/PG-image/untitled-2_12qa24908fb-c889-490f-936b-383c9539fd99.png"
         },
         {
             id: 3,
             title: "Action Plan for Change",
             description: "Clients receive practical tools, self-reflection exercises, and lifestyle suggestions to continue their progress independently and sustain inner stability.",
-            image: "https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1_01.webp"
+            image: "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/PG-image/untitled-2_12125da569e-baae-49a0-95e7-88dadab8dfdd.png"
         },
         // {
         //     id: 4,

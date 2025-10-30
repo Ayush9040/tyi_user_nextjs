@@ -194,7 +194,7 @@ export default function PsycotherapyLanding() {
           {/* Personal Counselling Sessions */}
           <div className="highlight-item">
             <div className="highlight-text">
-              <h3 className="highlight-title">Personal Counselling Sessions</h3>
+              <h3 className="highlight-title"><Link href="/counselling-detail">Personal Counselling Sessions</Link></h3>
               <div className="highlight-details">
                 <div className="detail-block">
                   <p className="detail-subtitle">A Pathway to Inner Balance and Holistic Well-being</p>
@@ -249,7 +249,7 @@ export default function PsycotherapyLanding() {
               <Image src="https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1.webp" alt="Yoga Psychotherapy" width={759} height={633} />
             </div>
             <div className="highlight-text">
-              <h3 className="highlight-title">Yoga Psychotherapy Program </h3>
+              <h3 className="highlight-title"><Link href="/psychotherapy-detail">Yoga Psychotherapy Program </Link></h3>
               <div className="highlight-details">
                 <div className="detail-block">
                   <p className="detail-description">
