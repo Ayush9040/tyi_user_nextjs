@@ -203,10 +203,12 @@
   .highlight-section {
     padding: 60px 82px 90px 82px;
     background: #ffffff;
+    
 
     .highlight-content {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 90px;
 
       .highlight-item {
