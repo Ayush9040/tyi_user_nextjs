@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import './styles.scss'
+import { BASE_URL_LOGO } from '@/lib/endPoints'
 import {
   copyright,
   email2,
@@ -137,10 +138,10 @@ const Footer = () => {
       <div className="contact">
         <div className="menu">
           <ul>
-            <Link href="/wellness">
+            <Link href={`${BASE_URL_LOGO}wellness`}>
               <li>Corporate wellness</li>
             </Link>
-            <Link href="/affiliations">
+            <Link href={`${BASE_URL_LOGO}affiliations`}>
               <li>Affiliations</li>
             </Link>
             <Link className="soon" href="/#footer">
@@ -149,24 +150,24 @@ const Footer = () => {
             <Link href="/csr">
               <li>CSR</li>
             </Link>
-            <Link href="/recommended-blogs">
+            <Link href={`${BASE_URL_LOGO}recommended-blogs`}>
               <li>Blog Journal</li>
             </Link>
             
           </ul>
           <div className="carrier-list">
             <ul>
-            <Link href="/image-gallery">
+            <Link href={`${BASE_URL_LOGO}image-gallery`}>
                 <li>News & Media</li>
               </Link>
-              <Link href="/terms-and-conditions">
+              <Link href={`${BASE_URL_LOGO}terms-and-conditions`}>
                 <li>Terms & Conditions</li>
               </Link>
-              <Link href="/privacy-policy">
+              <Link href={`${BASE_URL_LOGO}privacy-policy`}>
                 <li>Privacy Policy</li>
               </Link>
 
-              <Link href="/our-branches">
+              <Link href={`${BASE_URL_LOGO}our-branches`}>
                 <li>Locate us</li>
               </Link>
             </ul>

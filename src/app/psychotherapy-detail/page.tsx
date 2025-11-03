@@ -145,7 +145,7 @@ export default function PsychotherapyDetail() {
                 { title: "Supervision and Mentoring", desc: "Guiding other practitioners" }
             ],
             price: "₹30,000 (Advanced Module Charges)",
-            url: "higher-diploma-in-yoga-psychotherapy-Counselling"
+            url: "integral-chakra-psychology-advanced-module"
         },
         diploma: {
             title: "Higher Diploma in Yoga Psychotherapy",
@@ -169,7 +169,7 @@ export default function PsychotherapyDetail() {
                 { title: "Certification Process", desc: "Final assessment and certification" }
             ],
             price: "₹45,000 (Complete Diploma Program)",
-            url: "level-1-and-level-2-combined"
+            url: "higher-diploma-in-yoga-psychotherapy-Counselling"
         }
     };
 
