@@ -150,7 +150,7 @@ export default function PsycotherapyLanding() {
           </h2>
 
           <div className='section_styling'>
-          <span className="title-text-orange">Healing with Yoga</span>
+          <span className="title-text-orange">Healing with Yoga Psychotherapy</span>
           </div>
          
         </div>
@@ -195,6 +195,11 @@ export default function PsycotherapyLanding() {
           <div className="highlight-item">
             <div className="highlight-text">
               <h3 className="highlight-title"><Link href="/counselling-detail">Personal Counselling Sessions</Link></h3>
+
+              <div className="highlight-image card-icon-mob">
+              <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/personal-counselling.webp" alt="Personal Counselling" width={759} height={536} />
+            </div>
+
               <div className="highlight-details">
                 <div className="detail-block">
                   <p className="detail-subtitle">A Pathway to Inner Balance and Holistic Well-being</p>
@@ -238,18 +243,21 @@ export default function PsycotherapyLanding() {
                 </Link>
               </div>
             </div>
-            <div className="highlight-image">
+            <div className="highlight-image card-icon-image">
               <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/personal-counselling.webp" alt="Personal Counselling" width={759} height={536} />
             </div>
           </div>
 
           {/* Yoga Psychotherapy Program */}
-          <div className="highlight-item reverse">
-            <div className="highlight-image highlight-image-second">
+          <div className="highlight-item reverse ">
+            <div className="highlight-image highlight-image-second card-icon-image">
               <Image src="https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1.webp" alt="Yoga Psychotherapy" width={759} height={633} />
             </div>
             <div className="highlight-text">
               <h3 className="highlight-title"><Link href="/psychotherapy-detail">Yoga Psychotherapy Program </Link></h3>
+              <div className="highlight-image highlight-image-second card-icon-mob">
+              <Image src="https://yogahychotherapy.s3.ap-south-1.amazonaws.com/Untitled-1.webp" alt="Yoga Psychotherapy" width={759} height={633} />
+            </div>
               <div className="highlight-details">
                 <div className="detail-block">
                   <p className="detail-description">

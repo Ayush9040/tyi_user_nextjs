@@ -328,7 +328,7 @@ To enquire for the same please click here.`
                     <div className="how-change-container">
                         <h2 className="how-change-title">How Can We Bring This Change?</h2>
                         <p className="how-change-intro">
-                            Lorem ipsum dolor sit amet consectetur. Aliquam gravida suspendisse tristique sit magna fusce dictumst eu. Malesuada vitae id netus accumsan.
+                            
                         </p>
 
                         <div className="change-modules">
@@ -444,7 +444,7 @@ To enquire for the same please click here.`
                                         </span>
                                         <div className="text-content">
                                             <h4 className="module-title">Consultation Session</h4>
-                                            <p className="module-description">60 minutes with status assessment</p>
+                                            <p className="module-description">50 minutes with status assessment</p>
                                         </div>
                                     </div>
                                 </div>
@@ -458,7 +458,7 @@ To enquire for the same please click here.`
                                             </svg>
                                         </span>
                                         <div className="text-content">
-                                            <h4 className="module-title">Yoga Remedial Session</h4>
+                                            <h4 className="module-title">10 min Yoga Remedial Session</h4>
                                             <p className="module-description">Experiential session of specific meditations and/or asanas</p>
                                         </div>
                                     </div>
@@ -532,7 +532,7 @@ To enquire for the same please click here.`
                                         </span>
                                         <div className="text-content">
                                             <h4 className="module-title">Follow-up Session</h4>
-                                            <p className="module-description">20 minutes progress review</p>
+                                            <p className="module-description">30 minutes progress review</p>
                                         </div>
                                     </div>
                                 </div>
@@ -547,7 +547,7 @@ To enquire for the same please click here.`
                                         </span>
                                         <div className="text-content">
                                             <h4 className="module-title">3 Additional Yoga Remedial Sessions</h4>
-                                            <p className="module-description">40 minutes each session</p>
+                                            <p className="module-description">10 minutes each session</p>
                                         </div>
                                     </div>
                                 </div>

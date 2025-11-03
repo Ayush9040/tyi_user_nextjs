@@ -316,6 +316,14 @@
                                 font-weight: 700;
                                 color: #CA4625;
 
+                                .original-price {
+                                    font-size: 16px;
+                                    font-weight: 700;
+                                    margin-left: 3px;
+                                    color: #888888;
+                                    text-decoration: line-through;
+                                }
+
                                 @media (max-width: 480px) {
                                     font-size: 12px;
                                 }

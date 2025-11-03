@@ -104,6 +104,10 @@
     text-align: center;
     margin-bottom: 45px;
 
+    @media (max-width: 768px) {
+      margin-bottom: 25px;
+    }
+
     .section-title {
       font-family: 'Urbanist', sans-serif;
       display: inline;
@@ -211,10 +215,18 @@
       align-items: center;
       gap: 90px;
 
+      @media (max-width: 768px) {
+        gap: 25px;
+      }
+
       .highlight-item {
         display: flex;
         gap: 41px;
         align-items: flex-start;
+
+        @media (max-width: 768px) {
+          gap: 25px;
+        }
 
         &.reverse {
           flex-direction: row;
@@ -222,6 +234,24 @@
           .book-now-button {
             width: 140px;
             height: 40px;
+          }
+        }
+
+        .card-icon-mob {
+          display: none;
+        }
+
+        .card-icon-image {
+          display: block;
+        }
+
+        @media (max-width: 768px) {
+          .card-icon-image {
+            display: none;
+          }
+
+          .card-icon-mob {
+            display: block;
           }
         }
 
@@ -240,6 +270,14 @@
             height: 100%;
             object-fit: cover;
           }
+
+          
+
+          
+
+        
+
+         
 
         }
 
@@ -261,6 +299,10 @@
             display: flex;
             flex-direction: column;
             gap: 30px;
+
+            @media (max-width: 768px) {
+              margin-top: 15px;
+            }
 
             .detail-block {
               display: flex;
@@ -528,6 +570,7 @@
       text-align: center;
       margin-bottom: 50px;
 
+
       .section-title {
         font-family: 'Urbanist', sans-serif;
         font-weight: 600;
@@ -563,6 +606,12 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .section-header {
+        margin-bottom: 25px;
+      }
+    }
+
     .features-grid {
       display: flex;
       flex-direction: column;
@@ -581,11 +630,14 @@
           gap: 37px;
           max-width: 572px;
 
+         
+
           .feature-content-wrapper {
             display: flex;
             align-items: center;
             gap: 30px;
 
+            
           .feature-image {
               flex-shrink: 0;
               width: 134px;
@@ -625,6 +677,19 @@
                 max-width: 328px;
               }
             }
+
+            @media (max-width: 768px) {
+              .feature-text {
+                text-align: center;
+              }
+            }
+          }
+
+          @media (max-width: 768px) {
+            .feature-content-wrapper {
+              flex-direction: column;
+              gap: 22px;
+            }
           }
 
           .feature-divider {
@@ -632,6 +697,12 @@
             height: 4px;
             background: radial-gradient(circle at 50% 50%, rgba(202, 70, 37, 1) 0%, rgba(202, 70, 37, 0) 100%);
           }
+        }
+      }
+
+      @media (max-width: 768px) {
+        .features-row {
+          gap: 40px;
         }
       }
     }
@@ -1156,7 +1227,7 @@
                 &.active {
                   position: absolute !important;
                   opacity: 1 !important;
-                  transform: translateX(0) scale(1.2) !important; // Center and full size
+                  transform: translateX(0) scale(1.3) !important; // Center and full size
                   z-index: 10 !important;
                 }
 
@@ -1807,7 +1878,7 @@
 
 @media(max-width: 768px) {
   .psychotherapy-landing .highlight-section .highlight-content .highlight-item .highlight-image-second {
-    height: 242px;
+    height: auto;
   }
 
   .psychotherapy-landing .section_styling {
@@ -1826,5 +1897,11 @@
 
   .psychotherapy-landing .testimonials-section {
     padding-bottom: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-icon-image {
+    display: none;
   }
 }

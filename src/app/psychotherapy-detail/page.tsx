@@ -300,7 +300,7 @@ export default function PsychotherapyDetail() {
                     <div className="programs-header">
                         <h2 className="programs-title">Yoga Psychotherapy Programs</h2>
                         <p className="programs-subtitle">
-                            Comprehensive certification programs combining traditional yogic sciences and psychotherapy for deeper healing and self-development.
+                        Yogic Counselling offers a unique, holistic approach that integrates ancient wisdom with modern therapeutic techniques.
                         </p>
                     </div>
 
@@ -315,7 +315,7 @@ export default function PsychotherapyDetail() {
                                         <span className="original-price">₹49000</span>
                                     </div>
                                 </div>
-                                <h3 className="program-title">Certificate Program in Psychotherapy</h3>
+                                <h3 className="program-title">Certificate Program in Yoga  Psychotherapy</h3>
                                 <p className="program-subtitle">Foundation in Self-Healing & Transformation</p>
                             
                             </div>
@@ -381,7 +381,8 @@ export default function PsychotherapyDetail() {
                                         </span>
                                         <div className="text-content">
                                             <h4 className="module-title">Basic Module + Advanced Module</h4>
-                                            <p className="module-price">₹41,000</p>
+                                            <p className="module-price">₹41,000<span className="original-price">₹49000</span></p>
+                                            
                                         </div>
                                     </div>
                                     <div className="module-actions">
@@ -513,6 +514,7 @@ export default function PsychotherapyDetail() {
                                 <span className="level-tag">Level 1 & Level 2</span>
                                 <div className="price-info">
                                     <span className="current-price">₹81,000</span>
+                                    <span className="original-price">₹94000</span>
                                 </div>
                             </div>
                             <p className="module-name">Combined Level 1 & Level 2 Programs</p>
@@ -531,7 +533,7 @@ export default function PsychotherapyDetail() {
                                     </span>
                                     <div className="text-content">
                                         <h4 className="module-title">Combined Module</h4>
-                                        <p className="module-name">Certificate Program in Psychotherapy (Level 1) + Higher Diploma in Yoga Psychotherapy & Counselling</p>
+                                        <p className="module-name">Certificate Program in Yoga Psychotherapy (Level 1) + Higher Diploma in Yoga Psychotherapy & Counselling</p>
                                         {/* <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p> */}
                                     </div>
                                 </div>
