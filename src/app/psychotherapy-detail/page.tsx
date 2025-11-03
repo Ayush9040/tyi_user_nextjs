@@ -284,6 +284,14 @@ export default function PsychotherapyDetail() {
                         <div className="hero-image">
                             <div className="image-card">
                                 <Image
+                                    src="/psychotherapy-counselling/hero-bg.png"
+                                    alt="Mountain sunset background"
+                                    className="hero-bg-img"
+                                    width={480}
+                                    height={466}
+                                    style={{ position: 'absolute' }}
+                                />
+                                <Image
                                     src="/psychotherapy-counselling/psychotherapy-counselling/images/psychotherapy-hero.webp"
                                     alt="People meditating on mountain during sunset"
                                     className="hero-img"
