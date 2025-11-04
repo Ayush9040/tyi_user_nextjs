@@ -147,7 +147,7 @@ const Footer = () => {
             <Link className="soon" href="/#footer">
               <li>Careers</li>
             </Link>
-            <Link href="/csr">
+            <Link href={`${BASE_URL_LOGO}csr`}>
               <li>CSR</li>
             </Link>
             <Link href={`${BASE_URL_LOGO}recommended-blogs`}>
