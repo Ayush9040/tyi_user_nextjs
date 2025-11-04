@@ -29,7 +29,7 @@
         align-items: center;
         margin-top: 10px;
     }
-    
+
     .hero-section {
         background: white;
         padding: 80px 0;
@@ -96,7 +96,7 @@
 
             .hero-image {
                 position: relative;
-                
+
                 .image-card {
                     padding: 40px;
                     border: none;
@@ -1972,6 +1972,10 @@
 
                 .hero-image {
                     .image-card {
+                        .hero-bg-img {
+                            display: none;
+                        }
+
                         .hero-img {
                             height: 300px;
                         }
