@@ -1497,8 +1497,12 @@
 
                 .hero-image {
                     .image-card {
-                        max-width: 500px;
+                        // max-width: 500px;
                         margin: 0 auto;
+
+                        .hero-bg-img {
+                            display: none;
+                        }
 
                         .hero-img {
                             height: 400px;
