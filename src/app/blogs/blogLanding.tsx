@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import Pagination from 'react-js-pagination'
 import './BlogLandingPage.scss'
+import { domains } from '@/lib/endPoints'
 
 // TypeScript Interfaces
 interface Blog {
@@ -353,11 +354,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     try {
       const categoryToUse = categoryId || selectedCategoryData?._id || '';
 
-      const domains = [
-        'https://tyi-test.theyogainstitute.org/cms-api/v1',
-        'https://tyi-test.theyogainstitute.org',
-        'https://cms-prod-be.theyogainstitute.org/v1'
-      ];
 
       const endpoints = ['/post', '/posts', '/api/post'];
 
@@ -412,11 +408,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
     setCategoryBlogsLoading(true);
     try {
-      const domains = [
-        'https://tyi-test.theyogainstitute.org/cms-api/v1',
-        'https://tyi-test.theyogainstitute.org',
-        'https://cms-prod-be.theyogainstitute.org/v1'
-      ];
 
       const endpoints = ['/post', '/posts', '/api/post'];
 
@@ -488,11 +479,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
     setRecentBlogsLoading(true);
     try {
-      const domains = [
-        'https://tyi-test.theyogainstitute.org/cms-api/v1',
-        'https://tyi-test.theyogainstitute.org',
-        'https://cms-prod-be.theyogainstitute.org/v1'
-      ];
 
       const endpoints = ['/post', '/posts', '/api/post'];
 
@@ -653,11 +639,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
     setLeafCategoryBlogsLoading(true);
     try {
-      const domains = [
-        'https://tyi-test.theyogainstitute.org/cms-api/v1',
-        'https://tyi-test.theyogainstitute.org',
-        'https://cms-prod-be.theyogainstitute.org/v1'
-      ];
 
       const endpoints = ['/post', '/posts', '/api/post'];
 
@@ -903,11 +884,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
     setCategoryBlogsLoading(true);
     try {
-      const domains = [
-        'https://tyi-test.theyogainstitute.org/cms-api/v1',
-        'https://tyi-test.theyogainstitute.org',
-        'https://cms-prod-be.theyogainstitute.org/v1'
-      ];
 
       const endpoints = ['/post', '/posts', '/api/post'];
 
@@ -1319,7 +1295,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             )}
 
             {/* Content area */}
-            <div className="mobile-menu-content other_leaf_one">
+            <div className="mobile-menu-content blog-mobile-menu-content">
               {/* Categories view */}
               {mobileMenuView === 'categories' && (
                 <div className="mobile-categories-list">
@@ -1737,7 +1713,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       {/* Category-specific content */}
       {contentType === 'category-specific' && (
         <div className="latest-researches-container">
-          <div className='Heading_guide'>
+          <div className='blog-heading-guide'>
             <span onClick={() => {
               setContentType('regular'); // Reset to default view
               setSelectedCategory('all'); // Reset category filter (optional)
@@ -1845,7 +1821,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       {/* Latest Researches content */}
       {contentType === 'latest-researches' && (
         <div className="latest-researches-container">
-          <div className='Heading_guide'>
+          <div className='blog-heading-guide'>
             <span onClick={() => {
               setContentType('regular'); // Reset to default view
               setSelectedCategory('all'); // Reset category filter (optional)

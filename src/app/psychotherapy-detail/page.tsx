@@ -35,39 +35,6 @@ export default function PsychotherapyDetail() {
         }
     }, []);
 
-    // Handle Book Now button click
-    const handleBookNow = () => {
-        const currentModule = moduleData[activeTab as keyof typeof moduleData];
-        if (currentModule && currentModule.url) {
-            window.open(currentModule.url, '_blank');
-        }
-    };
-
-    // Navigate to enrollment page for Basic Module
-    const navigateToBasicEnrollment = () => {
-        window.open('https://tyi-test.theyogainstitute.org/enrollment/swadhyaya-and-emo-energy-reset-basic', '_blank');
-    };
-
-    // Navigate to enrollment page for Higher Diploma
-    const navigateToDiplomaEnrollment = () => {
-        window.open('https://tyi-test.theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling', '_blank');
-    };
-
-    // Navigate to enrollment page for Advanced Module
-    const navigateToAdvancedEnrollment = () => {
-        window.open('https://tyi-test.theyogainstitute.org/enrollment/integral-chakra-psychology-advanced-module', '_blank');
-    };
-
-    // Navigate to enrollment page for Combined Modules
-    const navigateToCombinedEnrollment = () => {
-        window.open('https://tyi-test.theyogainstitute.org/enrollment/combined-basic-module-advanced-module', '_blank');
-    };
-
-    // Navigate to enrollment page for Level 1 and Level 2 Combined
-    const navigateToLevelsCombinedEnrollment = () => {
-        window.open('https://tyi-test.theyogainstitute.org/enrollment/level-1-and-level-2-combined', '_blank');
-    };
-
     useEffect(() => {
         const indicator = document.querySelector('.tab-indicator') as HTMLElement;
         if (indicator) {

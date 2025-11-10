@@ -106,16 +106,6 @@ export default function PsycotherapyLanding() {
     }
   };
 
-  // Navigate to external enrollment page for Personal Counselling
-  const navigateToEnrollment = () => {
-    window.open('https://tyi-test.theyogainstitute.org/enrollment/swadhyaya-and-emo-energy-reset-basic', '_blank');
-  };
-
-  // Navigate to external enrollment page for Yoga Psychotherapy
-  const navigateToPsychotherapyEnrollment = () => {
-    window.open('https://tyi-test.theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling', '_blank');
-  };
-
   // Auto-play testimonials every 3 seconds
   useEffect(() => {
     const interval = setInterval(() => {
