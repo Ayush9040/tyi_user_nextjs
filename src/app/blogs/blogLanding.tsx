@@ -1,18 +1,11 @@
 'use client'
 
-// app/blogs/BlogLanding.tsx
-// app/blogs/BlogLanding.jsx
-
 import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import Pagination from 'react-js-pagination'
-import './style.scss'
-import './BlogLanding.scss'
-import './LatestResearches.scss'
-
-// cmsBaseDomain is now passed as a prop from the server component
+import './BlogLandingPage.scss'
 
 // TypeScript Interfaces
 interface Blog {
@@ -55,30 +48,6 @@ interface PaginationState {
   total?: number;
 }
 
-interface BlogState {
-  blogs: Blog[];
-  count: number;
-  blog: Blog | null;
-}
-
-interface RootState {
-  blogs: BlogState;
-}
-
-interface InnerNavProps {
-  title: string;
-  color: string;
-  menuColor: string;
-  menuItems: MenuItem[];
-}
-
-interface MenuItem {
-  name: string;
-  url: string;
-  innerTitle: string;
-  title: string;
-}
-
 interface ApiResponse<T> {
   data: T;
   total?: number;
@@ -109,9 +78,7 @@ interface BlogLandingProps {
   recentBlogsTotal: number;
   featuredStories: Blog[];
   popularArticles: Blog[];
-  allBlogs: Blog[];
   cmsBaseDomain: string;
-  searchParams?: URLSearchParams | null;
   initialCategoryId?: string;
 }
 
@@ -121,41 +88,23 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   recentBlogsTotal: initialRecentBlogsTotal,
   featuredStories: initialFeaturedStories,
   popularArticles: initialPopularArticles,
-  allBlogs: initialAllBlogs,
   cmsBaseDomain,
-  searchParams: initialSearchParams,
   initialCategoryId = 'all'
 }) => {
-  const [pagination, setPagination] = useState<PaginationState>({ page: 1, limit: 10 }); 
-  const blogs: Blog[] = [];
-  const blog: Blog | null = null;
   const router = useRouter();
- 
 
-  // Category state - initialize with server-side category
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategoryId);
   const [contentType, setContentType] = useState<string>('regular');
   const [selectedCategoryData, setSelectedCategoryData] = useState<Category | null>(null);
-  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
   const [selectedSubcategoryData, setSelectedSubcategoryData] = useState<Subcategory | null>(null);
-  const [selectedLeafCategory, setSelectedLeafCategory] = useState<string | null>(null);
   const [selectedLeafCategoryData, setSelectedLeafCategoryData] = useState<LeafCategory | null>(null);
 
-  // Separate state for Recent Articles section to avoid interference with Top Bar
   const [recentArticlesCategory, setRecentArticlesCategory] = useState<string>('all');
-
-  // Function to handle category selection in Recent Articles section (no layout change)
   const handleRecentArticlesCategorySelect = (categoryId: string) => {
-    // Update only the Recent Articles state - don't affect Top Bar navigation
     setRecentArticlesCategory(categoryId);
-
-    // Reset pagination to page 1
     setRecentBlogsPage(1);
-
-    // Keep the regular layout and just update the blogs
     setContentType('regular');
 
-    // Immediately call API based on selection
     if (categoryId === 'all') {
       fetchRecentBlogs(null, 1, 10);
     } else {
@@ -163,52 +112,33 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  // Function to handle top navigation category clicks (changes layout to category-specific)
   const handleTopNavCategorySelect = (categoryId: string) => {
-    // Update state
     setSelectedCategory(categoryId);
-
-    // Reset pagination to page 1
     setRecentBlogsPage(1);
-
-    // Change to category-specific layout
     setContentType('category-specific');
     setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
 
-    // Push to URL params
     const params = new URLSearchParams();
     params.set('category', categoryId);
     router.push(`/blogs?${params.toString()}`);
 
-    // Call API to fetch category blogs
     fetchCategoryBlogs(categoryId, 1, 10);
   };
-
-
-  // Ensure total is set correctly on mount
   useEffect(() => {
     if (initialRecentBlogsTotal === 0 && initialRecentBlogs.length > 0) {
       setRecentBlogsTotal(initialRecentBlogs.length);
     }
   }, [initialRecentBlogsTotal, initialRecentBlogs.length]);
 
-
-  // New state for categories from API
-  const [categoriesData, setCategoriesData] = useState<Category[]>(initialCategories);
-  const [categoriesLoading, setCategoriesLoading] = useState<boolean>(false);
-
-  // Dynamic blog fetching state
+  const [categoriesData] = useState<Category[]>(initialCategories);
+  const [categoriesLoading] = useState<boolean>(false);
   const [categoryBlogs, setCategoryBlogs] = useState<Blog[]>([]);
   const [categoryBlogsLoading, setCategoryBlogsLoading] = useState<boolean>(false);
-  const [categoryBlogsPagination, setCategoryBlogsPagination] = useState<PaginationState>({ page: 1, limit: 10, total: undefined }); // page 1 = 10 items
-
-  // Header menu state
+  const [categoryBlogsPagination, setCategoryBlogsPagination] = useState<PaginationState>({ page: 1, limit: 10, total: undefined });
   const [openMenuCatId, setOpenMenuCatId] = useState<string | null>(null);
   const [activeMenuSub, setActiveMenuSub] = useState<string | null>(null);
   const [activeMenuLeaf, setActiveMenuLeaf] = useState<string | null>(null);
   const [dropdownAlignRight, setDropdownAlignRight] = useState<DropdownAlignRight>({});
-
-  // Mobile menu state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [mobileMenuView, setMobileMenuView] = useState<MobileMenuViewType>('categories');
   const [selectedMobileCategory, setSelectedMobileCategory] = useState<Category | null>(null);
@@ -222,68 +152,50 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   const [leafCategoryBlogs, setLeafCategoryBlogs] = useState<Blog[]>([]);
   const [leafCategoryBlogsLoading, setLeafCategoryBlogsLoading] = useState<boolean>(false);
 
-  // Add state for recent articles blogs and loading
   const [recentBlogs, setRecentBlogs] = useState<Blog[]>(initialRecentBlogs);
   const [recentBlogsLoading, setRecentBlogsLoading] = useState<boolean>(false);
   const [recentBlogsTotal, setRecentBlogsTotal] = useState<number>(initialRecentBlogsTotal || initialRecentBlogs.length);
   const [recentBlogsPage, setRecentBlogsPage] = useState<number>(1);
 
-  // In-memory cache for API calls (1 hour expiration)
   const cache = useRef<Record<string, { data: any; timestamp: number }>>({});
 
   const getCachedData = (cacheKey: string) => {
-    if (typeof window === 'undefined') return null; // Skip caching on server
+    if (typeof window === 'undefined') return null;
     const now = typeof window !== 'undefined' ? Date.now() : 0;
     const cached = cache.current[cacheKey];
-    if (cached && now - cached.timestamp < 3600 * 1000) { // 1 hour
+    if (cached && now - cached.timestamp < 3600 * 1000) {
       return cached.data;
     }
     return null;
   };
 
   const setCachedData = (cacheKey: string, data: any) => {
-    if (typeof window === 'undefined') return; // Skip caching on server
+    if (typeof window === 'undefined') return;
     cache.current[cacheKey] = {
       data,
       timestamp: typeof window !== 'undefined' ? Date.now() : 0
     };
   };
 
-  // Search params are now passed as props from the wrapper component
-
-
-  // Auto-fetch all blogs when component mounts (like in React version)
-  // Only fetch if we don't have initial data from server
   useEffect(() => {
     if (initialRecentBlogs.length === 0) {
       fetchRecentBlogs(null, 1, 10);
     }
-  }, [initialRecentBlogs.length]); // Run only once on mount
+  }, [initialRecentBlogs.length]);
 
-  // Auto-fetch blogs when contentType changes to 'regular' and selectedCategory is 'all'
   useEffect(() => {
     if (contentType === 'regular' && selectedCategory === 'all' && recentBlogs.length === 0) {
       fetchRecentBlogs(null, 1, 10);
     }
   }, [contentType, selectedCategory, recentBlogs.length]);
 
-  // CSS is now loaded inline in layout.tsx for better performance
-
-  // Add state for featured stories
-  const [featuredStories, setFeaturedStories] = useState<Blog[]>(initialFeaturedStories);
-  const [featuredStoriesLoading, setFeaturedStoriesLoading] = useState<boolean>(false);
-
-  // Add state for popular articles
-  const [popularArticles, setPopularArticles] = useState<Blog[]>(initialPopularArticles);
-  const [popularArticlesLoading, setPopularArticlesLoading] = useState<boolean>(false);
-
-  // Add state for latest researches pagination
+  const [featuredStories] = useState<Blog[]>(initialFeaturedStories);
+  const [popularArticles] = useState<Blog[]>(initialPopularArticles);
+  const [popularArticlesLoading] = useState<boolean>(false);
   const [latestResearchesBlogs, setLatestResearchesBlogs] = useState<Blog[]>([]);
   const [latestResearchesTotal, setLatestResearchesTotal] = useState<number>(0);
   const [latestResearchesPage, setLatestResearchesPage] = useState<number>(1);
   const [latestResearchesLoading, setLatestResearchesLoading] = useState<boolean>(false);
-
-  // State for mobile menu
   const [selectedMobileLeafCategory, setSelectedMobileLeafCategory] = useState<LeafCategory | null>(null);
   const [mobileBlogs, setMobileBlogs] = useState<Blog[]>([]);
   const [mobileBlogsLoading, setMobileBlogsLoading] = useState<boolean>(false);
@@ -292,22 +204,15 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   const [error, setError] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [success, setSuccess] = useState<boolean>(false);
-
-  // State for frontend search results
   const [searchResults, setSearchResults] = useState<Category[]>([]);
 
   const blogGridRef = useRef<HTMLDivElement>(null);
-
-
-  // Add useEffect to handle clicking outside dropdown
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent): void => {
-      // Check if click is outside any dropdown
       const isOutsideAllDropdowns = !Object.values(dropdownRefs.current).some(ref =>
         ref && ref.contains(event.target as Node)
       );
 
-      // Check if click is outside any menu button
       const isOutsideAllButtons = !menuBtnRefs.current.some(ref =>
         ref && ref.contains(event.target as Node)
       );
@@ -319,10 +224,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       }
     };
 
-    // Add event listener
     document.addEventListener('mousedown', handleClickOutside);
 
-    // Cleanup
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
@@ -333,30 +236,20 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     return re.test(String(email).toLowerCase());
   };
 
-  // Initialize selected category from URL parameters and handle data fetching
   useEffect(() => {
-    // Use client-side URL params for page reloads
     if (typeof window === 'undefined') return;
 
-    // Get URL parameters from current URL
     const urlParams = new URLSearchParams(window.location.search);
     const categoryId = urlParams.get('category') || initialCategoryId;
     const subId = urlParams.get('subcategory');
     const leafId = urlParams.get('leaf');
 
-    console.log('URL params on load:', { categoryId, subId, leafId });
-
-    // Update selected category immediately
     if (categoryId && categoryId !== selectedCategory) {
       setSelectedCategory(categoryId);
     }
 
-    // Handle data fetching based on URL parameters
     if (categoryId && categoryId !== 'all') {
-      console.log('Loading category data for:', categoryId);
-      
       if (leafId && subId) {
-        console.log('Loading leaf category:', leafId);
         setContentType('category-specific');
         setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
         setSelectedSubcategoryData(
@@ -372,7 +265,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         );
         fetchLeafCategoryBlogs(categoryId, subId, leafId);
       } else if (subId) {
-        console.log('Loading subcategory:', subId);
         setContentType('category-specific');
         setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
         setSelectedSubcategoryData(
@@ -382,7 +274,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         );
         fetchSubcategoryBlogs(categoryId, subId, 1, 10);
       } else {
-        console.log('Loading category:', categoryId);
         setContentType('category-specific');
         setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
         setSelectedSubcategoryData(null);
@@ -391,7 +282,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       }
     } else if (categoryId === 'all') {
         setContentType('regular');
-        // For "All" category, only fetch if we don't have initial data
         if (initialRecentBlogs.length === 0) {
           fetchRecentBlogs(null, 1, 10);
         }
@@ -403,13 +293,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     setError('');
     setSuccess(false);
 
-    // Validate email exists
     if (!email.trim()) {
       setError('Please enter your email');
       return;
     }
 
-    // Validate email format
     if (!validateEmail(email)) {
       setError('Please enter a valid email address');
       return;
@@ -425,7 +313,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ email: email.toLowerCase() }) // Convert to lowercase before sending
+          body: JSON.stringify({ email: email.toLowerCase() })
         }
       );
 
@@ -433,7 +321,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
       if (data.success) {
         setSuccess(true);
-        setEmail(''); // Clear input on success
+        setEmail('');
       } else {
         setError(data.message || 'Subscription failed. Please try again.');
       }
@@ -444,7 +332,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  // Extract unique categories, subcategories, and leafcategories from API data
   const menuData = useMemo(() => {
     if (categoriesLoading || !categoriesData.length) {
       return [];
@@ -452,7 +339,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
     return categoriesData.map(cat => {
       const validSubcategories = (cat.subcategories || []).filter(sub => {
-        return sub && sub.name; // Only check if subcategory has a name
+        return sub && sub.name;
       });
 
       return {
@@ -461,12 +348,9 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       };
     });
   }, [categoriesData, categoriesLoading]);
-
-  // Function to fetch blogs for "Latest Researches" with pagination
   const fetchLatestResearches = async (page: number = 1, limit: number = 10, categoryId: string | null = null): Promise<void> => {
     setLatestResearchesLoading(true);
     try {
-      // Use the passed categoryId or fall back to selectedCategoryData
       const categoryToUse = categoryId || selectedCategoryData?._id || '';
 
       const domains = [
@@ -481,7 +365,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         for (const endpoint of endpoints) {
           try {
             const url = `${domain}${endpoint}?page=${page}&limit=${limit}&category=${categoryToUse}&isRecommended=true`;
-            console.log('Fetching latest researches from:', url);
             const response = await fetch(url, {
               cache: 'no-store',
               headers: {
@@ -489,17 +372,15 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                 'Content-Type': 'application/json',
               },
             });
-            console.log('Latest researches response status:', response.status);
 
             if (response.ok) {
               const contentType = response.headers.get('content-type');
               if (contentType && contentType.includes('application/json')) {
                 const data: ApiResponse<Blog[]> = await response.json();
-                console.log('Latest researches data from', url, ':', data);
 
                 setLatestResearchesBlogs(data.data || []);
                 setLatestResearchesTotal(data.total || 0);
-                return; // Success, exit the function
+                return;
               }
             }
           } catch (urlError) {
@@ -508,12 +389,9 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         }
       }
 
-      // If all URLs failed
-      console.error('All latest researches URLs failed');
       setLatestResearchesBlogs([]);
       setLatestResearchesTotal(0);
     } catch (error) {
-      console.error('Error fetching latest researches:', error);
       setLatestResearchesBlogs([]);
       setLatestResearchesTotal(0);
     } finally {
@@ -521,16 +399,12 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  // Function to fetch blogs for a specific category
   const fetchCategoryBlogs = async (categoryId: string, page: number = 1, limit: number = 10): Promise<void> => {
-    // Create cache key
     const cacheKey = `category_blogs_${categoryId}_${page}_${limit}`;
 
-    // Check cache first
     const cachedData = getCachedData(cacheKey);
     if (cachedData) {
-      console.log('Using cached data for:', cacheKey);
-      setCategoryBlogsLoading(false); // Set loading to false immediately
+      setCategoryBlogsLoading(false);
       setCategoryBlogs(cachedData.blogs);
       setCategoryBlogsPagination(prev => ({ ...prev, total: cachedData.total }));
       return;
@@ -550,7 +424,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         for (const endpoint of endpoints) {
           try {
             const url = `${domain}${endpoint}?page=${page}&limit=${limit}&category=${categoryId}&isRecommended=true`;
-            console.log('Fetching category blogs from:', url);
             const response = await fetch(url, {
               cache: 'no-store',
               headers: {
@@ -558,18 +431,15 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                 'Content-Type': 'application/json',
               },
             });
-            console.log('Category blogs response status:', response.status);
 
             if (response.ok) {
               const contentType = response.headers.get('content-type');
               if (contentType && contentType.includes('application/json')) {
                 const data: ApiResponse<Blog[]> = await response.json();
-                console.log('Category blogs data from', url, ':', data);
 
                 const blogs = data.data || [];
                 const total = data.total || 0;
 
-                // Cache the data
                 setCachedData(cacheKey, { blogs, total });
 
                 setCategoryBlogs(blogs);
@@ -578,7 +448,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                   limit,
                   total
                 });
-                return; // Success, exit the function
+                return;
               }
             }
           } catch (urlError) {
@@ -587,8 +457,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         }
       }
 
-      // If all URLs failed
-      console.error('All category blogs URLs failed');
       setCategoryBlogs([]);
       setCategoryBlogsPagination({
         page,
@@ -596,7 +464,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         total: undefined,
       });
     } catch (error) {
-      console.error('Error fetching category blogs:', error);
       setCategoryBlogs([]);
       setCategoryBlogsPagination({
         page,
@@ -608,15 +475,12 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  // Fetch blogs for selected category (Recent Articles section)
   const fetchRecentBlogs = async (categoryId: string | null = null, page: number = 1, limit: number = 10): Promise<void> => {
-    // Create cache key
     const cacheKey = `recent_blogs_${categoryId || 'all'}_${page}_${limit}`;
 
-    // Check cache first
     const cachedData = getCachedData(cacheKey);
     if (cachedData) {
-      setRecentBlogsLoading(false); // Set loading to false immediately
+      setRecentBlogsLoading(false);
       setRecentBlogs(cachedData.blogs);
       setRecentBlogsTotal(cachedData.total);
       return;
@@ -641,7 +505,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             }
 
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 second timeout
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
 
             const response = await fetch(url, {
               cache: 'no-store',
@@ -665,12 +529,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                   const total = data.count || data.total || blogs.length;
 
                   if (blogs.length > 0) {
-                    // Cache the data
                     setCachedData(cacheKey, { blogs, total });
 
                     setRecentBlogs(blogs);
                     setRecentBlogsTotal(total);
-                    return; // Success, exit the function
+                    return;
                   }
                 } catch (jsonError) {
                   continue;
@@ -683,12 +546,9 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         }
       }
 
-      // If all URLs failed
-      console.error('All recent blogs URLs failed');
       setRecentBlogs([]);
       setRecentBlogsTotal(0);
     } catch (error) {
-      console.error('Error fetching recent blogs:', error);
       setRecentBlogs([]);
       setRecentBlogsTotal(0);
     } finally {
@@ -700,10 +560,9 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     return text.length > maxLength ? `${text.substring(0, maxLength)}...` : text;
   }, []);
 
-  // Handle pagination for recent blogs and reset page when category changes
   useEffect(() => {
     if (selectedCategory !== 'all') {
-      setRecentBlogsPage(1); // Reset to page 1 when category changes
+      setRecentBlogsPage(1);
     }
 
     if (recentBlogsPage > 1) {
@@ -711,14 +570,12 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   }, [recentBlogsPage, selectedCategory]);
 
-  // Handle pagination for Latest Researches
   useEffect(() => {
     if (latestResearchesPage > 1 && contentType === 'latest-researches') {
       fetchLatestResearches(latestResearchesPage, 10, selectedCategoryData?._id);
     }
   }, [latestResearchesPage, contentType, selectedCategoryData]);
 
-  // Handle pagination for category-specific blogs
   useEffect(() => {
     if (categoryBlogsPagination.page > 1 && contentType === 'category-specific' && selectedCategoryData) {
       fetchCategoryBlogs(selectedCategoryData._id, categoryBlogsPagination.page, 10);
@@ -753,15 +610,12 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   const scrollByOne = (dir: 'left' | 'right'): void => {
     if (!scrollRef.current) return;
 
-    // Get all the visible category buttons
     const btns = scrollRef.current.querySelectorAll('.blog-header-menu-btn');
     if (!btns.length) return;
 
-    // Calculate the width of a single category button (+gap if needed)
     const itemWidth = (btns[0] as HTMLElement)?.offsetWidth || 0;
-    const gapWidth = 17; // If you have gap between buttons, set here. If using grid/flex gap, adjust as needed.
+    const gapWidth = 17;
 
-    // Scroll one item at a time (+gap so alignment stays perfect)
     const scrollAmount = itemWidth + gapWidth;
 
     if (dir === 'right') {
@@ -771,49 +625,15 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  const uniqueCategories = React.useMemo(() => {
-    const map = new Map();
-    (blogs || []).forEach((blog: Blog) => {
-      (blog.categories || []).forEach((cat: Category) => {
-        if (cat && cat._id && !map.has(cat._id)) {
-          map.set(cat._id, cat);
-        }
-      });
-    });
-    return Array.from(map.values());
-  }, [blogs]);
-
-
-  const filteredBlogs = selectedCategory === 'all'
-    ? blogs
-    : blogs.filter(blog =>
-      (blog.categories || []).some(cat => cat._id === selectedCategory)
-    );
-
-  const paginatedBlogs = filteredBlogs.slice((pagination.page - 1) * pagination.limit, pagination.page * pagination.limit);
-
-  const innerNavProps = {
-    title: 'blogs',
-    color: 'orange',
-    menuColor: 'orange',
-    menuItems: menuData.map(cat => ({
-      name: cat.name,
-      url: cat.name === "Latest Researches" ? "/blogs/latest-researches" : `/blogs/category/${cat.slug || cat._id}`,
-      innerTitle: cat.name.toLowerCase(),
-      title: cat.name
-    }))
-  };
-
   const formatDate = useCallback((dateString: string): string => {
     if (!dateString) return '';
     try {
       const date = new Date(dateString);
-      // Use consistent timezone to avoid hydration mismatch
       const options: Intl.DateTimeFormatOptions = {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
-        timeZone: 'UTC' // Use UTC to ensure consistent formatting
+        timeZone: 'UTC'
       };
       return date.toLocaleDateString('en-US', options);
     } catch (error) {
@@ -822,14 +642,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   }, []);
 
   const fetchLeafCategoryBlogs = async (categoryId: string, subCategoryId: string, leafCategoryId: string): Promise<void> => {
-    // Create cache key
     const cacheKey = `leaf_category_blogs_${categoryId}_${subCategoryId}_${leafCategoryId}`;
 
-    // Check cache first
     const cachedData = getCachedData(cacheKey);
     if (cachedData) {
-      console.log('Using cached data for:', cacheKey);
-      setLeafCategoryBlogsLoading(false); // Set loading to false immediately
+      setLeafCategoryBlogsLoading(false);
       setLeafCategoryBlogs(cachedData.blogs);
       return;
     }
@@ -851,7 +668,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         for (const endpoint of endpoints) {
           try {
             const url = `${domain}${endpoint}?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`;
-            console.log('Fetching leaf category blogs from:', url);
             const response = await fetch(url, {
               cache: 'no-store',
               headers: {
@@ -859,13 +675,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                 'Content-Type': 'application/json',
               },
             });
-            console.log('Leaf category blogs response status:', response.status);
 
             if (response.ok) {
               const contentType = response.headers.get('content-type');
               if (contentType && contentType.includes('application/json')) {
                 const data: ApiResponse<Blog[]> = await response.json();
-                console.log('Leaf category blogs data from', url, ':', data);
 
                 blogData = data.data || [];
                 blogsFound = true;
@@ -873,7 +687,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
               }
             }
           } catch (urlError) {
-            console.log('URL failed:', `${domain}${endpoint}`, urlError instanceof Error ? urlError.message : String(urlError));
             continue;
           }
         }
@@ -881,14 +694,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       }
 
       if (!blogsFound || !blogData || blogData.length === 0) {
-        console.error('All leaf category blogs URLs failed or no data found');
-        // No blogs — close dropdown and show category blogs below
         setOpenMenuCatId(null);
         setActiveMenuSub(null);
         setActiveMenuLeaf(null);
         setContentType('category-specific');
 
-        // store selected category/subcategory for below page rendering
         setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
         setSelectedSubcategoryData(
           categoriesData
@@ -896,17 +706,14 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             ?.subcategories?.find(sub => sub._id === subCategoryId) || null
         );
 
-        // Fetch subcategory blogs for the main page
         fetchSubcategoryBlogs(categoryId, subCategoryId, 1, 10);
         return;
       }
 
-      // Cache the data
       setCachedData(cacheKey, { blogs: blogData });
 
       setLeafCategoryBlogs(blogData);
 
-      // Set the leaf category data for breadcrumb display
       setSelectedLeafCategoryData(
         categoriesData
           .find(cat => cat._id === categoryId)
@@ -914,7 +721,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
           ?.leafCategories?.find(leaf => leaf._id === leafCategoryId) || null
       );
     } catch (error) {
-      console.error('Error fetching leaf category blogs:', error);
       setLeafCategoryBlogs([]);
     } finally {
       setLeafCategoryBlogsLoading(false);
@@ -922,7 +728,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   };
 
   const handleDropdownOpen = (catId: string, btnRef: { current: HTMLButtonElement | null }): void => {
-    // Close dropdown if clicking the same category
     if (openMenuCatId === catId) {
       setOpenMenuCatId(null);
       setActiveMenuSub(null);
@@ -930,12 +735,10 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       return;
     }
 
-    // Open new dropdown
     setOpenMenuCatId(catId);
     setActiveMenuSub(null);
     setActiveMenuLeaf(null);
 
-    // Calculate dropdown position
     setTimeout(() => {
       if (btnRef.current) {
         const btnRect = btnRef.current.getBoundingClientRect();
@@ -973,13 +776,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     if (subcategory.leafCategories && subcategory.leafCategories.length > 0) {
       setMobileMenuView('leafcategories');
     } else {
-      // No leaf categories → close menu and load blogs in main page
       setIsMobileMenuOpen(false);
       setContentType('category-specific');
       setSelectedCategoryData(selectedMobileCategory);
       setSelectedSubcategoryData(subcategory);
       
-      // Push to URL params
       if (selectedMobileCategory) {
         const params = new URLSearchParams();
         params.set('category', selectedMobileCategory._id);
@@ -1015,16 +816,12 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   };
 
 
-  // Add this function before your return statement:
   const handleLatestResearchesPageChange = (pageNumber: number): void => {
     setLatestResearchesPage(pageNumber);
-    // If you want to fetch on page change, call fetchLatestResearches here:
     fetchLatestResearches(pageNumber, 10, selectedCategoryData?._id);
   };
 
-  // Add this function to handle category click for categories without subcategories
   const handleCategoryClick = async (category: Category): Promise<void> => {
-    // Close all dropdowns
     setOpenMenuCatId(null);
     setActiveMenuSub(null);
     setActiveMenuLeaf(null);
@@ -1036,17 +833,14 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       setSelectedSubcategoryData(null);
       setSelectedLeafCategoryData(null);
 
-      // Push to URL params
       const params = new URLSearchParams();
       params.set('category', category._id);
       router.push(`/blogs?${params.toString()}`);
 
-      // Fetch category blogs
       fetchCategoryBlogs(category._id, 1, 10);
     }
   };
 
-  // Function to fetch blogs for mobile leaf category
   const fetchMobileLeafCategoryBlogs = async (categoryId: string, subCategoryId: string, leafCategoryId: string): Promise<void> => {
     setMobileBlogsLoading(true);
     try {
@@ -1056,7 +850,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       const data: ApiResponse<Blog[]> = await response.json();
 
       if (!data.data || data.data.length === 0) {
-        // Close mobile drawer and load category blogs in below page
         setIsMobileMenuOpen(false);
         setContentType('category-specific');
 
@@ -1073,52 +866,36 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
       setMobileBlogs(data.data || []);
     } catch (error) {
-      console.error('Error fetching mobile leaf category blogs:', error);
       setMobileBlogs([]);
     } finally {
       setMobileBlogsLoading(false);
     }
   };
 
-  const [allBlogs, setAllBlogs] = useState<Blog[]>(initialAllBlogs);
-
-
-
-  // Filter categories, subcategories, and leaf categories from already loaded categoriesData
   const handleMobileSearch = (query: string): void => {
     setSearchQuery(query);
 
-    // Trim and lower-case the query
     const trimmedQuery = query.trim().toLowerCase();
 
-    // If search is empty → reset view
     if (!trimmedQuery) {
       setSearchResults([]);
       setMobileMenuView('categories');
       return;
     }
 
-    // Filter categories only (no subcategories/leaf/blogs)
     const matches = categoriesData.filter(
       (cat) => cat && typeof cat.name === 'string' && cat.name.toLowerCase().includes(trimmedQuery)
     );
 
-    // Update results + menu view
     setSearchResults(matches);
     setMobileMenuView(matches.length > 0 ? 'search-results' : 'no-results');
   };
-
-
-  // Add this function with your other API call functions
   const fetchSubcategoryBlogs = async (categoryId: string, subcategoryId: string, page: number = 1, limit: number = 10): Promise<void> => {
-    // Create cache key
     const cacheKey = `subcategory_blogs_${categoryId}_${subcategoryId}_${page}_${limit}`;
 
-    // Check cache first
     const cachedData = getCachedData(cacheKey);
     if (cachedData) {
-      console.log('Using cached data for:', cacheKey);
-      setCategoryBlogsLoading(false); // Set loading to false immediately
+      setCategoryBlogsLoading(false);
       setCategoryBlogs(cachedData.blogs);
       setCategoryBlogsPagination(prev => ({ ...prev, total: cachedData.total }));
       return;
@@ -1138,7 +915,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         for (const endpoint of endpoints) {
           try {
             const url = `${domain}${endpoint}?page=${page}&limit=${limit}&category=${categoryId}&subCategory=${subcategoryId}&isRecommended=true`;
-            console.log('Fetching subcategory blogs from:', url);
             const response = await fetch(url, {
               cache: 'no-store',
               headers: {
@@ -1146,18 +922,15 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                 'Content-Type': 'application/json',
               },
             });
-            console.log('Subcategory blogs response status:', response.status);
 
             if (response.ok) {
               const contentType = response.headers.get('content-type');
               if (contentType && contentType.includes('application/json')) {
                 const data: ApiResponse<Blog[]> = await response.json();
-                console.log('Subcategory blogs data from', url, ':', data);
 
                 const blogs = data.data || [];
                 const total = data.total || 0;
 
-                // Cache the data
                 setCachedData(cacheKey, { blogs, total });
 
                 setCategoryBlogs(blogs);
@@ -1166,18 +939,15 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                   limit,
                   total
                 });
-                return; // Success, exit the function
+                return;
               }
             }
           } catch (urlError) {
-            console.log('URL failed:', `${domain}${endpoint}`, urlError instanceof Error ? urlError.message : String(urlError));
             continue;
           }
         }
       }
 
-      // If all URLs failed
-      console.error('All subcategory blogs URLs failed');
       setCategoryBlogs([]);
       setCategoryBlogsPagination({
         page: 1,
@@ -1185,7 +955,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         total: undefined,
       });
     } catch (error) {
-      console.error('Error fetching subcategory blogs:', error);
       setCategoryBlogs([]);
       setCategoryBlogsPagination({
         page: 1,
@@ -1201,17 +970,10 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     if (typeof window !== 'undefined') {
       window.scrollTo(0, 0);
     }
-  }, []); // Runs once on component mount
+  }, []);
 
   return (
     <>
-      {/* {metaDataObj[location.pathname] && (
-        <Helmet title={metaDataObj[location.pathname || '']?.title || ''} />
-      )} */}
-      <div>
-        {/* <InnerNavComponent abc={innerNavProps}/> */}
-        <div></div>
-      </div>
 
       {/* Header Menu Bar */}
       <div className="blog-header-menu-bar-centered">
