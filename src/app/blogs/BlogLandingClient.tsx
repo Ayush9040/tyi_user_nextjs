@@ -1,7 +1,7 @@
 
 // Server component that handles initial data and passes it to BlogLanding
 
-import BlogLanding from "./BlogLanding"
+import BlogPageNew from './BlogLanding'
 
 // This ensures SSR with all initial data pre-loaded
 export default function BlogLandingClient(props: any) {
@@ -39,5 +39,5 @@ export default function BlogLandingClient(props: any) {
     urlSearchParams = null
   }
 
-  return <BlogLanding {...props} searchParams={urlSearchParams} />
+  return <BlogPageNew {...props} searchParams={urlSearchParams} />
 }

@@ -596,7 +596,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   const scrollByOne = (dir: 'left' | 'right'): void => {
     if (!scrollRef.current) return;
 
-    const btns = scrollRef.current.querySelectorAll('.blog_header_menu_btn');
+    const btns = scrollRef.current.querySelectorAll('.blog-header-menu-btn');
     if (!btns.length) return;
 
     const itemWidth = (btns[0] as HTMLElement)?.offsetWidth || 0;
@@ -952,11 +952,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     <>
 
       {/* Header Menu Bar */}
-      <div className="blog_header_menu_bar_centered">
-        <div className="blog_header_menu_bar_inner">
+      <div className="blog-header-menu-bar-centered">
+        <div className="blog-header-menu-bar-inner">
           {/* Left scroll button */}
           <button
-            className="blog_header_menu_scroll_btn left"
+            className="blog-header-menu-scroll-btn left"
             onClick={() => scrollByOne('left')}
             aria-label="Scroll left"
             style={{ display: canScrollLeft && menuData.length > 0 ? 'inline-flex' : 'none' }}
@@ -964,19 +964,19 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Left.svg'} alt="arrow-left" width={24} height={24} unoptimized />
           </button>
 
-          <div className="blog_header_menu_desktop_scroll" ref={scrollRef}>
-            <div className="blog_header_menu_desktop">
+          <div className="blog-header-menu-desktop-scroll" ref={scrollRef}>
+            <div className="blog-header-menu-desktop">
               {categoriesLoading ? (
-                <div className="blog_header_menu_loading">Loading categories...</div>
+                <div className="blog-header-menu-loading">Loading categories...</div>
               ) : (
                 menuData.map((cat, idx) => (
                   <div
-                    className={`blog_header_menu_dropdown${dropdownAlignRight[cat._id] ? ' open_right' : ''}`}
+                    className={`blog-header-menu-dropdown${dropdownAlignRight[cat._id] ? ' open_right' : ''}`}
                     key={cat._id}
                   >
                     <button
                       ref={(el) => { menuBtnRefs.current[idx] = el; }}
-                      className={`blog_header_menu_btn${openMenuCatId === cat._id ? ' active' : ''}${cat.subcategories && cat.subcategories.length > 0 ? ' has_dropdown' : ''}`}
+                      className={`blog-header-menu-btn${openMenuCatId === cat._id ? ' active' : ''}${cat.subcategories && cat.subcategories.length > 0 ? ' has_dropdown' : ''}`}
                       onClick={e => {
                         e.preventDefault();
                         if (!cat.subcategories || cat.subcategories.length === 0) {
@@ -998,7 +998,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                     >
                       {cat.name}
                       {cat.subcategories && cat.subcategories.length > 0 && (
-                        <span className="dropdown_arrow">
+                        <span className="dropdown-arrow">
                           <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized />
                         </span>
                       )}
@@ -1006,18 +1006,18 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
                     {openMenuCatId === cat._id && cat.subcategories && cat.subcategories.length > 0 && (
                       <div
-                        className="blog_header_menu_dropdown_content_centered"
+                        className="blog-header-menu-dropdown-content-centered"
                         ref={(el) => { dropdownRefs.current[cat._id] = el; }}
                       >
-                        <div className="blog_header_menu_dropdown_content_inner">
-                          <div className="blog_header_menu_subcat_col">
+                        <div className="blog-header-menu-dropdown-content-inner">
+                          <div className="blog-header-menu-subcat-col">
                             {cat.subcategories.filter(sub => sub && sub.name).slice().reverse().map(sub => {
                               const hasLeafCategories = sub.leafCategories && sub.leafCategories.length > 0;
 
                               return (
                                 <div
                                   key={sub._id}
-                                  className={`blog_header_menu_sub_item${activeMenuSub === sub._id ? ' active' : ''}`}
+                                  className={`blog-header-menu-sub-item${activeMenuSub === sub._id ? ' active' : ''}`}
                                   onClick={async (e) => {
                                     e.stopPropagation();
                                     setActiveMenuSub(sub._id);
@@ -1039,8 +1039,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                     }
                                   }}
                                 >
-                                  <div className="blog_header_menu_sub_title">{sub.name}</div>
-                                  <div className="blog_header_menu_sub_desc">{sub.desc && sub.desc.length > 35 ? `${sub.desc.substring(0, 35)}...` : sub.desc || ''}</div>
+                                  <div className="blog-header-menu-sub-title">{sub.name}</div>
+                                  <div className="blog-header-menu-sub-desc">{sub.desc && sub.desc.length > 35 ? `${sub.desc.substring(0, 35)}...` : sub.desc || ''}</div>
                                 </div>
                               );
                             })}
@@ -1050,14 +1050,14 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                           {activeMenuSub && (
                             <>
                               {(cat.subcategories?.find(s => s._id === activeMenuSub)?.leafCategories?.length || 0) > 0 ? (
-                                <div className="blog_header_menu_leafcat_col">
-                                  <div className="blog_header_menu_leafcat_title">
+                                <div className="blog-header-menu-leafcat-col">
+                                  <div className="blog-header-menu-leafcat-title">
                                     {cat.subcategories?.find(s => s._id === activeMenuSub)?.name}
                                   </div>
                                   {cat.subcategories?.find(s => s._id === activeMenuSub)?.leafCategories?.slice().reverse().map(leaf => (
                                     <div
                                       key={leaf._id}
-                                      className={`blog_header_menu_leaf_item${activeMenuLeaf === leaf._id ? ' active' : ''}`}
+                                      className={`blog-header-menu-leaf-item${activeMenuLeaf === leaf._id ? ' active' : ''}`}
                                       onClick={e => {
                                         e.stopPropagation();
                                         setActiveMenuLeaf(leaf._id);
@@ -1070,12 +1070,12 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                   ))}
                                 </div>
                               ) : (
-                                <div className="blog_header_menu_blogs_col">
-                                  <div className="blog_header_menu_blogs_title">
+                                <div className="blog-header-menu-blogs-col">
+                                  <div className="blog-header-menu-blogs-title">
                                     {cat.subcategories.find(s => s._id === activeMenuSub)?.name}
                                   </div>
                                   {leafCategoryBlogsLoading ? (
-                                    <div className="blog_header_menu_loading">Loading blogs...</div>
+                                    <div className="blog-header-menu-loading">Loading blogs...</div>
                                   ) : leafCategoryBlogs.length === 0 ? (
                                     // No blogs → close dropdown and show category-specific
                                     (() => {
@@ -1093,15 +1093,15 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                         <Link
                                           href={`/blogs/${blog.slug}`}
                                           key={blog._id}
-                                          className="blog_header_menu_blog_item"
+                                          className="blog-header-menu-blog-item"
                                           onClick={() => {
                                             setOpenMenuCatId(null);
                                             setActiveMenuSub(null);
                                             setActiveMenuLeaf(null);
                                           }}
                                         >
-                                          <div className="blog_header_menu_blog_title">{truncateText(blog.title, 40)}</div>
-                                          <div className="blog_header_menu_blog_excerpt">
+                                          <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
+                                          <div className="blog-header-menu-blog-excerpt">
                                             Read Article <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
                                           </div>
                                         </Link>
@@ -1109,7 +1109,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
 
                                       <div
-                                        className="blog_header_menu_seeall"
+                                        className="blog-header-menu-seeall"
                                         onClick={async e => {
                                           e.preventDefault();
                                           setOpenMenuCatId(null);
@@ -1137,12 +1137,12 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
                           {/* Show blogs for leaf categories */}
                           {activeMenuLeaf && (
-                            <div className="blog_header_menu_blogs_col">
-                              <div className="blog_header_menu_blogs_title">
+                            <div className="blog-header-menu-blogs-col">
+                              <div className="blog-header-menu-blogs-title">
                                 {cat.subcategories?.find(s => s._id === activeMenuSub)?.leafCategories?.find(l => l._id === activeMenuLeaf)?.name}
                               </div>
                               {leafCategoryBlogsLoading ? (
-                                <div className="blog_header_menu_loading">Loading blogs...</div>
+                                <div className="blog-header-menu-loading">Loading blogs...</div>
                               ) : leafCategoryBlogs.length === 0 ? (
                                 // No blogs → close dropdown and show category-specific
                                 (() => {
@@ -1160,22 +1160,22 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                     <Link
                                       href={`/blogs/${blog.slug}`}
                                       key={blog._id}
-                                      className="blog_header_menu_blog_item"
+                                      className="blog-header-menu-blog-item"
                                       onClick={() => {
                                         setOpenMenuCatId(null);
                                         setActiveMenuSub(null);
                                         setActiveMenuLeaf(null);
                                       }}
                                     >
-                                      <div className="blog_header_menu_blog_title">{truncateText(blog.title, 40)}</div>
-                                      <div className="blog_header_menu_blog_excerpt">
+                                      <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
+                                      <div className="blog-header-menu-blog-excerpt">
                                         Read Article <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
                                       </div>
                                     </Link>
                                   ))}
 
                                   <div
-                                    className="blog_header_menu_seeall"
+                                    className="blog-header-menu-seeall"
                                     onClick={async e => {
                                       e.preventDefault();
                                       setOpenMenuCatId(null);
@@ -1209,7 +1209,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
           {/* Right scroll button */}
           <button
-            className="blog_header_menu_scroll_btn right"
+            className="blog-header-menu-scroll-btn right"
             onClick={() => scrollByOne('right')}
             aria-label="Scroll right"
             style={{ display: canScrollRight && menuData.length > 0 ? 'inline-flex' : 'none' }}
@@ -1220,19 +1220,19 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       </div>
 
       {/* Mobile Navigation */}
-      <div className="blog_header_menu_mobile">
-        <button className="blog_header_menu_mobile_btn" onClick={handleMobileMenuOpen}>
-          All category <span className="dropdown_arrow"><Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized /></span>
+      <div className="blog-header-menu-mobile">
+        <button className="blog-header-menu-mobile-btn" onClick={handleMobileMenuOpen}>
+          All category <span className="dropdown-arrow"><Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized /></span>
         </button>
       </div>
       {/* Mobile Menu Modal/Drawer */}
       {isMobileMenuOpen && (
-        <div className="mobile_menu_overlay" onClick={handleMobileMenuClose}>
-          <div className="mobile_menu_drawer" onClick={(e) => e.stopPropagation()}>
+        <div className="mobile-menu-overlay" onClick={handleMobileMenuClose}>
+          <div className="mobile-menu-drawer" onClick={(e) => e.stopPropagation()}>
             {/* Back button - show on all views except categories */}
             {mobileMenuView !== 'categories' && (
               <button
-                className="mobile_menu_back"
+                className="mobile-menu-back"
                 onClick={handleMobileBackClick}
                 style={{
                   marginBottom: mobileMenuView === 'leafcategories' ? '10px' : '0'
@@ -1241,7 +1241,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                 <Image
                   src={'/images/icon_mob_back_custom.svg'}
                   alt="Back"
-                  className="mobile_menu_back_icon"
+                  className="mobile-menu-back-icon"
                   width={24}
                   height={24}
                   unoptimized
@@ -1250,8 +1250,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             )}
 
             {/* Header with title and close button (only on categories view) */}
-            <div className="mobile_menu_header">
-              <div className="mobile_menu_title">
+            <div className="mobile-menu-header">
+              <div className="mobile-menu-title">
                 {mobileMenuView === 'categories' && 'All Categories'}
                 {mobileMenuView === 'subcategories' && selectedMobileCategory?.name}
                 {mobileMenuView === 'leafcategories' && selectedMobileSubcategory?.name}
@@ -1264,7 +1264,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
               {/* Close button - only shown on categories view */}
               {mobileMenuView === 'categories' && (
-                <button className="mobile_menu_close" onClick={handleMobileMenuClose}>
+                <button className="mobile-menu-close" onClick={handleMobileMenuClose}>
                   ✕
                 </button>
               )}
@@ -1272,11 +1272,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
             {/* Search input with search button - only shown on categories view */}
             {mobileMenuView === 'categories' && (
-              <div className="mobile_menu_search">
+              <div className="mobile-menu-search">
                 <input
                   type="text"
                   placeholder="Search blogs..."
-                  className="mobile_search_input"
+                  className="mobile-search-input"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyPress={(e) => {
@@ -1286,7 +1286,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                   }}
                 />
                 <button
-                  className="mobile_search_btn"
+                  className="mobile-search-btn"
                   onClick={() => handleMobileSearch(searchQuery)}
                 >
                   Search
@@ -1295,17 +1295,17 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             )}
 
             {/* Content area */}
-            <div className="mobile_menu_content blog_mobile_menu_content">
+            <div className="mobile-menu-content blog-mobile-menu-content">
               {/* Categories view */}
               {mobileMenuView === 'categories' && (
-                <div className="mobile_categories_list">
+                <div className="mobile-categories-list">
                   {categoriesLoading ? (
-                    <div className="mobile_menu_loading">Loading categories...</div>
+                    <div className="mobile-menu-loading">Loading categories...</div>
                   ) : (
                     menuData.map(cat => (
                       <div
                         key={cat._id}
-                        className="mobile_category_item"
+                        className="mobile-category-item"
                         onClick={() => {
                           if (cat.name === 'Latest Researches') {
                             if (cat.subcategories?.length > 0) {
@@ -1333,9 +1333,9 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                           }
                         }}
                       >
-                        <span className="mobile_category_name">{cat.name}</span>
+                        <span className="mobile-category-name">{cat.name}</span>
                         {cat.subcategories?.length > 0 && (
-                          <span className="mobile_category_arrow">
+                          <span className="mobile-category-arrow">
                             <Image src={'/images/Icon_mob_menu.svg'} alt=">" width={16} height={16} unoptimized />
                           </span>
                         )}
@@ -1347,18 +1347,18 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
               {/* Subcategories view */}
               {mobileMenuView === 'subcategories' && selectedMobileCategory && (
-                <div className="mobile_subcategories_list">
+                <div className="mobile-subcategories-list">
                   {(selectedMobileCategory.subcategories || [])
                     .filter(sub => sub && sub.name)
                     .map(sub => (
                       <div
                         key={sub._id}
-                        className="mobile_subcategory_item"
+                        className="mobile-subcategory-item"
                         onClick={() => handleMobileSubcategoryClick(sub)}
                       >
-                        <span className="mobile_subcategory_name">{sub.name}</span>
+                        <span className="mobile-subcategory-name">{sub.name}</span>
                         {(sub.leafCategories?.length || 0) > 0 && (
-                          <span className="mobile_subcategory_arrow">
+                          <span className="mobile-subcategory-arrow">
                             <Image src={'/images/icon_mob_menu.svg'} alt=">" width={16} height={16} unoptimized />
                           </span>
                         )}
@@ -1370,14 +1370,14 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
               {/* Leaf categories view */}
               {mobileMenuView === 'leafcategories' && selectedMobileSubcategory && (
-                <div className="mobile_leafcategories_list">
+                <div className="mobile-leafcategories-list">
                   {/* <div className="mobile_leafcategories_header">
               {selectedMobileSubcategory.name}
             </div> */}
                   {(selectedMobileSubcategory.leafCategories || []).map(leaf => (
                     <div
                       key={leaf._id}
-                      className="mobile_leafcategory_item"
+                      className="mobile-leafcategory-item"
                       onClick={() => {
                         if (selectedMobileCategory && selectedMobileSubcategory) {
                           fetchMobileLeafCategoryBlogs(
@@ -1390,8 +1390,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                         setMobileMenuView('blogs');
                       }}
                     >
-                      <span className="mobile_leafcategory_name">{leaf.name}</span>
-                      <span className="mobile_leafcategory_arrow">
+                      <span className="mobile-leafcategory-name">{leaf.name}</span>
+                      <span className="mobile-leafcategory-arrow">
                         <Image src={'/images/icon_mob_menu.svg'} alt=">" width={16} height={16} unoptimized />
                       </span>
                     </div>
@@ -1401,11 +1401,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
               {/* Blogs view (used for both category blogs and search results) */}
               {(mobileMenuView === 'blogs') && (
-                <div className="mobile_blogs_list">
+                <div className="mobile-blogs-list">
                   {mobileBlogsLoading ? (
-                    <div className="mobile_menu_loading">Loading blogs...</div>
+                    <div className="mobile-menu-loading">Loading blogs...</div>
                   ) : mobileBlogs.length === 0 ? (
-                    <div className="mobile_no_blogs">No articles found</div>
+                    <div className="mobile-no-blogs">No articles found</div>
                   ) : (
                     <>
                       {/* Show only first 3 blogs */}
@@ -1413,18 +1413,18 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                         <Link
                           href={`/blogs/${blog.slug}`}
                           key={blog._id}
-                          className="mobile_blog_item"
+                          className="mobile-blog-item"
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
-                          <div className="mobile_blog_title">{blog.title}</div>
-                          <div className="mobile_blog_link">Read Article <Image src={'/images/read_article_mobile_icon.svg'} alt="" width={16} height={16} unoptimized /></div>
+                          <div className="mobile-blog-title">{blog.title}</div>
+                          <div className="mobile-blog-link">Read Article <Image src={'/images/read_article_mobile_icon.svg'} alt="" width={16} height={16} unoptimized /></div>
                         </Link>
                       ))}
 
                       {/* Show "See all" link if more than 3 blogs */}
                       {mobileBlogs.length > 3 && (
                         <div
-                          className="mobile_see_all_blogs"
+                          className="mobile-see-all-blogs"
                           onClick={() => {
                             setIsMobileMenuOpen(false);
                             setContentType('category-specific');
@@ -1461,11 +1461,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
               )}
 
               {mobileMenuView === 'search-results' && (
-                <div className="mobile_search_results_list">
+                <div className="mobile-search-results-list">
                   {searchResults.map((cat) => (
                     <div
                       key={cat._id}
-                      className="mobile_search_result_item"
+                      className="mobile-search-result-item"
                       onClick={() => {
                         setIsMobileMenuOpen(false);
                         setContentType('category-specific');
@@ -1487,11 +1487,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
               {/* No results view */}
               {mobileMenuView === 'no-results' && (
-                <div className="mobile_no_results_container">
-                  <div className="mobile_no_results_message">
+                <div className="mobile-no-results-container">
+                  <div className="mobile-no-results-message">
                     No category found for {searchQuery}
                   </div>
-                  <div className="mobile_no_results_suggestion">
+                  <div className="mobile-no-results-suggestion">
                     Try searching with another category name
                   </div>
                 </div>
@@ -1504,12 +1504,12 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
       {/* Hero Section: Only show on main blog home page */}
       {contentType === 'regular' && (
-        <div className={`blog_hero_section`}>
+        <div className={`blog-hero-section`}>
           {/* LCP Image - optimized for performance */}
           <Image
             src="/psychotherapy-counselling/psychotherapy-counselling/images/blog_desktop.svg"
             alt="Yoga Resources and insights"
-            className="blog_hero_bg_image blog_hero_bg_desktop"
+            className="blog-hero-bg-image blog-hero-bg-desktop"
             priority
             width={1920}
             height={260}
@@ -1519,18 +1519,18 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
           <Image
             src="/psychotherapy-counselling/psychotherapy-counselling/images/blog_mobile.svg"
             alt="Yoga Resources and insights"
-            className="blog_hero_bg_image blog_hero_bg_mobile"
+            className="blog-hero-bg-image blog-hero-bg-mobile"
             priority
             width={768}
             height={160}
             fetchPriority="high"
             unoptimized={false}
           />
-          <div className="blog_hero_overlay">
-            <h1 className="blog_hero_title">
+          <div className="blog-hero-overlay">
+            <h1 className="blog-hero-title">
               Yoga Resources and insights
             </h1>
-            <div className="blog_hero_desc">
+            <div className="blog-hero-desc">
               <p>
                 Explore insightful articles, timeless practices, and wellness wisdom to elevate your daily life.
               </p>
@@ -1541,20 +1541,20 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
       {/* Regular content */}
       {contentType === 'regular' && (
-        <div className="blog_page_new">
+        <div className="blog-page-new">
           {/* Featured Stories Section */}
-          <div className="blog_featured_section">
-            <h2 className="blog_section_title">Featured Stories</h2>
-            <div className="blog_featured_grid">
+          <div className="blog-featured-section">
+            <h2 className="blog-section-title">Featured Stories</h2>
+            <div className="blog-featured-grid">
               {/* First column: Main Card */}
-              <div className="blog_featured_main_card">
+              <div className="blog-featured-main-card">
                 {featuredStories[0] && (
                   <Link href={`/blogs/${featuredStories[0].slug}`}>
-                    <Image className="blog_featured_main_img" src={featuredStories[0].coverImage} alt={featuredStories[0].title} loading="lazy" width={400} height={300} unoptimized />
-                    <div className="blog_featured_main_content">
-                      <h3 className="blog_featured_main_title">{featuredStories[0].title}</h3>
-                      <p className="blog_featured_main_excerpt">{featuredStories[0].excerpt}</p>
-                      <div className="blog_featured_main_meta">
+                    <Image className="blog-featured-main-img" src={featuredStories[0].coverImage} alt={featuredStories[0].title} loading="lazy" width={400} height={300} unoptimized />
+                    <div className="blog-featured-main-content">
+                      <h3 className="blog-featured-main-title">{featuredStories[0].title}</h3>
+                      <p className="blog-featured-main-excerpt">{featuredStories[0].excerpt}</p>
+                      <div className="blog-featured-main-meta">
                         <span>{formatDate(featuredStories[0].createdAt)}</span>
                         {featuredStories[0].timeDuration && <span> • {featuredStories[0].timeDuration} mins</span>}
                       </div>
@@ -1563,18 +1563,18 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                 )}
               </div>
               {/* Second column: Side List */}
-              <div className="blog_featured_side_list">
+              <div className="blog-featured-side-list">
                 {featuredStories.slice(1, 5).map((item, idx) => (
-                  <Link href={`/blogs/${item.slug}`} className="blog_featured_side_card" key={item._id || idx}>
-                    <Image className="blog_featured_side_img" src={item.coverImage} alt={item.title} loading="lazy" width={200} height={150} unoptimized />
-                    <div className="blog_featured_side_content">
-                      <h4 className="blog_featured_side_title">
+                  <Link href={`/blogs/${item.slug}`} className="blog-featured-side-card" key={item._id || idx}>
+                    <Image className="blog-featured-side-img" src={item.coverImage} alt={item.title} loading="lazy" width={200} height={150} unoptimized />
+                    <div className="blog-featured-side-content">
+                      <h4 className="blog-featured-side-title">
                         {truncateText(item.title, 40)}
                       </h4>
-                      <p className="blog_featured_side_desc">
+                      <p className="blog-featured-side-desc">
                         {truncateText(item.excerpt, 40)}
                       </p>
-                      <div className="blog_featured_side_meta">
+                      <div className="blog-featured-side-meta">
                         <span>{formatDate(item.createdAt)}</span>
                         {item.timeDuration && <span> • {item.timeDuration} mins</span>}
                       </div>
@@ -1587,7 +1587,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
           {/* Popular Articles Section */}
           <div className="blog_popular-section">
-            <h2 className="blog_section_title">Popular Articles</h2>
+            <h2 className="blog-section-title">Popular Articles</h2>
             <div className="blog_popular-list">
               {popularArticlesLoading ? (
                 <div>Loading...</div>
@@ -1614,7 +1614,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
           {/* Recent Articles Section */}
           <div className="blog_recent-section">
-            <h2 className="blog_section_title" style={{ borderBottom: '0px' }}>Recent Articles</h2>
+            <h2 className="blog-section-title" style={{ borderBottom: '0px' }}>Recent Articles</h2>
             <div className="blog_tags">
               <button
                 className={`blog_tag${recentArticlesCategory === 'all' ? ' active' : ''}`}
