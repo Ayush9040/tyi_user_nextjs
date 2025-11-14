@@ -1,6 +1,7 @@
 import BlogLandingWrapper from './BlogLandingWrapper';
 
 // Allow static generation for better performance
+import { domains } from '@/lib/endPoints';
 
 // Base API domain (env-driven with sensible default)
 // Try the test domain first for test builds
@@ -112,11 +113,7 @@ async function fetchCategories(): Promise<Category[]> {
 
 async function fetchRecentBlogs(categoryId: string | null = null, page: number = 1, limit: number = 10): Promise<{ blogs: Blog[], total: number }> {
   try {
-    const domains = [
-      'https://tyi-test.theyogainstitute.org/cms-api/v1',
-      'https://tyi-test.theyogainstitute.org',
-      'https://cms-prod-be.theyogainstitute.org/v1'
-    ];
+    
     
     const endpoints = ['/post', '/posts', '/api/post'];
     
@@ -162,11 +159,7 @@ async function fetchRecentBlogs(categoryId: string | null = null, page: number =
 
 async function fetchFeaturedStories(): Promise<Blog[]> {
   try {
-    const domains = [
-      'https://tyi-test.theyogainstitute.org/cms-api/v1',
-      'https://tyi-test.theyogainstitute.org',
-      'https://cms-prod-be.theyogainstitute.org/v1'
-    ];
+   
     
     const endpoints = ['/post', '/posts', '/api/post'];
     
@@ -206,11 +199,7 @@ async function fetchFeaturedStories(): Promise<Blog[]> {
 
 async function fetchPopularArticles(): Promise<Blog[]> {
   try {
-    const domains = [
-      'https://tyi-test.theyogainstitute.org/cms-api/v1',
-      'https://tyi-test.theyogainstitute.org',
-      'https://cms-prod-be.theyogainstitute.org/v1'
-    ];
+   
     
     const endpoints = ['/post', '/posts', '/api/post'];
     
@@ -250,11 +239,7 @@ async function fetchPopularArticles(): Promise<Blog[]> {
 
 async function fetchAllBlogs(): Promise<Blog[]> {
   try {
-    const domains = [
-      'https://tyi-test.theyogainstitute.org/cms-api/v1',
-      'https://tyi-test.theyogainstitute.org',
-      'https://cms-prod-be.theyogainstitute.org/v1'
-    ];
+    
     
     const endpoints = ['/post', '/posts', '/api/post'];
     
