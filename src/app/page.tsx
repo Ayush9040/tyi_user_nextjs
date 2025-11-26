@@ -1,19 +1,30 @@
-import Image from "next/image";
-import styles from "./page.module.scss";
-import Link from "next/link";
-import PsycotherapyLanding from "./psychotherapy-counselling/PsycotherapyLanding";
+import Header from "@/components/Header";
+import Hero from "./home/hero";
+import Legacy from "./home/legacy";
+import SignatureOffering from "./home/signature-offering";
+import WhatsNew from "./home/whats-new";
+import SocialResponsibility from "./home/social-responsibility";
+import NispandApp from "./home/nispand-app";
+import Experience from "./home/experience";
+import Publications from "./home/publications";
+import Newsletter from "./home/newsletter";
+import BlogSection from "./home/blog-section";
 
 export default function Home() {
   return (
     <main>
-      {/* <h1>Welcome to the Home Page</h1>
-      <p>This is the main landing page of the site.</p>
-      <div style={{margin:'20px', display: 'flex', flexDirection: 'column'}}>
-        <Link href="/courses">Go to Courses</Link>
-        <Link href="/contact">Go to Contact Us</Link>
-        <Link href="/our-branches">Go to Locate Us</Link></div> */}
-        <PsycotherapyLanding />
-
+      <Header />
+      <Hero />
+      <Legacy />
+      <SignatureOffering />
+      <WhatsNew />
+      <SocialResponsibility />
+      <NispandApp />
+      <Experience />
+     
+      <BlogSection />
+      <Publications />
+      <Newsletter />
     </main>
   );
 }

@@ -1,0 +1,553 @@
+@use 'sass:color';
+
+// Figma Design Tokens - Signature Offering Section (Exact from Figma)
+$signature-bg: #ffffff; // fill_OR6TB9
+$signature-text-primary: #1A1A1A; // fill_THHG5H / Light/Color/Text/02
+$signature-text-secondary: #262626; // Light/Color/Text/03
+$signature-brand-primary: #ff6347; // Light/Color/Brand/primary
+$signature-brand-secondary: #111827; // Light/Color/Brand/secondary
+$signature-accordion-bg: #FFF4E6; // Light/Color/Background/04
+$signature-accordion-border: #DEB887; // Light/Color/Brand/accent
+$signature-accordion-icon-bg-1: #ECF0F3; // fill_TM2GKC
+$signature-accordion-icon-bg-2: #F3E5F5; // fill_XBYIMG
+$signature-accordion-icon-bg-3: #F9FBE7; // fill_RUPX19
+$signature-accordion-icon-bg-4: #FBE9E7; // fill_YLTUVR
+$signature-accordion-icon-bg-5: #F1F8E9; // fill_4ND455
+$signature-decorative-text: #FFE8D7; // fill_SWXB10
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+$font-family-decorative: 'Joti One', serif;
+
+// ============================================
+// MOBILE-FIRST BASE STYLES (< 768px)
+// ============================================
+
+.outerSection {
+  position: relative;
+}
+
+.signatureOffering {
+  width: 100%;
+  background-color: $signature-bg;
+  padding: 60px 16px;
+  // position: relative;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+// Header Section
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 28px; // Mobile: Hero/H 2, Bold
+  line-height: 1.2em;
+  color: $signature-text-primary;
+  margin: 0;
+  width: 100%;
+}
+
+.description {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 14px; // Mobile
+  line-height: 1.5em;
+  color: $signature-text-secondary;
+  margin: 0;
+  width: 100%;
+  max-width: 730px;
+}
+
+// Main Content: Accordion + Image
+.content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+// Left Side: Accordion Container
+.accordionContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.accordion {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; // layout_Y3LD6H gap (exact from Figma)
+}
+
+// Accordion Item Base
+.accordionItem {
+  width: 100%;
+  border-radius: 16px; // layout_Y3LD6H borderRadius
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+// Expanded Item (layout_Y3LD6H)
+.accordionItemExpanded {
+  background-color: $signature-accordion-bg;
+  border: 1px solid $signature-accordion-border; // strokeWeight: 1px
+}
+
+.expandedItem {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; // layout_Y3LD6H gap (exact)
+  padding: 24px; // layout_Y3LD6H padding (exact)
+}
+
+// Collapsed Item (layout_INLLQS)
+.accordionItemCollapsed {
+  background: transparent;
+  border: none;
+}
+
+.collapsedItem {
+  width: 100%;
+  padding: 24px; // layout_INLLQS padding (exact)
+  background: transparent;
+  border: none;
+  border-radius: 16px; // layout_INLLQS borderRadius
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: rgba(255, 244, 230, 0.3); // Light hover effect
+  }
+
+  &:focus {
+    outline: 2px solid $signature-brand-primary;
+    outline-offset: 2px;
+  }
+}
+
+// Icon + Title Row (layout_I47051)
+.iconTitleRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px; // layout_I47051 gap (exact)
+  width: 100%;
+}
+
+.iconWrapper {
+  width: 36px; // Icon size from extracted SVG (36x36)
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px; // layout_8LYCES padding (exact)
+  flex-shrink: 0;
+}
+
+.iconImage {
+  width: 24px; // Icon content size inside the wrapper
+  height: 24px;
+  object-fit: contain;
+}
+
+.accordionTitle {
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 16px; // Mobile: Headline/H 2, Semibold
+  line-height: 1.22em; // Headline/H 2, Semibold lineHeight
+  color: $signature-text-primary;
+  margin: 0;
+  flex: 1;
+}
+
+// Expanded Content (layout_8WUNY6)
+.expandedContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; // layout_8WUNY6 gap (exact)
+  padding: 0 0 0 52px; // layout_8WUNY6 padding: 0px 0px 0px 52px (exact)
+  width: 100%;
+}
+
+.accordionDescription {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 14px; // Mobile: Body/B 1, Regular
+  line-height: 1.5em;
+  color: $signature-text-primary;
+  margin: 0;
+}
+
+.learnMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px; // layout_6F43SO gap (exact)
+  color: $signature-brand-secondary;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 14px; // Mobile: Button/Button 2, Demibold
+  padding: 4px 0; // layout_6F43SO padding (exact)
+  transition: transform 0.2s ease, gap 0.2s ease;
+  width: fit-content;
+
+  &:hover {
+    transform: translateX(4px);
+    gap: 8px;
+  }
+
+  &:active {
+    transform: translateX(2px);
+  }
+}
+
+.learnMoreText {
+  font-family: $font-family;
+  font-weight: 600;
+}
+
+.chevronIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+// View More Button Container (layout_UMLD2J)
+.viewMoreContainer {
+  width: 100%;
+  padding: 24px 24px 24px 76px; // layout_UMLD2J padding (exact)
+  margin-top: 0;
+}
+
+.viewMoreButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $signature-brand-secondary;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 16px; // Button/Button 1, Demibold
+  line-height: 1em;
+  padding: 4px 0;
+  transition: transform 0.2s ease, gap 0.2s ease;
+
+  &:hover {
+    transform: translateX(4px);
+    gap: 8px;
+  }
+
+  &:active {
+    transform: translateX(2px);
+  }
+}
+
+.viewMoreText {
+  font-family: $font-family;
+  font-weight: 600;
+}
+
+// Right Side: Image Container
+.imageContainer {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageWrapper {
+  width: 100%;
+  max-width: 681px; // layout_P3RXTE width (exact)
+  height: auto;
+  aspect-ratio: 681 / 628; // layout_P3RXTE dimensions (exact)
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: $signature-accordion-icon-bg-1; // Placeholder background
+}
+
+.offeringImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.3s ease;
+}
+
+.decorativeText {
+  position: absolute;
+  left: 0px; // layout_BM00JQ x: -7 (exact)
+  top: 0; // layout_BM00JQ y: 0 (exact)
+  width: 241px; // layout_BM00JQ width (exact)
+  height: 59px; // layout_BM00JQ height (exact)
+  font-family: $font-family-decorative;
+  font-weight: 400;
+  font-size: 96px; // style_QD5OLI fontSize (exact)
+  line-height: 1.334em; // style_QD5OLI lineHeight (exact)
+  color: $signature-decorative-text;
+  pointer-events: none;
+  z-index: 10;
+  display: none; // Hide on mobile
+  opacity: 0.9; // Make it visible but not too strong
+}
+
+// ============================================
+// TABLET STYLES (768px and above)
+// ============================================
+@media (min-width: 768px) {
+  .signatureOffering {
+    padding: 80px 32px;
+  }
+
+  .container {
+    gap: 48px;
+  }
+
+  .header {
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .content {
+    flex-direction: row;
+    gap: 48px;
+    align-items: flex-start;
+  }
+
+  .accordionContainer {
+    flex: 0 0 45%;
+    max-width: 471.05px; // layout_PSBUH7 width (exact)
+  }
+
+  .accordionTitle {
+    font-size: 18px; // Headline/H 2, Semibold
+    line-height: 1.222em;
+  }
+
+  .accordionDescription {
+    font-size: 15px; // Body/B 1, Regular
+  }
+
+  .imageContainer {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .imageWrapper {
+    max-width: 100%;
+  }
+
+  .decorativeText {
+    display: block;
+  }
+}
+
+// ============================================
+// DESKTOP STYLES (1024px and above)
+// ============================================
+@media (min-width: 1024px) {
+  .signatureOffering {
+    padding: 60px 80px;
+    padding-bottom: 0px;
+  }
+
+  .container {
+    gap: 64px;
+  }
+
+  .header {
+    align-items: center;
+    text-align: center;
+  }
+
+  .title {
+    font-size: 42px;
+  }
+
+  .description {
+    font-size: 18px; // Body/B 0
+    line-height: 1.556em;
+  }
+
+  .content {
+    gap: 64px; // layout_PJASZ1 gap (exact)
+  }
+
+  .accordionContainer {
+    flex: 0 0 471.05px; // layout_PSBUH7 width (exact)
+    width: 471.05px;
+  }
+
+  .accordionTitle {
+    font-size: 18px; // Headline/H 2, Semibold
+    line-height: 1.222em;
+  }
+
+  .accordionDescription {
+    font-size: 15px; // Body/B 1, Regular
+    line-height: 1.5em;
+  }
+
+  .imageContainer {
+    flex: 1;
+    max-width: 681px; // layout_P3RXTE width (exact)
+  }
+
+  .imageWrapper {
+    width: 681px; // layout_P3RXTE width (exact)
+    height: 628px; // layout_P3RXTE height (exact)
+    max-width: 681px;
+  }
+
+  .decorativeText {
+    display: block;
+  }
+}
+
+// ============================================
+// LARGE DESKTOP STYLES (1440px and above)
+// ============================================
+@media (min-width: 1440px) {
+  .signatureOffering {
+    padding: 120px 80px;
+  }
+
+  .container {
+    width: 1216px; // layout_Z6PI3X width (exact)
+    margin: 0 auto;
+    gap: 64px;
+  }
+
+  .header {
+    width: 100%;
+    max-width: 720px; // layout_44DYNW width (for header content)
+    margin: 0 auto;
+    gap: 16px; // layout_1H1U70 gap
+  }
+
+  .title {
+    font-size: 48px; // Hero/H 2, Bold
+    line-height: 1.21em;
+    width: auto;
+    max-width: 726px; // layout_6QQWQM width (approximate)
+  }
+
+  .description {
+    font-size: 18px; // Body/B 0
+    line-height: 1.556em;
+    width: auto;
+    max-width: 751.9px; // layout_8ASOZW width (exact)
+  }
+
+  .content {
+    flex-direction: row;
+    gap: 64px; // layout_PJASZ1 gap (exact)
+    align-items: flex-start;
+  }
+
+  .accordionContainer {
+    flex: 0 0 471.05px; // layout_PSBUH7 width (exact)
+    width: 471.05px;
+  }
+
+  .accordion {
+    gap: 12px; // layout_Y3LD6H gap (exact)
+  }
+
+  .expandedItem {
+    gap: 12px; // layout_Y3LD6H gap (exact)
+    padding: 24px; // layout_Y3LD6H padding (exact)
+  }
+
+  .collapsedItem {
+    padding: 24px; // layout_INLLQS padding (exact)
+  }
+
+  .iconTitleRow {
+    gap: 16px; // layout_I47051 gap (exact)
+  }
+
+  .iconWrapper {
+    padding: 6px; // layout_8LYCES padding (exact)
+  }
+
+  .accordionTitle {
+    font-size: 18px; // Headline/H 2, Semibold
+    line-height: 1.222em;
+  }
+
+  .expandedContent {
+    gap: 16px; // layout_8WUNY6 gap (exact)
+    padding: 0 0 0 52px; // layout_8WUNY6 padding: 0px 0px 0px 52px (exact)
+  }
+
+  .accordionDescription {
+    font-size: 15px; // Body/B 1, Regular
+    line-height: 1.5em;
+  }
+
+  .viewMoreContainer {
+    padding: 24px 24px 24px 76px; // layout_UMLD2J padding (exact)
+  }
+
+  .viewMoreButton {
+    font-size: 16px; // Button/Button 1, Demibold
+    line-height: 1em;
+  }
+
+  .imageContainer {
+    flex: 1;
+    max-width: 681px; // layout_P3RXTE width (exact)
+    position: relative;
+  }
+
+  .imageWrapper {
+    width: 681px; // layout_P3RXTE width (exact)
+    height: 628px; // layout_P3RXTE height (exact)
+    border-radius: 16px;
+  }
+
+  .decorativeText {
+    position: absolute;
+    left: -7px; // layout_BM00JQ x: -7 (exact)
+    top: 0; // layout_BM00JQ y: 0 (exact)
+    width: 241px; // layout_BM00JQ width (exact)
+    height: 59px; // layout_BM00JQ height (exact)
+    font-family: $font-family-decorative;
+    font-weight: 400;
+    font-size: 96px; // style_QD5OLI fontSize (exact)
+    line-height: 1.334em; // style_QD5OLI lineHeight (exact)
+    color: $signature-decorative-text;
+    pointer-events: none;
+    z-index: 1;
+    display: block;
+  }
+}

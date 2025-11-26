@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="550" viewBox="0 0 400 550">
+  <rect width="400" height="550" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="100" height="550" fill="#FF6B35"/>
+  <rect x="100" y="0" width="100" height="550" fill="#4ECDC4"/>
+  <rect x="200" y="0" width="100" height="550" fill="#95E1D3"/>
+  <rect x="300" y="0" width="100" height="550" fill="#2C5530"/>
+  <text x="200" y="80" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="middle">YOGA AND</text>
+  <text x="200" y="120" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="middle">TOTAL HEALTH</text>
+  <circle cx="100" cy="280" r="40" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="200" cy="280" r="40" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="300" cy="280" r="40" fill="#FFFFFF" opacity="0.5"/>
+</svg>
+

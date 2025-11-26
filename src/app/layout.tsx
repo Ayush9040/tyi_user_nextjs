@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Open_Sans, Urbanist, Merriweather, Poppins } from "next/font/google";
+import { Geist, Geist_Mono, Open_Sans, Urbanist, Merriweather, Poppins, Inter } from "next/font/google";
 import "./globals.scss";
 import { ReactNode } from "react";
  
@@ -10,6 +10,15 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+ 
+// Inter font - exact font from Figma design
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"], // Weights used in Figma
+  display: "swap",
+  preload: true,
 });
  
 // Open Sans font with multiple weights - optimized for performance
@@ -146,7 +155,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           `
         }} />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${openSans.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable}`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${openSans.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable}`}>
         {children}
       </body>
     </html>

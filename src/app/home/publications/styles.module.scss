@@ -1,0 +1,686 @@
+@use 'sass:color';
+
+// Figma Design Tokens - Our Publications Section
+$publications-bg: #ffffff;
+$publications-text-primary: #0c0c0c;
+$publications-text-secondary: #262626;
+$publications-brand-primary: #f04535;
+$publications-brand-orange: #f04535;
+$publications-tab-active-bg: #fff4e6;
+$publications-tab-inactive-bg: #ffffff;
+$publications-tab-border: #e0e0e0;
+$publications-dot-active: #f04535;
+$publications-dot-inactive: #dddddd;
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+  'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+
+// ============================================
+// BASE STYLES
+// ============================================
+
+.publications {
+  width: 100%;
+  background-color: $publications-bg;
+  padding: 60px 16px;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+  align-items: center;
+}
+
+// Header Section
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.18em;
+  color: $publications-text-primary;
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.description {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.65em;
+  color: $publications-text-secondary;
+  margin: 0;
+  width: 100%;
+  max-width: 730px;
+  text-align: center;
+}
+
+.exploreMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $publications-brand-primary;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 14px;
+  transition: gap 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    gap: 8px;
+    transform: translateX(4px);
+  }
+}
+
+.exploreMoreText {
+  text-decoration: underline;
+}
+
+.chevronIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+// Tabs - Exact Figma Design
+.tabs {
+  display: inline-flex;
+  gap: 0;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border-radius: 8px;
+  overflow: visible;
+  margin: 0 auto;
+}
+
+.tab {
+  padding: 14px 28px;
+  font-family: $font-family;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5em;
+  color: $publications-text-primary;
+  background: $publications-tab-inactive-bg;
+  border: 1px solid $publications-tab-border;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  position: relative;
+  margin: 0;
+  
+  &:first-child {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+  }
+  
+  &:last-child {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  &:hover:not(.tabActive) {
+    background: lighten($publications-tab-active-bg, 2%);
+  }
+}
+
+.tabActive {
+  background: $publications-tab-active-bg !important;
+  border-color: $publications-tab-border;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+}
+
+.tabInactive {
+  background: $publications-tab-inactive-bg;
+  border-color: $publications-tab-border;
+}
+
+// Slider Wrapper
+.sliderWrapper {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Slides Container
+.slidesContainer {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-behavior: smooth;
+  scroll-snap-type: none; // Disable scroll-snap to prevent auto-advance
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE/Edge
+  padding: 40px 0;
+  position: relative;
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome/Safari
+  }
+}
+
+.slidesInner {
+  display: flex;
+  gap: 24px;
+  padding: 0 20px;
+  width: max-content;
+  align-items: flex-start;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-height: 1px; // Ensure container has height
+}
+
+// Slide Base Styles - Mobile: Full width, positioned horizontally
+// Use viewport width to ensure proper sizing
+.slide {
+  flex: 0 0 calc(100vw - 40px); // Use viewport width for consistent sizing
+  min-width: calc(100vw - 40px);
+  max-width: calc(100vw - 40px);
+  width: calc(100vw - 40px);
+  display: flex !important;
+  flex-direction: column;
+  gap: 24px;
+  background: transparent;
+  position: relative;
+  flex-shrink: 0;
+  padding: 0;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-sizing: border-box;
+  height: auto;
+  min-height: 400px; // Ensure minimum height
+}
+
+.slideActive {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slideInactive {
+  opacity: 1; // Keep all slides fully visible
+  visibility: visible;
+}
+
+// Slide Image Wrapper (Left Column)
+.slideImageWrapper {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  position: relative;
+  overflow: visible;
+  background: #f0f0f0;
+  flex-shrink: 0;
+  order: 1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slideImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 8px;
+}
+
+// Slide Content (Right Column)
+.slideContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+  order: 2;
+  padding: 0;
+}
+
+.slideTitle {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.3em;
+  color: $publications-text-primary;
+  margin: 0;
+  width: 100%;
+}
+
+.slideDescription {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.65em;
+  color: $publications-text-secondary;
+  margin: 0;
+  width: 100%;
+}
+
+// Features List
+.slideFeatures {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.slideFeature {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5em;
+  color: $publications-text-secondary;
+  position: relative;
+  padding-left: 20px;
+
+  &::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: $publications-brand-primary;
+    font-size: 20px;
+    line-height: 1;
+  }
+}
+
+.purchaseInfo {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: $publications-text-secondary;
+  margin: 0;
+  width: 100%;
+  font-style: italic;
+}
+
+// Slide Actions (Buttons)
+.slideActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.buyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  background-color: $publications-brand-primary;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 16px;
+  color: #ffffff;
+  width: 100%;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken($publications-brand-primary, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(240, 69, 53, 0.3);
+  }
+}
+
+.exploreButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background-color: transparent;
+  border: 1px solid $publications-brand-primary;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 16px;
+  color: $publications-brand-primary;
+  width: 100%;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $publications-brand-primary;
+    color: #ffffff;
+    gap: 12px;
+  }
+}
+
+.exploreButtonText {
+  white-space: nowrap;
+}
+
+.exploreButtonIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+// Dot Navigation
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  z-index: 10;
+  position: relative;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: $publications-dot-inactive;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: lighten($publications-dot-active, 20%);
+    transform: scale(1.2);
+  }
+}
+
+.dotActive {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: $publications-dot-active;
+  transition: all 0.3s ease;
+}
+
+// ============================================
+// TABLET STYLES (768px and above)
+// ============================================
+@media (min-width: 768px) {
+  .publications {
+    padding: 80px 32px;
+  }
+
+  .container {
+    gap: 48px;
+  }
+
+  .header {
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .exploreMoreLink {
+    font-size: 16px;
+  }
+
+  .tab {
+    padding: 14px 32px;
+    font-size: 18px;
+  }
+  
+  .tabs {
+    display: inline-flex;
+  }
+
+  .slidesInner {
+    gap: 32px;
+    padding: 0 40px;
+  }
+
+  .slide {
+    flex: 0 0 calc(100vw - 80px); // Use viewport width for tablet
+    min-width: calc(100vw - 80px);
+    max-width: calc(100vw - 80px);
+    width: calc(100vw - 80px);
+    gap: 32px;
+    padding: 0;
+  }
+
+  .slideTitle {
+    font-size: 28px;
+  }
+
+  .slideDescription {
+    font-size: 16px;
+  }
+
+  .slideFeature {
+    font-size: 16px;
+  }
+
+  .buyButton,
+  .exploreButton {
+    padding: 16px 40px;
+    font-size: 18px;
+  }
+}
+
+// ============================================
+// DESKTOP STYLES (1024px and above)
+// ============================================
+@media (min-width: 1024px) {
+  .publications {
+    padding: 60px 80px;
+  }
+
+  .container {
+    gap: 40px;
+  }
+
+  .header {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.18em;
+  }
+
+  .description {
+    font-size: 18px;
+    line-height: 1.65em;
+  }
+
+  .exploreMoreLink {
+    font-size: 18px;
+  }
+
+  .tab {
+    padding: 14px 36px;
+    font-size: 18px;
+  }
+  
+  .tabs {
+    display: inline-flex;
+  }
+
+  .slidesContainer {
+    padding: 60px 0;
+  }
+
+  .slidesContainer {
+    padding: 60px 0;
+  }
+
+  .slidesInner {
+    gap: 40px;
+    padding: 0 40px;
+  }
+
+  // Desktop: 2 columns layout - show one full slide centered
+  // Use container max-width (1440px) for desktop slides
+  .slide {
+    flex: 0 0 1200px; // Fixed width for desktop (max-width 1440px - padding)
+    min-width: 1200px;
+    max-width: 1200px;
+    width: 1200px;
+    flex-direction: row;
+    gap: 60px;
+    align-items: flex-start;
+    padding: 0;
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: flex !important;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 500px; // Ensure minimum height on desktop
+  }
+  
+  // On larger screens, use container width
+  @media (min-width: 1440px) {
+    .slide {
+      flex: 0 0 calc(100% - 80px);
+      min-width: calc(100% - 80px);
+      max-width: calc(100% - 80px);
+      width: calc(100% - 80px);
+    }
+  }
+  
+  // Ensure container doesn't exceed max-width
+
+  .slideImageWrapper {
+    flex: 0 0 400px;
+    width: 400px;
+    max-width: 400px;
+    order: 1;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    transform: perspective(1000px) rotateY(-8deg) rotateX(2deg);
+    
+    &:hover {
+      transform: perspective(1000px) rotateY(-5deg) rotateX(0deg) scale(1.02);
+    }
+  }
+
+  .slideContent {
+    flex: 1;
+    order: 2;
+    max-width: 600px;
+  }
+
+  .slideTitle {
+    font-size: 32px;
+    line-height: 1.3em;
+  }
+
+  .slideDescription {
+    font-size: 18px;
+    line-height: 1.65em;
+  }
+
+  .slideFeature {
+    font-size: 18px;
+  }
+
+  .purchaseInfo {
+    font-size: 16px;
+  }
+
+  .slideActions {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    margin-top: 12px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .buyButton {
+    padding: 14px 32px;
+    font-size: 16px;
+    width: auto;
+    min-width: 140px;
+    flex-shrink: 0;
+  }
+
+  .exploreButton {
+    padding: 14px 32px;
+    font-size: 16px;
+    width: auto;
+    min-width: 180px;
+    flex-shrink: 0;
+  }
+
+  .dots {
+    margin-top: 24px;
+  }
+}
+
+// ============================================
+// LARGE DESKTOP STYLES (1440px and above)
+// ============================================
+@media (min-width: 1440px) {
+  .publications {
+    padding: 80px 120px;
+  }
+
+  .container {
+    gap: 48px;
+  }
+
+  .title {
+    font-size: 56px;
+  }
+
+  .description {
+    font-size: 20px;
+  }
+
+  .slide {
+    gap: 80px;
+  }
+
+  .slideImageWrapper {
+    flex: 0 0 450px;
+    width: 450px;
+    max-width: 450px;
+  }
+
+  .slideContent {
+    max-width: 700px;
+  }
+}
+

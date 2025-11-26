@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="280" viewBox="0 0 200 280">
+  <rect width="200" height="280" fill="#8B4513"/>
+  <text x="100" y="30" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">yoga</text>
+  <text x="100" y="50" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">sattva</text>
+  <circle cx="100" cy="140" r="40" fill="white" opacity="0.3"/>
+  <text x="100" y="200" font-family="Arial, sans-serif" font-size="10" fill="white" text-anchor="middle">JULY 2023</text>
+  <text x="100" y="220" font-family="Arial, sans-serif" font-size="8" fill="white" text-anchor="middle">MONTHLY MAGAZINE</text>
+  <text x="100" y="240" font-family="Arial, sans-serif" font-size="8" fill="white" text-anchor="middle">OF THE YOGA INSTITUTE</text>
+  <text x="100" y="260" font-family="Arial, sans-serif" font-size="9" fill="white" text-anchor="middle">Dr. Jayadeva Yogendra</text>
+</svg>
+
+
+

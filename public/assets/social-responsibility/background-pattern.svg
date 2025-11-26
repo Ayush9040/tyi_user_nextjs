@@ -1,0 +1,14 @@
+<svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="srPattern" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#FFF8F0" offset="0%" />
+      <stop stop-color="#FFE4D4" offset="100%" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#srPattern)" />
+  <circle cx="100" cy="100" r="40" fill="white" opacity="0.4" />
+  <circle cx="200" cy="500" r="30" fill="white" opacity="0.2" />
+  <circle cx="500" cy="200" r="50" fill="white" opacity="0.3" />
+  <circle cx="400" cy="400" r="25" fill="white" opacity="0.25" />
+</svg>
+

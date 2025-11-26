@@ -1,0 +1,153 @@
+@use 'sass:color';
+
+$bg: #020713;
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.8);
+$font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+.section {
+  width: 100%;
+  background: radial-gradient(circle at 50% -10%, rgba(39, 91, 255, 0.6), transparent 80%), #01040a;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 16px 80px;
+
+  @media (min-width: 768px) {
+    padding: 140px 24px 120px;
+  }
+
+  @media (min-width: 1280px) {
+    padding: 160px 80px 140px;
+    padding-top: 60px;
+    padding-bottom: 0px;
+  }
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.5) 50%, transparent 50%),
+    radial-gradient(2px 2px at 80% 60%, rgba(255, 255, 255, 0.4) 50%, transparent 50%),
+    radial-gradient(1px 1px at 60% 20%, rgba(255, 255, 255, 0.6) 50%, transparent 50%),
+    radial-gradient(1px 1px at 40% 70%, rgba(255, 255, 255, 0.5) 50%, transparent 50%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  text-align: center;
+}
+
+.textBlock {
+  max-width: 870px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: $text-primary;
+}
+
+.kicker {
+  font-family: $font;
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+}
+
+.title {
+  font-family: $font;
+  font-weight: 700;
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.1;
+  color: $text-primary;
+  margin: 0;
+}
+
+.description {
+  font-family: $font;
+  font-size: 18px;
+  line-height: 1.6;
+  color: $text-secondary;
+  margin: 0 auto;
+  color: #8C8C8C;
+}
+
+.storeRow {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.storeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #111214;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+  color: $text-primary;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-width: 200px;
+  justify-content: flex-start;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.storeIcon {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.storeText {
+  font-family: $font;
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+
+  strong {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: normal;
+    color: $text-primary;
+    text-transform: none;
+  }
+}
+
+.mockupWrapper {
+  position: relative;
+  width: min(420px, 90vw);
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.6));
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+

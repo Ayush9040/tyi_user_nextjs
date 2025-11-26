@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#4A90E2"/>
+  <text x="200" y="200" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white" text-anchor="middle">YOGA</text>
+  <text x="200" y="250" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white" text-anchor="middle">ESSENTIALS</text>
+  <rect x="100" y="320" width="200" height="120" fill="white" opacity="0.2"/>
+</svg>
+

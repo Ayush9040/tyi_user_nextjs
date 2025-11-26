@@ -1,0 +1,413 @@
+import type { ReactNode } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import './styles.scss'
+import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endPoints'
+import baseDomain, { homeAssets } from '../../../public/assets/images/imageAsset'
+
+type NavSubLink = {
+  id: string
+  label: string
+  href: string
+  description?: string
+}
+
+type NavLink = {
+  id: string
+  label: string
+  href: string
+  subLinks?: NavSubLink[]
+}
+
+type QuickLink = {
+  id: string
+  label: string
+  href: string
+  icon:
+    | 'subscribe'
+    | 'volunteer'
+    | 'donate'
+    | 'corporate'
+    | 'alumni'
+    | 'shop'
+}
+
+const navLinks: NavLink[] = [
+  {
+    id: 'courses',
+    label: 'Courses',
+    href: `${BASE_URL_LOGO}courses`,
+    subLinks: [
+      {
+        id: 'courses-ttc',
+        label: 'Teachers Training',
+        href: `${BASE_URL_LOGO}courses/teacher-training-course`,
+        description: '200H · 500H · 900H certification pathways',
+      },
+      {
+        id: 'courses-better-living',
+        label: '21 Days Better Living',
+        href: `${BASE_URL_LOGO}courses/21-days-better-living-course`,
+        description: 'On-campus immersive foundation in classical yoga',
+      },
+      {
+        id: 'courses-online',
+        label: 'Online Offerings',
+        href: `${BASE_URL_LOGO}courses?format=online`,
+        description: 'Live & on-demand programs for remote learners',
+      },
+    ],
+  },
+  {
+    id: 'classes',
+    label: 'Classes',
+    href: `${BASE_URL_LOGO}regular-classes`,
+    subLinks: [
+      {
+        id: 'classes-samatvam',
+        label: 'Samattvam Wellness Check',
+        href: `${BASE_URL_LOGO}samatvam`,
+        description: 'Holistic diagnostics plus bespoke sadhana',
+      },
+      {
+        id: 'classes-weekend',
+        label: 'Weekend Intensives',
+        href: `${BASE_URL_LOGO}courses/weekend-yoga-asana-classes`,
+        description: 'Men & women specific batches during weekends',
+      },
+      {
+        id: 'classes-personal',
+        label: 'Personal Sessions',
+        href: `${BASE_URL_LOGO}personal-counselling`,
+        description: 'One-to-one practice curation & mentoring',
+      },
+    ],
+  },
+  {
+    id: 'events',
+    label: 'Events',
+    href: `${BASE_URL_LOGO}events`,
+    subLinks: [
+      {
+        id: 'events-satsang',
+        label: 'Daily Satsangs',
+        href: `${BASE_URL_LOGO}satsang`,
+        description: 'Free community practice & philosophy circles',
+      },
+      {
+        id: 'events-retreats',
+        label: 'Themed Retreats',
+        href: `${BASE_URL_LOGO}retreats`,
+        description: 'Weekend immersions led by senior teachers',
+      },
+      {
+        id: 'events-special',
+        label: 'Special Celebrations',
+        href: `${BASE_URL_LOGO}events?type=celebration`,
+        description: 'Festivals, legacy days & heritage gatherings',
+      },
+    ],
+  },
+  {
+    id: 'nutri',
+    label: 'Nutri Clinic',
+    href: `${BASE_URL_LOGO}naturopathy-and-nutrition-clinic`,
+  },
+  {
+    id: 'blog',
+    label: 'Blog',
+    href: '/blogs',
+  },
+  {
+    id: 'about',
+    label: 'About',
+    href: `${BASE_URL_LOGO}about-us`,
+  },
+]
+
+const quickLinks: QuickLink[] = [
+  {
+    id: 'subscribe',
+    label: 'Subscribe',
+    href: `${BASE_URL_LOGO}newsletter`,
+    icon: 'subscribe',
+  },
+  {
+    id: 'volunteer',
+    label: 'Volunteer',
+    href: `${BASE_URL_LOGO}volunteer`,
+    icon: 'volunteer',
+  },
+  {
+    id: 'donate',
+    label: 'Donate',
+    href: `${BASE_URL_LOGO}donations`,
+    icon: 'donate',
+  },
+  {
+    id: 'corporate',
+    label: 'Corporate Workshops',
+    href: `${BASE_URL_LOGO}corporate-events`,
+    icon: 'corporate',
+  },
+  {
+    id: 'alumni',
+    label: 'Alumni',
+    href: `${BASE_URL_LOGO}alumni`,
+    icon: 'alumni',
+  },
+  {
+    id: 'shop',
+    label: 'Shop',
+    href: `${BASE_URL_LOGO}shop`,
+    icon: 'shop',
+  },
+]
+
+const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
+  subscribe: (
+    <Image
+      src="/assets/header/subscribe-icon.svg"
+      alt=""
+      width={16}
+      height={16}
+      aria-hidden="true"
+    />
+  ),
+  volunteer: (
+    <Image
+      src="/assets/header/volunteer-icon.svg"
+      alt=""
+      width={18}
+      height={16}
+      aria-hidden="true"
+    />
+  ),
+  donate: (
+    <Image
+      src="/assets/header/donate-icon.svg"
+      alt=""
+      width={14}
+      height={14}
+      aria-hidden="true"
+    />
+  ),
+  corporate: (
+    <Image
+      src="/assets/header/corporate-icon.svg"
+      alt=""
+      width={16}
+      height={16}
+      aria-hidden="true"
+    />
+  ),
+  alumni: (
+    <Image
+      src="/assets/header/alumni-icon.svg"
+      alt=""
+      width={18}
+      height={18}
+      aria-hidden="true"
+    />
+  ),
+  shop: (
+    <Image
+      src="/assets/header/shop-icon.svg"
+      alt=""
+      width={16}
+      height={16}
+      aria-hidden="true"
+    />
+  ),
+}
+
+const SmartLink = ({
+  href,
+  children,
+  className,
+}: {
+  href: string
+  className?: string
+  children: ReactNode
+}) => {
+  const isExternal = href.startsWith('http')
+  if (isExternal) {
+    return (
+      <a className={className} href={href} target="_blank" rel="noreferrer">
+        {children}
+      </a>
+    )
+  }
+
+  return (
+    <Link className={className} href={href}>
+      {children}
+    </Link>
+  )
+}
+
+const QuickLinksRow = ({ className }: { className?: string }) => (
+  <div className={className ? `tyi-header-quick-links ${className}` : 'tyi-header-quick-links'}>
+    {quickLinks.map((item) => (
+      <SmartLink key={item.id} href={item.href} className="tyi-header-quick-link">
+        <span aria-hidden="true">{quickLinkIcons[item.icon]}</span>
+        <span>{item.label}</span>
+      </SmartLink>
+    ))}
+  </div>
+)
+
+const ActionButtons = ({ className }: { className?: string }) => (
+  <div className={className ? `tyi-header-actions ${className}` : 'tyi-header-actions'}>
+    <SmartLink href={`${BASE_URL_LOGO}login`} className="tyi-header-login-btn">
+      Login/Signup
+    </SmartLink>
+    <SmartLink
+      href={`${BASE_URL_BOOK_BUTTON}program-finder`}
+      className="tyi-header-program-btn"
+    >
+      Program Finder
+    </SmartLink>
+  </div>
+)
+
+const Header = () => {
+  return (
+    <header className="tyi-header" role="banner">
+      <div className="tyi-header-inner">
+        {/* First Row: Quick Links Only */}
+        <div className="tyi-header-quick-links-row">
+          <QuickLinksRow className="desktop-only" />
+        </div>
+
+        {/* Second Row: Logo, Navigation, Buttons */}
+        <div className="tyi-header-main-row">
+          <div className="tyi-header-brand">
+            <Link href="/" aria-label="The Yoga Institute home">
+              <Image
+                src="/assets/header/logo.svg"
+                alt="The Yoga Institute logo"
+                width={131}
+                height={48}
+                priority
+              />
+            </Link>
+          </div>
+
+          <input
+            id="tyi-header-nav-toggle"
+            type="checkbox"
+            className="tyi-header-nav-toggle"
+            aria-label="Toggle navigation menu"
+          />
+
+          <label
+            htmlFor="tyi-header-nav-toggle"
+            className="tyi-header-burger"
+            aria-label="Open navigation menu"
+          >
+            <span />
+            <span />
+            <span />
+          </label>
+
+          <nav className="tyi-header-nav" aria-label="Primary navigation">
+            <div className="tyi-header-nav-mobile-head">
+              <p>Navigate TYI</p>
+              <label
+                htmlFor="tyi-header-nav-toggle"
+                className="tyi-header-nav-close"
+                aria-label="Close navigation menu"
+              >
+                ×
+              </label>
+            </div>
+
+            <QuickLinksRow className="mobile-only" />
+            <ActionButtons className="mobile-only" />
+
+            <ul>
+              {navLinks.map((link) => (
+                <li
+                  key={link.id}
+                  className={`tyi-header-nav-item${
+                    link.subLinks ? ' has-children' : ''
+                  }`}
+                >
+                  {link.subLinks && (
+                    <input
+                      id={`tyi-submenu-${link.id}`}
+                      type="checkbox"
+                      className="tyi-header-submenu-toggle"
+                      aria-label={`Toggle ${link.label} menu`}
+                    />
+                  )}
+                  <div className="tyi-header-nav-label">
+                    <SmartLink href={link.href}>{link.label}</SmartLink>
+                    {link.subLinks && (
+                      <label
+                        htmlFor={`tyi-submenu-${link.id}`}
+                        className="tyi-header-nav-chevron"
+                        aria-hidden="true"
+                      >
+                        <Image
+                          src="/assets/header/chevron-down.svg"
+                          alt=""
+                          width={16}
+                          height={16}
+                          aria-hidden="true"
+                        />
+                      </label>
+                    )}
+                  </div>
+                  {link.subLinks && (
+                    <div className="tyi-header-submenu">
+                      <SmartLink
+                        href={link.href}
+                        className="tyi-header-submenu-entry highlight"
+                      >
+                        <span className="tyi-header-submenu-title">
+                          Explore {link.label}
+                        </span>
+                        <span className="tyi-header-submenu-desc">
+                          View the complete {link.label.toLowerCase()} overview
+                        </span>
+                      </SmartLink>
+                      {link.subLinks.map((sub) => (
+                        <SmartLink
+                          key={sub.id}
+                          href={sub.href}
+                          className="tyi-header-submenu-entry"
+                        >
+                          <span className="tyi-header-submenu-title">
+                            {sub.label}
+                          </span>
+                          {sub.description && (
+                            <span className="tyi-header-submenu-desc">
+                              {sub.description}
+                            </span>
+                          )}
+                        </SmartLink>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <label
+            htmlFor="tyi-header-nav-toggle"
+            className="tyi-header-mobile-scrim"
+            aria-hidden="true"
+          />
+
+          <ActionButtons className="desktop-only" />
+        </div>
+      </div>
+    </header>
+  )
+}
+
+export default Header
+

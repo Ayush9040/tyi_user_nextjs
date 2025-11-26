@@ -1,0 +1,389 @@
+// Figma Design Tokens - Experience Section
+$exp-bg: #ffffff; // Light/Color/Background/white
+$exp-text-primary: #1A1A1A; // fill_MNAV0X
+$exp-text-secondary: #262626; // Light/Color/Text/03
+$exp-brand-primary: #ff6347; // Light/Color/Brand/primary
+$exp-decorative-text: #FFE8D7; // fill_SWXB10
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+$font-family-decorative: 'Joti One', serif;
+
+// ============================================
+// MOBILE-FIRST BASE STYLES (< 768px)
+// ============================================
+
+.experience {
+  width: 100%;
+  background-color: $exp-bg;
+  padding: 60px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+}
+
+// Header Section
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700; // Hero/H 2, Bold
+  font-size: 28px;
+  line-height: 1.21em;
+  color: $exp-text-primary;
+  margin: 0;
+}
+
+.description {
+  font-family: $font-family;
+  font-weight: 400; // Body/B 0
+  font-size: 14px;
+  line-height: 1.5em;
+  color: $exp-text-secondary;
+  margin: 0;
+  max-width: 100%;
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 0;
+  font-weight: 600; // style_XUR8R7
+  font-size: 16px;
+  color: $exp-brand-primary;
+  text-decoration: none;
+  transition: transform 0.2s ease, gap 0.2s ease;
+  margin-top: 8px;
+
+  &:hover {
+    transform: translateX(4px);
+    gap: 12px;
+  }
+}
+
+.exploreText {
+  font-family: $font-family;
+}
+
+.chevronIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+// Avatar Carousel
+.avatarCarousel {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  padding: 20px 0;
+}
+
+.avatarScrollContainer {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-padding: 0 50%;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.avatarTrack {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 0 40px;
+  width: max-content;
+  margin: 0 auto;
+}
+
+.avatarButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  scroll-snap-align: center;
+  flex-shrink: 0;
+}
+
+.avatarButtonActive {
+  transform: scale(1.15);
+}
+
+.avatarCircle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #E5E5E5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  background-color: $exp-bg;
+
+  .avatarButtonActive & {
+    border: 3px solid $exp-brand-primary;
+    box-shadow: 0 0 0 2px rgba($exp-brand-primary, 0.2), 0 4px 12px rgba($exp-brand-primary, 0.3);
+  }
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+// Featured Testimonial Card
+.featuredCard {
+  width: 100%;
+  background-color: $exp-bg;
+  border: 1px solid #E5E5E5;
+  border-radius: 20px;
+  padding: 32px 24px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  @media (min-width: 768px) {
+    padding: 48px 40px;
+    border-radius: 24px;
+  }
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+  max-width: 100%;
+  margin: 0 auto;
+
+  @media (min-width: 1024px) {
+    gap: 16px;
+    max-width: 783px; // Exact width from Figma
+  }
+}
+
+.cardName {
+  font-family: $font-family;
+  font-weight: 600; // style_FZN4IQ
+  font-size: 24px;
+  line-height: 1.21em;
+  color: $exp-text-secondary; // fill_E33KAZ
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 26px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 28px; // Exact from Figma
+  }
+}
+
+.cardTitle {
+  font-family: $font-family;
+  font-weight: 500; // style_5LU4H2
+  font-size: 14px;
+  line-height: 1.21em;
+  color: $exp-brand-primary; // Light/Color/Brand/primary
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 15px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 16px; // Exact from Figma
+  }
+}
+
+.cardTestimonial {
+  font-family: $font-family;
+  font-weight: 400; // style_EL4PC8
+  font-size: 16px;
+  line-height: 1.67em;
+  color: $exp-text-secondary; // fill_E33KAZ
+  margin: 0;
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px; // Exact from Figma
+    max-width: 783px; // Exact width from Figma
+  }
+}
+
+// Pagination Indicators
+.indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background-color: #D0D0D0;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+
+  &:hover {
+    background-color: #A0A0A0;
+  }
+}
+
+.indicatorActive {
+  background-color: $exp-brand-primary;
+  transform: scale(1.25);
+  width: 10px;
+  height: 10px;
+}
+
+// Decorative Text Overlay
+.decorativeText {
+  position: absolute;
+  bottom: -60px;
+  right: -40px;
+  font-family: $font-family-decorative;
+  font-size: 120px;
+  font-weight: 400;
+  color: $exp-decorative-text;
+  opacity: 0.6;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+
+  @media (min-width: 768px) {
+    font-size: 180px;
+    bottom: -100px;
+    right: -60px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 240px;
+    bottom: -140px;
+    right: -80px;
+  }
+}
+
+// ============================================
+// TABLET STYLES (768px and above)
+// ============================================
+@media (min-width: 768px) {
+  .experience {
+    padding: 80px 32px;
+  }
+
+  .container {
+    gap: 48px;
+  }
+
+  .header {
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .description {
+    font-size: 16px;
+    max-width: 700px;
+  }
+
+  .avatarCircle {
+    width: 72px;
+    height: 72px;
+  }
+
+  .avatarTrack {
+    gap: 20px;
+    padding: 0 60px;
+  }
+}
+
+// ============================================
+// DESKTOP STYLES (1024px and above)
+// ============================================
+@media (min-width: 1024px) {
+  .experience {
+    padding: 120px 80px;
+  }
+
+  .container {
+    gap: 60px;
+  }
+
+  .avatarCircle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .avatarTrack {
+    gap: 24px;
+    padding: 0 80px;
+  }
+
+  .avatarButtonActive {
+    transform: scale(1.2);
+  }
+}
+
+// ============================================
+// LARGE DESKTOP STYLES (1440px and above)
+// ============================================
+@media (min-width: 1440px) {
+  .experience {
+    padding: 140px 80px;
+  }
+
+  .description {
+    max-width: 800px;
+  }
+}

@@ -1,0 +1,249 @@
+@use 'sass:color';
+
+$sr-bg: #fff8f0;
+$sr-text-primary: #1a1a1a;
+$sr-text-secondary: #4d4d4d;
+$sr-card-overlay: rgba(0, 0, 0, 0.35);
+$sr-card-border: #ffb493;
+$sr-highlight: #ff7a4e;
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+.outerSection {
+  position: relative;
+  width: 100%;
+  // background-color: $sr-bg;
+  overflow: hidden;
+}
+
+.socialResponsibility {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 96px 24px;
+
+  @media (min-width: 768px) {
+    padding: 120px 40px;
+  }
+
+  @media (min-width: 1280px) {
+    padding: 60px 80px;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 56px;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+
+  @media (min-width: 1024px) {
+    align-items: flex-start;
+    text-align: left;
+    max-width: 360px;
+    flex: 0 0 360px;
+    margin: 0;
+    padding-top: 0px;
+  }
+}
+
+.label {
+  font-family: $font-family;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $sr-highlight;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.2;
+  color: $sr-text-primary;
+  margin: 0;
+
+  @media (min-width: 1024px) {
+    font-size: 52px;
+  }
+}
+
+.description {
+  font-family: $font-family;
+  font-size: 16px;
+  line-height: 1.6;
+  color: $sr-text-secondary;
+  margin: 0 auto;
+
+  @media (min-width: 1024px) {
+    margin: 0;
+  }
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: self-start;
+  padding: 12px 20px;
+  padding-left: 0px;
+  font-weight: 600;
+  color: $sr-highlight;
+  // background: rgba($sr-highlight, 0.08);
+  // border-radius: 999px;
+  text-align: left;
+  transition: transform 0.2s ease, gap 0.2s ease;
+
+  &:hover {
+    transform: translateX(4px);
+    gap: 12px;
+  }
+}
+
+.cardsDesktop {
+  display: none;
+}
+
+.cardsSlider {
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+.sliderTrack {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 0 8px;
+}
+
+.sliderCard {
+  width: 260px;
+  height: 320px;
+
+  @media (min-width: 600px) {
+    width: 300px;
+    height: 340px;
+  }
+}
+
+.desktopRows {
+  display: none;
+
+  @media (min-width: 1024px) {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    flex: 1;
+  }
+}
+
+.desktopRow {
+  display: flex;
+  gap: 32px;
+  justify-content: flex-start;
+}
+
+.desktopRowTop {
+  .card {
+    width: calc((100% - 32px) / 2);
+    height: 310px;
+    border-radius: 24px;
+  }
+}
+
+.desktopRowBottom {
+  .card {
+    width: calc((100% - 64px) / 3);
+    height: 310px;
+    border-radius: 24px;
+  }
+}
+
+.card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba($sr-card-border, 0.35);
+  scroll-snap-align: center;
+  width: 240px;
+  height: 300px;
+
+  @media (min-width: 768px) {
+    width: 280px;
+    height: 320px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    height: 275px;
+  }
+}
+
+.cardImage {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 20%, rgba(0, 0, 0, 0.65) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+}
+
+.cardTitle {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.3;
+  color: #fff;
+  margin: 0;
+}
+
+.decorativePattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  img {
+    object-fit: cover;
+    opacity: 0.25;
+  }
+}
+
