@@ -44,7 +44,7 @@ export default function NispandApp() {
       <div className={styles.stars} aria-hidden="true" />
       <div className={styles.container}>
         <div className={styles.textBlock}>
-          <p className={styles.kicker}>Meditation • Wellness</p>
+          {/* <p className={styles.kicker}>Meditation • Wellness</p> */}
           <h2 className={styles.title}>Nispand Meditation App</h2>
           <p className={styles.description}>
             Nispand, created with knowledge of over 100 years, is the premium meditation and sleep app featuring the
@@ -60,7 +60,7 @@ export default function NispandApp() {
 
         <div className={styles.mockupWrapper}>
           <Image
-            src="/assets/nispand-app/hand-mockup.png"
+            src="/assets/nispand-app/hand.webp"
             alt="Hand holding the Nispand meditation app"
             width={440}
             height={720}

@@ -306,14 +306,26 @@ const Header = () => {
             className="tyi-header-burger"
             aria-label="Open navigation menu"
           >
-            <span />
-            <span />
-            <span />
+            <Image
+              src="/assets/header/menu_mob_button.svg"
+              alt="Open navigation menu"
+              width={40}
+              height={40}
+              aria-hidden="true"
+            />
           </label>
 
           <nav className="tyi-header-nav" aria-label="Primary navigation">
             <div className="tyi-header-nav-mobile-head">
-              <p>Navigate TYI</p>
+            <Link href="/" aria-label="The Yoga Institute home">
+              <Image
+                src="/assets/header/logo.svg"
+                alt="The Yoga Institute logo"
+                width={131}
+                height={48}
+                priority
+              />
+            </Link>
               <label
                 htmlFor="tyi-header-nav-toggle"
                 className="tyi-header-nav-close"
@@ -323,8 +335,7 @@ const Header = () => {
               </label>
             </div>
 
-            <QuickLinksRow className="mobile-only" />
-            <ActionButtons className="mobile-only" />
+            
 
             <ul>
               {navLinks.map((link) => (
@@ -394,6 +405,9 @@ const Header = () => {
                 </li>
               ))}
             </ul>
+
+            {/* <QuickLinksRow className="mobile-only" /> */}
+            <ActionButtons className="mobile-only" />
           </nav>
 
           <label

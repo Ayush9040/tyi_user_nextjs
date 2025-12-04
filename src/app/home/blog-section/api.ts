@@ -1,7 +1,7 @@
 import { BlogApiResponse, BlogPost } from "./types";
 
 const BLOG_API_URL =
-  "https://cms-prod-be.theyogainstitute.org/v1/post?page=1&limit=10";
+  "https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=10";
 
 const FALLBACK_IMAGE = "/assets/blog/blog-card-placeholder.svg";
 

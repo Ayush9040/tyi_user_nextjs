@@ -28,7 +28,7 @@ $font-family-decorative: 'Joti One', serif;
 .signatureOffering {
   width: 100%;
   background-color: $signature-bg;
-  padding: 60px 16px;
+  padding: 30px 26px;
   // position: relative;
 }
 
@@ -39,7 +39,7 @@ $font-family-decorative: 'Joti One', serif;
   margin-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 26px;
 }
 
 // Header Section
@@ -55,22 +55,48 @@ $font-family-decorative: 'Joti One', serif;
 .title {
   font-family: $font-family;
   font-weight: 700;
-  font-size: 28px; // Mobile: Hero/H 2, Bold
+  font-size: 32px; // Mobile: Hero/H 2, Bold
   line-height: 1.2em;
   color: $signature-text-primary;
   margin: 0;
   width: 100%;
+  color: #0D0D0D;
 }
 
 .description {
   font-family: $font-family;
   font-weight: 400;
-  font-size: 14px; // Mobile
+  font-size: 18px; // Mobile
   line-height: 1.5em;
   color: $signature-text-secondary;
   margin: 0;
   width: 100%;
   max-width: 730px;
+  color: #262626 !important;
+}
+
+.mobileDescription {
+  display: block; // Show on mobile
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5em;
+  color: $signature-text-secondary;
+  margin: 0;
+  width: 100%;
+  color: #262626;
+}
+
+.desktopDescription {
+  display: none; // Hidden on mobile
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.556em;
+  color: $signature-text-secondary;
+  margin: 0;
+  width: 100%;
+  color: #262626;
 }
 
 // Main Content: Accordion + Image
@@ -78,15 +104,199 @@ $font-family-decorative: 'Joti One', serif;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 23px;
 }
 
-// Left Side: Accordion Container
-.accordionContainer {
+// Mobile Accordion Container (< 768px)
+.mobileAccordionContainer {
   width: 100%;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+// Top Cards Container (Simple cards without images)
+.topCardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+// Simple Card (for items without accordion)
+.simpleCard {
+  width: 100%;
+  padding: 18px;
+  background: transparent;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+}
+
+// Mobile Accordion Card (with image inside)
+.mobileAccordionItem {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.mobileAccordionExpanded {
+  background: transparent;
+}
+
+.mobileAccordionCollapsed {
+  background: transparent;
+}
+
+// Mobile Card Image Wrapper (at top of card)
+.mobileCardImageWrapper {
+  width: 100%;
+  height: 297px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  background: #ECF0F3;
+}
+
+.mobileCardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+// Mobile Card Content (below image)
+.mobileCardContent {
+  width: 100%;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+// Expanded card content
+.mobileAccordionExpanded .mobileCardContent {
+  background: $signature-accordion-bg;
+  border: 1px solid $signature-accordion-border;
+  border-radius: 0 0 16px 16px;
+}
+
+// Collapsed card content
+.mobileAccordionCollapsed .mobileCardContent {
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+}
+
+.mobileCardHeader {
+  width: 100%;
+  padding: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 244, 230, 0.3);
+  }
+}
+
+// Expanded state header padding
+.mobileAccordionExpanded .mobileCardHeader {
+  padding: 24px;
+}
+
+// Mobile Expanded Content
+.mobileExpandedContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 24px 24px 24px;
+  padding-left: 76px; // 52px offset + 24px base padding
+}
+
+.volunteerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $signature-brand-primary;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 4px 0;
+  transition: transform 0.2s ease, gap 0.2s ease;
+  width: fit-content;
+
+  &:hover {
+    transform: translateX(4px);
+    gap: 8px;
+  }
+}
+
+.volunteerLinkText {
+  font-family: $font-family;
+  font-weight: 600;
+}
+
+// Bottom Cards Container
+.bottomCardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+// Mobile View More Container
+.mobileViewMoreContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin-top: 0;
+}
+
+.mobileViewMoreButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $signature-brand-secondary;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1em;
+  padding: 4px 0;
+  transition: transform 0.2s ease, gap 0.2s ease;
+}
+
+.mobileViewMoreText {
+  font-family: $font-family;
+  font-weight: 600;
+  border-bottom: 0.5px solid #000000;
+}
+
+// Left Side: Accordion Container (Desktop only)
+.accordionContainer {
+  width: 100%;
+  display: none; // Hidden on mobile
+  flex-direction: column;
   gap: 0;
+}
+
+// Mobile Accordion Container - show on mobile only
+.mobileAccordionContainer {
+  display: flex;
+}
+
+// Desktop Image Container - hide on mobile
+.imageContainer {
+  display: none;
 }
 
 .accordion {
@@ -192,7 +402,7 @@ $font-family-decorative: 'Joti One', serif;
 .accordionDescription {
   font-family: $font-family;
   font-weight: 400;
-  font-size: 14px; // Mobile: Body/B 1, Regular
+  font-size: 15px; // Mobile: Body/B 1, Regular
   line-height: 1.5em;
   color: $signature-text-primary;
   margin: 0;
@@ -265,13 +475,14 @@ $font-family-decorative: 'Joti One', serif;
 .viewMoreText {
   font-family: $font-family;
   font-weight: 600;
+  border-bottom: 0.5px solid #000000;
 }
 
-// Right Side: Image Container
-.imageContainer {
+// Desktop: Right Side Image Container (shown on tablet+)
+.desktopImageContainer {
   width: 100%;
   position: relative;
-  display: flex;
+  display: none; // Hidden on mobile
   align-items: center;
   justify-content: center;
 }
@@ -299,17 +510,22 @@ $font-family-decorative: 'Joti One', serif;
   position: absolute;
   left: 0px; // layout_BM00JQ x: -7 (exact)
   top: 0; // layout_BM00JQ y: 0 (exact)
-  width: 241px; // layout_BM00JQ width (exact)
-  height: 59px; // layout_BM00JQ height (exact)
+  width: 90px; // layout_BM00JQ width (exact)
+  height: 39px; // layout_BM00JQ height (exact)
   font-family: $font-family-decorative;
   font-weight: 400;
-  font-size: 96px; // style_QD5OLI fontSize (exact)
+  // font-size: 96px; // style_QD5OLI fontSize (exact)
   line-height: 1.334em; // style_QD5OLI lineHeight (exact)
   color: $signature-decorative-text;
   pointer-events: none;
   z-index: 10;
-  display: none; // Hide on mobile
+   // Hide on mobile
   opacity: 0.9; // Make it visible but not too strong
+}
+
+.decorativeText img {
+  width: 100%;
+  height: 100%;
 }
 
 // ============================================
@@ -317,11 +533,12 @@ $font-family-decorative: 'Joti One', serif;
 // ============================================
 @media (min-width: 768px) {
   .signatureOffering {
-    padding: 80px 32px;
+    padding: 40px 32px;
   }
 
   .container {
     gap: 48px;
+    margin-top: 0px;
   }
 
   .header {
@@ -332,8 +549,17 @@ $font-family-decorative: 'Joti One', serif;
     font-size: 36px;
   }
 
-  .description {
+  .mobileDescription {
+    display: none; // Hide on tablet+
+  }
+
+  .desktopDescription {
+    display: block; // Show on tablet+
     font-size: 16px;
+  }
+
+  .description {
+    display: none; // Hide base description on tablet+
   }
 
   .content {
@@ -343,8 +569,10 @@ $font-family-decorative: 'Joti One', serif;
   }
 
   .accordionContainer {
+    display: flex;
     flex: 0 0 45%;
     max-width: 471.05px; // layout_PSBUH7 width (exact)
+    flex-direction: column;
   }
 
   .accordionTitle {
@@ -356,17 +584,30 @@ $font-family-decorative: 'Joti One', serif;
     font-size: 15px; // Body/B 1, Regular
   }
 
-  .imageContainer {
+  .desktopImageContainer {
+    display: flex;
     flex: 1;
-    justify-content: flex-end;
+    align-items: flex-start;
+    justify-content: flex-start;
   }
 
   .imageWrapper {
-    max-width: 100%;
+    width: 100%;
+    max-width: 681px;
+    height: 628px;
+    aspect-ratio: auto;
   }
 
   .decorativeText {
     display: block;
+  }
+
+  .mobileAccordionContainer {
+    display: none;
+  }
+
+  .mobileViewMoreContainer {
+    display: none;
   }
 }
 
@@ -389,12 +630,20 @@ $font-family-decorative: 'Joti One', serif;
   }
 
   .title {
-    font-size: 42px;
+    font-size: 48px;
+    color: #1A1A1A;
   }
 
-  .description {
+  .decorativeText {
+    width: 160px;
+    height: 59px;
+    left: 0;
+  }
+
+  .desktopDescription {
     font-size: 18px; // Body/B 0
     line-height: 1.556em;
+    max-width: 720px;
   }
 
   .content {
@@ -416,19 +665,26 @@ $font-family-decorative: 'Joti One', serif;
     line-height: 1.5em;
   }
 
-  .imageContainer {
+  .desktopImageContainer {
+    display: flex;
     flex: 1;
+    align-items: flex-start;
+    justify-content: flex-start;
     max-width: 681px; // layout_P3RXTE width (exact)
   }
 
   .imageWrapper {
-    width: 681px; // layout_P3RXTE width (exact)
+    width: 100%; // layout_P3RXTE width (exact)
     height: 628px; // layout_P3RXTE height (exact)
-    max-width: 681px;
+    max-width: 100%;
   }
 
   .decorativeText {
     display: block;
+  }
+
+  .mobileAccordionContainer {
+    display: none;
   }
 }
 
@@ -437,7 +693,7 @@ $font-family-decorative: 'Joti One', serif;
 // ============================================
 @media (min-width: 1440px) {
   .signatureOffering {
-    padding: 120px 80px;
+    padding: 60px 80px;
   }
 
   .container {
@@ -537,13 +793,13 @@ $font-family-decorative: 'Joti One', serif;
 
   .decorativeText {
     position: absolute;
-    left: -7px; // layout_BM00JQ x: -7 (exact)
+    left: 0px; // layout_BM00JQ x: -7 (exact)
     top: 0; // layout_BM00JQ y: 0 (exact)
     width: 241px; // layout_BM00JQ width (exact)
     height: 59px; // layout_BM00JQ height (exact)
     font-family: $font-family-decorative;
     font-weight: 400;
-    font-size: 96px; // style_QD5OLI fontSize (exact)
+    // font-size: 96px; // style_QD5OLI fontSize (exact)
     line-height: 1.334em; // style_QD5OLI lineHeight (exact)
     color: $signature-decorative-text;
     pointer-events: none;

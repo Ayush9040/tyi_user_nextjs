@@ -1,0 +1,640 @@
+@use 'sass:color';
+
+.swiperWrapper {
+    width: 100%;
+    // padding: 40px 20px 60px;
+    // padding-left: 80px;
+    // padding-right: 80px;
+    // max-width: 1280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+    
+    :global(.swiper) {
+        padding-bottom: 40px;
+        width: 100%;
+    }
+    
+    :global(.swiper-wrapper) {
+        display: flex;
+        align-items: stretch; // Stretch slides to same height
+    }
+    
+    :global(.swiper-slide) {
+        height: auto; // Auto height
+        display: flex;
+        align-items: stretch;
+    }
+    
+    :global(.swiper-pagination) {
+        bottom: 0 !important;
+        position: relative;
+        margin-top: 32px;
+    }
+    
+    :global(.swiper-pagination-bullet) {
+        width: 12px;
+        height: 12px;
+        background: #C7C7C7;
+        opacity: 1;
+        margin: 0 4px;
+    }
+    
+    :global(.swiper-pagination-bullet-active) {
+        background: #BC4F31;
+        // transform: scale(1.2);
+        width: 14px;
+        height: 14px;
+    }
+}
+
+// .cardItem {
+//     list-style: none;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     height: 100%;
+
+//     .cardLink {
+//         width: 100%;
+//         max-width: 400px;
+//         display: block;
+//         background: #FFFFFF;
+//         // padding: 20px;
+//         border-radius: 12px;
+//         text-decoration: none;
+//         border: 1px solid #D9D9D9;
+//         transition: 0.2s ease;
+
+//         .cardDescription {
+//             font-family: 'Inter';
+//             font-size: 16px;
+//             font-weight: 400;
+//             color: #000;
+//             text-align: center;
+//             max-width: 310px;
+//             margin: 0 auto;
+//         }
+
+//         &:hover {
+//             border-color: #FF6347;
+//         }
+
+//         .cardTitle {
+//             font-size: 1.19rem;
+//             color: #000;
+//             font-weight: 500;
+//             margin: 0;
+//         }
+
+//         .badge {
+//             color: #11141B;
+//             padding: 8px 16px;
+//             font-size: 24px;
+//             font-weight: 600;
+//             width: 100%;
+//             margin: 16px 0 18px;
+//             border-radius: 50px;
+//             display: inline-block;
+//             text-align: center;
+//             margin-top: 32px;
+//             max-width: 315px;
+//         }
+
+//         .cardImage {
+//             width: 100%;
+//             aspect-ratio: 16 / 9;
+//             object-fit: cover;
+//             border-radius: 10px;
+//         }
+//     }
+// }
+
+// Figma Design Tokens - What's New Section (Exact from Figma)
+$whatsnew-bg: #ffffff; // fill_OR6TB9
+$whatsnew-text-primary: #1A1A1A; // fill_MNAV0X / Primary
+$whatsnew-text-secondary: #262626; // Light/Color/Text/03 / fill_E33KAZ
+$whatsnew-brand-primary: #ff6347; // Light/Color/Brand/primary
+$whatsnew-card-bg-default: #ffffff; // fill_OR6TB9
+$whatsnew-card-bg-alt: #FFF4E6; // fill_P1FYZE
+$whatsnew-card-border-default: #DDDDDD; // stroke_PT48SJ / Black/20
+$whatsnew-card-border-alt: #DEB887; // stroke_5JRQZ1
+$whatsnew-button-bg: #FFF4E6; // fill_JZWOIR
+$whatsnew-decorative-text: #FFE8D7; // fill_SWXB10
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+$font-family-decorative: 'Joti One', serif;
+
+// Card dimensions from Figma
+$card-border-radius: 20.645158767700195px; // Exact from Figma
+$card-button-border-radius: 102.19354248046875px; // Exact from Figma
+$image-border-radius: 20.649999618530273px; // Exact from Figma
+
+// ============================================
+// MOBILE-FIRST BASE STYLES (< 768px)
+// ============================================
+
+.outerSection {
+  position: relative;
+}
+
+.whatsNew {
+  width: 100%;
+  background-color: $whatsnew-bg;
+  padding: 30px 16px;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+  align-items: center; // Center everything on mobile
+}
+
+// Header Section
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700; // Hero/H 2, Bold - exact weight
+  font-size: 32px; // Mobile
+  line-height: 1.21em; // Hero/H 2, Bold - exact line height
+  color: $whatsnew-text-primary; // fill_MNAV0X
+  margin: 0;
+  width: 100%;
+  text-align: center; // Center aligned as per Figma
+}
+
+.description {
+  font-family: $font-family;
+  font-weight: 400; // style_KO9OJ0
+  font-size: 18px; // Mobile
+  line-height: 1.5em;
+  color: $whatsnew-text-secondary; // Light/Color/Text/03
+  margin: 0;
+  width: 100%;
+  max-width: 730px;
+  text-align: center;
+}
+
+.exploreMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $whatsnew-brand-primary;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600; // style_HUWWIW
+  font-size: 18px;
+  // border-bottom: 1px solid #FF6347;
+  transition: gap 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    gap: 8px;
+    transform: translateX(4px);
+  }
+}
+
+.exploreMoreText {
+  border-bottom: 0.5px solid #FF6347;
+  // text-decoration: underline;
+}
+
+.chevronIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+// Slider Wrapper - No arrows, just slider container
+.sliderWrapper {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Cards Container
+.cardsContainer {
+  width: 100%;
+  overflow-x: auto; // Allow scrolling
+  overflow-y: hidden; // Prevent vertical overflow
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE/Edge
+  padding: 20px 0; // Reduced padding
+  position: relative;
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome/Safari
+  }
+}
+
+.cardsInner {
+  display: flex;
+  gap: 16px; // Mobile gap
+  padding: 0 16px; // Add padding on sides for mobile
+  width: max-content;
+  align-items: stretch; // Stretch cards to same height
+  min-height: auto;
+  justify-content: flex-start;
+  flex-shrink: 0; // Prevent slide containers from shrinking
+}
+
+// Card Base Styles - Exact Figma dimensions
+.card {
+  // Let Swiper control the width - remove fixed widths
+  width: 100%;
+  max-width: 100%;
+  background-color: $whatsnew-card-bg-default;
+  border: 1px solid $whatsnew-card-border-default;
+  border-radius: $card-border-radius;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0; // Prevent cards from shrinking
+  transform: scale(1); // No scaling
+  margin: 0; // No margin
+  height: 100%; // Fill slide height
+
+  // Card hover effects - border color only on hover
+  &:hover {
+    border: 1px solid #FF6347; // #FF63470D equivalent
+    // box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #FF63470D;
+
+    .cardCta {
+      border: 1px solid #FF6347;
+      
+      color: #FF6347;
+    }
+
+    .cardCtaText {
+      border-bottom: 0.5px solid #FF6347;
+    }
+  }
+}
+
+// Card Image - Exact Figma dimensions: 404.65 x 417.03px
+.cardImageWrapper {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 405 / 417; // Maintain Figma aspect ratio
+  position: relative;
+  overflow: hidden;
+  background: #f0f0f0;
+  flex-shrink: 0;
+  min-height: 200px; // Ensure minimum height on mobile
+  display: block; // Ensure image wrapper is displayed
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  visibility: visible; // Ensure image is visible
+}
+
+// Card Content - Exact Figma layout
+.cardContent {
+  padding: 45px 33px; // Left/right: 45px, bottom: 33px (calculated from Figma positions)
+  display: flex;
+  flex-direction: column;
+  gap: 16px; // Gap between title and description
+  flex: 1;
+  justify-content: flex-start;
+  align-items: center; // Center aligned as per Figma
+  text-align: center; // Center text alignment
+}
+
+.cardTitle {
+  font-family: $font-family;
+  font-weight: 600; // style_5FH6R6 - exact weight
+  font-size: 24px; // style_5FH6R6 - exact size
+  line-height: 1.26em; // style_5FH6R6 - exact line height
+  letter-spacing: -0.5%; // style_5FH6R6 - exact letter spacing
+  color: $whatsnew-text-primary;
+  margin: 0;
+  width: 100%;
+  max-width: 314px; // Exact width from Figma
+  text-align: center; // Center aligned
+}
+
+.cardDescription {
+  font-family: $font-family;
+  font-weight: 400; // style_PZ86N2
+  font-size: 16px; // style_PZ86N2 - exact size
+  line-height: 1.26em; // style_PZ86N2 - exact line height
+  letter-spacing: -0.5%; // style_PZ86N2 - exact letter spacing
+  color: $whatsnew-text-secondary;
+  margin: 0;
+  width: 100%;
+  max-width: 314px; // Exact width from Figma
+  text-align: center; // Center aligned
+  min-height: 80px; // Exact height from Figma
+}
+
+// Card CTA Button - Exact Figma styling (layout_TF5C39)
+.cardCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10.32px; // Exact gap from Figma (layout_TF5C39)
+  padding: 16.52px 33.03px 18.58px; // Exact padding from Figma
+  background-color: transparent; // No background by default
+  border: 1px solid $whatsnew-text-primary; // Black border
+  border-radius: $card-button-border-radius; // 102.19354248046875px
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600; // style_V4KAXT
+  font-size: 14px;
+  color: $whatsnew-text-primary; // Black text
+  width: fit-content;
+  transition: all 0.3s ease;
+  margin-top: auto;
+ 
+
+  // &:hover {
+  //   background-color: $whatsnew-brand-primary; // Red background on hover
+  //   color: $whatsnew-card-bg-default; // White text on hover
+  //   border-color: $whatsnew-brand-primary; // Red border on hover
+  //   gap: 12px;
+  //   transform: translateX(4px);
+  // }
+}
+
+.cardCtaText {
+  white-space: nowrap;
+  border-bottom: 0.5px solid $whatsnew-text-primary;
+}
+
+.cardCtaIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+// Slide Indicators - Always visible (matching Figma)
+.indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0px;
+  z-index: 10;
+  position: relative;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ddd;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #999;
+    transform: scale(1.2);
+  }
+}
+
+.indicatorActive {
+  width: 12px;
+  height: 12px;
+  border-radius: 100%;
+  background-color: $whatsnew-brand-primary;
+  transition: all 0.3s ease;
+}
+
+// Decorative Text Overlay (Hidden on mobile)
+.decorativeText {
+  position: absolute;
+  right: 0px;
+  top: 0;
+  font-family: $font-family-decorative;
+  font-weight: 400;
+  font-size: 96px; // style_QD5OLI
+  line-height: 1.334em;
+  color: $whatsnew-decorative-text; // fill_SWXB10
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6; // Make it subtle
+  display: none; // Hidden on mobile
+  white-space: nowrap;
+}
+
+// ============================================
+// TABLET STYLES (768px and above)
+// ============================================
+@media (min-width: 768px) {
+  .whatsNew {
+    padding: 80px 32px;
+  }
+
+  .container {
+    gap: 48px;
+    align-items: center; // Center on tablet too
+  }
+
+  .header {
+    gap: 16px;
+    align-items: center; // Center aligned
+    text-align: center; // Center aligned
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .cardsInner {
+    gap: 20px; // Slightly larger gap on tablet
+    padding: 0 16px; // Side padding
+    min-height: auto;
+  }
+
+  .card {
+    // Let Swiper control width on tablet - remove fixed widths
+    width: 100%;
+    max-width: 100%;
+    height: auto; // Auto height on tablet
+    flex-shrink: 0;
+  }
+
+  .cardImageWrapper {
+    height: 250px;
+  }
+  
+  .cardsContainer {
+    padding: 20px 0; // Reduced padding on tablet
+  }
+
+  // Indicators remain visible on all screen sizes
+}
+
+// ============================================
+// DESKTOP STYLES (1024px and above)
+// ============================================
+@media (min-width: 1024px) {
+  .whatsNew {
+    padding: 60px 80px; // Exact padding from Figma
+  }
+
+  .container {
+    gap: 24px;
+  }
+
+  .header {
+    align-items: center; // Center aligned as per Figma
+    text-align: center; // Center aligned as per Figma
+    max-width: 800px; // Allow more width for centered content
+    margin: 0 auto; // Center the header container
+    margin-top: 20px;
+  }
+
+  .title {
+    font-size: 48px; // Hero/H 2, Bold desktop size (exact from Figma)
+    line-height: 1.21em; // Exact line height
+  }
+
+  .description {
+    font-size: 18px;
+  }
+
+  // Navigation arrows visible on desktop
+  .navArrow {
+    display: flex;
+  }
+
+  // Cards Container - Desktop: contains multiple slide containers side-by-side
+  .cardsContainer {
+    flex: 1;
+    padding: 40px 0;
+    overflow-x: auto;
+    scroll-snap-type: none; // Disable snap on desktop
+    display: flex; // Allow multiple cardsInner (slide) containers side-by-side
+    flex-direction: row; // Horizontal layout for slides
+  }
+
+  .cardsInner {
+    gap: 24px;
+    padding: 0; // No side padding on desktop
+    min-height: auto;
+    justify-content: flex-start; // Align cards to start within each slide
+    flex-shrink: 0; // Each slide container doesn't shrink
+    width: max-content; // Take width of contained cards
+    margin-right: 48px; // Gap between slide containers (spacing between slides)
+    scroll-snap-align: start; // Snap to each slide container
+    
+    // Ensure first slide starts at position 0
+    &:first-child {
+      margin-left: 0;
+    }
+    
+    // Ensure last slide doesn't have extra margin
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+
+  .card {
+    // Let Swiper control width on desktop - remove fixed widths
+    width: 100%;
+    max-width: 100%;
+    height: 620px;
+    flex-shrink: 0;
+    margin: 0;
+    transform: scale(1);
+    opacity: 1;
+  }
+
+
+  .cardImageWrapper {
+    height: 280px; // Desktop height
+  }
+
+  .cardContent {
+    padding: 24px;
+  }
+
+  .cardTitle {
+    font-size: 24px;
+    color: #11141B;
+  }
+
+  .cardDescription {
+    font-size: 16px;
+  }
+
+  // Decorative text visible on desktop
+  .decorativeText {
+    display: block;
+  }
+}
+
+// ============================================
+// LARGE DESKTOP STYLES (1440px and above)
+// ============================================
+@media (min-width: 1440px) {
+  .whatsNew {
+    padding: 120px 63px; // Exact padding from Figma
+  }
+
+  .title {
+    font-size: 56px; // Larger on big desktop
+  }
+
+  .description {
+    font-size: 20px;
+  }
+
+  .card {
+    // Let Swiper control width on large desktop
+    width: 100%;
+    max-width: 100%;
+    height: 630px;
+  }
+
+  .cardImageWrapper {
+    height: 320px; // Larger images on big desktop
+  }
+}
+
+.styles_swiperWrapper__ggiVn .swiper-pagination {
+    margin-bottom: 32px !important;
+}
+
+.swiper-pagination {
+    margin-bottom: 32px !important;
+}
+
+

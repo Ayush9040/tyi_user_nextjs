@@ -7,9 +7,17 @@ const nextConfig = {
   // assetPrefix: '/',
   // trailingSlash: false,
 
+  // Enable compression
+  compress: true,
+
+  // Optimize images for better performance
   images: {
-    // Uncomment the line below if images still don't load after deployment
-    unoptimized: true, // Disables Next.js Image Optimization
+    // Enable image optimization for better performance
+    unoptimized: false, // Enable Next.js Image Optimization
+    formats: ['image/avif', 'image/webp'], // Use modern formats
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    minimumCacheTTL: 60, // Cache images for 60 seconds
     
     remotePatterns: [
       {
@@ -48,8 +56,84 @@ const nextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'oss-lms-prod.s3.ap-south-1.amazonaws.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
+
+  // Optimize production builds
+  swcMinify: true,
+  
+  // Note: optimizeCss requires 'critters' package - removed to avoid build errors
+  // CSS optimization is handled by Next.js by default
+
+  // Headers for caching and performance
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'X-DNS-Prefetch-Control',
+            value: 'on'
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN'
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff'
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'origin-when-cross-origin'
+          }
+        ],
+      },
+      {
+        source: '/images/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/assets/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/_next/static/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/_next/image/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+    ];
+  },
+
   // async rewrites() {
   //   return [
   //     {

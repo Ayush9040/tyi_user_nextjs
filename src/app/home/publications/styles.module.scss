@@ -18,11 +18,18 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // BASE STYLES
 // ============================================
 
+.publicationsSection {
+  position: relative;
+}
+
 .publications {
   width: 100%;
-  background-color: $publications-bg;
+  background: linear-gradient(to bottom, #FFF4E9 0%, #FFFFFF00 100%);
   padding: 60px 16px;
   overflow: hidden;
+  // Only prevent horizontal scroll propagation, allow vertical scrolling
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
 }
 
 .container {
@@ -49,11 +56,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 }
 
 .title {
-  font-family: $font-family;
+  font-family: 'Inter';
   font-weight: 700;
-  font-size: 28px;
+  font-size: 32px;
   line-height: 1.18em;
-  color: $publications-text-primary;
+  color: #1A1A1A;
   margin: 0;
   width: 100%;
   text-align: center;
@@ -61,9 +68,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 }
 
 .description {
-  font-family: $font-family;
+  font-family: 'Inter';
   font-weight: 400;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.65em;
   color: $publications-text-secondary;
   margin: 0;
@@ -105,17 +112,19 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   gap: 0;
   justify-content: center;
   align-items: center;
-  background: transparent;
-  border-radius: 8px;
+  background: $publications-tab-inactive-bg;
+  border-radius: 12px;
   overflow: visible;
   margin: 0 auto;
+  border: 0.5px solid #D9D9D9;
+  padding:6px;
 }
 
 .tab {
   padding: 14px 28px;
-  font-family: $font-family;
-  font-weight: 500;
-  font-size: 16px;
+  font-family: 'Inter';
+  font-weight: 400;
+  font-size: 14px;
   line-height: 1.5em;
   color: $publications-text-primary;
   background: $publications-tab-inactive-bg;
@@ -128,27 +137,34 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   margin: 0;
   
   &:first-child {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    border-right: none;
+    // border-top-right-radius: 0;
+    // border-bottom-right-radius: 0;
+    border: none;
   }
   
   &:last-child {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
+    // border-top-left-radius: 0;
+    // border-bottom-left-radius: 0;
+    border: none;
   }
 
   &:hover:not(.tabActive) {
-    background: lighten($publications-tab-active-bg, 2%);
+    background: #FFE4CC;
+    color: #FF6347;
   }
 }
 
 .tabActive {
-  background: $publications-tab-active-bg !important;
+  // background: $publications-tab-active-bg !important;
   border-color: $publications-tab-border;
-  font-weight: 600;
+  font-weight: 500;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   z-index: 1;
+  font-family: 'Inter';
+  font-size: 16px;
+  background: #FFE4CC;
+    color: #FF6347;
+    border-radius: 8px;
 }
 
 .tabInactive {
@@ -161,32 +177,62 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   width: 100%;
   position: relative;
   display: flex;
+  flex-direction: column; // Stack dots below on mobile
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  // Only prevent horizontal scroll propagation, allow vertical scrolling
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  
+  @media (max-width: 767px) {
+    // On mobile, ensure dots are positioned correctly between image and content
+    gap: 0;
+    // Create positioning context for absolutely positioned dots
+    min-height: 450px; // Ensure enough height for image + dots
+  }
 }
 
 // Slides Container
 .slidesContainer {
   width: 100%;
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: hidden; // Prevent vertical scroll conflicts
   scroll-behavior: smooth;
-  scroll-snap-type: none; // Disable scroll-snap to prevent auto-advance
+  scroll-snap-type: x mandatory; // Enable snap for better mobile experience
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; // Firefox
   -ms-overflow-style: none; // IE/Edge
-  padding: 40px 0;
+  // padding: 40px 0;
   position: relative;
+  // Only prevent horizontal scroll propagation, allow vertical scrolling to pass through
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
 
   &::-webkit-scrollbar {
     display: none; // Chrome/Safari
   }
 }
 
+.experienceBgContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  height: 39px;
+  @media (min-width: 1023px) {
+    display: none;
+  }
+}
+
+.experienceBg {
+  width: 100%;
+  height: 100%;
+}
+
 .slidesInner {
   display: flex;
-  gap: 24px;
-  padding: 0 20px;
+  gap: 0; // Remove gap to prevent next slide from showing
+  // padding: 0 20px;
   width: max-content;
   align-items: flex-start;
   justify-content: flex-start;
@@ -203,16 +249,28 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   width: calc(100vw - 40px);
   display: flex !important;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px; // Reduced gap on mobile
   background: transparent;
   position: relative;
   flex-shrink: 0;
-  padding: 0;
+  padding: 0 20px; // Add padding to prevent content from touching edges
   visibility: visible !important;
   opacity: 1 !important;
   box-sizing: border-box;
   height: auto;
   min-height: 400px; // Ensure minimum height
+  align-items: center; // Center align content
+  justify-content: flex-start; // Start from top
+  overflow: visible; // Allow dots to be visible
+  isolation: isolate; // Create new stacking context
+  scroll-snap-align: start; // Snap to start of each slide
+  scroll-snap-stop: always; // Always stop at each slide
+  
+  // Mobile: Add padding-top to content to account for fixed dots
+  @media (max-width: 767px) {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
 }
 
 .slideActive {
@@ -232,12 +290,26 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   aspect-ratio: 2 / 3;
   position: relative;
   overflow: visible;
-  background: #f0f0f0;
+  // background: #f0f0f0;
   flex-shrink: 0;
   order: 1;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  // box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   border-radius: 8px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  // Mobile: Fixed image size 250px x 380px
+  @media (max-width: 767px) {
+    width: 250px;
+    height: 380px;
+    aspect-ratio: auto;
+    margin: 0 auto; // Center the image
+    position: relative;
+    padding-bottom: 0; // Remove padding - dots are outside now
+    overflow: visible;
+  }
 }
 
 .slideImage {
@@ -247,19 +319,40 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   object-position: center;
   display: block;
   border-radius: 8px;
+  
+  // Mobile: Ensure image fits within 250px x 380px
+  @media (max-width: 767px) {
+    width: 250px;
+    height: 100%;
+    object-fit: contain; // Show full image without cropping
+  }
+}
+
+.slideImageBooks {
+  object-fit: cover;
+  @media (max-width: 767px) {
+    object-fit: cover;
+  }
 }
 
 // Slide Content (Right Column)
 .slideContent {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px; // Reduced gap on mobile
   flex: 1;
   justify-content: flex-start;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center; // Center align content
+  text-align: center; // Center align text
   order: 2;
   padding: 0;
+  width: 100%;
+  
+  // Mobile: Reduce spacing and add margin-top for dots
+  @media (max-width: 767px) {
+    gap: 10px;
+    margin-top: 48px; // Space for dots (24px margin-top + 24px margin-bottom)
+  }
 }
 
 .slideTitle {
@@ -270,6 +363,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   color: $publications-text-primary;
   margin: 0;
   width: 100%;
+  text-align: center; // Center align title
 }
 
 .slideDescription {
@@ -280,6 +374,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   color: $publications-text-secondary;
   margin: 0;
   width: 100%;
+  text-align: center; // Center align description
 }
 
 // Features List
@@ -289,6 +384,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   margin: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
   width: 100%;
 }
@@ -301,6 +398,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   color: $publications-text-secondary;
   position: relative;
   padding-left: 20px;
+  text-align: center; // Center align features
 
   &::before {
     content: '•';
@@ -321,6 +419,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   margin: 0;
   width: 100%;
   font-style: italic;
+  text-align: center; // Center align purchase info
+
 }
 
 // Slide Actions (Buttons)
@@ -329,7 +429,18 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  margin-top: 8px;
+  margin-top: 16px;
+  align-items: center; // Center align buttons
+  
+  // Mobile: Buttons in one row
+  @media (max-width: 1020px) {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+ 
 }
 
 .buyButton {
@@ -345,7 +456,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   font-weight: 600;
   font-size: 16px;
   color: #ffffff;
-  width: 100%;
+  width: 95%;
   text-align: center;
   transition: all 0.3s ease;
   cursor: pointer;
@@ -354,6 +465,21 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     background-color: darken($publications-brand-primary, 10%);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(240, 69, 53, 0.3);
+  }
+  
+  // Mobile: Make buttons smaller and in one row
+  @media (max-width: 1020px) {
+    width: auto;
+    min-width: 120px;
+    padding: 12px 24px;
+    font-size: 14px;
+    border-radius: 844px; // Button radius 844px on mobile
+  }
+
+  @media (max-width: 400px) {
+    padding: 15px 13px;
+    min-width: 80px;
+    font-size: 10px;
   }
 }
 
@@ -371,15 +497,30 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   font-weight: 600;
   font-size: 16px;
   color: $publications-brand-primary;
-  width: 100%;
+  width: 95%;
   text-align: center;
   transition: all 0.3s ease;
   cursor: pointer;
 
   &:hover {
-    background-color: $publications-brand-primary;
-    color: #ffffff;
+    // background-color: $publications-brand-primary;
+    // color: #ffffff;
     gap: 12px;
+  }
+  
+  // Mobile: Make buttons smaller and in one row
+  @media (max-width: 1020px) {
+    width: auto;
+    min-width: 140px;
+    padding: 12px 24px;
+    font-size: 14px;
+    border-radius: 844px; // Button radius 844px on mobile
+  }
+
+  @media (max-width: 400px) {
+    padding: 12px 13px;
+    font-size: 10px;
+    min-width: 80px;
   }
 }
 
@@ -402,6 +543,35 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   margin-top: 16px;
   z-index: 10;
   position: relative;
+  
+  // Hide on mobile - dots will be shown below image instead
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+// Mobile dots between image and content - Fixed position, doesn't scroll
+.dotsMobile {
+  display: none;
+  
+  @media (max-width: 767px) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    position: absolute; // Absolute positioning to stay fixed
+    top: 404px; // Position below image (380px image height + 24px margin-top)
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: calc(100vw - 40px); // Match slide width
+    z-index: 20; // Higher z-index to stay on top
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0 20px; // Match slide padding
+    // Dots stay fixed, don't scroll with slides
+    pointer-events: auto; // Ensure clicks work
+  }
 }
 
 .dot {
@@ -424,7 +594,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: $publications-dot-active;
+  background-color: #BC4F31;
   transition: all 0.3s ease;
 }
 
@@ -433,7 +603,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // ============================================
 @media (min-width: 768px) {
   .publications {
-    padding: 80px 32px;
+    padding: 60px 32px;
   }
 
   .container {
@@ -463,10 +633,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   
   .tabs {
     display: inline-flex;
+    margin-top: 30px;
   }
 
   .slidesInner {
-    gap: 32px;
+    gap: 32px; // Restore gap for tablet and above
     padding: 0 40px;
   }
 
@@ -477,14 +648,18 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     width: calc(100vw - 80px);
     gap: 32px;
     padding: 0;
+    align-items: flex-start; // Reset to left align for tablet and above
+    justify-content: flex-start;
   }
 
   .slideTitle {
     font-size: 28px;
+    text-align: left; // Reset to left align for tablet and above
   }
 
   .slideDescription {
     font-size: 16px;
+    text-align: left; // Reset to left align for tablet and above
   }
 
   .slideFeature {
@@ -504,10 +679,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 @media (min-width: 1024px) {
   .publications {
     padding: 60px 80px;
+    padding-bottom: 30px;
   }
 
   .container {
-    gap: 40px;
+    gap: 10px;
   }
 
   .header {
@@ -517,6 +693,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 
   .title {
     font-size: 48px;
+    font-family: 'Inter';
     line-height: 1.18em;
   }
 
@@ -526,7 +703,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   }
 
   .exploreMoreLink {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .tab {
@@ -539,28 +716,30 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   }
 
   .slidesContainer {
-    padding: 60px 0;
+    padding: 30px 0;
+    padding-bottom: 0;
   }
 
   .slidesContainer {
-    padding: 60px 0;
+    padding: 30px 0;
+    padding-bottom: 0;
   }
 
   .slidesInner {
-    gap: 40px;
-    padding: 0 40px;
+    gap: 40px; // Restore gap for desktop
+    // padding: 0 40px;
   }
 
   // Desktop: 2 columns layout - show one full slide centered
-  // Use container max-width (1440px) for desktop slides
+  // Use responsive width for 1024px-1300px to prevent overflow
   .slide {
-    flex: 0 0 1200px; // Fixed width for desktop (max-width 1440px - padding)
-    min-width: 1200px;
-    max-width: 1200px;
-    width: 1200px;
+    flex: 0 0 calc(100vw - 160px); // Responsive width: viewport minus padding (80px * 2)
+    min-width: calc(100vw - 160px);
+    max-width: calc(100vw - 160px);
+    width: calc(100vw - 160px);
     flex-direction: row;
     gap: 60px;
-    align-items: flex-start;
+    align-items: center;
     padding: 0;
     visibility: visible !important;
     opacity: 1 !important;
@@ -570,24 +749,15 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     min-height: 500px; // Ensure minimum height on desktop
   }
   
-  // On larger screens, use container width
-  @media (min-width: 1440px) {
-    .slide {
-      flex: 0 0 calc(100% - 80px);
-      min-width: calc(100% - 80px);
-      max-width: calc(100% - 80px);
-      width: calc(100% - 80px);
-    }
-  }
-  
   // Ensure container doesn't exceed max-width
 
   .slideImageWrapper {
     flex: 0 0 400px;
-    width: 400px;
-    max-width: 400px;
+    width: 270px;
+    max-width: 350px;
+    height: 550px;
     order: 1;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    // box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
     transform: perspective(1000px) rotateY(-8deg) rotateX(2deg);
     
     &:hover {
@@ -598,25 +768,36 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   .slideContent {
     flex: 1;
     order: 2;
-    max-width: 600px;
+    // max-width: 600px;
+    align-items: flex-start; // Reset to left align for desktop
+    text-align: left; // Reset to left align for desktop
   }
 
   .slideTitle {
-    font-size: 32px;
+    font-size: 25px;
+    font-family: 'Inter';
+    font-weight: 600;
     line-height: 1.3em;
   }
 
   .slideDescription {
-    font-size: 18px;
+    font-size: 19px;
+    font-family: 'Inter';
+    font-weight: 400;
     line-height: 1.65em;
   }
 
   .slideFeature {
-    font-size: 18px;
+    font-size: 19px;
+    font-family: 'Inter';
+    font-weight: 400;
   }
 
   .purchaseInfo {
-    font-size: 16px;
+    font-size: 19px;
+    font-family: 'Inter';
+    font-weight: 400;
+    font-style: normal;
   }
 
   .slideActions {
@@ -634,6 +815,10 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     width: auto;
     min-width: 140px;
     flex-shrink: 0;
+    border-radius: 999px;
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: 14px;
   }
 
   .exploreButton {
@@ -642,10 +827,30 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     width: auto;
     min-width: 180px;
     flex-shrink: 0;
+    border-radius: 999px;
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .exploreButtonText {
+    border-bottom: 0.5px solid $publications-brand-primary;
   }
 
   .dots {
-    margin-top: 24px;
+    margin-top: 0px;
+  }
+}
+
+// ============================================
+// MEDIUM DESKTOP STYLES (1300px and above) - Fixed width
+// ============================================
+@media (min-width: 1300px) {
+  .slide {
+    flex: 0 0 1200px; // Fixed width for larger screens
+    min-width: 1200px;
+    max-width: 1200px;
+    width: 1200px;
   }
 }
 
@@ -654,7 +859,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // ============================================
 @media (min-width: 1440px) {
   .publications {
-    padding: 80px 120px;
+    padding: 60px 80px;
   }
 
   .container {
@@ -671,12 +876,17 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 
   .slide {
     gap: 80px;
+    // Use container-based width for very large screens
+    flex: 0 0 calc(100% - 160px);
+    min-width: calc(100% - 160px);
+    max-width: calc(100% - 160px);
+    width: calc(100% - 160px);
   }
 
   .slideImageWrapper {
     flex: 0 0 450px;
-    width: 450px;
-    max-width: 450px;
+    // width: 450px;
+    // max-width: 450px;
   }
 
   .slideContent {
@@ -684,3 +894,16 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   }
 }
 
+@media (max-width: 1020px) {
+  .slideImageWrapper {
+    width: 300px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .tabs {
+    display: flex;
+    flex-direction: column;
+  }
+}

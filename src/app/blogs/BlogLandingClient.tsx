@@ -1,7 +1,7 @@
 
 // Server component that handles initial data and passes it to BlogLanding
 
-import BlogPageNew from './BlogLanding'
+import BlogPageNew from './blogLanding'
 
 // This ensures SSR with all initial data pre-loaded
 export default function BlogLandingClient(props: any) {

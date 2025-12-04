@@ -32,6 +32,18 @@ const BlogSection = async () => {
         <p className={styles.description}>{SECTION_COPY.description}</p>
       </header>
 
+      <Link href="/blogs" className={styles.ctaRowMobile}>
+        <span className={styles.ctaText}>{SECTION_COPY.cta}</span>
+        <Image
+          src={CTA_ICON}
+          alt=""
+          width={18}
+          height={18}
+          className={styles.ctaIcon}
+          aria-hidden="true"
+        />
+      </Link>
+
       <div className={styles.cardsViewport}>
         <div className={styles.cardsGrid}>
           {blogs.map((blog) => (

@@ -15,47 +15,47 @@ const legacyFigures = [
     name: 'Paramhamsa Madhavdasji',
     role: "Founder's Guru",
     years: '1781 - 1921',
-    image: '/assets/legacy/madhavdasji.png',
+    image: '/assets/legacy/madhavdasji.webp',
   },
   {
     id: 2,
     name: 'Shri Yogendra Ji',
     role: 'Founder',
     years: '1897 - 1989',
-    image: '/assets/legacy/yogendra-ji.png',
+    image: '/assets/legacy/yogendra-ji.webp',
   },
   {
     id: 3,
     name: 'Smt. Sitadevi Yogendra',
     role: 'Mother',
     years: '1921 - 2008',
-    image: '/assets/legacy/sitadevi.png',
+    image: '/assets/legacy/sitadevi.webp',
   },
   {
     id: 4,
     name: 'Dr. Jayadeva Yogendra',
     role: 'President',
     years: '1929 - 2018',
-    image: '/assets/legacy/jayadeva.png',
+    image: '/assets/legacy/jayadeva.webp',
   },
   {
     id: 5,
     name: 'Smt. Hansaji J Yogendra',
     role: 'Director',
     years: '1947',
-    image: '/assets/legacy/hansaji.png',
+    image: '/assets/legacy/hansaji.webp',
   },
   {
     id: 6,
     name: 'Shri Hrishi J Yogendra',
     role: 'Assistant Director',
     years: '1988',
-    image: '/assets/legacy/hrishi.png',
+    image: '/assets/legacy/hrishi.webp',
   },
 ]
 
 export default function Legacy() {
-  // Slider settings for mobile - showing 1.3 images (1 full + 0.3 of next visible)
+  // Slider settings for mobile - showing 1 full image + partial next on right
   const sliderSettings = {
     dots: true,
     arrows: false,
@@ -63,18 +63,32 @@ export default function Legacy() {
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    autoplay: false,
+    autoplay: true,
+    autoplaySpeed: 5000, // 5 seconds
     pauseOnHover: true,
-    centerMode: true, // Enable center mode to show partial slides
-    centerPadding: '60px', // Show ~0.3 of next slide (adjust pixel value for 1.3 slides effect)
+    pauseOnFocus: false,
+    centerMode: false,
+    variableWidth: true, // Allow variable widths to show partial next card
     responsive: [
       {
         breakpoint: 768,
         settings: {
           slidesToShow: 1,
           slidesToScroll: 1,
-          centerMode: true,
-          centerPadding: '60px', // Adjust pixel value to show exactly 1.3 slides
+          centerMode: false,
+          variableWidth: true,
+          autoplay: true,
+          autoplaySpeed: 5000,
+        },
+      },
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          centerMode: false,
+          variableWidth: false,
+          autoplay: false, // Disable autoplay on desktop
         },
       },
     ],
@@ -87,32 +101,16 @@ export default function Legacy() {
         <div className={styles.header}>
           <div className={styles.headerContent}>
             <h2 className={styles.title}>
-              World's Oldest Yoga Institute
+              World&apos;s Oldest Yoga Institute
             </h2>
             <p className={styles.description}>
               Founded in 1918 by Shri Yogendra Ji, The Yoga Institute is the
-              world's first yoga center, transforming lives and training
+              worlds first yoga center, transforming lives and training
               100,000+ teachers worldwide.
             </p>
             <Link href="/legacy" className={styles.ctaLink}>
               <span className={styles.ctaText}>View Our Legacy</span>
-              <svg
-                className={styles.ctaArrow}
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M7.5 5L12.5 10L7.5 15"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+             <Image src="/icons/arrow_tilt.svg" alt="Arrow Right" width={20} height={20} />
             </Link>
           </div>
         </div>
@@ -123,6 +121,8 @@ export default function Legacy() {
           <div className={styles.cardsGrid}>
             {legacyFigures.map((figure) => (
               <div key={figure.id} className={styles.card}>
+                <Link href="">
+                
                 <div className={styles.cardImageWrapper}>
                   <Image
                     src={figure.image}
@@ -138,15 +138,27 @@ export default function Legacy() {
                   <p className={styles.cardRole}>{figure.role}</p>
                   <p className={styles.cardYears}>{figure.years}</p>
                 </div>
+                </Link>
               </div>
             ))}
           </div>
 
           {/* Mobile: Slider Layout */}
           <div className={styles.cardsSlider}>
+            <style dangerouslySetInnerHTML={{
+              __html: `
+                .slick-dots li.slick-active button,
+                .slick-dots .slick-active button {
+                  background: #ff6347 !important;
+                  background-color: #ff6347 !important;
+                  transform: scale(1.2) !important;
+                }
+              `
+            }} />
             <Slider {...sliderSettings}>
               {legacyFigures.map((figure) => (
                 <div key={figure.id} className={styles.slideItem}>
+                  <Link href="">
                   <div className={styles.card}>
                     <div className={styles.cardImageWrapper}>
                       <Image
@@ -164,6 +176,7 @@ export default function Legacy() {
                       <p className={styles.cardYears}>{figure.years}</p>
                     </div>
                   </div>
+                  </Link>
                 </div>
               ))}
             </Slider>

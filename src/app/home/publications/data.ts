@@ -88,7 +88,7 @@ export const publicationsData: PublicationsData = {
         "Published since 1933",
         "Includes articles, recipes, and news",
       ],
-      image: "/assets/publications/yoga-total-health-magazine-1.svg",
+      image: "/assets/publications/yth.webp",
       imageAlt: "Yoga and Total Health magazine cover",
       buyButtonText: "Subscribe Now",
       buyButtonLink: "#",
@@ -96,42 +96,7 @@ export const publicationsData: PublicationsData = {
       exploreButtonLink: "#",
       purchaseInfo: "To subscribe to Yoga & Total Health Monthly Magazine click here",
     },
-    {
-      id: 2,
-      title: "Yoga and Total Health",
-      description:
-        "Yoga and Total Health is a monthly journal on the yogic way of life, first published in 1933. Edited by Smt. Hansaji, it features inspirational writings by Shri Yogendraji, Dr. Jayadeva, and other authors, along with sattvic recipes, humour, news, and more.",
-      features: [
-        "Monthly publication",
-        "Inspirational articles",
-        "Sattvic recipes and humour",
-      ],
-      image: "/assets/publications/yoga-total-health-magazine-2.svg",
-      imageAlt: "Yoga and Total Health magazine cover",
-      buyButtonText: "Subscribe Now",
-      buyButtonLink: "#",
-      exploreButtonText: "Explore in detail",
-      exploreButtonLink: "#",
-      purchaseInfo: "Subscribe to Yoga & Total Health - click here.",
-    },
-    {
-      id: 3,
-      title: "Yoga and Total Health",
-      description:
-        "Discover the timeless wisdom of yoga through our monthly journal. Since 1933, Yoga and Total Health has been guiding readers on their journey to holistic well-being with expert insights, practical guidance, and inspiring stories from the yoga community.",
-      features: [
-        "Timeless wisdom and insights",
-        "Practical guidance",
-        "Community stories",
-      ],
-      image: "/assets/publications/yoga-total-health-magazine-3.svg",
-      imageAlt: "Yoga and Total Health magazine cover",
-      buyButtonText: "Subscribe Now",
-      buyButtonLink: "#",
-      exploreButtonText: "Explore in detail",
-      exploreButtonLink: "#",
-      purchaseInfo: "Subscribe to Yoga & Total Health Monthly Magazine - click here",
-    },
+    
   ],
 };
 

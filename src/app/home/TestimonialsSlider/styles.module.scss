@@ -1,0 +1,283 @@
+/* styles.module.scss - mobile fixes included */
+
+/* component-scoped variables on .carousel */
+.carousel {
+    --carousel-max-width: 1200px;
+    --carousel-height-desktop: 350px;
+    --carousel-height-mobile: 50vw;
+    --avatar-size-center: 200px;
+    --avatar-size-side: 140px;
+    --gap: 2vw;
+  
+    width: 100%;
+    max-width: var(--carousel-max-width);
+    margin: 0 auto;
+    outline: none;
+    position: relative;
+  }
+  
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .viewport {
+    position: relative;
+    height: var(--carousel-height-desktop);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    overflow: visible;
+  }
+  
+  .card {
+    position: absolute;
+    top: 6%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 700ms cubic-bezier(.2,.9,.2,1), opacity 500ms ease;
+    transform-origin: center center;
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+  
+  .avatarWrap {
+    width: var(--avatar-size-side);
+    height: var(--avatar-size-side);
+    border-radius: 50%;
+    overflow: hidden;
+    // box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    // border: 6px solid rgba(255,255,255,0.95);
+    background: #fff;
+    transition: width 700ms cubic-bezier(.2,.9,.2,1), height 700ms cubic-bezier(.2,.9,.2,1), transform 700ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  /* small content under center avatar (we keep it but render only for center in JSX) */
+  .cardContent {
+    width: 100%;
+    max-width: 70vw;
+    text-align: center;
+    margin-top: 24px;
+    color: #111;
+    pointer-events: auto;
+  }
+  
+  .cardContent h3 { margin: 0 0 6px; font-size: 16px; font-family: 'Inter'; font-weight: 500; color: #FF6347; margin-top: 10px;}
+  .cardContent p { margin: 0; color: #000000; font-size: 28px; font-family: 'Inter'; font-weight: 600; }
+  
+  .center { pointer-events: auto; }
+  
+  /* Desktop: five slot positions (slot0..slot4 map to -2..2) */
+  .slot0 {
+    transform: translateX(-42vw) translateZ(-220px) scale(0.72) rotateY(18deg);
+    opacity: 0.45;
+    z-index: 10;
+  }
+  .slot1 {
+    transform: translateX(-18vw) translateZ(-80px) scale(0.88) rotateY(10deg);
+    opacity: 0.75;
+    z-index: 20;
+  }
+  .slot2 {
+    transform: translateX(0vw) translateZ(0px) scale(1) rotateY(0deg);
+    opacity: 1;
+    z-index: 30;
+  }
+  .slot3 {
+    transform: translateX(18vw) translateZ(-80px) scale(0.88) rotateY(-10deg);
+    opacity: 0.75;
+    z-index: 20;
+  }
+  .slot4 {
+    transform: translateX(42vw) translateZ(-220px) scale(0.72) rotateY(-18deg);
+    opacity: 0.45;
+    z-index: 10;
+  }
+  
+  /* center avatar larger */
+  .center .avatarWrap {
+    width: var(--avatar-size-center);
+    height: var(--avatar-size-center);
+    // box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+    // border-width: 8px;
+    transform: translateY(-6%);
+  }
+  
+  /* nav hit areas (invisible) */
+  .navLeft,
+  .navRight {
+    position: absolute;
+    top: 50%;
+    width: 8vw;
+    height: 100%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 50;
+  }
+  .navLeft { left: 0; }
+  .navRight { right: 0; }
+  
+  /* dots */
+  .dots {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #C7C7C7;
+    border: none;
+    cursor: pointer;
+    transition: transform 200ms, background 200ms;
+  }
+  .dot:hover { transform: scale(1.2); }
+  .activeDot {
+    background: #BC4F31;
+    // transform: scale(1.4);
+    width: 12px;
+    height: 12px;
+  }
+  
+  /* hero area (big title + description for active item) */
+  .hero {
+    width: 100%;
+    max-width: var(--carousel-max-width);
+    height: 150px;
+    margin-top: 22px;
+    text-align: center;
+    padding: 0 16px;
+  }
+  .heroTitle {
+    margin: 0 0 8px;
+    font-size: 2.1rem;
+    line-height: 1.05;
+    color: #111;
+  }
+  .heroDesc {
+    margin: 0;
+    color: #444;
+    font-size: 20px;
+    max-width: 720px;
+    font-family: 'Inter';
+    font-weight: 400;
+    text-align: center;
+    color: #000000;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* ------------------ MOBILE ADJUSTMENTS (below 768px) ------------------ */
+  /* On mobile we want only 3 visible slots: left extreme, center active, right extreme.
+     We hide the outermost slots (slot0 and slot4) and reposition slot1/slot3 to extremes. */
+  @media (max-width: 768px) {
+    .carousel {
+      --carousel-height-desktop: var(--carousel-height-mobile);
+      --avatar-size-center: 120px;
+      --avatar-size-side: 90px;
+    }
+
+    .viewport {
+      height: 37vh;
+    }
+  
+    /* hide outermost slots so DOM still has 5 slots but visually only 3 appear */
+    .slot0, .slot4 {
+      display: none;
+      pointer-events: none;
+      opacity: 0;
+      transform: none;
+    }
+  
+    /* push the near-left to extreme left */
+    .slot1 {
+      transform: translateX(-44vw) translateZ(-120px) scale(0.78) rotateY(8deg);
+      opacity: 0.7;
+      z-index: 15;
+    }
+  
+    /* center remains centered and largest */
+    .slot2 {
+      transform: translateX(0vw) translateZ(0px) scale(1) rotateY(0deg);
+      opacity: 1;
+      z-index: 30;
+    }
+  
+    /* push the near-right to extreme right */
+    .slot3 {
+      transform: translateX(44vw) translateZ(-120px) scale(0.78) rotateY(-8deg);
+      opacity: 0.7;
+      z-index: 15;
+    }
+  
+    /* reduce top offset so it fits better on small screens */
+    .card { top: 4%; }
+  
+    .cardContent h3 { font-size: 12px; font-family: 'Inter'; font-weight: 500; color: #FF6347; margin-top: 10px;}
+    .cardContent p { font-size: 20px; font-family: 'Inter'; font-weight: 600; }
+    .heroTitle { font-size: 1.6rem; }
+    .heroDesc { font-size: 14px; font-family: 'Inter'; font-weight: 400; color: #262626;}
+  
+    /* make nav hit areas slightly larger on mobile for easier tapping */
+    .navLeft, .navRight { width: 18vw; }
+  
+    /* ensure hero spacing is comfortable */
+    .hero { margin-top: 22px; padding: 0 12px; 
+      height: 100%; 
+    }
+  }
+
+  @media (max-width: 1020px) {
+    .slot0, .slot4 {
+      display: none;
+      pointer-events: none;
+      opacity: 0;
+      transform: none;
+    }
+  
+    /* push the near-left to extreme left */
+    .slot1 {
+      transform: translateX(-44vw) translateZ(-120px) scale(0.78) rotateY(8deg);
+      opacity: 0.7;
+      z-index: 15;
+    }
+  
+    /* center remains centered and largest */
+    .slot2 {
+      transform: translateX(0vw) translateZ(0px) scale(1) rotateY(0deg);
+      opacity: 1;
+      z-index: 30;
+    }
+  
+    /* push the near-right to extreme right */
+    .slot3 {
+      transform: translateX(44vw) translateZ(-120px) scale(0.78) rotateY(-8deg);
+      opacity: 0.7;
+      z-index: 15;
+    }
+  }
+
+  @media (min-height: 1500px) {
+    .viewport {
+      height: 9vh;
+    }
+  }
+  

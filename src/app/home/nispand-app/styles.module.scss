@@ -7,13 +7,20 @@ $font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
 
 .section {
   width: 100%;
-  background: radial-gradient(circle at 50% -10%, rgba(39, 91, 255, 0.6), transparent 80%), #01040a;
+  // background: radial-gradient(circle at 50% -10%, rgba(39, 91, 255, 0.6), transparent 80%), #01040a;
+  background-image: url('/assets/nispand-app/bg_nispand.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   position: relative;
   overflow: hidden;
-  padding: 120px 16px 80px;
+  padding: 120px 16px 0px;
+  padding-top: 30px;
 
   @media (min-width: 768px) {
     padding: 140px 24px 120px;
+    padding-top: 40px;
+    padding-bottom: 0px;
   }
 
   @media (min-width: 1280px) {
@@ -106,6 +113,7 @@ $font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   min-width: 200px;
   justify-content: flex-start;
+  border: 1px solid #DDDDDD;
 
   &:hover {
     transform: translateY(-2px);

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endPoints'
 import styles from './styles.module.scss'
 
@@ -16,15 +17,27 @@ export default function Hero() {
       } else {
         videoRef.current.play()
       }
-      setIsPlaying(!isPlaying)
     }
   }
 
-  // Ensure video stays paused on mount
+  // Sync video state with actual play/pause events
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.pause()
-      setIsPlaying(false)
+    const video = videoRef.current
+    if (!video) return
+
+    const handlePlay = () => setIsPlaying(true)
+    const handlePause = () => setIsPlaying(false)
+
+    video.addEventListener('play', handlePlay)
+    video.addEventListener('pause', handlePause)
+
+    // Ensure video stays paused on mount
+    video.pause()
+    setIsPlaying(false)
+
+    return () => {
+      video.removeEventListener('play', handlePlay)
+      video.removeEventListener('pause', handlePause)
     }
   }, [])
 
@@ -50,42 +63,30 @@ export default function Hero() {
           />
           Your browser does not support the video tag.
         </video>
-
-        {/* Play/Pause Button Overlay */}
-        <button
-          onClick={togglePlay}
-          className={styles.playButton}
-          aria-label={isPlaying ? 'Pause video' : 'Play video'}
-          aria-pressed={isPlaying}
-        >
-          <div className={styles.playButtonBg}>
-            <svg
-              viewBox="0 0 26 26"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className={styles.playIcon}
-              aria-hidden="true"
-            >
-              {isPlaying ? (
-                // Pause icon
-                <g>
-                  <rect x="8" y="6" width="3" height="14" fill="white" />
-                  <rect x="15" y="6" width="3" height="14" fill="white" />
-                </g>
-              ) : (
-                // Play icon
-                <path
-                  d="M9.98 7.3L19.72 13L9.98 18.7V7.3Z"
-                  fill="white"
-                />
-              )}
-            </svg>
-          </div>
-        </button>
       </div>
 
+      {/* Play/Pause Button Overlay */}
+      <button
+        onClick={togglePlay}
+        className={styles.playButton}
+        aria-label={isPlaying ? 'Pause video' : 'Play video'}
+        aria-pressed={isPlaying}
+      >
+        <div className={styles.playButtonBg}>
+          {isPlaying ? (
+            <Image src='/icons/pause.svg' alt='Pause Button' width={26} height={26} />
+          ) : (
+            <Image src='/icons/play_svg.svg' alt='Play Button' width={26} height={26} />
+          )}
+        </div>
+      </button>
+
       {/* Content Container */}
-      <div className={styles.contentContainer}>
+      <div
+        className={`${styles.contentContainer} ${
+          isPlaying ? styles.contentContainerHidden : ''
+        }`}
+      >
         <div className={styles.content}>
           {/* Heading */}
           <h1 className={styles.heading}>
@@ -95,7 +96,7 @@ export default function Hero() {
           {/* Description */}
           <div className={styles.descriptionContainer}>
             <p className={styles.description}>
-              The Yoga Institute, world's first yoga center, was established in 1918 by the legendary yogi Shri Yogendra Ji also known as the father of the modern yoga
+              The Yoga Institute, worlds first yoga center, was established in 1918 by the legendary yogi Shri Yogendra Ji also known as the father of the modern yoga
             </p>
           </div>
 
@@ -122,20 +123,45 @@ export default function Hero() {
               <div className={styles.statLabel}>Years Legacy</div>
             </div>
 
-            <div className={styles.statDivider} aria-hidden="true" />
+            {/* <div className={styles.statDivider} aria-hidden="true" /> */}
 
             <div className={styles.statItem}>
               <div className={styles.statNumber}>10M+</div>
               <div className={styles.statLabel}>Live Impacted</div>
             </div>
 
-            <div className={styles.statDivider} aria-hidden="true" />
+            {/* <div className={styles.statDivider} aria-hidden="true" /> */}
 
-            <div className={styles.statItem}>
+            <div className={styles.statItemDes}>
               <div className={styles.statNumber}>50+</div>
               <div className={styles.statLabel}>Countries</div>
             </div>
           </div>
+      </div>
+      </div>
+
+      <div
+        className={`${styles.statsMobile} ${
+          isPlaying ? styles.statsMobileHidden : ''
+        }`}
+      >
+        <div className={styles.statItemMob}>
+          <div className={styles.statNumberMob}>100+</div>
+          <div className={styles.statLabelMob}>Years Legacy</div>
+        </div>
+
+        <div className={styles.statDividerMob} aria-hidden="true" />
+
+        <div className={styles.statItemMob}>
+          <div className={styles.statNumberMob}>10M+</div>
+          <div className={styles.statLabelMob}>Live Impacted</div>
+        </div>
+
+        <div className={styles.statDividerMob} aria-hidden="true" />
+
+        <div className={styles.statItemMob}>
+          <div className={styles.statNumberMob}>50+</div>
+          <div className={styles.statLabelMob}>Countries</div>
         </div>
       </div>
     </section>

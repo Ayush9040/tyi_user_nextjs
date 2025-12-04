@@ -1,69 +1,133 @@
-import { Geist, Geist_Mono, Open_Sans, Urbanist, Merriweather, Poppins, Inter } from "next/font/google";
+import { Geist, Geist_Mono, Open_Sans, Urbanist, Merriweather, Poppins, Inter, Joti_One } from "next/font/google";
 import "./globals.scss";
 import { ReactNode } from "react";
  
+// Only load fonts that are actually used - reduce render blocking
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
+  preload: false, // Don't preload unused fonts
 });
- 
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: false, // Don't preload unused fonts
 });
- 
-// Inter font - exact font from Figma design
+
+// Inter font - exact font from Figma design (CRITICAL - preload only this)
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"], // Weights used in Figma
   display: "swap",
-  preload: true,
+  preload: true, // Only preload critical font
+  adjustFontFallback: true,
 });
- 
-// Open Sans font with multiple weights - optimized for performance
+
+// Open Sans font - load on demand (not preloaded)
 const openSans = Open_Sans({
   variable: "--font-open-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"], // All weights needed
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
-  preload: true,
+  preload: false, // Load on demand to reduce initial load
+  adjustFontFallback: true,
 });
 
-// Urbanist font with multiple weights - optimized for performance
+// Urbanist font - load on demand
 const urbanist = Urbanist({
   variable: "--font-urbanist",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"], // All weights needed
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
-  preload: true,
+  preload: false, // Load on demand
+  adjustFontFallback: true,
 });
- 
-// Merriweather italic - optimized for performance
+
+// Merriweather italic - load on demand
 const merriweather = Merriweather({
   variable: "--font-merriweather",
   subsets: ["latin"],
-  weight: ["400", "700"], // Reduced weights for faster loading
+  weight: ["400", "700"],
   style: ["normal", "italic"],
   display: "swap",
-  preload: true,
+  preload: false, // Load on demand
+  adjustFontFallback: true,
 });
- 
-// Poppins weight 600 - optimized for performance
+
+// Poppins weight 600 - load on demand
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["600"],
   display: "swap",
-  preload: true,
+  preload: false, // Load on demand
+  adjustFontFallback: true,
+});
+
+// Joti One - decorative font (load on demand)
+const jotiOne = Joti_One({
+  variable: "--font-joti-one",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+  preload: false, // Load on demand
+  adjustFontFallback: true,
 });
  
 export const metadata = {
-  title: "The Yoga Institute - Yoga Resources and Insights",
-  description: "Explore insightful articles, timeless practices, and wellness wisdom to elevate your daily life.",
-  icons: {
-    icon: '/favicon.ico',
+  title: "World's Oldest Yoga Institute - The Yoga Institute",
+  description: "Founded in 1918 by Shri Yogendra Ji, The Yoga Institute is the world's first yoga center, transforming lives and training 100,000+ teachers worldwide. Explore our signature offerings, publications, and wellness programs.",
+  keywords: "yoga, yoga institute, oldest yoga institute, yoga classes, yoga teacher training, wellness, meditation, pranayama, asana, yoga therapy, The Yoga Institute, Shri Yogendra Ji",
+  authors: [{ name: "The Yoga Institute" }],
+  creator: "The Yoga Institute",
+  publisher: "The Yoga Institute",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://theyogainstitute.org',
+    siteName: "The Yoga Institute",
+    title: "World's Oldest Yoga Institute - The Yoga Institute",
+    description: "Founded in 1918 by Shri Yogendra Ji, The Yoga Institute is the world's first yoga center, transforming lives and training 100,000+ teachers worldwide.",
+    images: [
+      {
+        url: '/assets/header/logo.svg',
+        width: 1200,
+        height: 630,
+        alt: 'The Yoga Institute Logo',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "World's Oldest Yoga Institute - The Yoga Institute",
+    description: "Founded in 1918 by Shri Yogendra Ji, The Yoga Institute is the world's first yoga center, transforming lives and training 100,000+ teachers worldwide.",
+    images: ['/assets/header/logo.svg'],
+  },
+  // Favicon is automatically handled by Next.js from public/favicon.ico
+  // No need to specify icons metadata to avoid conflicts
+  manifest: '/site.webmanifest',
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 5,
+  },
+  themeColor: '#FF6347',
+  category: 'wellness',
 };
  
 interface RootLayoutProps {
@@ -74,18 +138,27 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="https://ecom-static-site-prod.s3.ap-south-1.amazonaws.com/Home/tyi.png" />
-        {/* LCP Images - Critical for performance */}
-        <link rel="preload" as="image" href="/images/blog_desktop.svg" fetchPriority="high" />
-        <link rel="preload" as="image" href="/images/blog_mobile.svg" fetchPriority="high" />
-        <link rel="preload" as="image" href="/images/Arrow_Left.svg" />
-        <link rel="preload" as="image" href="/images/Arrow_Right.svg" />
-        <link rel="preload" as="image" href="/images/dropdown_blog.svg" />
-       
-        {/* DNS prefetch for external domains */}
+        {/* Favicon is automatically served from public/favicon.ico by Next.js */}
+        
+        {/* Resource hints - optimize network requests */}
+        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
         <link rel="dns-prefetch" href="//tyi-test.theyogainstitute.org" />
         <link rel="dns-prefetch" href="//cms-prod-be.theyogainstitute.org" />
         <link rel="dns-prefetch" href="//ecom-static-site-prod.s3.ap-south-1.amazonaws.com" />
+        <link rel="preconnect" href="https://ecom-static-site-prod.s3.ap-south-1.amazonaws.com" crossOrigin="anonymous" />
+        
+        {/* Preload only critical above-the-fold resources */}
+        <link rel="preload" as="image" href="https://ecom-static-site-prod.s3.ap-south-1.amazonaws.com/Home/tyi.png" fetchPriority="high" />
+        
+        {/* LCP Images - Only preload if they're above the fold on mobile */}
+        <link rel="preload" as="image" href="/images/blog_mobile.svg" fetchPriority="high" media="(max-width: 768px)" />
+        <link rel="preload" as="image" href="/images/blog_desktop.svg" fetchPriority="high" media="(min-width: 769px)" />
+        
+        {/* Defer non-critical images - load on demand */}
+        <link rel="prefetch" as="image" href="/images/Arrow_Left.svg" />
+        <link rel="prefetch" as="image" href="/images/Arrow_Right.svg" />
+        <link rel="prefetch" as="image" href="/images/dropdown_blog.svg" />
        
         {/* Critical CSS inline to avoid render blocking */}
         <style dangerouslySetInnerHTML={{
@@ -155,7 +228,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           `
         }} />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${openSans.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable}`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${openSans.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable}`}>
         {children}
       </body>
     </html>

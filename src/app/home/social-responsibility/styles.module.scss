@@ -19,14 +19,15 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 96px 24px;
+  padding: 35px 24px;
+  padding-top: 0px;
 
   @media (min-width: 768px) {
-    padding: 120px 40px;
+    padding: 30px 40px;
   }
 
   @media (min-width: 1280px) {
-    padding: 60px 80px;
+    padding: 50px 80px;
   }
 }
 
@@ -74,25 +75,31 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 .title {
   font-family: $font-family;
   font-weight: 700;
-  font-size: 40px;
+  font-size: 32px;
   line-height: 1.2;
   color: $sr-text-primary;
-  margin: 0;
+  text-align: center;
+  margin-bottom: 15px;
+  // margin: 0;
 
   @media (min-width: 1024px) {
-    font-size: 52px;
+    font-size: 50px;
+    text-align: left;
   }
 }
 
 .description {
   font-family: $font-family;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
+  font-weight: 400;
   color: $sr-text-secondary;
   margin: 0 auto;
+  text-align: center;
 
   @media (min-width: 1024px) {
     margin: 0;
+    text-align: left;
   }
 }
 
@@ -102,22 +109,37 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   gap: 8px;
   align-self: self-start;
   padding: 12px 20px;
+  width: 100%;
   padding-left: 0px;
   font-weight: 600;
   color: $sr-highlight;
   // background: rgba($sr-highlight, 0.08);
   // border-radius: 999px;
-  text-align: left;
+  text-align: center;
+  justify-content: center;
   transition: transform 0.2s ease, gap 0.2s ease;
+
+  @media (min-width: 1024px) {
+    width: fit-content;
+  }
 
   &:hover {
     transform: translateX(4px);
     gap: 12px;
+    width: fit-content;
   }
 }
 
 .cardsDesktop {
   display: none;
+}
+
+.mobileSliderWrapper {
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
 }
 
 .cardsSlider {
@@ -144,13 +166,64 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .sliderCard {
-  width: 260px;
+  width: calc(100vw - 48px); // Full viewport width minus container padding
+  min-width: calc(100vw - 48px);
+  max-width: calc(100vw - 48px);
   height: 320px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  flex-shrink: 0;
 
   @media (min-width: 600px) {
-    width: 300px;
+    width: calc(100vw - 48px);
+    min-width: calc(100vw - 48px);
+    max-width: calc(100vw - 48px);
     height: 340px;
   }
+}
+
+// Dot Navigation - Mobile Only
+.indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  z-index: 10;
+  position: relative;
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 122, 78, 0.3);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: rgba(255, 122, 78, 0.6);
+    transform: scale(1.2);
+  }
+}
+
+.indicatorActive {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: $sr-highlight;
+  transition: all 0.3s ease;
+}
+
+.exploreMoreText {
+  border-bottom: 0.5px solid #FF6347;
+  text-align: center;
 }
 
 .desktopRows {
@@ -161,6 +234,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     flex-direction: column;
     gap: 32px;
     flex: 1;
+  }
+}
+
+.mobileHeader {
+  display: block;
+  @media (min-width: 1024px) {
+    display: none;
   }
 }
 
@@ -194,6 +274,15 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   scroll-snap-align: center;
   width: 240px;
   height: 300px;
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $sr-highlight;
+  }
 
   @media (min-width: 768px) {
     width: 280px;
@@ -204,6 +293,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     width: 100%;
     height: 275px;
   }
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .cardImage {
@@ -224,15 +319,23 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   display: flex;
   align-items: flex-end;
   padding: 24px;
+
+  @media (min-width: 768px) {
+    align-items: flex-start;
+  }
 }
 
 .cardTitle {
-  font-family: $font-family;
+  font-family: 'Inter';
   font-weight: 700;
-  font-size: 22px;
+  font-size: 28px;
   line-height: 1.3;
-  color: #fff;
+  border-bottom: 1px solid #FFFEFC;
+  color: #FFFEFC;
   margin: 0;
+  @media (min-width: 768px) {
+    border-bottom: none;
+  }
 }
 
 .decorativePattern {

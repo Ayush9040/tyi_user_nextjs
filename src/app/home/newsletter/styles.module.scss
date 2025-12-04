@@ -1,16 +1,17 @@
 @use 'sass:color';
 
 // Newsletter Design Tokens (Exact from Figma description)
-$newsletter-bg: #FDF4EC; // Light peach/orange background
-$newsletter-text-primary: #000000; // Black text
-$newsletter-text-secondary: #000000; // Black for description
-$newsletter-brand-primary: #F56B50; // Coral-orange/red
+$newsletter-bg: #ffffff;
+$newsletter-card-gradient: linear-gradient(90deg, #fff4ea 0%, #ffd9c6 100%);
+$newsletter-text-primary: #111111;
+$newsletter-text-secondary: #444444;
+$newsletter-brand-primary: #f56b50;
 $newsletter-input-bg: #ffffff;
-$newsletter-input-border: #E0E0E0; // Light gray border
-$newsletter-input-placeholder: #999999; // Light gray placeholder
-$newsletter-button-bg: #F56B50; // Coral-orange/red button
+$newsletter-input-border: #e4e4e4;
+$newsletter-input-placeholder: #a7a7a7;
+$newsletter-button-bg: #f56b50;
 $newsletter-button-text: #ffffff;
-$newsletter-disclaimer-color: #666666; // Darker gray for disclaimer
+$newsletter-disclaimer-color: #7a7a7a;
 $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
   'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 
@@ -21,110 +22,81 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 .newsletter {
   width: 100%;
   background-color: $newsletter-bg;
-  padding: 60px 16px;
-  position: relative;
-  overflow: hidden;
-  border-radius: 0; // Full width, no border radius on section
+  // padding: 40px 16px 60px;
+  padding-top: 0px;
 }
 
-.container {
+.wrapper {
   width: 100%;
-  max-width: 1440px;
+  // max-width: 1040px;
   margin: 0 auto;
+}
+
+.card {
+  width: 100%;
+  background: $newsletter-card-gradient;
+  border-radius: 20px;
+  padding: 32px 24px 34px;
+  box-shadow: 0 30px 60px rgba(244, 133, 88, 0.15);
   display: flex;
   flex-direction: column;
   gap: 32px;
-  align-items: center;
-  position: relative;
-  padding: 0;
-}
-
-// Content Block (Left on desktop, top on mobile)
-.contentBlock {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  align-items: center;
-  text-align: center;
-  z-index: 2;
 }
 
 .textContent {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  align-items: center;
-  text-align: center;
-  width: 100%;
+  text-align: left;
 }
 
 .heading {
   font-family: $font-family;
   font-weight: 700;
   font-size: 24px;
-  line-height: 1.3em;
+  font-family: 'Inter';
+  line-height: 1.35;
   color: $newsletter-text-primary;
   margin: 0;
-  width: 100%;
-  text-align: center;
   letter-spacing: -0.02em;
+  text-align: center;
+  color: #000000;
+  line-height: 42px;
+}
+
+.mobform {
+  display: flex;
+  // flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .description {
   font-family: $font-family;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 14px;
-  line-height: 1.6em;
+  font-family: 'Inter';
+  line-height: 1.6;
+  text-align: center;
   color: $newsletter-text-secondary;
   margin: 0;
-  width: 100%;
-  max-width: 500px;
-  text-align: center;
 }
 
-.exploreLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: $newsletter-brand-primary;
-  text-decoration: none;
-  font-family: $font-family;
-  font-weight: 600;
-  font-size: 14px;
-  transition: gap 0.2s ease, transform 0.2s ease;
-  margin-top: 4px;
-
-  &:hover {
-    gap: 8px;
-    transform: translateX(4px);
-  }
-}
-
-.exploreText {
-  text-decoration: none;
-}
-
-.arrowIcon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-// Form
 .form {
   width: 100%;
-  max-width: 500px;
-  display: flex;
+  // max-width: 460px;
+  display: none;
   flex-direction: column;
   gap: 10px;
+  align-items: flex-start;
 }
 
 .inputRow {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 100%;
+  width: 93%;
+  // max-width: 420px;
 }
 
 .emailInput {
@@ -170,6 +142,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   transition: background-color 0.3s ease, opacity 0.3s ease;
   box-sizing: border-box;
   white-space: nowrap;
+  min-width: 165px;
 
   &:hover:not(:disabled) {
     background-color: darken($newsletter-button-bg, 8%);
@@ -186,6 +159,20 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   }
 }
 
+.errorMessage {
+  font-family: $font-family;
+  font-size: 12px;
+  color: #d93025;
+  margin: 6px 0 0;
+}
+
+.successMessage {
+  font-family: $font-family;
+  font-size: 12px;
+  color: #1f9d54;
+  margin: 6px 0 0;
+}
+
 .disclaimer {
   font-family: $font-family;
   font-weight: 400;
@@ -193,24 +180,25 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   line-height: 1.5em;
   color: $newsletter-disclaimer-color;
   margin: 0;
-  text-align: center;
+  text-align: left;
   width: 100%;
   padding-top: 4px;
+  font-family: 'Inter';
+  font-weight: 400;
+  font-size: 19px;
+  color: #64748B;
 }
 
-// Magazine Block (Right on desktop, bottom on mobile)
 .magazineBlock {
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  position: relative;
-  z-index: 1;
 }
 
 .magazineStack {
   position: relative;
-  width: 220px;
+  width: 300px;
   height: 300px;
   display: flex;
   justify-content: center;
@@ -219,8 +207,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 
 .magazineCard {
   position: absolute;
-  width: 200px;
-  height: 280px;
+  width: 300px;
+  height: 290px;
   transition: transform 0.3s ease;
   will-change: transform;
 }
@@ -228,7 +216,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // Magazine positioning - Mobile (stacked vertically, minimal rotation)
 .magazineBack {
   z-index: 1;
-  transform: rotate(-3deg) translate(-8px, 8px);
+  // transform: rotate(-3deg) translate(-8px, 8px);
 }
 
 .magazineMiddle {
@@ -244,9 +232,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 .magazineImage {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  object-fit: contain;
+  // border-radius: 8px;
+  // box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
 // ============================================
@@ -254,43 +242,31 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // ============================================
 @media (min-width: 768px) {
   .newsletter {
-    padding: 70px 40px;
-  }
-
-  .container {
-    gap: 40px;
-  }
-
-  .contentBlock {
-    gap: 28px;
-  }
-
-  .textContent {
-    gap: 14px;
+    padding: 60px 40px 90px;
+    padding-top: 0px;
   }
 
   .heading {
     font-size: 32px;
-    line-height: 1.25em;
   }
 
   .description {
     font-size: 15px;
-    line-height: 1.6em;
-    max-width: 550px;
-  }
-
-  .exploreLink {
-    font-size: 15px;
-    margin-top: 2px;
   }
 
   .form {
-    max-width: 550px;
+    display: none;
+  }
+
+  .mobform {
+    display: flex;
+    // flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 
   .inputRow {
-    flex-direction: row;
+    flex-direction: column;
     gap: 12px;
   }
 
@@ -308,20 +284,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     white-space: nowrap;
   }
 
-  .disclaimer {
-    font-size: 11px;
-    text-align: left;
-    padding-top: 6px;
-  }
-
-  .magazineStack {
-    width: 240px;
-    height: 320px;
-  }
-
-  .magazineCard {
-    width: 220px;
-    height: 300px;
+  .card {
+    padding: 36px 40px;
   }
 
   // Tablet magazine positioning
@@ -343,105 +307,95 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // ============================================
 @media (min-width: 1024px) {
   .newsletter {
-    padding: 80px 60px;
+    padding: 60px 80px;
   }
 
-  .container {
+  .card {
+    padding: 50px 27px;
     flex-direction: row;
-    gap: 60px;
     align-items: center;
     justify-content: space-between;
-  }
-
-  .contentBlock {
-    flex: 1;
-    max-width: 580px;
-    align-items: flex-start;
-    text-align: left;
-    gap: 32px;
-  }
-
-  .textContent {
-    align-items: flex-start;
-    text-align: left;
-    gap: 16px;
-    width: 100%;
+    gap: 60px;
   }
 
   .heading {
     font-size: 36px;
-    line-height: 1.25em;
+    font-weight: 700;
+    font-family: 'Inter';
     text-align: left;
-    letter-spacing: -0.02em;
   }
 
   .description {
-    font-size: 16px;
-    line-height: 1.6em;
+    font-size: 21px;
+    // max-width: 480px;
+    margin-top: 18px;
+    margin-bottom: 50px;
+    font-family: 'Inter';
+    font-weight: 400; 
+    color: #52525B;
     text-align: left;
-    max-width: 100%;
-    color: $newsletter-text-secondary;
-  }
 
-  .exploreLink {
-    font-size: 16px;
-    margin-top: 0;
   }
 
   .form {
-    max-width: 100%;
-    width: 100%;
-    gap: 8px;
+    display: inline-block;
   }
 
   .inputRow {
-    flex-direction: row;
     gap: 12px;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .mobform {
+    display: none;
   }
 
   .emailInput {
     flex: 1;
     padding: 15px 20px;
     font-size: 15px;
-    border-radius: 8px;
+    border-radius: 14px;
     min-width: 0;
+    width: 70%;
+    font-family: 'Inter';
+    font-weight: 400;
+    font-size: 18px;
+    color: #B9B9B9;
   }
 
   .subscribeButton {
+    width: auto;
     flex: 0 0 auto;
-    padding: 15px 36px;
+    padding: 15px 32px;
     font-size: 15px;
-    border-radius: 8px;
+    border-radius: 15px;
     white-space: nowrap;
-  }
-
-  .disclaimer {
-    text-align: left;
-    font-size: 12px;
-    padding-top: 4px;
-    color: $newsletter-disclaimer-color;
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: 22px;
+    color: #FFFFFF;
   }
 
   .magazineBlock {
-    flex: 0 0 auto;
     width: auto;
-    align-self: center;
+    justify-content: flex-end;
+    margin-left: 30px;
   }
 
   .magazineStack {
     width: 280px;
-    height: 380px;
+    height: 300px;
   }
 
   .magazineCard {
-    width: 260px;
-    height: 340px;
+    width: 280px;
+    height: 300px;
   }
 
   // Desktop magazine positioning - match Figma exactly
   .magazineBack {
-    transform: rotate(-5deg) translate(-12px, 12px);
+    transform: none;
   }
 
   .magazineMiddle {
@@ -458,46 +412,29 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // ============================================
 @media (min-width: 1440px) {
   .newsletter {
-    padding: 100px 100px;
-  }
-
-  .container {
-    gap: 80px;
-    max-width: 1400px;
-  }
-
-  .contentBlock {
-    max-width: 650px;
+    padding: 96px 100px 120px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    margin: 0 auto;
+    max-width: 1440px;
   }
 
   .heading {
-    font-size: 40px;
-    line-height: 1.25em;
+    font-size: 38px;
   }
 
   .description {
     font-size: 17px;
-    line-height: 1.6em;
-  }
-
-  .emailInput {
-    padding: 16px 22px;
-    font-size: 16px;
-  }
-
-  .subscribeButton {
-    padding: 16px 40px;
-    font-size: 16px;
   }
 
   .magazineStack {
-    width: 300px;
-    height: 400px;
+    width: 240px;
+    height: 320px;
   }
 
   .magazineCard {
-    width: 280px;
-    height: 360px;
+    width: 220px;
+    height: 300px;
   }
 }
 

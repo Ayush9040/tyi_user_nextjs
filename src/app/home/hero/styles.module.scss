@@ -19,8 +19,8 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .hero {
   position: relative;
   width: 100%;
-  min-height: 500px; // Mobile height
-  height: auto;
+  min-height: 500px; // Ensures adequate space on small devices
+  height: 82vh; // Let the hero (and video) fill the viewport vertically
   overflow: hidden;
   background: linear-gradient(
     180deg,
@@ -28,9 +28,9 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     $hero-bg-gradient-end 100%
   );
   display: flex;
-  align-items: center;
+  align-items: start;
   justify-content: center;
-  padding: 60px 16px; // Mobile padding
+  padding: 32px 16px; // Mobile padding
 }
 
 // Decorative Background SVG - Mobile
@@ -63,7 +63,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; // keep immersive feel without distortion
   object-position: center;
   filter: brightness(0.9);
 }
@@ -72,7 +72,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .playButton {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 67%;
   transform: translate(-50%, -50%);
   width: 56px; // Mobile size
   height: 56px;
@@ -84,10 +84,12 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 3;
+  z-index: 5; // sit above stacked content on touch devices
   transition: transform 0.2s ease, background 0.2s ease;
   padding: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  margin-top: 15px; // Prevent overlap on mobile
+  margin-bottom: 15px; // Prevent overlap on mobile
 
   &:active {
     transform: translate(-50%, -50%) scale(0.98);
@@ -103,8 +105,8 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 }
 
 .playIcon {
-  width: 20px; // Mobile icon size
-  height: 20px;
+  width: 26px; // Mobile icon size
+  height: 26px;
   flex-shrink: 0;
 }
 
@@ -118,25 +120,38 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease;
+  // height: 100%;
+}
+
+.contentContainerHidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  pointer-events: none;
+ 
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 24px; // Mobile gap
+  gap: 28px; // Mobile gap
   width: 100%;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 }
 
 // Heading - Mobile
 .heading {
   font-family: $font-family;
   font-weight: 700;
-  font-size: 28px; // Mobile font size
+  font-size: 32px; // Mobile font size
   line-height: 1.2em; // Mobile line height
   color: $hero-text-primary;
   margin: 0;
   width: 100%;
-  text-align: left;
+  text-align: center;
 }
 
 // Description Container - Mobile
@@ -145,16 +160,22 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   flex-direction: column;
   gap: 16px;
   width: 100%;
+  align-items: center;
+  justify-content: center;
 }
 
 .description {
   font-family: $font-family;
   font-weight: 400;
-  font-size: 14px; // Mobile font size
+  font-size: 17px; // Mobile font size
   line-height: 1.5em;
   color: $hero-text-secondary;
   margin: 0;
   width: 100%;
+  max-width: 310px;
+  text-align: center;
+  font-family: 'Inter';
+  color: #D9D9D9;
 }
 
 // CTA Buttons - Mobile
@@ -164,6 +185,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   align-items: stretch;
   gap: 12px; // Mobile gap
   width: 100%;
+  display: none;
 }
 
 .primaryButton {
@@ -224,6 +246,43 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   gap: 12px; // Mobile gap
   width: 100%;
   margin-top: 8px;
+  display: none;
+}
+
+.statsMobile {
+  display: flex;
+    position: absolute;
+    bottom: 4%;
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.statsMobileHidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.statNumberMob {
+  font-size: 28px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.statLabelMob {
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.statDividerMob {
+  margin-left: 15px;
+  border-left: 0.5px solid #D9D9D9;
+  margin-right: 15px;
 }
 
 .statItem {
@@ -263,9 +322,13 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 @media (min-width: 768px) {
   .hero {
     min-height: 600px;
-    height: 600px;
-    padding: 80px 32px;
+    height: 89vh;
+    padding: 40px 32px;
     display: flex; // Keep flex for tablet
+  }
+
+  .heading {
+    font-size: 48px;
   }
 
   .contentContainer {
@@ -278,13 +341,26 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     gap: 32px;
   }
 
+  .video {
+    object-fit: cover;
+    height: 100%;
+  }
+
+  .statNumberMob {
+    font-size: 40px;
+  }
+
+  .statLabelMob {
+    font-size: 14px;
+  }
+
   .heading {
-    font-size: 36px;
+    font-size: 48px;
     line-height: 1.2em;
   }
 
   .description {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .descriptionContainer {
@@ -293,8 +369,11 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 
   .ctaButtons {
     flex-direction: row;
+    display: flex;
     gap: 16px;
-    width: auto;
+    width: 100%;
+    gap: 16px;
+    justify-content: center;
   }
 
   .primaryButton {
@@ -315,6 +394,8 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     width: 60px;
     height: 60px;
     padding: 18px;
+    margin-top: 15px; // Prevent overlap on tablet
+    margin-bottom: 15px; // Prevent overlap on tablet
   }
 
   .playIcon {
@@ -323,11 +404,22 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   }
 
   .stats {
+    display: none;
     flex-direction: row;
     align-items: center;
     gap: 20px;
     width: auto;
     margin-top: 0;
+    display: none;
+  }
+
+  .statsMobile {
+    display: flex;
+    bottom: 8%;
+  }
+
+  .statsMobileHidden {
+    display: none;
   }
 
   .statItem {
@@ -354,7 +446,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 @media (min-width: 1024px) {
   .hero {
     min-height: 600px;
-    height: 600px;
+    height: 100vh;
     padding: 0;
     display: block; // Remove flex on desktop
     align-items: unset;
@@ -365,30 +457,41 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     position: absolute;
     left: 5%;
     top: 120px;
-    max-width: 500px;
+    max-width: 561px;
   }
 
   .content {
-    gap: 36px;
+    gap: 28px;
   }
 
   .heading {
-    font-size: 42px;
+    font-size: 52px;
+    text-align: left;
   }
 
+  .ctaButtons {
+    display: flex;
+  }
+
+
+
   .description {
-    font-size: 15px;
+    font-size: 16px;
+    text-align: left;
+    max-width: 65%;
   }
 
   .descriptionContainer {
-    width: auto;
+    width: 100%;
+    align-items: flex-start;
   }
 
   .playButton {
     left: 50%;
     transform: translateX(-50%);
     top: 50%;
-    margin-top: -30px;
+    margin-top: -15px; // Adjusted for 15px spacing above on small laptop
+    margin-bottom: 15px; // Prevent overlap on small laptop
     width: 60px;
     height: 60px;
 
@@ -396,21 +499,47 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
       transform: translateX(-50%) scale(1.05);
       background: rgba(255, 99, 71, 0.8);
     }
+
+   
   }
 
   .stats {
+    display: flex;
     flex-direction: row;
     align-items: center;
     gap: 24px;
-    width: fit-content;
-    margin-top: 0;
+    width: 100%;
+    text-align: left;
+    margin-top: 18px;
   }
+
+  
 
   .statItem {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
     width: auto;
+    border-right: 0.5px solid #D9D9D9;
+    padding-right: 24px;
+  }
+
+  .statItemDes {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: auto;
+    // border-right: 0.5px solid #D9D9D9;
+    padding-right: 24px;
+  }
+
+  .ctaButtons {
+    flex-direction: row;
+    width: 100%;
+    gap: 16px;
+    // width: fit-content;
+    align-items: self-start;
+    justify-content: flex-start;
   }
 
   .statNumber {
@@ -433,8 +562,12 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     &:hover {
       transform: translateY(-1px);
       box-shadow: 0 4px 12px rgba(255, 99, 71, 0.3);
-      background: lighten($hero-brand-primary, 5%);
+      background: color.adjust($hero-brand-primary, $lightness: 5%);
     }
+  }
+
+  .statsMobile {
+    display: none;
   }
 }
 
@@ -443,7 +576,8 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 // ============================================
 @media (min-width: 1440px) {
   .hero {
-    height: 721px;
+    min-height: 721px;
+    height: 32vh;
     display: block; // Ensure no flex on large desktop
   }
 
@@ -490,6 +624,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     top: 326px;
     transform: none;
     margin-top: 0;
+    margin-bottom: 0; // No margins on large desktop
     width: 70px;
     height: 70px;
     padding: 22px;
@@ -506,6 +641,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   }
 
   .stats {
+    display: flex;
     flex-direction: row;
     align-items: center;
     gap: 24px;
@@ -555,7 +691,13 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     &:hover {
       transform: translateY(-1px);
       box-shadow: 0 4px 12px rgba(255, 99, 71, 0.3);
-      background: lighten($hero-brand-primary, 5%);
+      background: color.adjust($hero-brand-primary, $lightness: 5%);
     }
+  }
+}
+
+@media (min-height: 1500px) {
+  .hero {
+    height: 26vh;
   }
 }

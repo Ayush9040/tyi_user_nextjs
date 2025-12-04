@@ -30,7 +30,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 .whatsNew {
   width: 100%;
   background-color: $whatsnew-bg;
-  padding: 60px 16px;
+  padding: 30px 16px;
   overflow: hidden;
 }
 
@@ -60,7 +60,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 .title {
   font-family: $font-family;
   font-weight: 700; // Hero/H 2, Bold - exact weight
-  font-size: 28px; // Mobile
+  font-size: 32px; // Mobile
   line-height: 1.21em; // Hero/H 2, Bold - exact line height
   color: $whatsnew-text-primary; // fill_MNAV0X
   margin: 0;
@@ -71,7 +71,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 .description {
   font-family: $font-family;
   font-weight: 400; // style_KO9OJ0
-  font-size: 14px; // Mobile
+  font-size: 18px; // Mobile
   line-height: 1.5em;
   color: $whatsnew-text-secondary; // Light/Color/Text/03
   margin: 0;
@@ -86,15 +86,21 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   gap: 4px;
   color: $whatsnew-brand-primary;
   text-decoration: none;
-  font-family: $font-family;
-  font-weight: 600; // style_HUWWIW
-  font-size: 14px;
+  font-family: 'Inter';
+  font-weight: 700; // style_HUWWIW
+  font-size: 18px;
+  // border-bottom: 1px solid #FF6347;
   transition: gap 0.2s ease, transform 0.2s ease;
 
   &:hover {
     gap: 8px;
     transform: translateX(4px);
   }
+}
+
+.exploreMoreText {
+  border-bottom: 0.5px solid #FF6347;
+  // text-decoration: underline;
 }
 
 .chevronIcon {
@@ -115,14 +121,14 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 // Cards Container
 .cardsContainer {
   width: 100%;
-  overflow-x: auto; // Allow scrolling for infinite effect
-  overflow-y: visible; // Allow cards to extend for scaling
+  overflow-x: auto; // Allow scrolling
+  overflow-y: hidden; // Prevent vertical overflow
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; // Firefox
   -ms-overflow-style: none; // IE/Edge
-  padding: 40px 0; // Add padding for scaled cards
+  padding: 20px 0; // Reduced padding
   position: relative;
 
   &::-webkit-scrollbar {
@@ -133,19 +139,20 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 .cardsInner {
   display: flex;
   gap: 16px; // Mobile gap
-  padding: 0;
+  padding: 0 16px; // Add padding on sides for mobile
   width: max-content;
-  align-items: center; // Vertically center cards
-  min-height: auto; // Auto height on mobile
-  justify-content: flex-start; // Start alignment for proper spacing
+  align-items: stretch; // Stretch cards to same height
+  min-height: auto;
+  justify-content: flex-start;
+  flex-shrink: 0; // Prevent slide containers from shrinking
 }
 
 // Card Base Styles - Exact Figma dimensions
 .card {
-  flex: 0 0 calc(100% - 16px); // Mobile: 1 card visible (accounting for gap)
-  min-width: calc(100% - 16px);
-  max-width: calc(100% - 16px);
-  width: 100%;
+  flex: 0 0 calc(100vw - 48px); // Mobile: full viewport width minus container padding
+  min-width: calc(100vw - 48px);
+  max-width: calc(100vw - 48px);
+  width: calc(100vw - 48px);
   background-color: $whatsnew-card-bg-default;
   border: 1px solid $whatsnew-card-border-default;
   border-radius: $card-border-radius;
@@ -153,31 +160,31 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); // Smoother transition
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
   scroll-snap-align: center;
+  scroll-snap-stop: always;
   position: relative;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   flex-shrink: 0; // Prevent cards from shrinking
+  transform: scale(1); // No scaling
+  margin: 0; // No margin
 
-  // Card hover effects
+  // Card hover effects - border color only on hover
   &:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border: 1px solid #FF6347; // #FF63470D equivalent
+    // box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #FF63470D;
+
+    .cardCta {
+      border: 1px solid #FF6347;
+      
+      color: #FF6347;
+    }
+
+    .cardCtaText {
+      border-bottom: 0.5px solid #FF6347;
+    }
   }
-}
-
-// Inactive Card (scaled down on desktop)
-.cardInactive {
-  transform: scale(0.9);
-  opacity: 0.8;
-}
-
-// Active Card (highlighted, bigger on desktop)
-.cardActive {
-  transform: scale(1);
-  opacity: 1;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-  z-index: 10;
-  border-color: $whatsnew-brand-primary;
 }
 
 // Card Image - Exact Figma dimensions: 404.65 x 417.03px
@@ -189,7 +196,8 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   overflow: hidden;
   background: #f0f0f0;
   flex-shrink: 0;
-  min-height: 200px; // Ensure minimum height on mobile
+  // min-height: 200px; // Ensure minimum height on mobile
+  display: block; // Ensure image wrapper is displayed
 }
 
 .cardImage {
@@ -198,11 +206,12 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   object-fit: cover;
   object-position: center;
   display: block;
+  visibility: visible; // Ensure image is visible
 }
 
 // Card Content - Exact Figma layout
 .cardContent {
-  padding: 0 45px 33px; // Left/right: 45px, bottom: 33px (calculated from Figma positions)
+  padding: 45px 33px; // Left/right: 45px, bottom: 33px (calculated from Figma positions)
   display: flex;
   flex-direction: column;
   gap: 16px; // Gap between title and description
@@ -246,29 +255,31 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   justify-content: center;
   gap: 10.32px; // Exact gap from Figma (layout_TF5C39)
   padding: 16.52px 33.03px 18.58px; // Exact padding from Figma
-  background-color: $whatsnew-button-bg; // fill_JZWOIR
-  border: 1px solid $whatsnew-card-border-default;
+  background-color: transparent; // No background by default
+  border: 1px solid $whatsnew-text-primary; // Black border
   border-radius: $card-button-border-radius; // 102.19354248046875px
   text-decoration: none;
   font-family: $font-family;
   font-weight: 600; // style_V4KAXT
   font-size: 14px;
-  color: $whatsnew-text-primary; // fill_RKTI2E
+  color: $whatsnew-text-primary; // Black text
   width: fit-content;
   transition: all 0.3s ease;
   margin-top: auto;
+ 
 
-  &:hover {
-    background-color: $whatsnew-brand-primary;
-    color: $whatsnew-card-bg-default;
-    border-color: $whatsnew-brand-primary;
-    gap: 12px;
-    transform: translateX(4px);
-  }
+  // &:hover {
+  //   background-color: $whatsnew-brand-primary; // Red background on hover
+  //   color: $whatsnew-card-bg-default; // White text on hover
+  //   border-color: $whatsnew-brand-primary; // Red border on hover
+  //   gap: 12px;
+  //   transform: translateX(4px);
+  // }
 }
 
 .cardCtaText {
   white-space: nowrap;
+  border-bottom: 0.5px solid $whatsnew-text-primary;
 }
 
 .cardCtaIcon {
@@ -317,16 +328,26 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   position: absolute;
   right: 0px;
   top: 0;
-  font-family: $font-family-decorative;
-  font-weight: 400;
-  font-size: 96px; // style_QD5OLI
-  line-height: 1.334em;
-  color: $whatsnew-decorative-text; // fill_SWXB10
+  // font-family: $font-family-decorative;
+  // font-weight: 400;
+  // font-size: 96px; // style_QD5OLI
+  // line-height: 1.334em;
+  // color: $whatsnew-decorative-text; // fill_SWXB10
   pointer-events: none;
   z-index: 0;
   opacity: 0.6; // Make it subtle
-  display: none; // Hidden on mobile
+  display: block; // Hidden on mobile
   white-space: nowrap;
+  width: 100px;
+  height: 39px;
+
+}
+
+.decorativeText img {
+  width: 100%;
+  height: 100%;
+  // object-fit: cover;
+  object-position: center;
 }
 
 // ============================================
@@ -334,7 +355,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 // ============================================
 @media (min-width: 768px) {
   .whatsNew {
-    padding: 80px 32px;
+    padding: 40px 32px;
   }
 
   .container {
@@ -358,19 +379,31 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 
   .cardsInner {
     gap: 20px; // Slightly larger gap on tablet
-    min-height: 687px; // Match card height
+    padding: 0 16px; // Side padding
+    min-height: auto;
   }
 
   .card {
     flex: 0 0 calc(50% - 10px); // Tablet: 2 cards visible
     min-width: calc(50% - 10px);
     max-width: calc(50% - 10px);
+    width: calc(50% - 10px);
     height: auto; // Auto height on tablet
     flex-shrink: 0;
   }
 
   .cardImageWrapper {
     height: 250px;
+  }
+  
+  .cardsContainer {
+    padding: 20px 0; // Reduced padding on tablet
+  }
+
+  .decorativeText {
+    display: block;
+    width: 130px;
+    height: 60px;
   }
 
   // Indicators remain visible on all screen sizes
@@ -385,7 +418,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   }
 
   .container {
-    gap: 24px;
+    gap: 64px;
   }
 
   .header {
@@ -410,40 +443,51 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
     display: flex;
   }
 
-  // Cards Container - Desktop: 3 cards visible
+  // Cards Container - Desktop: contains multiple slide containers side-by-side
   .cardsContainer {
     flex: 1;
+    padding: 40px 0;
+    overflow-x: auto;
+    scroll-snap-type: none; // Disable snap on desktop
+    display: flex; // Allow multiple cardsInner (slide) containers side-by-side
+    flex-direction: row; // Horizontal layout for slides
   }
 
   .cardsInner {
     gap: 24px;
+    padding: 0; // No side padding on desktop
     min-height: auto;
+    justify-content: flex-start; // Align cards to start within each slide
+    flex-shrink: 0; // Each slide container doesn't shrink
+    width: max-content; // Take width of contained cards
+    margin-right: 48px; // Gap between slide containers (spacing between slides)
+    scroll-snap-align: start; // Snap to each slide container
+    
+    // Ensure first slide starts at position 0
+    &:first-child {
+      margin-left: 0;
+    }
+    
+    // Ensure last slide doesn't have extra margin
+    &:last-child {
+      margin-right: 0;
+    }
   }
 
   .card {
-    flex: 0 0 405px; // Exact Figma card width: 405px
-    min-width: 405px;
-    max-width: 405px;
-    width: 405px;
-    // height: 687px; // Exact Figma card height: 687px
-    flex-shrink: 0; // Prevent shrinking
-    margin: 0; // Remove any default margins
+    min-width: 370px;
+    max-width: 370px;
+    width: 370px;
+    flex-shrink: 0;
+    margin: 0;
+    transform: scale(1);
+    opacity: 1;
+    scroll-snap-align: none; // Disable per-card snap on desktop
   }
 
-  // Active card bigger on desktop
-  .cardActive {
-    transform: scale(1.1); // Slightly bigger than inactive - more visible highlight
-    z-index: 10;
-  }
-
-  // Inactive cards scaled down
-  .cardInactive {
-    transform: scale(0.85); // Scaled down for side cards - more visible difference
-    opacity: 0.7;
-  }
 
   .cardImageWrapper {
-    height: 280px; // Desktop height
+    height: 240px; // Desktop height
   }
 
   .cardContent {
@@ -451,7 +495,8 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   }
 
   .cardTitle {
-    font-size: 22px;
+    font-size: 24px;
+    color: #11141B;
   }
 
   .cardDescription {
@@ -461,6 +506,8 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   // Decorative text visible on desktop
   .decorativeText {
     display: block;
+    width: 230px;
+    height: 60px;
   }
 }
 
@@ -469,7 +516,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 // ============================================
 @media (min-width: 1440px) {
   .whatsNew {
-    padding: 120px 63px; // Exact padding from Figma
+    padding: 50px 63px; // Exact padding from Figma
   }
 
   .title {
@@ -485,7 +532,13 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   }
 
   .cardImageWrapper {
-    height: 320px; // Larger images on big desktop
+    height: 270px; // Larger images on big desktop
   }
+}
+
+.swiper-pagination {
+  bottom: 0 !important;
+  position: relative;
+  margin-top: 32px !important;
 }
 

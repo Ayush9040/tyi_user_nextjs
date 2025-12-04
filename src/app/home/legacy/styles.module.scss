@@ -15,7 +15,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .legacy {
   width: 100%;
   // background-color: $legacy-bg;
-  padding: 40px 16px;
+  padding: 30px 16px;
   position: relative;
 }
 
@@ -25,7 +25,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
 }
 
 // Header Section - Centered on Desktop
@@ -44,23 +44,25 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .title {
   font-family: $font-family;
   font-weight: 700;
-  font-size: 28px; // Mobile
+  font-size: 32px; // Mobile
   line-height: 1.2102272510528564em; // Hero/H 2, Bold
   color: $legacy-text-primary;
   margin: 0;
   width: 100%;
   text-align: center;
+  color: #0D0D0D;
 }
 
 .description {
   font-family: $font-family;
   font-weight: 400;
-  font-size: 14px; // Mobile
+  font-size: 18px; // Mobile
   line-height: 1.5555555555555556em; // style_KO9OJ0
   color: $legacy-text-secondary;
   margin: 0;
   width: 100%;
   text-align: center;
+  color: #262626;
 }
 
 .ctaLink {
@@ -89,6 +91,8 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   font-family: $font-family;
   font-weight: 600;
   line-height: 0.8888888888888888em; // style_HDR3XJ
+  color: #FF6347;
+  border-bottom: 0.5px solid #FF6347;
 }
 
 .ctaArrow {
@@ -108,39 +112,45 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   display: none;
 }
 
-// Mobile Slider (visible on mobile) - Shows 1.3 slides
+// Mobile Slider (visible on mobile) - Shows 1.3 slides (1 full + partial next)
 .cardsSlider {
   width: 100%;
   display: block;
+  position: relative;
+  padding-bottom: 50px; // Space for dots
 
-  // Override slick-carousel default styles for center mode (1.3 slides visible)
+  // Override slick-carousel default styles for 1.3 slides visible
   :global(.slick-list) {
     margin: 0;
     padding: 0;
-    overflow: visible; // Allow partial slide visibility
+    overflow: visible !important; // Allow partial slide visibility on right
+    width: 100%;
+  }
+
+  :global(.slick-track) {
+    display: flex;
+    align-items: stretch;
+    transform: translate3d(0, 0, 0); // Enable hardware acceleration
   }
 
   :global(.slick-slide) {
-    padding: 0 4px; // Small padding between slides
+    padding: 0;
+    width: auto; // Let card width control slide width
     
     > div {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       height: 100%;
+      padding-right: 12px; // Gap between slides
     }
   }
   
-  // Center slide styling (full opacity)
-  :global(.slick-center) {
-    transform: scale(1);
+  // All slides same styling
+  :global(.slick-slide) {
     opacity: 1;
   }
-  
-  // Non-center slides (partially visible - 0.3 visible)
-  :global(.slick-slide:not(.slick-center)) {
-    opacity: 0.9;
-  }
 
+  // Global styles for slick dots
   :global(.slick-dots) {
     bottom: -40px;
     list-style: none;
@@ -150,63 +160,83 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     gap: 8px;
     padding: 0;
     margin: 0;
+    width: 100%;
+    position: absolute;
 
     li {
       width: 8px;
       height: 8px;
       margin: 0;
       padding: 0;
+      flex-shrink: 0;
 
       button {
         width: 8px;
         height: 8px;
         padding: 0;
         border-radius: 50%;
-        background: rgba(0, 0, 0, 0.2);
+        background: rgba(0, 0, 0, 0.2) !important;
+        background-color: rgba(0, 0, 0, 0.2) !important;
         border: none;
         cursor: pointer;
         font-size: 0;
         line-height: 0;
-        transition: background 0.3s ease, transform 0.3s ease;
+        transition: background 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
 
         &:hover {
-          background: rgba(0, 0, 0, 0.4);
+          background: rgba(0, 0, 0, 0.4) !important;
+          background-color: rgba(0, 0, 0, 0.4) !important;
         }
 
         &:before {
-          display: none;
+          display: none !important;
+          content: none !important;
         }
-      }
-
-      &.slick-active button {
-        background: $legacy-brand-primary;
-        transform: scale(1.2);
       }
     }
   }
+
+  // Active dot styles - multiple selectors for maximum specificity
+  :global(.slick-dots li.slick-active button) {
+    background: #BC4F31 !important;
+    background-color: #BC4F31 !important;
+    transform: scale(1.2) !important;
+  }
+
+  :global(.slick-dots .slick-active button) {
+    background: #BC4F31 !important;
+    background-color: #BC4F31 !important;
+    transform: scale(1.2) !important;
+  }
+
+  :global(.slick-dots li.slick-active button::before) {
+    display: none !important;
+    content: none !important;
+  }
 }
 
-// Legacy Card - Exact Figma dimensions
+// Legacy Card - Exact Figma dimensions  
 .card {
-  width: 100%;
+  width: 206px; // Fixed width to show partial next card (~25% of next visible on typical 375px mobile)
   max-width: 280px; // Max width for mobile cards
-  min-width: 200px; // Minimum width for consistent sizing
-  margin: 0 auto; // Center cards in slider
+  margin: 0 12px 0 0; // Right margin for gap between cards
   display: flex;
   flex-direction: column;
   gap: 10px; // layout_NMIFAD gap
   background: transparent;
   border-radius: $legacy-card-border-radius;
   overflow: hidden;
+  flex-shrink: 0; // Prevent shrinking
 }
 
 .cardImageWrapper {
   width: 100%;
-  height: 237.48px; // layout_J2AJ9D height (exact from Figma)
+  height: 270.48px; // layout_J2AJ9D height (exact from Figma)
   position: relative;
   overflow: hidden;
   border-radius: $legacy-card-border-radius;
   background: #f0f0f0; // Placeholder
+  margin-bottom: 10px;
 }
 
 .cardImage {
@@ -229,12 +259,13 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .cardName {
   font-family: $font-family;
   font-weight: 500; // style_B5LFCM
-  font-size: 14px; // style_B5LFCM
+  font-size: 15px; // style_B5LFCM
   line-height: 1.047619070325579em; // style_B5LFCM
   color: $legacy-text-primary; // Light/Color/Text/02
   margin: 0;
   height: 18px; // layout_Q1YX2G height
   text-align: center;
+  color: #0D0D0D;
 }
 
 .cardRole {
@@ -268,7 +299,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 // ============================================
 @media (min-width: 768px) {
   .legacy {
-    padding: 60px 32px;
+    padding: 40px 32px;
   }
 
   .container {
@@ -326,9 +357,9 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 }
 
 // ============================================
-// DESKTOP STYLES (1024px and above)
+// DESKTOP STYLES (1000px and above) - 2 rows of 3 cards
 // ============================================
-@media (min-width: 1024px) {
+@media (min-width: 1000px) {
   .legacy {
     padding: 60px 0; // Vertical padding only
     display: flex;
@@ -336,9 +367,10 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   }
 
   .container {
-    width: 1280px; // layout_GZJ98W width (exact from Figma)
+    width: 100%;
+    max-width: 1280px;
     margin: 0 auto; // Center the container horizontally
-    padding: 0; // No padding - cards will be centered within
+    padding: 0 32px; // Add padding to prevent overflow
     gap: 64px; // layout_80R75E gap (exact from Figma)
   }
 
@@ -350,11 +382,11 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     width: 100%;
     max-width: 1280px;
     height: 172px; // layout_N1BJ3Y height
-    gap: 16px; // layout_N1BJ3Y gap
+    gap: 18px; // layout_N1BJ3Y gap
   }
 
   .title {
-    font-size: 42px;
+    font-size: 45px;
     width: 726px; // layout_AAG84L width
     height: 58px; // layout_AAG84L height
     margin: 0 auto;
@@ -374,32 +406,33 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     padding: 4px 0; // layout_0SFLDW padding
   }
 
+  // Keep grid layout with 3 columns (2 rows) for 1000px-1300px
   .cardsGrid {
-    width: 1280px; // layout_LLNOMS width (exact from Figma)
-    height: 310px; // layout_LLNOMS height (exact from Figma)
-    display: flex; // Use flexbox for precise positioning
-    flex-direction: row;
-    gap: 16px; // Exact gap: 216-200=16px (total: 200*6 + 16*5 = 1200 + 80 = 1280px)
-    justify-content: center; // Center the cards grid (6 cards = 1200px + 5 gaps = 1280px total)
-    align-items: flex-start;
-    margin: 0 auto; // Center the grid container within its parent
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px; // Gap between cards
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
   }
 
   .card {
-    width: 200px; // layout_NMIFAD width (exact from Figma)
+    width: 100%; // Let grid control the width
+    max-width: 100%;
     height: 309.98px; // layout_NMIFAD height (exact from Figma)
     flex-shrink: 0; // Prevent shrinking
     gap: 10px; // layout_NMIFAD gap
+    margin: 0;
   }
 
   .cardImageWrapper {
-    width: 200px; // Exact card width
+    width: 100%;
     height: 237.48px; // layout_J2AJ9D height (exact from Figma)
     flex-shrink: 0;
   }
 
   .cardContent {
-    width: 200px;
+    width: 100%;
     height: 62px; // layout_JBHGR8 height
     gap: 4px; // layout_JBHGR8 gap
   }
@@ -427,9 +460,9 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 }
 
 // ============================================
-// LARGE DESKTOP STYLES (1440px and above)
+// LARGE DESKTOP STYLES (1300px and above) - 6 cards in one row
 // ============================================
-@media (min-width: 1440px) {
+@media (min-width: 1300px) {
   .legacy {
     padding: 60px 0; // Vertical padding only
     min-height: 666px; // layout_YLCPL8 height (exact from Figma)
@@ -448,7 +481,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   .headerContent {
     width: 100%;
     height: 172px; // layout_N1BJ3Y height
-    gap: 16px;
+    gap: 18px;
   }
 
   .title {
@@ -465,6 +498,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     height: 56px; // layout_9YYYV9 height
   }
 
+  // Change to flexbox layout with 6 cards in one row for screens 1300px+
   .cardsGrid {
     width: 1280px; // layout_LLNOMS width (exact from Figma)
     height: 310px; // layout_LLNOMS height (exact from Figma)

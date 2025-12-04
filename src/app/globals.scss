@@ -1,6 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Joti+One&display=swap');
+/* Fonts are loaded via next/font/google in layout.tsx - no render-blocking imports needed */
 
 :root {
     --background: #ffffff;
@@ -22,6 +20,10 @@
 
 .font-poppins {
     font-family: var(--font-poppins), sans-serif;
+}
+
+.font-joti-one {
+    font-family: var(--font-joti-one), serif;
 }
 
 .font-geist-sans {
