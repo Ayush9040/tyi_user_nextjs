@@ -1,265 +1,87 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import styles from './styles.module.scss'
-import {
-  whatsNewSlidesDesktop,
-  whatsNewCardsMobile,
-  type WhatsNewCard,
-} from './data'
 import CardSliderSwiper from '../cardSlider/swiperCode'
+import styles from './styles.module.scss'
+import type { WhatsNewCard } from './api'
 
+// API URL
+const WHATS_NEW_API_URL =
+  "https://tyi-test.theyogainstitute.org/cms-redis-api/v1/featuredItems/1/user/itemList";
 
-export default function WhatsNew() {
-  const [activeSlideIndex, setActiveSlideIndex] = useState(0)
-  const scrollContainerRef = useRef<HTMLDivElement>(null)
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
-  const slideRefs = useRef<(HTMLDivElement | null)[]>([]) // Desktop: refs for slide containers
-  const autoplayIntervalRef = useRef<NodeJS.Timeout | null>(null)
-  const isUserInteractingRef = useRef(false)
-  const isAutoplayScrollingRef = useRef(false)
+// Default image fallback
+const defaultImage = '/assets/whats-new/card-1-image.png';
 
-  // Get current data structure based on screen size
-  const getCardsData = useCallback(() => {
-    if (typeof window === 'undefined') return whatsNewCardsMobile
-    const isDesktop = window.innerWidth >= 1024
-    return isDesktop
-      ? whatsNewSlidesDesktop.flatMap(slide => slide.cards)
-      : whatsNewCardsMobile
-  }, [])
+// Client Component - Fetches data on client side (visible in Network tab)
+const WhatsNew = () => {
+  const [whatsNewCards, setWhatsNewCards] = useState<WhatsNewCard[]>([])
 
-  const getTotalSlides = useCallback(() => {
-    if (typeof window === 'undefined') return whatsNewCardsMobile.length
-    const isDesktop = window.innerWidth >= 1024
-    return isDesktop
-      ? whatsNewSlidesDesktop.length
-      : whatsNewCardsMobile.length
-  }, [])
+  // Fetch data on component mount
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(WHATS_NEW_API_URL, {
+          method: 'GET',
+          headers: {
+            'Accept': 'application/json',
+          },
+          cache: 'no-store', // Always fetch fresh data
+        })
 
-  const getCardsForSlide = useCallback(
-    (slideIndex: number): WhatsNewCard[] => {
-      if (typeof window === 'undefined')
-        return [whatsNewCardsMobile[slideIndex] || whatsNewCardsMobile[0]]
-      const isDesktop = window.innerWidth >= 1024
-      if (isDesktop) {
-        return whatsNewSlidesDesktop[slideIndex]?.cards || []
-      } else {
-        return [whatsNewCardsMobile[slideIndex] || whatsNewCardsMobile[0]]
-      }
-    },
-    []
-  )
+        if (!response.ok) {
+          console.warn("What's New API returned non-200 status", response.status);
+          return;
+        }
 
-  // Scroll to specific slide
-  const scrollToSlide = useCallback(
-    (slideIndex: number, smooth = true) => {
-      const container = scrollContainerRef.current
-      if (!container) return
-
-      const isDesktop =
-        typeof window !== 'undefined' && window.innerWidth >= 1024
-
-      // Get all cards array for finding index
-      const allCards = getCardsData()
-
-      let scrollPosition = 0
-
-      if (isDesktop) {
-        // Desktop: Scroll to slide container (cardsInner)
-        const targetSlideContainer = slideRefs.current[slideIndex]
-        if (!targetSlideContainer) return
-
-        // Use offsetLeft which gives position relative to parent (cardsContainer)
-        // This is more reliable than getBoundingClientRect as it doesn't depend on scroll position
-        const slideOffsetLeft = targetSlideContainer.offsetLeft
+        const apiData = await response.json();
         
-        // Scroll to align the slide container at the start of viewport
-        scrollPosition = Math.max(0, slideOffsetLeft)
-      } else {
-        // Mobile: Scroll to individual card
-        const targetCard = cardRefs.current[slideIndex]
-        if (!targetCard) return
-
-        const containerRect = container.getBoundingClientRect()
-        const currentScroll = container.scrollLeft
-        const targetCardRect = targetCard.getBoundingClientRect()
-        scrollPosition =
-          currentScroll + (targetCardRect.left - containerRect.left) - 8
-        scrollPosition = Math.max(0, scrollPosition)
-      }
-
-      container.scrollTo({
-        left: scrollPosition,
-        behavior: smooth ? 'smooth' : 'auto',
-      })
-
-      setActiveSlideIndex(slideIndex)
-
-      if (isAutoplayScrollingRef.current) {
-        setTimeout(() => {
-          isAutoplayScrollingRef.current = false
-        }, smooth ? 700 : 150)
-      } else {
-        isUserInteractingRef.current = true
-        setTimeout(() => {
-          isUserInteractingRef.current = false
-        }, smooth ? 700 : 100)
-      }
-    },
-    [getCardsData]
-  )
-
-  // Autoplay – no dependency on local isMounted state
-  const startAutoplay = useCallback(() => {
-    if (autoplayIntervalRef.current) {
-      clearInterval(autoplayIntervalRef.current)
-      autoplayIntervalRef.current = null
-    }
-
-    const isDesktop =
-      typeof window !== 'undefined' && window.innerWidth >= 1024
-    if (!isDesktop) return
-
-    autoplayIntervalRef.current = setInterval(() => {
-      if (isUserInteractingRef.current) return
-
-      const totalSlides = getTotalSlides()
-      if (totalSlides === 0) return
-
-      setActiveSlideIndex(prev => {
-        const nextSlide = (prev + 1) % totalSlides
-        isAutoplayScrollingRef.current = true
-        scrollToSlide(nextSlide, true)
-        return nextSlide
-      })
-    }, 5000)
-  }, [getTotalSlides, scrollToSlide])
-
-  // Initial mount
-  useEffect(() => {
-    const container = scrollContainerRef.current
-    if (!container) return
-
-    // go to first slide without animation
-    scrollToSlide(0, false)
-
-    // start autoplay after short delay
-    const autoplayTimer = setTimeout(() => {
-      isUserInteractingRef.current = false
-      startAutoplay()
-    }, 1500)
-
-    return () => {
-      clearTimeout(autoplayTimer)
-      if (autoplayIntervalRef.current) {
-        clearInterval(autoplayIntervalRef.current)
-        autoplayIntervalRef.current = null
-      }
-    }
-  }, [scrollToSlide, startAutoplay])
-
-  // Update active dot on manual scroll
-  useEffect(() => {
-    const container = scrollContainerRef.current
-    if (!container) return
-
-    let scrollTimeout: NodeJS.Timeout
-
-    const handleScroll = () => {
-      clearTimeout(scrollTimeout)
-      scrollTimeout = setTimeout(() => {
-        if (isUserInteractingRef.current || isAutoplayScrollingRef.current)
-          return
-
-        const isDesktop =
-          typeof window !== 'undefined' && window.innerWidth >= 1024
-        let maxVisibleArea = 0
-        let bestSlideIndex = 0
-        const totalSlides = getTotalSlides()
-
-        for (let slideIdx = 0; slideIdx < totalSlides; slideIdx++) {
-          if (isDesktop) {
-            // Desktop: Check visibility of slide container (cardsInner)
-            const slideContainer = slideRefs.current[slideIdx]
-            if (!slideContainer) continue
-
-            const slideRect = slideContainer.getBoundingClientRect()
-            const containerRect = container.getBoundingClientRect()
-            const slideLeft = slideRect.left - containerRect.left
-            const slideRight = slideLeft + slideRect.width
-
-            // Calculate visible area of this slide container
-            const visibleLeft = Math.max(0, slideLeft)
-            const visibleRight = Math.min(container.clientWidth, slideRight)
-            const visibleArea = Math.max(0, visibleRight - visibleLeft)
-
-            if (visibleArea > maxVisibleArea) {
-              maxVisibleArea = visibleArea
-              bestSlideIndex = slideIdx
-            }
-          } else {
-            // Mobile: Check visibility of individual card
-            const card = cardRefs.current[slideIdx]
-            if (!card) continue
-
-            const cardRect = card.getBoundingClientRect()
-            const containerRect = container.getBoundingClientRect()
-            const cardLeft = cardRect.left - containerRect.left
-            const cardRight = cardLeft + cardRect.width
-
-            if (cardLeft < container.clientWidth && cardRight > 0) {
-              const visibleArea = Math.min(container.clientWidth, cardRight) - Math.max(0, cardLeft)
-              if (visibleArea > maxVisibleArea) {
-                maxVisibleArea = visibleArea
-                bestSlideIndex = slideIdx
-              }
-            }
-          }
+        // Extract items from response
+        let items: any[] = [];
+        if (Array.isArray(apiData.data)) {
+          items = apiData.data;
+        } else if (Array.isArray(apiData.items)) {
+          items = apiData.items;
+        } else if (apiData.data && typeof apiData.data === 'object' && 'data' in apiData.data && Array.isArray((apiData.data as any).data)) {
+          items = (apiData.data as any).data;
+        } else if (Array.isArray(apiData)) {
+          items = apiData;
         }
 
-        if (
-          bestSlideIndex !== activeSlideIndex &&
-          bestSlideIndex >= 0 &&
-          bestSlideIndex < getTotalSlides()
-        ) {
-          setActiveSlideIndex(bestSlideIndex)
-        }
-      }, 150)
+        // Transform all items
+        const transformed: WhatsNewCard[] = items.map((item: any, index: number) => {
+          const title = item.title || item.name || `Item ${index + 1}`;
+          const description = item.desc || item.description || '';
+          const image = item.thumbImage || item.image || item.imageUrl || item.featuredImage || defaultImage;
+          const imageAlt = title;
+          const ctaText = item.buttonText || item.ctaText || 'Explore in detail';
+          const ctaLink = item.slug || '/courses';
+          const id = typeof item.id === 'number' ? item.id : (item._id ? parseInt(item._id.slice(-8), 16) % 100000 : index + 1);
+
+          return {
+            id,
+            title,
+            description,
+            image,
+            imageAlt,
+            ctaText,
+            ctaLink,
+          };
+        });
+
+        setWhatsNewCards(transformed);
+      } catch (error) {
+        console.error("Failed to fetch what's new items", error);
+      }
     }
 
-    container.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      container.removeEventListener('scroll', handleScroll)
-      clearTimeout(scrollTimeout)
-    }
-  }, [activeSlideIndex, getTotalSlides])
+    fetchData();
+  }, []);
 
-  // Handle resize: reset to first slide and restart autoplay
-  useEffect(() => {
-    let resizeTimeout: NodeJS.Timeout
-    const handleResize = () => {
-      clearTimeout(resizeTimeout)
-      resizeTimeout = setTimeout(() => {
-        if (autoplayIntervalRef.current) {
-          clearInterval(autoplayIntervalRef.current)
-          autoplayIntervalRef.current = null
-        }
-        scrollToSlide(0, false)
-        setTimeout(() => {
-          isUserInteractingRef.current = false
-          startAutoplay()
-        }, 800)
-      }, 300)
-    }
-
-    window.addEventListener('resize', handleResize)
-    return () => {
-      window.removeEventListener('resize', handleResize)
-      clearTimeout(resizeTimeout)
-    }
-  }, [scrollToSlide, startAutoplay])
+  if (!whatsNewCards.length) {
+    return null;
+  }
 
   return (
     <section className={styles.outerSection}>
@@ -285,10 +107,8 @@ export default function WhatsNew() {
           </div>
 
           <div className={styles.sliderWrapper}>
-            <CardSliderSwiper />
-
-       
-        </div>
+            <CardSliderSwiper cards={whatsNewCards} />
+          </div>
         </div>
       </section>
 
@@ -303,3 +123,5 @@ export default function WhatsNew() {
     </section>
   )
 }
+
+export default WhatsNew

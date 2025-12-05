@@ -4,244 +4,145 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import styles from './styles.module.scss'
+import type { SignatureOfferingItem } from './api'
 
-// Signature offering items data - matching Figma structure exactly
-const signatureOfferings = [
-  {
-    id: 1,
-    title: '7 Day Yoga Health Camp',
-    description:
-      'An introductory course to yoga theory and practice in which students experience yogic lifestyle and learn',
-    iconBg: '#ECF0F3', // fill_TM2GKC
-    icon: '/assets/signature-offering/icon-7-day-camp.svg',
-    image: '/assets/signature-offering/main-image.png',
-    buttonText: 'Learn more',
-  },
-  {
-    id: 2,
-    title: '21 Day Better Living Course',
-    description: 'An introductory course',
-    iconBg: '#F3E5F5', // fill_XBYIMG
-    icon: '/assets/signature-offering/icon-21-day.svg',
-    image: '/assets/signature-offering/main-image.png',
-  },
-  {
-    id: 3,
-    title: 'Regular Asana Classes',
-    description: 'Crafting digital excellence, one line of code at a time. Join us in the journey of Framer Development.',
-    iconBg: '#F9FBE7', // fill_RUPX19
-    icon: '/assets/signature-offering/icon-asana.svg',
-    image: '/assets/signature-offering/main-image.png',
-    buttonText: 'Become a Volunteer',
-  },
-  {
-    id: 4,
-    title: 'Children Regular Classes',
-    description: '',
-    iconBg: '#FBE9E7', // fill_YLTUVR
-    icon: '/assets/signature-offering/icon-children.svg',
-    image: '/assets/signature-offering/main-image.png',
-  },
-  {
-    id: 5,
-    title: '7 Month TTC',
-    description: '',
-    iconBg: '#F1F8E9', // fill_4ND455
-    icon: '/assets/signature-offering/icon-7-month.svg',
-    image: '/assets/signature-offering/main-image.png',
-  },
-]
+// API URL
+const SIGNATURE_OFFERING_API_URL =
+  "https://tyi-test.theyogainstitute.org/cms-redis-api/v1/featuredItems/2/user/itemList";
 
-export default function SignatureOffering() {
-  const [activeItem, setActiveItem] = useState<number>(1) // First item (7 Day Yoga Health Camp) active by default
+// Default icon background colors
+const defaultIconBgs = ['#ECF0F3', '#F3E5F5', '#F9FBE7', '#FBE9E7', '#F1F8E9'];
+const defaultIcon = '/assets/signature-offering/icon-7-day-camp.svg';
+const defaultImage = '/assets/signature-offering/main-image.png';
 
-  const handleItemClick = (id: number) => {
-    // Toggle: if clicking the same item, close it (mobile); otherwise open the clicked item
-    // On desktop, clicking same item won't close (handled by CSS/behavior)
-    setActiveItem(activeItem === id ? 0 : id) // Use 0 as closed state for mobile
-  }
-  
-  const handleDesktopItemClick = (id: number) => {
-    // Desktop: always switch to clicked item (one always open)
-    setActiveItem(id)
-  }
+// Client Component - Fetches data on client side (visible in Network tab)
+const SignatureOffering = () => {
+  const [signatureOfferings, setSignatureOfferings] = useState<SignatureOfferingItem[]>([])
+  const [activeItem, setActiveItem] = useState<number>(0)
 
-  // Ensure desktop always has one item active (never 0)
+  // Fetch data on component mount
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isDesktop = window.innerWidth >= 768
-      if (isDesktop && activeItem === 0) {
-        setActiveItem(1) // Ensure desktop always has an active item
+    const fetchData = async () => {
+      try {
+        const response = await fetch(SIGNATURE_OFFERING_API_URL, {
+          method: 'GET',
+          headers: {
+            'Accept': 'application/json',
+          },
+          cache: 'no-store', // Always fetch fresh data
+        })
+
+        if (!response.ok) {
+          console.warn("Signature Offering API returned non-200 status", response.status);
+          return;
+        }
+
+        const apiData = await response.json();
+        
+        // Extract items from response
+        let items: any[] = [];
+        if (Array.isArray(apiData.data)) {
+          items = apiData.data;
+        } else if (Array.isArray(apiData.items)) {
+          items = apiData.items;
+        } else if (apiData.data && typeof apiData.data === 'object' && 'data' in apiData.data && Array.isArray((apiData.data as any).data)) {
+          items = (apiData.data as any).data;
+        } else if (Array.isArray(apiData)) {
+          items = apiData;
+        }
+
+        // Transform and limit to first 5 items
+        const transformed: SignatureOfferingItem[] = items.slice(0, 5).map((item: any, index: number) => {
+          const title = item.title || item.name || `Item ${index + 1}`;
+          const description = item.desc || item.description || '';
+          const icon = item.icon || item.iconUrl || defaultIcon;
+          const image = item.thumbImage || item.image || item.imageUrl || item.featuredImage || defaultImage;
+          const imageMobile = item.thumbImageMobile || item.thumbImage || item.image || item.imageUrl || item.featuredImage || defaultImage;
+          const link = item.slug || '/courses';
+          const buttonText = item.buttonText || item.ctaText || 'Learn more';
+          const iconBg = defaultIconBgs[index % defaultIconBgs.length];
+          const id = typeof item.id === 'number' ? item.id : (item._id ? parseInt(item._id.slice(-8), 16) % 100000 : index + 1);
+
+          return {
+            id,
+            title,
+            description,
+            iconBg,
+            icon,
+            image,
+            imageMobile,
+            link,
+            buttonText,
+          };
+        });
+
+        setSignatureOfferings(transformed);
+        if (transformed.length > 0) {
+          setActiveItem(transformed[0].id);
+        }
+      } catch (error) {
+        console.error("Failed to fetch signature offerings", error);
       }
     }
-  }, [activeItem])
 
-  // Ensure activeItem is valid (not 0) for desktop, default to first item
-  const validActiveItem = activeItem === 0 ? 1 : activeItem
-  const activeOffering = signatureOfferings.find((item) => item.id === validActiveItem) || signatureOfferings[0]
+    fetchData();
+  }, []);
+
+  if (!signatureOfferings.length) {
+    return null;
+  }
+
+  // Use first item as active for initial render
+  const activeOffering = signatureOfferings.find((item) => item.id === activeItem) || signatureOfferings[0]
 
   return (
     <section className={styles.outerSection}>
       <section className={styles.signatureOffering} role="region" aria-label="Our Signature Offering">
-      <div className={styles.container}>
-        {/* Header Content */}
-        <div className={styles.header}>
-          <h2 className={styles.title}>Our Signature offerings</h2>
-          <p className={styles.mobileDescription}>
-            Volunteering is the ultimate solution if you want to give back to society in a meaningful way. Come, be a part of The Yoga Institutes Volunteer Family by working for our social initiatives or the Institutes other activities.
-          </p>
-          <p className={styles.desktopDescription}>
-            The unique offerings of The Yoga Institute have impacted and inspired millions of lives across the globe. Scroll through some of our signature offerings.
-          </p>
-        </div>
-
-        {/* Main Content: Accordion + Image */}
-        <div className={styles.content}>
-          {/* Mobile: Accordion with Image Inside Cards - All items expandable */}
-          <div className={styles.mobileAccordionContainer}>
-            {signatureOfferings.map((item) => {
-              const isActive = activeItem === item.id
-              return (
-                <div
-                  key={item.id}
-                  className={`${styles.mobileAccordionItem} ${isActive ? styles.mobileAccordionExpanded : styles.mobileAccordionCollapsed}`}
-                >
-                  {/* Image at top - only visible when expanded */}
-                  {isActive && (
-                    <div className={styles.mobileCardImageWrapper}>
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        width={344}
-                        height={297}
-                        className={styles.mobileCardImage}
-                        priority={item.id === 1}
-                        loading={item.id === 1 ? 'eager' : 'lazy'}
-                      />
-                    </div>
-                  )}
-
-                  {/* Content Section */}
-                  <div className={styles.mobileCardContent}>
-                    <button
-                      className={styles.mobileCardHeader}
-                      onClick={() => handleItemClick(item.id)}
-                      aria-expanded={isActive}
-                      aria-controls={`mobile-accordion-${item.id}`}
-                    >
-                      <div className={styles.iconTitleRow}>
-                        <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
-                          <Image
-                            src={item.icon}
-                            alt=""
-                            width={24}
-                            height={24}
-                            className={styles.iconImage}
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <h3 className={styles.accordionTitle}>{item.title}</h3>
-                      </div>
-                    </button>
-
-                    {/* Expanded Content */}
-                    {isActive && item.description && (
-                      <div className={styles.mobileExpandedContent} id={`mobile-accordion-${item.id}`}>
-                        <p className={styles.accordionDescription}>{item.description}</p>
-                        {(item.buttonText || item.description) && (
-                          <Link href="/courses" className={styles.volunteerLink}>
-                            <span className={styles.volunteerLinkText}>
-                              {item.buttonText || 'Learn more'}
-                            </span>
-                            <svg
-                              className={styles.chevronIcon}
-                              width="16"
-                              height="16"
-                              viewBox="0 0 20 20"
-                              fill="none"
-                              xmlns="http://www.w3.org/2000/svg"
-                              aria-hidden="true"
-                            >
-                              <path
-                                d="M7.5 5L12.5 10L7.5 15"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          </Link>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )
-            })}
+        <div className={styles.container}>
+          {/* Header Content */}
+          <div className={styles.header}>
+            <h2 className={styles.title}>Our Signature offerings</h2>
+            <p className={styles.mobileDescription}>
+              Volunteering is the ultimate solution if you want to give back to society in a meaningful way. Come, be a part of The Yoga Institutes Volunteer Family by working for our social initiatives or the Institutes other activities.
+            </p>
+            <p className={styles.desktopDescription}>
+              The unique offerings of The Yoga Institute have impacted and inspired millions of lives across the globe. Scroll through some of our signature offerings.
+            </p>
           </div>
 
-          {/* Desktop: Accordion Container */}
-          <div className={styles.accordionContainer}>
-            <div className={styles.accordion}>
+          {/* Main Content: Accordion + Image */}
+          <div className={styles.content}>
+            {/* Mobile: Accordion with Image Inside Cards - All items expandable */}
+            <div className={styles.mobileAccordionContainer}>
               {signatureOfferings.map((item) => {
-                const isActive = validActiveItem === item.id
+                const isActive = activeItem === item.id
                 return (
                   <div
                     key={item.id}
-                    className={`${styles.accordionItem} ${isActive ? styles.accordionItemExpanded : styles.accordionItemCollapsed}`}
+                    className={`${styles.mobileAccordionItem} ${isActive ? styles.mobileAccordionExpanded : styles.mobileAccordionCollapsed}`}
                   >
-                    {isActive ? (
-                      // Expanded Item Structure (matches layout_Y3LD6H from Figma)
-                      <div className={styles.expandedItem}>
-                        {/* Icon + Title Row (layout_I47051) */}
-                        <div className={styles.iconTitleRow}>
-                          <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
-                            <Image
-                              src={item.icon}
-                              alt=""
-                              width={24}
-                              height={24}
-                              className={styles.iconImage}
-                              aria-hidden="true"
-                            />
-                          </div>
-                          <h3 className={styles.accordionTitle}>{item.title}</h3>
-                        </div>
-
-                        {/* Expanded Content (layout_8WUNY6) */}
-                        {item.description && (
-                          <div className={styles.expandedContent}>
-                            <p className={styles.accordionDescription}>{item.description}</p>
-                            <Link href="/courses" className={styles.learnMoreLink}>
-                              <span className={styles.learnMoreText}>{item.buttonText || 'Learn more'}</span>
-                              <svg
-                                className={styles.chevronIcon}
-                                width="20"
-                                height="20"
-                                viewBox="0 0 20 20"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                                aria-hidden="true"
-                              >
-                                <path
-                                  d="M7.5 5L12.5 10L7.5 15"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                              </svg>
-                            </Link>
-                          </div>
-                        )}
+                    {/* Image at top - only visible when expanded - Use mobile image */}
+                    {isActive && (
+                      <div className={styles.mobileCardImageWrapper}>
+                        <Image
+                          src={item.imageMobile}
+                          alt={item.title}
+                          width={344}
+                          height={297}
+                          className={styles.mobileCardImage}
+                          priority={item.id === signatureOfferings[0]?.id}
+                          loading={item.id === signatureOfferings[0]?.id ? 'eager' : 'lazy'}
+                        />
                       </div>
-                    ) : (
-                      // Collapsed Item Structure (matches layout_INLLQS from Figma)
+                    )}
+
+                    {/* Content Section */}
+                    <div className={styles.mobileCardContent}>
                       <button
-                        className={styles.collapsedItem}
-                        onClick={() => handleDesktopItemClick(item.id)}
-                        aria-expanded="false"
-                        aria-controls={`accordion-content-${item.id}`}
+                        className={styles.mobileCardHeader}
+                        onClick={() => setActiveItem(activeItem === item.id ? 0 : item.id)}
+                        aria-expanded={isActive}
+                        aria-controls={`mobile-accordion-${item.id}`}
                       >
                         <div className={styles.iconTitleRow}>
                           <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
@@ -257,20 +158,153 @@ export default function SignatureOffering() {
                           <h3 className={styles.accordionTitle}>{item.title}</h3>
                         </div>
                       </button>
-                    )}
+
+                      {/* Expanded Content */}
+                      {isActive && item.description && (
+                        <div className={styles.mobileExpandedContent} id={`mobile-accordion-${item.id}`}>
+                          <p className={styles.accordionDescription}>{item.description}</p>
+                          {(item.buttonText || item.description) && (
+                            <Link href={item.link} className={styles.volunteerLink}>
+                              <span className={styles.volunteerLinkText}>
+                                {item.buttonText || 'Learn more'}
+                              </span>
+                              <svg
+                                className={styles.chevronIcon}
+                                width="16"
+                                height="16"
+                                viewBox="0 0 20 20"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="M7.5 5L12.5 10L7.5 15"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </Link>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )
               })}
             </div>
 
-            {/* View More Button (layout_UMLD2J) */}
-            <div className={styles.viewMoreContainer}>
-              <Link href="/courses" className={styles.viewMoreButton}>
-                <span className={styles.viewMoreText}>View more</span>
+            {/* Desktop: Accordion Container */}
+            <div className={styles.accordionContainer}>
+              <div className={styles.accordion}>
+                {signatureOfferings.map((item) => {
+                  const isActive = activeItem === item.id
+                  return (
+                    <div
+                      key={item.id}
+                      className={`${styles.accordionItem} ${isActive ? styles.accordionItemExpanded : styles.accordionItemCollapsed}`}
+                    >
+                      {isActive ? (
+                        <div className={styles.expandedItem}>
+                          <div className={styles.iconTitleRow}>
+                            <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
+                              <Image
+                                src={item.icon}
+                                alt=""
+                                width={24}
+                                height={24}
+                                className={styles.iconImage}
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <h3 className={styles.accordionTitle}>{item.title}</h3>
+                          </div>
+                          {item.description && (
+                            <div className={styles.expandedContent}>
+                              <p className={styles.accordionDescription}>{item.description}</p>
+                              <Link href={item.link} className={styles.learnMoreLink}>
+                                <span className={styles.learnMoreText}>{item.buttonText || 'Learn more'}</span>
+                                <svg
+                                  className={styles.chevronIcon}
+                                  width="20"
+                                  height="20"
+                                  viewBox="0 0 20 20"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  aria-hidden="true"
+                                >
+                                  <path
+                                    d="M7.5 5L12.5 10L7.5 15"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                </svg>
+                              </Link>
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <button
+                          className={styles.collapsedItem}
+                          onClick={() => setActiveItem(item.id)}
+                          aria-expanded="false"
+                        >
+                          <div className={styles.iconTitleRow}>
+                            <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
+                              <Image
+                                src={item.icon}
+                                alt=""
+                                width={24}
+                                height={24}
+                                className={styles.iconImage}
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <h3 className={styles.accordionTitle}>{item.title}</h3>
+                          </div>
+                        </button>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+
+              {/* View More Button */}
+              <div className={styles.viewMoreContainer}>
+                <Link href="/courses" className={styles.viewMoreButton}>
+                  <span className={styles.viewMoreText}>View more</span>
+                  <svg
+                    className={styles.chevronIcon}
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M7.5 5L12.5 10L7.5 15"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+
+            {/* Mobile: View More Link */}
+            <div className={styles.mobileViewMoreContainer}>
+              <Link href="/courses" className={styles.mobileViewMoreButton}>
+                <span className={styles.mobileViewMoreText}>View more</span>
                 <svg
                   className={styles.chevronIcon}
-                  width="20"
-                  height="20"
+                  width="24"
+                  height="24"
                   viewBox="0 0 20 20"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -286,58 +320,32 @@ export default function SignatureOffering() {
                 </svg>
               </Link>
             </div>
-          </div>
 
-          {/* Mobile: View More Link */}
-          <div className={styles.mobileViewMoreContainer}>
-            <Link href="/courses" className={styles.mobileViewMoreButton}>
-              <span className={styles.mobileViewMoreText}>View more</span>
-              <svg
-                className={styles.chevronIcon}
-                width="24"
-                height="24"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M7.5 5L12.5 10L7.5 15"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
-          </div>
-
-          {/* Desktop: Right Side Dynamic Image */}
-          <div className={styles.desktopImageContainer}>
-            <div className={styles.imageWrapper}>
-              <Image
-                src={activeOffering.image}
-                alt={activeOffering.title}
-                width={681}
-                height={628}
-                className={styles.offeringImage}
-                priority={validActiveItem === 1}
-                loading={validActiveItem === 1 ? 'eager' : 'lazy'}
-                onError={(e) => {
-                  // Fallback to placeholder if image fails to load
-                  const target = e.target as HTMLImageElement
-                  target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="681" height="628"%3E%3Crect width="681" height="628" fill="%23ECF0F3"/%3E%3C/svg%3E'
-                }}
-              />
-            </div>
+            {/* Desktop: Right Side Dynamic Image */}
+            {activeOffering && (
+              <div className={styles.desktopImageContainer}>
+                <div className={styles.imageWrapper}>
+                  <Image
+                    src={activeOffering.image}
+                    alt={activeOffering.title}
+                    width={681}
+                    height={628}
+                    className={styles.offeringImage}
+                    priority={true}
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </div>
+      </section>
+      {/* Decorative Text Overlay */}
+      <div className={styles.decorativeText}>
+        <Image src="/assets/signature-offering/ashtang.svg" alt="Decorative Text" width={240} height={100} />
       </div>
-    </section>
-    {/* Decorative Text Overlay (layout_BM00JQ) */}
-    <div className={styles.decorativeText}>
-      <Image src="/assets/signature-offering/ashtang.svg" alt="Decorative Text" width={240} height={100} />
-    </div>
     </section>
   )
 }
+
+export default SignatureOffering

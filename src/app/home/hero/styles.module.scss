@@ -599,20 +599,21 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   }
 
   .descriptionContainer {
-    width: 657px;
+    width: 100%;
     gap: 24px;
   }
 
   .description {
     font-size: 16px;
     line-height: 1.5em;
-    width: 463px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .ctaButtons {
     flex-direction: row;
     gap: 16px;
-    width: fit-content;
+    // width: fit-content;
   }
 
   .primaryButton {
@@ -620,18 +621,22 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   }
 
   .playButton {
-    left: 685px;
-    top: 326px;
+    left: 50%;
+    top: 50%;
     transform: none;
     margin-top: 0;
     margin-bottom: 0; // No margins on large desktop
     width: 70px;
     height: 70px;
     padding: 22px;
+    transform: translate(-50%, -50%);
 
     &:hover {
       transform: scale(1.05);
       background: rgba(255, 99, 71, 0.8);
+      left: 50%;
+    top: 50%;
+      transform: translate(-50%, -50%);
     }
   }
 
@@ -645,7 +650,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     flex-direction: row;
     align-items: center;
     gap: 24px;
-    width: fit-content;
+    // width: fit-content;
   }
 
   .statItem {

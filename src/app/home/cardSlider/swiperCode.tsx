@@ -10,10 +10,18 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import CardSlider from './index';
-import { whatsNewCardsMobile, type WhatsNewCard } from '../whats-new/data';
+import type { WhatsNewCard } from '../whats-new/api';
 import styles from './styles.module.scss';
 
-export default function CardSliderSwiper() {
+interface CardSliderSwiperProps {
+  cards: WhatsNewCard[];
+}
+
+export default function CardSliderSwiper({ cards }: CardSliderSwiperProps) {
+  if (!cards || cards.length === 0) {
+    return null;
+  }
+
   return (
     <div className={styles.swiperWrapper}>
       <Swiper
@@ -25,15 +33,14 @@ export default function CardSliderSwiper() {
           768: {
             slidesPerView: 2,
             spaceBetween: 30,
-            centeredSlides: false, // Disable centered slides on tablet and above
+            centeredSlides: false,
           },
           1024: {
             slidesPerView: 3,
             spaceBetween: 30,
-            centeredSlides: false, // Disable centered slides on desktop
+            centeredSlides: false,
           },
         }}
-        // Ensure cards are sized correctly
         slidesPerGroup={1}
         autoplay={{
           delay: 5000,
@@ -45,7 +52,7 @@ export default function CardSliderSwiper() {
         }}
         loop={true}
       >
-        {whatsNewCardsMobile.map((card: WhatsNewCard) => (
+        {cards.map((card: WhatsNewCard) => (
           <SwiperSlide key={card.id}>
             <CardSlider card={card} />
           </SwiperSlide>
