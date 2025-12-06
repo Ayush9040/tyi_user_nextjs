@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start -p 5200",
     "lint": "eslint",
-    "convert-webp": "node convert-to-webp.js"
+    "convert-webp": "node convert-to-webp.js",
+    "clean": "if exist .next rmdir /s /q .next",
+    "dev:clean": "npm run clean && npm run dev"
   },
   "dependencies": {
     "next": "15.5.3",
