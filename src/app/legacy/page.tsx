@@ -220,7 +220,7 @@ export default function LegacyPage() {
   )
 
   return (
-    <>
+    <div className={styles.legacyPageContainer}>
       <Header />
       <main className={styles.legacyPage}>
         <section className={styles.heroSection}>
@@ -414,6 +414,6 @@ export default function LegacyPage() {
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

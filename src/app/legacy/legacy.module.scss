@@ -5,11 +5,17 @@ $text-secondary:#000000;
 $text-light: #4A5565;
 $bg-light: #f9f9f9;
 
+// Container to remove header border
+.legacyPageContainer {
+  :global(.tyi-header) {
+    border-bottom: 0 !important;
+  }
+}
+
 // Legacy Page Styles
 .legacyPage {
   width: 100%;
-  // background-color: #fff;
-  background: #FFE7D1;
+  background-color: #FFE7D1;
   min-height: 100vh;
   position: relative;
 }
@@ -17,23 +23,21 @@ $bg-light: #f9f9f9;
 // Hero Section
 .heroSection {
   text-align: center;
-  padding: 80px 20px 60px;
-  // background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 100%);
-  background: #FFE7D1;
+  padding: 60px 20px 60px;
+  background-color: #FFE7D1;
   color: $text-primary;
 
   @media (min-width: 768px) {
-    padding: 100px 40px 80px;
+    padding: 60px 40px 60px;
   }
 
   @media (min-width: 1025px) {
-    padding: 120px 60px 100px;
-    // background: linear-gradient(180deg, #FFE7D1 0%, rgba(255, 231, 209, 0) 22.51%);
-    background: #FFE7D1;
+    padding: 60px 60px 60px;
+    background-color: #FFE7D1;
   }
 
   @media (min-width: 1440px) {
-    padding: 140px 80px 120px;
+    padding: 60px 80px 60px;
   }
 }
 
@@ -111,23 +115,22 @@ $bg-light: #f9f9f9;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  padding: 40px 20px 60px;
+  padding: 60px 20px 60px;
   width: 100%;
   max-width: 500px;
   margin: 0 auto;
-  // background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 100%);
-  background: #FFE7D1;
+  background-color: #FFE7D1;
   justify-items: center;
 
   @media (min-width: 768px) and (max-width: 1024px) {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     max-width: 100%;
     gap: 10px;
-    padding: 50px 15px 70px;
+    padding: 60px 15px 60px;
     justify-content: center;
-    // background: linear-gradient(180deg, #FFE7D1 0%, rgba(255, 231, 209, 0) 22.51%);
-    // background: #FFE7D1;
+    overflow-x: auto;
+    background-color: #FFE7D1;
   }
 
   @media (min-width: 1025px) {
@@ -135,15 +138,14 @@ $bg-light: #f9f9f9;
     flex-wrap: nowrap;
     max-width: 100%;
     gap: 20px;
-    padding: 80px 40px 100px;
+    padding: 60px 40px 60px;
     justify-content: center;
-    // background: linear-gradient(180deg, #FFE7D1 0%, rgba(255, 231, 209, 0) 22.51%);
-    background: #FFE7D1;
+    background-color: #FFE7D1;
   }
 
   @media (min-width: 1200px) {
     gap: 24px;
-    padding: 80px 60px 100px;
+    padding: 60px 60px 60px;
   }
 }
 
