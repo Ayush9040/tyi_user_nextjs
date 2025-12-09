@@ -1,0 +1,57 @@
+[
+    {
+      "name": "Shri Ram Nath Kovind",
+      "role": "President Of India",
+      "quote": "We are aware that “Lifestyle diseases are increasing in India. Those who do yoga from childhood (in school or college) will build up strength and immunity.“I wish The Yoga Institute and everyone connected with it, all the best in their efforts to spread the goodness of Yoga and also congratulate them for carrying on the good work for the benefit of the people silently for the past ten decades.",
+      "actions": [
+        { "label": "Watch Video", "type": "video", "url": "#" },
+        { "label": "View Letter", "type": "letter", "url": "#" }
+      ],
+      "image": "/assets/testimonial/shriramnathgovind.webp"
+    },
+    {
+      "name": "Shri M Venkaiah Naidu",
+      "role": "Vice President Of India",
+      "quote": "It gives me immense joy to see the stupendous work done by the Institute in the last 100 years which has brought them great laurels and accolade. I congratulate the entire Yogendra Family for living up to this noble task of spreading yoga across the globe. It gives me immense joy to see the stupendous work done by the Institute in the last 100 years which has brought them great laurels and accolade. I congratulate the entire Yogendra Family for living up to this noble task of spreading yoga across the globe. It gives me immense joy to see the stupendous work done by the Institute in the last 100 years which has brought them great laurels and accolade. I congratulate the entire Yogendra Family for living up to this noble task of spreading yoga across the globe.",
+      "actions": [
+        { "label": "Watch Video", "type": "video", "url": "#" },
+        { "label": "View Letter", "type": "letter", "url": "#" }
+      ],
+      "image": "/assets/testimonial/shri-m-venkaiahnaidu.webp"
+    },
+    {
+      "name": "Shri Narendra Modi",
+      "role": "Prime Minister of India",
+      "quote": "Yoga has been a traditional lifestyle in every household of our country since ancient times. It enhances inner calm, peace, and brotherhood among the people. Heartiest congratulations and best wishes to the organizers and all the people joining the Centenary celebrations of the Yoga Institute.",
+      "actions": [
+        { "label": "Watch Video", "type": "video", "url": "#" }
+      ],
+      "image": "/assets/testimonial/shri-narendra-modi.webp"
+    },
+    {
+      "name": "Shri Amitabh Bachchan",
+      "role": "Actor",
+      "quote": "The classic book, “Yoga for All” written by Dr. Hansaji is a humble recognition of the need in modern society for guidance towards a way of living that is in greater harmony with our natural surroundings and more synergistic with our fellow beings.",
+      "actions": [
+        { "label": "View Letter", "type": "letter", "url": "#" }
+      ],
+      "image": "/assets/testimonial/shri-amitabh-bachchan.webp"
+    },
+    {
+      "name": "Gurudev Sri Sri Ravi Shankar",
+      "role": "Art of Living",
+      "quote": "Yoga strengthens the body, stills the breath, sharpens the mind, and awakens inner awareness. The Yoga Institute’s contribution in spreading this wisdom globally is truly commendable. As it completes 100 years, I warmly congratulate the Institute and wish continued success in its noble work.",
+      "actions": [],
+      "image": "/assets/testimonial/gurudev-sri-sri-ravi-shankar.webp"
+    },
+    {
+      "name": "Sadhguru",
+      "role": "Isha Foundation",
+      "quote": "It is my wish and my blessing that the Yoga Institute carries its vision and mission of empowering individuals with this timeless science to make yoga a way of life across India and the world.",
+      "actions": [
+        { "label": "Watch Video", "type": "video", "url": "#" }
+      ],
+      "image": "/assets/testimonial/sadhguru.webp"
+    }
+  ]
+  
