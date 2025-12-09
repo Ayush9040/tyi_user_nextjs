@@ -1,7 +1,10 @@
 'use client'
 
+import React from 'react'
 import Image from 'next/image'
 import Slider from 'react-slick'
+import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick-theme.css'
 import styles from './styles.module.scss'
 
 const cards = [
@@ -49,12 +52,7 @@ const ChooseCard = () => {
     const renderCard = (card: (typeof cards)[number]) => (
         <article key={card.id} className={styles.card}>
             <div className={styles.iconWrapper}>
-                <Image
-                    src={card.icon}
-                    alt={card.title}
-                    width={40}
-                    height={40}
-                />
+                <Image src={card.icon} alt={card.title} width={40} height={40} />
             </div>
             <h3 className={styles.cardTitle}>{card.title}</h3>
             <p className={styles.cardDescription}>{card.description}</p>

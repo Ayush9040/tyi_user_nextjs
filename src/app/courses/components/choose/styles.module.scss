@@ -32,7 +32,7 @@ $font-family-decorative: 'Joti One', serif;
 .chooseSection {
   width: 100%;
   background-color: $bg;
-  padding: 30px 26px;
+  padding: 30px 10px;
 }
 
 .container {
@@ -115,7 +115,7 @@ $font-family-decorative: 'Joti One', serif;
 }
 
 .slide {
-  padding: 8px 6px 16px; // spacing inside slick slide
+  padding: 8px 6px 6px; // spacing inside slick slide
 }
 
 .card {
@@ -250,7 +250,7 @@ $font-family-decorative: 'Joti One', serif;
 // ============================================
 @media (min-width: 1024px) {
   .chooseSection {
-    padding: 60px 40px;
+    padding: 60px 80px;
   }
 
   .container {
@@ -283,7 +283,7 @@ $font-family-decorative: 'Joti One', serif;
   }
 
   .card {
-    padding: 32px 28px 28px;
+    padding: 32px 20px 28px;
   }
 }
 
