@@ -447,7 +447,7 @@ export default function Publications() {
                     <p className={styles.slideDescription}>{slide.description}</p>
 
                     {/* Features List */}
-                    {slide.features && slide.features.length > 0 && (
+                    {/* {slide.features && slide.features.length > 0 && (
                       <ul className={styles.slideFeatures}>
                         {slide.features.map((feature, idx) => (
                           <li key={idx} className={styles.slideFeature}>
@@ -455,7 +455,7 @@ export default function Publications() {
                           </li>
                         ))}
                       </ul>
-                    )}
+                    )} */}
 
                     {/* Purchase Info */}
                     {slide.purchaseInfo && (

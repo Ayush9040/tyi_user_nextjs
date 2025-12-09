@@ -56,7 +56,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .description {
   font-family: $font-family;
   font-weight: 400;
-  font-size: 18px; // Mobile
+  font-size: 15px; // Mobile
   line-height: 1.5555555555555556em; // style_KO9OJ0
   color: $legacy-text-secondary;
   margin: 0;
@@ -231,7 +231,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 
 .cardImageWrapper {
   width: 100%;
-  height: 270.48px; // layout_J2AJ9D height (exact from Figma)
+  height: 244px; // layout_J2AJ9D height (exact from Figma)
   position: relative;
   overflow: hidden;
   border-radius: $legacy-card-border-radius;
@@ -242,7 +242,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .cardImage {
   width: 100%;
   height: 100%;
-  object-fit: fill; // scaleMode: STRETCH, objectFit: fill
+  // object-fit: fill; // scaleMode: STRETCH, objectFit: fill
   object-position: center;
 }
 
@@ -294,6 +294,15 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   padding: 0;
 }
 
+@media(min-width: 350px) {
+  .title {
+    font-size: 32px;
+  }
+  .description {
+    font-size: 18px;
+  }
+}
+
 // ============================================
 // TABLET STYLES (768px and above)
 // ============================================
@@ -301,6 +310,8 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   .legacy {
     padding: 40px 32px;
   }
+
+  
 
   .container {
     gap: 48px;
@@ -318,17 +329,13 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     gap: 16px;
   }
 
-  // Hide mobile slider on tablet+
+  // Tablet: show slider, hide grid
   .cardsSlider {
-    display: none;
+    display: block;
   }
 
-  // Show desktop grid on tablet+
   .cardsGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px; // Exact gap from Figma (216-200=16)
-    width: 100%;
+    display: none;
   }
 
   .card {
@@ -336,7 +343,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   }
 
   .cardImageWrapper {
-    height: 237.48px;
+    height: 300px;
   }
 
   .cardContent {
@@ -359,105 +366,110 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 // ============================================
 // DESKTOP STYLES (1000px and above) - 2 rows of 3 cards
 // ============================================
-@media (min-width: 1000px) {
-  .legacy {
-    padding: 60px 0; // Vertical padding only
-    display: flex;
-    justify-content: center; // Center the section content
-  }
+// @media (min-width: 1000px) {
+//   .legacy {
+//     padding: 60px 0; // Vertical padding only
+//     display: flex;
+//     justify-content: center; // Center the section content
+//   }
 
-  .container {
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto; // Center the container horizontally
-    padding: 0 32px; // Add padding to prevent overflow
-    gap: 64px; // layout_80R75E gap (exact from Figma)
-  }
+//   // Hide slider on desktop
+//   .cardsSlider {
+//     display: none;
+//   }
 
-  .header {
-    width: 100%;
-  }
+//   .container {
+//     width: 100%;
+//     max-width: 1280px;
+//     margin: 0 auto; // Center the container horizontally
+//     padding: 0 32px; // Add padding to prevent overflow
+//     gap: 64px; // layout_80R75E gap (exact from Figma)
+//   }
 
-  .headerContent {
-    width: 100%;
-    max-width: 1280px;
-    height: 172px; // layout_N1BJ3Y height
-    gap: 18px; // layout_N1BJ3Y gap
-  }
+//   .header {
+//     width: 100%;
+//   }
 
-  .title {
-    font-size: 45px;
-    width: 726px; // layout_AAG84L width
-    height: 58px; // layout_AAG84L height
-    margin: 0 auto;
-  }
+//   .headerContent {
+//     width: 100%;
+//     max-width: 1280px;
+//     height: 172px; // layout_N1BJ3Y height
+//     gap: 18px; // layout_N1BJ3Y gap
+//   }
 
-  .description {
-    font-size: 18px; // style_KO9OJ0
-    line-height: 1.5555555555555556em;
-    width: 751.9px; // layout_9YYYV9 width
-    height: 56px; // layout_9YYYV9 height
-    margin: 0 auto;
-  }
+//   .title {
+//     font-size: 45px;
+//     width: 726px; // layout_AAG84L width
+//     height: 58px; // layout_AAG84L height
+//     margin: 0 auto;
+//   }
 
-  .ctaLink {
-    font-size: 18px; // style_HDR3XJ
-    line-height: 0.8888888888888888em;
-    padding: 4px 0; // layout_0SFLDW padding
-  }
+//   .description {
+//     font-size: 18px; // style_KO9OJ0
+//     line-height: 1.5555555555555556em;
+//     width: 751.9px; // layout_9YYYV9 width
+//     height: 56px; // layout_9YYYV9 height
+//     margin: 0 auto;
+//   }
 
-  // Keep grid layout with 3 columns (2 rows) for 1000px-1300px
-  .cardsGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px; // Gap between cards
-    width: 100%;
-    max-width: 100%;
-    margin: 0 auto;
-  }
+//   .ctaLink {
+//     font-size: 18px; // style_HDR3XJ
+//     line-height: 0.8888888888888888em;
+//     padding: 4px 0; // layout_0SFLDW padding
+//   }
 
-  .card {
-    width: 100%; // Let grid control the width
-    max-width: 100%;
-    height: 309.98px; // layout_NMIFAD height (exact from Figma)
-    flex-shrink: 0; // Prevent shrinking
-    gap: 10px; // layout_NMIFAD gap
-    margin: 0;
-  }
+//   // Keep grid layout with 3 columns (2 rows) for 1000px-1300px
+//   .cardsGrid {
+//     display: grid;
+//     grid-template-columns: repeat(3, 1fr);
+//     gap: 16px; // Gap between cards
+//     width: 100%;
+//     max-width: 100%;
+//     margin: 0 auto;
+//   }
 
-  .cardImageWrapper {
-    width: 100%;
-    height: 237.48px; // layout_J2AJ9D height (exact from Figma)
-    flex-shrink: 0;
-  }
+//   .card {
+//     width: 100%; // Let grid control the width
+//     max-width: 100%;
+//     height: 100%; // layout_NMIFAD height (exact from Figma)
+//     flex-shrink: 0; // Prevent shrinking
+//     gap: 10px; // layout_NMIFAD gap
+//     margin: 0;
+//   }
 
-  .cardContent {
-    width: 100%;
-    height: 62px; // layout_JBHGR8 height
-    gap: 4px; // layout_JBHGR8 gap
-  }
+//   .cardImageWrapper {
+//     width: 100%;
+//     height: 300px; // layout_J2AJ9D height (exact from Figma)
+//     flex-shrink: 0;
+//   }
 
-  .cardName {
-    font-size: 14px; // style_B5LFCM
-    font-weight: 500;
-    line-height: 1.047619070325579em;
-    height: 18px; // layout_Q1YX2G height
-  }
+//   .cardContent {
+//     width: 100%;
+//     height: 62px; // layout_JBHGR8 height
+//     gap: 4px; // layout_JBHGR8 gap
+//   }
 
-  .cardRole {
-    font-size: 12px; // style_O3MQ5R
-    font-weight: 700;
-    line-height: 1.2222222487131755em;
-    height: 18px;
-  }
+//   .cardName {
+//     font-size: 14px; // style_B5LFCM
+//     font-weight: 500;
+//     line-height: 1.047619070325579em;
+//     height: 18px; // layout_Q1YX2G height
+//   }
 
-  .cardYears {
-    font-size: 12px; // style_ZEBI5S
-    font-weight: 400;
-    line-height: 1.2222222487131755em;
-    height: 18px;
-  }
-}
+//   .cardRole {
+//     font-size: 12px; // style_O3MQ5R
+//     font-weight: 700;
+//     line-height: 1.2222222487131755em;
+//     height: 18px;
+//   }
+
+//   .cardYears {
+//     font-size: 12px; // style_ZEBI5S
+//     font-weight: 400;
+//     line-height: 1.2222222487131755em;
+//     height: 18px;
+//   }
+// }
 
 // ============================================
 // LARGE DESKTOP STYLES (1300px and above) - 6 cards in one row
@@ -528,4 +540,10 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     height: 62px; // layout_JBHGR8 height
     gap: 4px; // layout_JBHGR8 gap
   }
+
+  .cardsSlider {
+    display: none;
+  }
 }
+
+
