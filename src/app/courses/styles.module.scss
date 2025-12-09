@@ -1,16 +1,30 @@
+@use 'sass:color';
+
 // ===============================
 // VARIABLES
 // ===============================
 $course-bg: #ffffff;
 $course-text-primary: #1a1a1a;
 $course-text-secondary: #262626;
+
+// keep same font tokens
 $font-family: 'Inter', 'Open Sans', sans-serif;
 
 $font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
   'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
   'Helvetica Neue', sans-serif;
 
+// original accent (if used elsewhere)
 $accent: #ff5b2e;
+
+// hero-style tokens (copied from sibling hero file)
+$hero-bg-gradient-start: rgba(255, 213, 170, 1); // #FFD5AA
+$hero-bg-gradient-end: rgba(253, 215, 180, 0.8); // #FDD7B4
+$hero-text-primary: #ffffff;
+$hero-text-secondary: #d9d9d9;
+$hero-brand-primary: #ff6347; // Light/Color/Brand/primary
+$hero-brand-secondary: #111827;
+$hero-background-white: #ffffff;
 
 // ============================================
 // BASE / MOBILE-FIRST STYLES (< 768px)
@@ -24,7 +38,8 @@ $accent: #ff5b2e;
 
 .coursesHero {
   width: 100%;
-  padding: 40px 16px;
+  // equal top & bottom on mobile, slightly smaller than desktop
+  padding: 25px 16px 80px 16px;
   background: linear-gradient(180deg, #ffe7d1 0%, #ffe7d100 100%);
 }
 
@@ -100,32 +115,33 @@ $accent: #ff5b2e;
 .heroActions {
   display: flex;
   align-items: center;
-  justify-content: center; // center button under text
+  justify-content: center; // CENTER for <1300px
+  width: 100%;
 }
 
+/* EXACT Program Finder / secondaryButton style for Explore button */
 .ctaButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 28px;
+  padding: 12px 20px; // Mobile padding
+  // width: 100%;        // full-width on mobile
+  height: 44px;       // Mobile height
   border-radius: 999px;
-  border: none;
-  background-color: $accent;
-  color: #ffffff;
-  font-family: $font-family-base;
+  background: $hero-brand-primary;
+  color: $hero-background-white;
+  font-family: $font-family;
   font-weight: 600;
   font-size: 14px;
-  line-height: 1.2;
+  line-height: 1em;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   cursor: pointer;
-  transition: transform 150ms ease-out, background-color 150ms ease-out;
-
-  &:hover {
-    background-color: darken($accent, 4%);
-    transform: translateY(-1px);
-  }
+  border: none;
 
   &:active {
-    transform: translateY(0);
+    transform: scale(0.98);
   }
 }
 
@@ -135,19 +151,30 @@ $accent: #ff5b2e;
   margin-top: 24px;
   display: flex;
   flex-direction: row;
-  justify-content: center;  // center the row
+  justify-content: center;
   align-items: center;
   gap: 24px;
-  flex-wrap: wrap;         // safe on very small widths
+  flex-wrap: wrap;
 }
 
+/* Divider visible on ALL breakpoints */
 .statItem {
   display: flex;
   flex-direction: column;
-  align-items: center;      // center each stat
+  align-items: center;
   text-align: center;
   gap: 4px;
   width: auto;
+
+  border-right: 0.5px solid rgba(64, 64, 64, 1);
+  padding-right: 16px;
+  margin-right: 16px;
+
+  &:last-child {
+    border-right: none;
+    padding-right: 0;
+    margin-right: 0;
+  }
 }
 
 .statNumber {
@@ -231,7 +258,8 @@ $accent: #ff5b2e;
 
 @media (min-width: 768px) {
   .coursesHero {
-    padding: 80px 32px;
+    // equal top & bottom, more than mobile
+    padding: 40px 32px 110px 32px;
   }
 
   .container {
@@ -281,6 +309,14 @@ $accent: #ff5b2e;
     padding-left: 56px;
     padding-right: 24px;
   }
+
+  /* match hero secondaryButton tablet behavior */
+  .ctaButton {
+    width: auto;
+    min-width: 120px;
+    height: 40px;
+    padding: 8px 16px;
+  }
 }
 
 // ============================================
@@ -290,7 +326,8 @@ $accent: #ff5b2e;
 
 @media (min-width: 1024px) and (max-width: 1299px) {
   .coursesHero {
-    padding: 60px 80px;
+    // equal top & bottom
+    padding: 40px 80px 110px 80px;
   }
 
   .title {
@@ -325,7 +362,8 @@ $accent: #ff5b2e;
 
 @media (min-width: 1300px) {
   .coursesHero {
-    padding: 60px 80px;
+    // equal top & bottom
+    padding: 50px 80px 110px 80px;
   }
 
   .container {
@@ -351,6 +389,11 @@ $accent: #ff5b2e;
     text-align: left;
   }
 
+  /* ≥1300px → left-aligned button */
+  .heroActions {
+    justify-content: flex-start;
+  }
+
   .title {
     font-size: 48px;
   }
@@ -361,22 +404,14 @@ $accent: #ff5b2e;
   }
 
   .statsRow {
-    justify-content: flex-start;  // align with text
+    justify-content: flex-start;
     gap: 40px;
   }
 
   .statItem {
     align-items: flex-start;
     text-align: left;
-    padding-right: 24px;
-    margin-right: 24px;
-    border-right: 0.5px solid rgba(64, 64, 64, 1);
-
-    &:last-child {
-      border-right: none;
-      padding-right: 0;
-      margin-right: 0;
-    }
+    // border-right / padding already defined in base, no override needed
   }
 
   .statNumber {
@@ -427,6 +462,15 @@ $accent: #ff5b2e;
     transform: translate(-111px, 40px);
     padding-bottom: 220px;
   }
+
+  /* MATCH hero secondaryButton hover exactly */
+  .ctaButton {
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 99, 71, 0.3);
+      background: color.adjust($hero-brand-primary, $lightness: 5%);
+    }
+  }
 }
 
 // ============================================
@@ -435,7 +479,8 @@ $accent: #ff5b2e;
 
 @media (min-width: 1440px) {
   .coursesHero {
-    padding: 120px 80px;
+    // equal top & bottom
+    padding: 80px 80px 120px 80px;
   }
 
   .container {
@@ -520,12 +565,18 @@ $accent: #ff5b2e;
 
 @media (max-width: 767px) {
   .title {
-    font-size: 24px;
+    font-size: 32px;
     line-height: 1.3;
   }
 
   .description {
     font-size: 13px;
     line-height: 1.5;
+  }
+
+  // explicit full-width button on small mobile
+  .ctaButton {
+    // width: 100%;
+    min-width: 120px;
   }
 }
