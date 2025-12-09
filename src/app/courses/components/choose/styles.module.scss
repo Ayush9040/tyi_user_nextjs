@@ -32,7 +32,7 @@ $font-family-decorative: 'Joti One', serif;
 .chooseSection {
   width: 100%;
   background-color: $bg;
-  padding: 30px 10px;
+  padding: 30px 10px 70px 10px;
 }
 
 .container {
@@ -88,7 +88,7 @@ $font-family-decorative: 'Joti One', serif;
   position: absolute;
   left: 0;
   top: 0;
-  width: 120px;
+  width: 80px;
   pointer-events: none;
   z-index: 1;
   opacity: 0.9;
@@ -108,6 +108,67 @@ $font-family-decorative: 'Joti One', serif;
 
 .cardsMobile {
   width: 100%;
+
+  // === slick dots (same logic as Legacy slider) ===
+  :global(.slick-dots) {
+    bottom: -28px;
+    list-style: none;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    position: absolute;
+
+    li {
+      width: 8px;
+      height: 8px;
+      margin: 0;
+      padding: 0;
+      flex-shrink: 0;
+
+      button {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.2) !important;
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        border: none;
+        cursor: pointer;
+        font-size: 0;
+        line-height: 0;
+        transition: background 0.3s ease, background-color 0.3s ease,
+          transform 0.3s ease;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.4) !important;
+          background-color: rgba(0, 0, 0, 0.4) !important;
+        }
+
+        // hide default dot / glyph
+        &:before {
+          display: none !important;
+          content: none !important;
+        }
+      }
+    }
+  }
+
+  // active dot color (like legacy)
+  :global(.slick-dots li.slick-active button),
+  :global(.slick-dots .slick-active button) {
+    background: #bc4f31 !important; // same as legacy dots
+    background-color: #bc4f31 !important;
+    transform: scale(1.2) !important;
+  }
+
+  :global(.slick-dots li.slick-active button::before) {
+    display: none !important;
+    content: none !important;
+  }
 }
 
 .cardsDesktop {
@@ -119,12 +180,12 @@ $font-family-decorative: 'Joti One', serif;
 }
 
 .card {
-  background: $card-bg; // UPDATED
+  background: $card-bg;
   border-radius: 24px;
   padding: 28px 24px 24px;
   text-align: center;
-  border: 1px solid $card-border; // UPDATED
-  box-shadow: none; // UPDATED (no shadow)
+  border: 1px solid $card-border;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -162,29 +223,9 @@ $font-family-decorative: 'Joti One', serif;
   font-weight: 400;
   font-size: 15px;
   line-height: 1.5;
-  color: rgba(74, 85, 101, 1); // UPDATED
+  color: rgba(74, 85, 101, 1);
   margin: 0;
   max-width: 320px;
-}
-
-// slick dots styling (mobile slider)
-.cardsMobile {
-  .slick-dots {
-    bottom: -18px;
-
-    li {
-      margin: 0 2px;
-    }
-
-    li button:before {
-      font-size: 8px;
-      opacity: 0.4;
-    }
-
-    li.slick-active button:before {
-      opacity: 1;
-    }
-  }
 }
 
 // ============================================
@@ -274,7 +315,8 @@ $font-family-decorative: 'Joti One', serif;
   }
 
   .decorativeText {
-    width: 160px;
+    width: 150px;
+    padding-left: 2px;
   }
 
   .cardsDesktop {
