@@ -3,7 +3,7 @@ import Footer from '@/components/Footer';
 import Image from 'next/image';
 import styles from './styles.module.scss';
 import ChooseCards from './components/choose/ChooseCard';
-
+import TransformationCard from './components/transformation/TransformationCard';
 export default function CoursesPage() {
     return (
         <main>
@@ -109,6 +109,8 @@ export default function CoursesPage() {
             </section>
 
             <ChooseCards />
+
+            <TransformationCard />
 
             <Footer />
         </main>
