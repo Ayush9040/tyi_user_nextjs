@@ -25,6 +25,14 @@ export default function TransformationCard() {
                         aria-label="Courses at The Yoga Institute"
                     >
                         <div className={styles.container}>
+                            {/* MOBILE HEADER (only < 1024px) */}
+                            <header className={styles.mobileHeader}>
+                                <p className={styles.smalltext}>WHAT’S TRENDING</p>
+                                <h1 className={styles.title}>
+                                    Engage in 21 day transformation challenge
+                                </h1>
+                            </header>
+
                             {/* LEFT – IMAGE */}
                             <div className={styles.leftColumn}>
                                 <Image
@@ -36,8 +44,9 @@ export default function TransformationCard() {
                                 />
                             </div>
 
-                            {/* RIGHT – CONTENT */}
+                            {/* RIGHT – CONTENT (desktop header + desc + list + button) */}
                             <div className={styles.rightColumn}>
+                                {/* DESKTOP HEADER (only ≥ 1024px) */}
                                 <header className={styles.heroHeader}>
                                     <p className={styles.smalltext}>WHAT’S TRENDING</p>
 
@@ -52,6 +61,14 @@ export default function TransformationCard() {
                                         initiatives or the Institute&apos;s other activities.
                                     </p>
                                 </header>
+
+                                {/* DESCRIPTION (visible on mobile as well) */}
+                                <p className={styles.descriptionMobile}>
+                                    Volunteering is the ultimate solution if you want to give back
+                                    to society in a meaningful way. Come, be a part of The Yoga
+                                    Institute’s Volunteer Family by working for our social
+                                    initiatives or the Institute&apos;s other activities.
+                                </p>
 
                                 <div className={styles.checklist}>
                                     {checkpoints.map((point, index) => (
