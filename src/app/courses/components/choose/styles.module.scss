@@ -1,0 +1,325 @@
+@use 'sass:color';
+
+// Basic tokens
+$bg: #ffffff;
+$text-primary: #1a1a1a;
+$text-secondary: #262626;
+$decorative-text: #ffe8d7;
+
+// UPDATED card tokens
+$card-bg: linear-gradient(
+  180deg,
+  rgba(255, 253, 251, 1) 0%,
+  rgba(255, 255, 255, 0) 100%
+);
+$card-border: rgba(217, 217, 217, 1);
+
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+  'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+
+$font-family-decorative: 'Joti One', serif;
+
+// ============================================
+// MOBILE-FIRST BASE STYLES (< 768px)
+// ============================================
+
+.outerSection {
+  position: relative;
+  background-color: $bg;
+}
+
+.chooseSection {
+  width: 100%;
+  background-color: $bg;
+  padding: 30px 26px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2em;
+  color: $text-primary;
+  margin: 0;
+  width: 100%;
+}
+
+.mobileDescription,
+.desktopDescription {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5em;
+  color: $text-secondary;
+  margin: 0;
+  width: 100%;
+  max-width: 730px;
+}
+
+.mobileDescription {
+  display: block; // mobile only
+}
+
+.desktopDescription {
+  display: none; // hidden on mobile
+}
+
+.decorativeText {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.9;
+  color: $decorative-text;
+  font-family: $font-family-decorative;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+// ===========================
+// CARDS – MOBILE FIRST
+// ===========================
+
+.cardsMobile {
+  width: 100%;
+}
+
+.cardsDesktop {
+  display: none; // hidden on mobile
+}
+
+.slide {
+  padding: 8px 6px 16px; // spacing inside slick slide
+}
+
+.card {
+  background: $card-bg; // UPDATED
+  border-radius: 24px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  border: 1px solid $card-border; // UPDATED
+  box-shadow: none; // UPDATED (no shadow)
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconWrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(253, 234, 220, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+
+  img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+}
+
+.cardTitle {
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.4;
+  color: $text-primary;
+  margin: 0;
+}
+
+.cardDescription {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(74, 85, 101, 1); // UPDATED
+  margin: 0;
+  max-width: 320px;
+}
+
+// slick dots styling (mobile slider)
+.cardsMobile {
+  .slick-dots {
+    bottom: -18px;
+
+    li {
+      margin: 0 2px;
+    }
+
+    li button:before {
+      font-size: 8px;
+      opacity: 0.4;
+    }
+
+    li.slick-active button:before {
+      opacity: 1;
+    }
+  }
+}
+
+// ============================================
+// TABLET STYLES (768px and above)
+// ============================================
+@media (min-width: 768px) {
+  .chooseSection {
+    padding: 40px 32px;
+  }
+
+  .container {
+    gap: 32px;
+    margin-top: 0;
+  }
+
+  .header {
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .mobileDescription {
+    display: none; // hide on tablet+
+  }
+
+  .desktopDescription {
+    display: block; // show on tablet+
+    font-size: 16px;
+  }
+
+  .decorativeText {
+    width: 140px;
+  }
+
+  // cards
+  .cardsMobile {
+    display: none; // slider only on mobile
+  }
+
+  .cardsDesktop {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    padding: 28px 24px 26px;
+  }
+
+  .cardTitle {
+    font-size: 18px;
+  }
+
+  .cardDescription {
+    font-size: 15px;
+  }
+}
+
+// ============================================
+// DESKTOP STYLES (1024px and above)
+// ============================================
+@media (min-width: 1024px) {
+  .chooseSection {
+    padding: 60px 40px;
+  }
+
+  .container {
+    gap: 48px;
+  }
+
+  .header {
+    align-items: center;
+    text-align: center;
+  }
+
+  .title {
+    font-size: 48px;
+    color: $text-primary;
+  }
+
+  .desktopDescription {
+    font-size: 18px;
+    line-height: 1.556em;
+    max-width: 720px;
+  }
+
+  .decorativeText {
+    width: 160px;
+  }
+
+  .cardsDesktop {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    padding: 32px 28px 28px;
+  }
+}
+
+// ============================================
+// LARGE DESKTOP STYLES (1440px and above)
+// ============================================
+@media (min-width: 1440px) {
+  .chooseSection {
+    padding: 60px 80px;
+  }
+
+  .container {
+    width: 1216px;
+    margin: 0 auto;
+    gap: 48px;
+  }
+
+  .header {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.21em;
+    max-width: 726px;
+  }
+
+  .desktopDescription {
+    font-size: 18px;
+    max-width: 752px;
+  }
+
+  .decorativeText {
+    left: 0;
+    top: 0;
+    width: 200px;
+  }
+}

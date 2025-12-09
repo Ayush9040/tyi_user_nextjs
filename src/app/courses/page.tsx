@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Image from 'next/image';
 import styles from './styles.module.scss';
+import ChooseCards from './components/choose/ChooseCard';
 
 export default function CoursesPage() {
     return (
@@ -106,6 +107,8 @@ export default function CoursesPage() {
                     </div>
                 </section>
             </section>
+
+            <ChooseCards />
 
             <Footer />
         </main>
