@@ -238,6 +238,23 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   }
 }
 
+.thumbnail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  opacity: 1;          // <-- ADD THIS
+  transition: opacity 0.4s ease;
+}
+
+.thumbnailHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
 // Stats Section - Mobile
 .stats {
   display: flex;

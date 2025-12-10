@@ -111,7 +111,7 @@ export default function Experience() {
           <p className={styles.description}>
             These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
           </p>
-          <Link href="/experience" className={styles.exploreLink}>
+          <Link href="/testimonial" className={styles.exploreLink}>
             <span className={styles.exploreText}>Explore more</span>
             <Image
                 src="/icons/arrow_tilt.svg"
