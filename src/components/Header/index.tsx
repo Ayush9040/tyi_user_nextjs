@@ -221,30 +221,21 @@ const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
   ),
 }
 
+const DISABLED_HREF = '#'
+
 const SmartLink = ({
-  href,
+  href, // kept for compatibility but ignored
   children,
   className,
 }: {
   href: string
   className?: string
   children: ReactNode
-}) => {
-  const isExternal = href.startsWith('http')
-  if (isExternal) {
-    return (
-      <a className={className} href={href} target="_blank" rel="noreferrer">
-        {children}
-      </a>
-    )
-  }
-
-  return (
-    <Link className={className} href={href}>
-      {children}
-    </Link>
-  )
-}
+}) => (
+  <Link className={className} href={DISABLED_HREF}>
+    {children}
+  </Link>
+)
 
 const QuickLinksRow = ({ className }: { className?: string }) => (
   <div className={className ? `tyi-header-quick-links ${className}` : 'tyi-header-quick-links'}>
@@ -283,7 +274,7 @@ const Header = () => {
         {/* Second Row: Logo, Navigation, Buttons */}
         <div className="tyi-header-main-row">
           <div className="tyi-header-brand">
-            <Link href="/" aria-label="The Yoga Institute home">
+            <Link href={DISABLED_HREF} aria-label="The Yoga Institute home">
               <Image
                 src="/assets/header/logo.svg"
                 alt="The Yoga Institute logo"
@@ -317,7 +308,7 @@ const Header = () => {
 
           <nav className="tyi-header-nav" aria-label="Primary navigation">
             <div className="tyi-header-nav-mobile-head">
-            <Link href="/" aria-label="The Yoga Institute home">
+            <Link href={DISABLED_HREF} aria-label="The Yoga Institute home">
               <Image
                 src="/assets/header/logo.svg"
                 alt="The Yoga Institute logo"
