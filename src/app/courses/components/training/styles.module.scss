@@ -602,13 +602,13 @@ $font-family-decorative: 'Joti One', serif;
 }
 
 /* 1024px–1439px: lock image height so it lines up with cards + button */
-@media (min-width: 1024px) and (max-width: 1439px) {
+@media (min-width: 1024px) and (max-width: 1441px) {
   .desktopImageContainer {
     align-items: stretch;
   }
 
   .imageWrapper {
-    height: 458px; // << adjust this value to match the bottom of the CourseDetailsButton
+    height: 460px; // << adjust this value to match the bottom of the CourseDetailsButton
     aspect-ratio: auto;
   }
 }
@@ -734,5 +734,31 @@ $font-family-decorative: 'Joti One', serif;
 @media (min-width: 768px) and (max-width: 1023px) {
   .desktopImageContainer {
     display: none !important; // force hide image
+  }
+}
+
+
+// 1024px–1300px: two equal columns that shrink together
+@media (min-width: 1024px) and (max-width: 1299px) {
+  .content {
+    align-items: stretch; // so both columns grow/shrink vertically together
+  }
+
+  .accordionContainer {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;     // equal flex basis
+    width: auto;     // remove fixed 520px constraint
+    max-width: none; // let it share space equally
+  }
+
+  .desktopImageContainer {
+    display: flex;
+    flex: 1 1 0;     // equal flex basis
+    max-width: none; // no max-width limiting it
+  }
+
+  .imageWrapper {
+    max-width: 100%; // fill its half instead of clamping to 681px
   }
 }
