@@ -705,3 +705,34 @@ $font-family-decorative: 'Joti One', serif;
     display: block;
   }
 }
+
+// TABLET W/ BUTTON AT BOTTOM (768px–1023px)
+@media (min-width: 768px) and (max-width: 1023px) {
+  .content {
+    flex-direction: row;
+    flex-wrap: wrap; // allow items to wrap to next line
+    align-items: flex-start;
+  }
+
+  .mobileAccordionContainer {
+    flex: 1 1 50%; // left column
+  }
+
+  .desktopImageContainer {
+    display: flex;
+    flex: 1 1 50%; // right column
+  }
+
+  .mobileViewMoreContainer {
+    display: flex;           // re-enable the button in this range
+    flex-basis: 100%;        // take full width, new row
+    justify-content: center; // center the button
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .desktopImageContainer {
+    display: none !important; // force hide image
+  }
+}
