@@ -4,6 +4,8 @@ import Image from 'next/image';
 import styles from './styles.module.scss';
 import ChooseCards from './components/choose/ChooseCard';
 import TransformationCard from './components/transformation/TransformationCard';
+import TrainingCourse from './components/training/TrainingCourse';
+
 export default function CoursesPage() {
     return (
         <main>
@@ -111,6 +113,8 @@ export default function CoursesPage() {
             <ChooseCards />
 
             <TransformationCard />
+
+            <TrainingCourse />
 
             <Footer />
         </main>

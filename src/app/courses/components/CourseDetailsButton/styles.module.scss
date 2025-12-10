@@ -1,0 +1,49 @@
+// ===============================
+// VARIABLES (keep in sync with main file or import from a shared partial)
+// ===============================
+$course-accent: rgba(255, 99, 71, 1);
+$font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+  'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
+  'Helvetica Neue', sans-serif;
+
+// ===============================
+// CTA BUTTON
+// ===============================
+.ctaButton {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 17.01px 26.5px 17.67px 26.5px;
+  background: $course-accent;
+  color: #ffffff;
+  border: none;
+  border-radius: 8.83px;
+  font-family: $font-family-base;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  text-decoration: none; // in case used on button-like link
+
+  &:hover {
+    background: rgba(255, 90, 60, 1);
+    box-shadow: 0 10px 30px rgba(255, 99, 71, 0.4);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 16px rgba(255, 99, 71, 0.35);
+  }
+}
+
+// Desktop-specific tweaks – optional, if you want to mimic old layout behavior
+@media (min-width: 1024px) {
+  .ctaButton {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+}
