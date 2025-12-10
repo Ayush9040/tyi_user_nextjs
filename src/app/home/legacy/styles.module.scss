@@ -219,7 +219,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .card {
   width: 206px; // Fixed width to show partial next card (~25% of next visible on typical 375px mobile)
   max-width: 280px; // Max width for mobile cards
-  margin: 0 12px 0 0; // Right margin for gap between cards
+  // margin: 0 12px 0 0; // Right margin for gap between cards
   display: flex;
   flex-direction: column;
   gap: 10px; // layout_NMIFAD gap
@@ -343,7 +343,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   }
 
   .cardImageWrapper {
-    height: 300px;
+    // height: 300px;
   }
 
   .cardContent {

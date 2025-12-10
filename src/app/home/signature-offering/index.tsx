@@ -88,6 +88,21 @@ const SignatureOffering = () => {
     fetchData();
   }, []);
 
+  // Autoplay through items every 5s (infinite loop)
+  useEffect(() => {
+    if (!signatureOfferings.length) return;
+    const ids = signatureOfferings.map((item) => item.id);
+    const intervalId = setInterval(() => {
+      setActiveItem((prev) => {
+        const idx = ids.indexOf(prev);
+        const nextId = ids[(idx + 1 + ids.length) % ids.length];
+        return nextId;
+      });
+    }, 5000);
+
+    return () => clearInterval(intervalId);
+  }, [signatureOfferings]);
+
   if (!signatureOfferings.length) {
     return null;
   }

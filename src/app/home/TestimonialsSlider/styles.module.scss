@@ -41,7 +41,8 @@
   .card {
     position: absolute;
     top: 6%;
-    width: 100%;
+    // width: 100%;
+    width: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -182,7 +183,7 @@
     background: transparent;
     border: none;
     cursor: pointer;
-    z-index: 150; 
+    z-index: 1; // sit below cards so avatar clicks are never intercepted
   }
   .navLeft { left: 0; }
   .navRight { right: 0; }
@@ -266,7 +267,7 @@
     }
 
     .viewport {
-      height: 37vh;
+      height: 43vh;
     }
   
     /* hide outermost slots so DOM still has 5 slots but visually only 3 appear */
