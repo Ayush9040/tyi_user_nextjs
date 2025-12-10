@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import styles from './styles.module.scss'
+import CourseDetailsButton from '../CourseDetailsButton'
 
 type TrainingCourseItem = {
     id: number
@@ -103,8 +104,8 @@ const TrainingCourse = () => {
                                     <div
                                         key={item.id}
                                         className={`${styles.mobileAccordionItem} ${isActive
-                                                ? styles.mobileAccordionExpanded
-                                                : styles.mobileAccordionCollapsed
+                                            ? styles.mobileAccordionExpanded
+                                            : styles.mobileAccordionCollapsed
                                             }`}
                                     >
                                         {/* Image at top - only visible when expanded */}
@@ -211,8 +212,8 @@ const TrainingCourse = () => {
                                         <div
                                             key={item.id}
                                             className={`${styles.accordionItem} ${isActive
-                                                    ? styles.accordionItemExpanded
-                                                    : styles.accordionItemCollapsed
+                                                ? styles.accordionItemExpanded
+                                                : styles.accordionItemCollapsed
                                                 }`}
                                         >
                                             {isActive ? (
@@ -301,51 +302,13 @@ const TrainingCourse = () => {
 
                             {/* View More Button */}
                             <div className={styles.viewMoreContainer}>
-                                <Link href="/courses" className={styles.viewMoreButton}>
-                                    <span className={styles.viewMoreText}>View more</span>
-                                    <svg
-                                        className={styles.chevronIcon}
-                                        width="20"
-                                        height="20"
-                                        viewBox="0 0 20 20"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M7.5 5L12.5 10L7.5 15"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </Link>
+                                <CourseDetailsButton />
                             </div>
                         </div>
 
                         {/* Mobile: View More Link */}
                         <div className={styles.mobileViewMoreContainer}>
-                            <Link href="/courses" className={styles.mobileViewMoreButton}>
-                                <span className={styles.mobileViewMoreText}>View more</span>
-                                <svg
-                                    className={styles.chevronIcon}
-                                    width="24"
-                                    height="24"
-                                    viewBox="0 0 20 20"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M7.5 5L12.5 10L7.5 15"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </Link>
+                            <CourseDetailsButton />
                         </div>
 
                         {/* Desktop: Right Side Dynamic Image */}
