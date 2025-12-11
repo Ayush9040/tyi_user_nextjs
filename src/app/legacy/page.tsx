@@ -230,7 +230,7 @@ export default function LegacyPage() {
             Honoring the Founders Whose Vision Lights Our Path
           </h1>
           <p className={styles.description}>
-            From their pioneering vision to today's digital-first world, we continue their legacy by crafting high-impact short videos that help brands connect, inspire, and grow.
+            From their pioneering vision to today&apos;s digital-first world, we continue their legacy by crafting high-impact short videos that help brands connect, inspire, and grow.
           </p>
         </section>
 
