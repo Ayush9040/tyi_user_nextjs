@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import Slider from 'react-slick'
@@ -107,32 +107,32 @@ const highlightCourses = [
     },
 ]
 
-const highlightSliderSettings = {
-    dots: true,
-    arrows: false,
-    infinite: false,
-    speed: 400,
-    slidesToShow: 2,
-    slidesToScroll: 1,
-    adaptiveHeight: true,
-    responsive: [
-        {
-            breakpoint: 1025,
-            settings: {
-                slidesToShow: 1,
-                slidesToScroll: 1,
-            },
-        },
-    ],
-}
-
-
-
 const TrainingCourse = () => {
     const [activeItem, setActiveItem] = useState<number>(trainingItems[0].id)
+    const [isDesktop, setIsDesktop] = useState<boolean>(false)
 
     const activeOffering =
         trainingItems.find((item) => item.id === activeItem) || trainingItems[0]
+
+    useEffect(() => {
+        const updateViewport = () => {
+            setIsDesktop(window.innerWidth >= 1024)
+        }
+
+        updateViewport()
+        window.addEventListener('resize', updateViewport)
+        return () => window.removeEventListener('resize', updateViewport)
+    }, [])
+
+    const highlightSliderSettings = {
+        dots: true,
+        arrows: false,
+        infinite: false,
+        speed: 400,
+        slidesToShow: isDesktop ? 2 : 1,
+        slidesToScroll: 1,
+        adaptiveHeight: true,
+    }
 
     return (
         <section className={styles.outerSection}>
