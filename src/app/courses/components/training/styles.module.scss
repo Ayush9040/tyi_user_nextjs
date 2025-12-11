@@ -602,8 +602,8 @@ $font-family-decorative: 'Joti One', serif;
   }
 }
 
-/* 1024px–1439px: lock image height so it lines up with cards + button */
-@media (min-width: 1024px) and (max-width: 1441px) {
+/* ≥1024px: lock image height so it lines up with cards + button */
+@media (min-width: 1024px) {
   .desktopImageContainer {
     align-items: stretch;
   }
@@ -687,8 +687,8 @@ $font-family-decorative: 'Joti One', serif;
   .imageWrapper {
     max-width: 681px;
     border-radius: 16px;
-    aspect-ratio: 681 / 420;
-    height: auto;
+    aspect-ratio: auto;
+    height: 460px; // match button alignment on large screens as well
   }
 
   .decorativeText {
