@@ -779,9 +779,76 @@ $font-family-decorative: 'Joti One', serif;
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  position: relative;
+
+  // slick list spacing hack: keeps outer padding same, adds gap between slides
+  :global(.slick-list) {
+    margin: 0 -8px; // must match slide horizontal padding
+  }
+
+  // slick dots styling (match TransformationCard)
+  :global(.slick-dots) {
+    bottom: -8px;
+    list-style: none;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    position: absolute;
+
+    li {
+      width: 8px;
+      height: 8px;
+      margin: 0;
+      padding: 0;
+      flex-shrink: 0;
+
+      button {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.2) !important;
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        border: none;
+        cursor: pointer;
+        font-size: 0;
+        line-height: 0;
+        transition: background 0.3s ease, background-color 0.3s ease,
+          transform 0.3s ease;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.4) !important;
+          background-color: rgba(0, 0, 0, 0.4) !important;
+        }
+
+        &:before {
+          display: none !important;
+          content: none !important;
+        }
+      }
+    }
+  }
+
+  // active dot color using course accent
+  :global(.slick-dots li.slick-active button),
+  :global(.slick-dots .slick-active button) {
+    background: rgba(188, 79, 49, 1) !important;
+    background-color: rgba(188, 79, 49, 1) !important;
+    transform: scale(1.2) !important;
+  }
+
+  :global(.slick-dots li.slick-active button::before) {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+.trainingHighlightSlide {
+  padding: 0 8px 36px; // space for dots below
 }
 
 .trainingHighlightCard {
@@ -959,7 +1026,7 @@ $font-family-decorative: 'Joti One', serif;
    just shrink fonts & image so it fits even at 320px */
 @media (max-width: 1023px) {
   .trainingHighlightSection {
-    padding: 24px 12px 8px 12px;
+    padding: 24px 16px 8px 16px;
   }
 
   .trainingHighlightCard {
@@ -1027,6 +1094,12 @@ $font-family-decorative: 'Joti One', serif;
   }
 }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .trainingHighlightSection {
+    padding: 32px 32px 8px 32px;
+  }
+}
+
 /* Extra-small screens down to ~320px: even more compact */
 @media (max-width: 480px) {
   .trainingHighlightSection {
@@ -1073,9 +1146,7 @@ $font-family-decorative: 'Joti One', serif;
   }
 
   .trainingHighlightContainer {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr)); // ALWAYS 2 columns
-    gap: 24px;
+    max-width: 1280px;
   }
 
   .trainingHighlightCard {
