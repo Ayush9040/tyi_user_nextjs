@@ -511,12 +511,18 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   }
 }
 
+@media(min-width: 1250px) {
+  .whatsNew {
+    padding: 60px 80px;
+  }
+}
+
 // ============================================
 // LARGE DESKTOP STYLES (1440px and above)
 // ============================================
 @media (min-width: 1440px) {
   .whatsNew {
-    padding: 50px 63px; // Exact padding from Figma
+    padding: 50px 80px; // Exact padding from Figma
   }
 
   .title {

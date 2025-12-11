@@ -140,25 +140,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <head>
         {/* Favicon is automatically served from public/favicon.ico by Next.js */}
         
-        {/* Resource hints - optimize network requests */}
+        {/* Resource hints trimmed to avoid render-blocking on mobile */}
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-        <link rel="dns-prefetch" href="//tyi-test.theyogainstitute.org" />
-        <link rel="dns-prefetch" href="//cms-prod-be.theyogainstitute.org" />
-        <link rel="dns-prefetch" href="//ecom-static-site-prod.s3.ap-south-1.amazonaws.com" />
-        <link rel="preconnect" href="https://ecom-static-site-prod.s3.ap-south-1.amazonaws.com" crossOrigin="anonymous" />
-        
-        {/* Preload only critical above-the-fold resources */}
-        <link rel="preload" as="image" href="https://ecom-static-site-prod.s3.ap-south-1.amazonaws.com/Home/tyi.png" fetchPriority="high" />
-        
-        {/* LCP Images - Only preload if they're above the fold on mobile */}
-        <link rel="preload" as="image" href="/images/blog_mobile.svg" fetchPriority="high" media="(max-width: 768px)" />
-        <link rel="preload" as="image" href="/images/blog_desktop.svg" fetchPriority="high" media="(min-width: 769px)" />
-        
-        {/* Defer non-critical images - load on demand */}
-        <link rel="prefetch" as="image" href="/images/Arrow_Left.svg" />
-        <link rel="prefetch" as="image" href="/images/Arrow_Right.svg" />
-        <link rel="prefetch" as="image" href="/images/dropdown_blog.svg" />
        
         {/* Critical CSS inline to avoid render blocking */}
         <style dangerouslySetInnerHTML={{

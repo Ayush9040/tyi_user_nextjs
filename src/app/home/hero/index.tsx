@@ -78,15 +78,19 @@ useEffect(() => {
       {/* Video Container */}
       <div className={styles.videoContainer}>
       <div
-  className={`${styles.thumbnail} ${isPlaying ? styles.thumbnailHidden : ''}`}
->
-  <Image
-    src="/assets/hero/thumbnail_bg.webp"   // <-- your thumbnail path
-    alt="Video thumbnail"
-    fill
-    style={{ objectFit: "cover" }}
-  />
-</div>
+        className={`${styles.thumbnail} ${isPlaying ? styles.thumbnailHidden : ''}`}
+      >
+        <Image
+          src="/assets/hero/thumbnail_bg.webp"
+          alt="Video thumbnail"
+          fill
+          priority
+          fetchPriority="high"
+          quality={50}
+          sizes="100vw"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
 
         <video
           ref={videoRef}
@@ -94,7 +98,8 @@ useEffect(() => {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
+          poster="/assets/hero/thumbnail_bg.webp"
           aria-label="Background video of The Yoga Institute"
         >
           <source

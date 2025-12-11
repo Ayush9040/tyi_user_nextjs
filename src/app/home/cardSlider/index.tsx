@@ -19,7 +19,9 @@ export default function CardSlider({ card }: CardSliderProps) {
                                 width={405}
                                 height={417}
                                 className={styles.cardImage}
-                                loading='lazy'
+          loading='lazy'
+          quality={60}
+          sizes="(min-width: 1024px) 405px, (min-width: 768px) 50vw, 90vw"
                                 onError={e => {
                                   const target = e.target as HTMLImageElement
                                   target.src =

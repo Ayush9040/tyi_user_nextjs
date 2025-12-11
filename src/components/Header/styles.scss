@@ -337,7 +337,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
 
 .tyi-header-program-btn {
   background: $tyi-highlight; // Light/Color/Brand/primary
-  color: $tyi-white; // Light/Color/Background/white
+  color: $tyi-ink; // Dark text for higher contrast
 }
 
 .tyi-header-login-btn:hover,
