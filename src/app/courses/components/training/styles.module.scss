@@ -1088,6 +1088,32 @@ $font-family-decorative: 'Joti One', serif;
   }
 }
 
+/* Desktop mid-range (1024px–1299px): allow left to compress so image stays fixed */
+@media (min-width: 1024px) and (max-width: 1299px) {
+  .trainingHighlightTop {
+    gap: 16px; // tighten space between columns
+  }
+
+  .trainingHighlightLeft {
+    flex: 1 1 0;
+    min-width: 0; // permit text to wrap instead of forcing overflow
+  }
+
+  .trainingHighlightRight {
+    flex: 0 0 210px; // keep image column stable
+  }
+
+  .trainingHighlightImage {
+    width: 210px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .metaSingleLine {
+    white-space: normal;
+  }
+}
+
 /* Larger desktops */
 @media (min-width: 1440px) {
   .trainingHighlightContainer {
@@ -1132,10 +1158,10 @@ $font-family-decorative: 'Joti One', serif;
   }
 
   /* Allow both columns to shrink inside the card */
-  .trainingHighlightLeft,
-  .trainingHighlightRight {
-    min-width: 0;
-  }
+  // .trainingHighlightLeft,
+  // .trainingHighlightRight {
+  //   min-width: 0;
+  // }
 
   /* Let left side give away more space */
   .trainingHighlightLeft {
