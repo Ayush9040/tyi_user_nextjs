@@ -1287,3 +1287,43 @@ $font-family-decorative: 'Joti One', serif;
     object-fit: cover;
   }
 }
+
+/* =======================================
+   HINDI TEXT DECORATION
+   ======================================= */
+.hindiTextBar {
+  width: 100vw;                    // full-bleed to the viewport edges
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);     // centers the 100vw block to the viewport
+  display: flex;
+  justify-content: flex-end;       // align graphic to the right edge
+  padding: 0 20px 0 0;              // minimal inset so it visually touches the edge
+}
+
+.hindiTextImage {
+  width: clamp(60px, 18vw, 220px); // desktop baseline, slight inset via parent padding
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .hindiTextBar {
+    padding-right: clamp(6px, 2vw, 12px); // slight inset on tablets/large phones
+  }
+
+  .hindiTextImage {
+    width: clamp(40px, 32vw, 170px); // reduce size for S/M viewports
+  }
+}
+
+@media (max-width: 480px) {
+  .hindiTextBar {
+    padding-top: 6px;               // small top padding on narrow screens
+    padding-right: clamp(4px, 3vw, 10px);
+  }
+
+  .hindiTextImage {
+    width: clamp(28px, 42vw, 120px); // slightly smaller on narrow phones
+  }
+}
