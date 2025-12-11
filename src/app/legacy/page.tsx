@@ -257,7 +257,10 @@ export default function LegacyPage() {
           ))}
         </section>
 
+
+{/* 
         <section className={styles.biographySection} aria-live="polite">
+          
           <article className={styles.biographyContent}>
             <div className={styles.topSection}>
               <div className={styles.leftColumn}>
@@ -412,7 +415,170 @@ export default function LegacyPage() {
               )}
             </div>
           </article>
-        </section>
+        </section> */}
+
+        <section className={styles.biographySection} aria-live="polite">
+  <article className={styles.biographyContent}>
+    {/* Mobile header above image */}
+    <div className={styles.mobileHeaderTop}>
+      <div className={styles.founderLabel}>Founder</div>
+      <div className={styles.founderMetaRow}>
+        <h2 className={styles.founderNameMobileTop}>{currentFounder.name}</h2>
+        <div className={styles.founderInfoMobile}>
+          <p className={styles.founderRoleMobileTop}>{currentFounder.role}</p>
+          <p className={styles.founderYearsMobileTop}>{currentFounder.years}</p>
+        </div>
+      </div>
+    </div>
+
+    <div className={styles.topSection}>
+      <div className={styles.leftColumn}>
+        <div className={styles.imageContainer}>
+          <Image
+            src={currentFounder.largeImage}
+            alt={currentFounder.name}
+            width={400}
+            height={500}
+            quality={95}
+            priority
+            className={styles.largeImage}
+          />
+        </div>
+      </div>
+
+      <div className={styles.rightColumn}>
+        <div className={styles.headerRow}>
+          <h2 className={styles.founderNameDesktop}>{currentFounder.name}</h2>
+          <div className={styles.founderInfoRight}>
+            <p className={styles.founderRoleRight}>{currentFounder.role}</p>
+            <p className={styles.founderYearsRight}>{currentFounder.years}</p>
+          </div>
+        </div>
+        
+        {currentFounder.biography[0] && (
+          <p className={styles.biographyText}>
+            {currentFounder.biography[0]}
+          </p>
+        )}
+
+        {currentFounder.biography[1] && (
+          <p className={`${styles.biographyText} ${styles.secondParagraphDesktop}`}>
+            {currentFounder.biography[1]}
+          </p>
+        )}
+      </div>
+    </div>
+
+    {currentFounder.biography[1] && (
+      <div className={styles.secondParagraph}>
+        <p className={styles.biographyText}>
+          {currentFounder.biography[1]}
+        </p>
+      </div>
+    )}
+
+    {currentFounder.biography.length > 2 && (
+      <div className={styles.fullWidthSection}>
+        <p className={styles.biographyText}>
+          {currentFounder.biography[2]}
+        </p>
+      </div>
+    )}
+
+    <div className={styles.additionalContent}>
+      {currentFounder.detailedBiography && currentFounder.detailedBiography.map((section, index) => (
+        <div key={`detailed-${index}`} className={styles.detailedSection}>
+          {section.inlineImage ? (
+            <div className={`${styles.inlineImageSection} ${section.imagePosition === 'left' ? styles.imageLeft : styles.imageRight}`}>
+              {section.imagePosition === 'left' && (
+                <div className={styles.inlineImageContainer}>
+                  <Image
+                    src={section.inlineImage.src}
+                    alt={section.inlineImage.alt}
+                    width={320}
+                    height={240}
+                    quality={90}
+                    className={styles.inlineImage}
+                  />
+                  {section.inlineImage.caption && (
+                    <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
+                  )}
+                </div>
+              )}
+              <p className={styles.biographyText}>{section.text}</p>
+              {section.imagePosition !== 'left' && (
+                <div className={styles.inlineImageContainer}>
+                  <Image
+                    src={section.inlineImage.src}
+                    alt={section.inlineImage.alt}
+                    width={350}
+                    height={450}
+                    quality={90}
+                    className={styles.inlineImage}
+                  />
+                  {section.inlineImage.caption && (
+                    <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
+                  )}
+                </div>
+              )}
+            </div>
+          ) : (
+            <p className={styles.biographyText}>{section.text}</p>
+          )}
+        </div>
+      ))}
+
+      {galleryImages.length > 0 && (
+        <div className={styles.galleryCarousel}>
+          <button
+            className={styles.carouselArrow}
+            onClick={handlePrevGallery}
+            disabled={currentPage === 0}
+            aria-label="Previous images"
+          >
+            <Image
+              src="/images/leftarrow.svg"
+              alt="Previous"
+              width={40}
+              height={40}
+            />
+          </button>
+
+          <div className={styles.galleryWrapper}>
+            <div className={styles.gallery}>
+              {visibleImages.map((image, index) => (
+                <div key={index} className={styles.galleryItem}>
+                  <Image
+                    src={image}
+                    alt={`${currentFounder.name} - Gallery image ${currentPage * imagesPerPage + index + 1}`}
+                    width={400}
+                    height={300}
+                    quality={85}
+                    className={styles.galleryImage}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <button
+            className={styles.carouselArrow}
+            onClick={handleNextGallery}
+            disabled={currentPage >= totalPages - 1}
+            aria-label="Next images"
+          >
+            <Image
+              src="/images/rightarrow.svg"
+              alt="Next"
+              width={40}
+              height={40}
+            />
+          </button>
+        </div>
+      )}
+    </div>
+  </article>
+</section>
         </main>
         <Footer />
       </div>
