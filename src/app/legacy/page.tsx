@@ -5,7 +5,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import styles from './legacy.module.scss'
 
-interface DetailedBiography {
+interface BiographySection {
   text: string
   inlineImage?: {
     src: string
@@ -23,7 +23,8 @@ interface Founder {
   thumbnail: string
   largeImage: string
   biography: string[]
-  detailedBiography?: DetailedBiography[]
+  detailedBiography?: BiographySection[]
+  gallery?: string[]
 }
 
 const founders: Founder[] = [
@@ -44,16 +45,14 @@ const founders: Founder[] = [
     name: 'Shri Yogendra ji',
     role: 'Founder',
     years: '1897 - 1989',
-    thumbnail: '/legacy/yogendra_ji.webp',
+    thumbnail: '/assets/legacy/yogendra-ji.webp',
     largeImage: '/legacy/yogendra_ji.webp',
     biography: [
       'Shri Yogendra Ji laid down the foundation of The Yoga Institute, the oldest organized Yoga center in the world, in 1918. He is the architect of the evolution of Yoga that has happened in the world in the last 100 years. Furthermore, the western world was introduced to Yoga, for the first time ever, when Yogendra ji set up the first Yoga center in New York, America in 1920.',
       'Yogendra Ji\'s work drew the attention of researchers and scientists from all over the world. Experts and scholars from various universities began visiting the institute for further studies. He took a scientific approach to the study of Yoga, which was never done before. Yogendra ji firmly believed that people must be educated about Yoga before they start practicing it. Some of his greatest works are Hatha Yoga Simplified, Asana Simplified, Hygiene Simplified, and so on',
+      'But the heart and soul of Shri Yogendraji\'s mission was always focused on introducing Yoga to the common man. He believed that Yoga was meant to be in service of the common man and not meant to be confined to ascetics or kept as a cultural secret. This was truly revolutionary for the day and age. He simplified complex yogic practices so that every common people could adopt and practice it safely. Some of his greatest works are Hatha Yoga Simplified, Asana Simplified, Hygiene Simplified, Facts about Yoga, and Guide to Meditation. He was a true yogi with total control over all aspects of being. He had been in a state of Samadhi for a considerable part of his life. Guru Shri Madhavdas Ji had trained Shri Yogendra Ji learned to use his prana to heal disease in others. He was a person of true siddhi, that is, metaphysical and spiritual gifts. He believed that if something is worth doing, it is worth doing well. He was a yogi who demonstrated that being a householder can also enable you to achieve mastery over your physical and mental senses.',
     ],
     detailedBiography: [
-      {
-        text: 'But the heart and soul of Shri Yogendraji\'s mission was always focused on introducing Yoga to the common man. He believed that Yoga was meant to be in service of the common man and not meant to be confined to ascetics or kept as a cultural secret. This was truly revolutionary for the day and age. He simplified complex yogic practices so that every common people could adopt and practice it safely. Some of his greatest works are Hatha Yoga Simplified, Asana Simplified, Hygiene Simplified, Facts about Yoga, and Guide to Meditation. He was a true yogi with total control over all aspects of being. He had been in a state of Samadhi for a considerable part of his life. Guru Shri Madhavdas Ji had trained Shri Yogendra Ji learned to use his prana to heal disease in others. He was a person of true siddhi, that is, metaphysical and spiritual gifts. He believed that if something is worth doing, it is worth doing well. He was a yogi who demonstrated that being a householder can also enable you to achieve mastery over your physical and mental senses.',
-      },
       {
         text: 'Yogendra, originally named Manibhai Desai, was born on 18 November 1897 into an Anavil Brahmin family in a village near Surat, Gujarat. Fondly called Mogha ("priceless one") during his childhood, he grew up under the care of his father, Haribhai Jivanji Desai, a school teacher, after losing his mother at the age of three. In 1916, at eighteen, after excelling at the Amalsad English School, he joined St. Xavier\'s College in Bombay. However, homesickness soon led him into depression and a loss of interest in studies. At the suggestion of his roommate, he reluctantly visited the Dharamshala of Paramahamsa Madhavadasaji at Madhav Baug on 26 August 1916, despite his initial skepticism toward sannyasis and sadhus. But as he later wrote in Paramahamsa ni Prasadi (1917), his doubts faded the moment their eyes met, and Madhavadasaji, too, was deeply impressed by Yogendra\'s potential as a worthy disciple.',
         inlineImage: {
@@ -64,9 +63,12 @@ const founders: Founder[] = [
         imagePosition: 'right',
       },
       {
+        text: 'It was during this difficult phase that his roommate suggested he visit the Dharamshala of Paramahamsa Madhavadasaji at Madhav Baug. Though skeptical of sannyasis and sadhus, Manibhai eventually agreed and visited on 26 August 1916. This encounter became a turning point in his life. In his later writing, Paramahamsa ni Prasadi (1917), he described how all his doubts dissolved the moment his eyes met those of the saint. Madhavadasaji, too, recognized in him a rare spiritual potential and accepted him not just as a follower, but as a capable disciple.',
+      },
+      {
         text: 'Yogendra, originally named Manibhai Desai, was born on 18 November 1897 into an Anavil Brahmin family in a village near Surat, Gujarat. Fondly called Mogha ("priceless one") during his childhood, he grew up under the care of his father, Haribhai Jivanji Desai, a school teacher, after losing his mother at the age of three. In 1916, at eighteen, after excelling at the Amalsad English School, he joined St. Xavier\'s College in Bombay. However, homesickness soon led him into depression and a loss of interest in studies. At the suggestion of his roommate, he reluctantly visited the Dharamshala of Paramahamsa Madhavadasaji at Madhav Baug on 26 August 1916, despite his initial skepticism toward sannyasis and sadhus. But as he later wrote in Paramahamsa ni Prasadi (1917), his doubts faded the moment their eyes met, and Madhavadasaji, too, was deeply impressed by Yogendra\'s potential as a worthy disciple.',
         inlineImage: {
-          src: '/legacy/The_Yoga_Institute_New York.webp',
+          src: '/legacy/The_Yoga_Institute_New_York.webp',
           alt: 'The Yoga Institute in Harriman, New York',
           caption: 'The Yoga Institute in Harriman, New York',
         },
@@ -75,6 +77,17 @@ const founders: Founder[] = [
       {
         text: 'It was during this difficult phase that his roommate suggested he visit the Dharamshala of Paramahamsa Madhavadasaji at Madhav Baug. Though skeptical of sannyasis and sadhus, Manibhai eventually agreed and visited on 26 August 1916. This encounter became a turning point in his life. In his later writing, Paramahamsa ni Prasadi (1917), he described how all his doubts dissolved the moment his eyes met those of the saint. Madhavadasaji, too, recognized in him a rare spiritual potential and accepted him not just as a follower, but as a capable disciple.',
       },
+    ],
+    gallery: [
+      '/legacy/yogendra_full.webp',
+      '/legacy/yogendra_fam.webp',
+      '/legacy/yogendra_slider.webp',
+      '/legacy/yoga_institution_newyork.webp',
+      '/legacy/yogendra-himself.webp',
+      '/legacy/yogendra_friend.webp',
+      '/legacy/yogendra_full.webp',
+      '/legacy/yogendra_fam.webp',
+      '/legacy/yogendra_slider.webp',
     ],
   },
   {
@@ -128,8 +141,26 @@ const founders: Founder[] = [
 ]
 
 export default function LegacyPage() {
-  const [selectedFounder, setSelectedFounder] = useState(1)
+  const [selectedFounder, setSelectedFounder] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
+  const [currentPage, setCurrentPage] = useState(0)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    // Check if mobile on mount and window resize
+    const checkMobile = () => {
+      const mobile = window.innerWidth < 768
+      if (mobile !== isMobile) {
+        setIsMobile(mobile)
+        setCurrentPage(0) // Reset page when switching between mobile/desktop
+      }
+    }
+    
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [isMobile])
 
   useEffect(() => {
     if (!isAutoPlaying) return
@@ -141,17 +172,58 @@ export default function LegacyPage() {
     return () => clearInterval(interval)
   }, [isAutoPlaying])
 
+  useEffect(() => {
+    // Reset gallery page when founder changes
+    setCurrentPage(0)
+  }, [selectedFounder])
+
   const handleFounderClick = (index: number) => {
     setSelectedFounder(index)
     setIsAutoPlaying(false)
+    setCurrentPage(0) // Reset gallery when changing founder
   }
 
   const currentFounder = founders[selectedFounder]
+  const galleryImages = currentFounder.gallery || []
+  const imagesPerPage = isMobile ? 3 : 6 // Show 3 images on mobile, 6 on desktop
+  const totalPages = Math.ceil(galleryImages.length / imagesPerPage)
+
+  console.log('Gallery debug:', {
+    isMobile,
+    galleryImagesLength: galleryImages.length,
+    imagesPerPage,
+    totalPages,
+    currentPage
+  })
+
+  const handlePrevGallery = () => {
+    console.log('Prev clicked, current page:', currentPage)
+    setCurrentPage((prev) => {
+      const newPage = Math.max(0, prev - 1)
+      console.log('New page:', newPage)
+      return newPage
+    })
+  }
+
+  const handleNextGallery = () => {
+    console.log('Next clicked, current page:', currentPage, 'total pages:', totalPages)
+    setCurrentPage((prev) => {
+      const newPage = Math.min(totalPages - 1, prev + 1)
+      console.log('New page:', newPage)
+      return newPage
+    })
+  }
+
+  const visibleImages = galleryImages.slice(
+    currentPage * imagesPerPage,
+    (currentPage + 1) * imagesPerPage
+  )
 
   return (
-    <div className={styles.legacyPageContainer}>
-      <Header />
-      <main className={styles.legacyPage}>
+   
+      <div className={styles.legacyPageContainer}>
+        <Header />
+        <main className={styles.legacyPage}>
         <section className={styles.heroSection}>
           <p className={styles.subtitle}>Inspired by our visionary founders</p>
           <h1 className={styles.title}>
@@ -187,54 +259,78 @@ export default function LegacyPage() {
 
         <section className={styles.biographySection} aria-live="polite">
           <article className={styles.biographyContent}>
-            <div className={styles.founderSection}>
-              <div className={styles.founderImageContainer}>
-                <Image
-                  src={currentFounder.largeImage}
-                  alt={currentFounder.name}
-                  width={360}
-                  height={430}
-                  quality={95}
-                  priority
-                  className={styles.founderImage}
-                />
+            <div className={styles.topSection}>
+              <div className={styles.leftColumn}>
+                <div className={styles.imageContainer}>
+                  <Image
+                    src={currentFounder.largeImage}
+                    alt={currentFounder.name}
+                    width={400}
+                    height={500}
+                    quality={95}
+                    priority
+                    className={styles.largeImage}
+                  />
+                </div>
               </div>
 
-              <div className={styles.founderInfo}>
-                <div className={styles.founderHeader}>
-                  <h2 className={styles.founderName}>{currentFounder.name}</h2>
-                  <div className={styles.founderMeta}>
-                    <span className={styles.founderRole}>{currentFounder.role}</span>
-                    <span className={styles.founderYears}>{currentFounder.years}</span>
+              <div className={styles.rightColumn}>
+                <div className={styles.headerRow}>
+                  <h2 className={styles.founderNameDesktop}>{currentFounder.name}</h2>
+                  <div className={styles.founderInfoRight}>
+                    <p className={styles.founderRoleRight}>{currentFounder.role}</p>
+                    <p className={styles.founderYearsRight}>{currentFounder.years}</p>
                   </div>
                 </div>
+
+                <header className={styles.mobileHeader}>
+                  <h2 className={styles.founderNameMobile}>{currentFounder.name}</h2>
+                  <p className={styles.founderRole}>{currentFounder.role}</p>
+                  <p className={styles.founderYearsMobile}>{currentFounder.years}</p>
+                </header>
                 
-                <div className={styles.founderBiography}>
-                  {currentFounder.biography.map((paragraph, index) => (
-                    <p key={index} className={styles.biographyParagraph}>
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
+                {currentFounder.biography[0] && (
+                  <p className={styles.biographyText}>
+                    {currentFounder.biography[0]}
+                  </p>
+                )}
+
+                {currentFounder.biography[1] && (
+                  <p className={`${styles.biographyText} ${styles.secondParagraphDesktop}`}>
+                    {currentFounder.biography[1]}
+                  </p>
+                )}
               </div>
             </div>
 
-            {/* Detailed Biography Section */}
-            {currentFounder.detailedBiography && (
-              <div className={styles.detailedBiographySection}>
-                {currentFounder.detailedBiography.map((section, index) => (
-                  <div key={index} className={styles.detailedSection}>
-                    {section.inlineImage ? (
-                      <div className={styles.textImageLayout}>
-                        <div className={styles.textColumn}>
-                          <p className={styles.detailedBiographyText}>{section.text}</p>
-                        </div>
-                        <div className={styles.imageColumn}>
+            {currentFounder.biography[1] && (
+              <div className={styles.secondParagraph}>
+                <p className={styles.biographyText}>
+                  {currentFounder.biography[1]}
+                </p>
+              </div>
+            )}
+
+            {currentFounder.biography.length > 2 && (
+              <div className={styles.fullWidthSection}>
+                <p className={styles.biographyText}>
+                  {currentFounder.biography[2]}
+                </p>
+              </div>
+            )}
+
+            <div className={styles.additionalContent}>
+              {currentFounder.detailedBiography && currentFounder.detailedBiography.map((section, index) => (
+                <div key={`detailed-${index}`} className={styles.detailedSection}>
+                  {section.inlineImage ? (
+                    <div className={`${styles.inlineImageSection} ${section.imagePosition === 'left' ? styles.imageLeft : styles.imageRight}`}>
+                      {section.imagePosition === 'left' && (
+                        <div className={styles.inlineImageContainer}>
                           <Image
                             src={section.inlineImage.src}
                             alt={section.inlineImage.alt}
-                            width={280}
-                            height={350}
+                            width={320}
+                            height={240}
                             quality={90}
                             className={styles.inlineImage}
                           />
@@ -242,19 +338,84 @@ export default function LegacyPage() {
                             <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
                           )}
                         </div>
-                      </div>
-                    ) : (
-                      <p className={styles.detailedBiographyText}>{section.text}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
+                      )}
+                      <p className={styles.biographyText}>{section.text}</p>
+                      {section.imagePosition !== 'left' && (
+                        <div className={styles.inlineImageContainer}>
+                          <Image
+                            src={section.inlineImage.src}
+                            alt={section.inlineImage.alt}
+                            width={350}
+                            height={450}
+                            quality={90}
+                            className={styles.inlineImage}
+                          />
+                          {section.inlineImage.caption && (
+                            <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <p className={styles.biographyText}>{section.text}</p>
+                  )}
+                </div>
+              ))}
 
+              {galleryImages.length > 0 && (
+                <div className={styles.galleryCarousel}>
+                  <button
+                    className={styles.carouselArrow}
+                    onClick={handlePrevGallery}
+                    disabled={currentPage === 0}
+                    aria-label="Previous images"
+                  >
+                    <Image
+                      src="/images/leftarrow.svg"
+                      alt="Previous"
+                      width={40}
+                      height={40}
+                    />
+                  </button>
+
+                  <div className={styles.galleryWrapper}>
+                    <div className={styles.gallery}>
+                      {visibleImages.map((image, index) => (
+                        <div key={index} className={styles.galleryItem}>
+                          <Image
+                            src={image}
+                            alt={`${currentFounder.name} - Gallery image ${currentPage * imagesPerPage + index + 1}`}
+                            width={400}
+                            height={300}
+                            quality={85}
+                            className={styles.galleryImage}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button
+                    className={styles.carouselArrow}
+                    onClick={handleNextGallery}
+                    disabled={currentPage >= totalPages - 1}
+                    aria-label="Next images"
+                  >
+                    <Image
+                      src="/images/rightarrow.svg"
+                      alt="Next"
+                      width={40}
+                      height={40}
+                    />
+                  </button>
+                </div>
+              )}
+            </div>
           </article>
         </section>
-      </main>
-      <Footer />
-    </div>
+        </main>
+        <Footer />
+      </div>
   )
+            
 }
