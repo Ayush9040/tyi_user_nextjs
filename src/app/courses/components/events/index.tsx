@@ -80,7 +80,7 @@ const EventsCard = () => {
     useEffect(() => {
         const updateViewport = () => {
             const w = window.innerWidth
-            if (w >= 1024) setSlidesToShow(4)
+            if (w >= 1200) setSlidesToShow(4)
             else if (w >= 768) setSlidesToShow(2)
             else setSlidesToShow(1)
         }
