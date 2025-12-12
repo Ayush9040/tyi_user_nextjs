@@ -1053,11 +1053,33 @@ $font-family-decorative: 'Joti One', serif;
    RESPONSIVE
    ========================================== */
 
+/* Desktop slider: show above 1024px, hide below */
+.desktopSlider {
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .desktopSlider {
+    display: none; // Hide desktop slider below 1024px
+  }
+}
+
+/* Mobile slider: hide above 1024px, show below */
+.mobileSlider {
+  display: none; // Hide mobile slider by default (above 1024px)
+}
+
+@media (max-width: 1023px) {
+  .mobileSlider {
+    display: block; // Show mobile slider below 1024px
+  }
+}
+
 /* Below 1024px: keep LEFT content + RIGHT image + BOTTOM buttons,
    just shrink fonts & image so it fits even at 320px */
    @media (max-width: 1023px) {
     .trainingHighlightSection {
-      display: none; // Hide slider below 1024px
+      // display: none; // Removed - now controlled by .desktopSlider and .mobileSlider classes
     }
   
     .trainingHighlightCard {
@@ -1176,8 +1198,15 @@ $font-family-decorative: 'Joti One', serif;
   /* 2 cards in a row on desktop, responsive width and no breaking */
   @media (min-width: 1024px) {
     .trainingHighlightSection {
-      display: block; // Show slider above 1024px
       padding: 0px 80px 16px 80px;
+    }
+    
+    .desktopSlider {
+      display: block; // Show desktop slider above 1024px
+    }
+    
+    .mobileSlider {
+      display: none; // Hide mobile slider above 1024px
     }
   
     .trainingHighlightContainer {

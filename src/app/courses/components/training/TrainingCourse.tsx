@@ -8,6 +8,7 @@ import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import styles from './styles.module.scss'
 import CourseDetailsButton from '../CourseDetailsButton'
+import SliderMobile from './slideMobile/SliderMobile'
 
 type TrainingCourseItem = {
     id: number
@@ -402,7 +403,7 @@ const TrainingCourse = () => {
                 </div>
             </section>
             <section className={styles.trainingHighlightSection} aria-label="Featured Teacher Training Cards">
-                <div className={styles.trainingHighlightContainer}>
+                <div className={`${styles.trainingHighlightContainer} ${styles.desktopSlider}`}>
                     <Slider {...highlightSliderSettings}>
                         {highlightCourses.map((course) => (
                             <div key={course.id} className={styles.trainingHighlightSlide}>
@@ -505,6 +506,9 @@ const TrainingCourse = () => {
                             </div>
                         ))}
                     </Slider>
+                </div>
+                <div className={styles.mobileSlider}>
+                    <SliderMobile />
                 </div>
             </section>
             <div className={styles.hindiTextBar}>
