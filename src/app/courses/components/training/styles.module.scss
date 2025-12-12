@@ -739,8 +739,9 @@ $font-family-decorative: 'Joti One', serif;
 }
 
 
-// 1024px–1300px: two equal columns that shrink together
-@media (min-width: 1024px) and (max-width: 1299px) {
+
+// 1024px–1439px: restore original width distribution (40/60) with height matching
+@media (min-width: 1024px) and (max-width: 1441px) {
   .content {
     align-items: stretch; // so both columns grow/shrink vertically together
   }
@@ -748,19 +749,22 @@ $font-family-decorative: 'Joti One', serif;
   .accordionContainer {
     display: flex;
     flex-direction: column;
-    flex: 1 1 0;     // equal flex basis
-    width: auto;     // remove fixed 520px constraint
-    max-width: none; // let it share space equally
+    flex: 0 0 520px; // fixed width (original)
+    width: 520px;    // fixed width (original)
   }
 
   .desktopImageContainer {
     display: flex;
-    flex: 1 1 0;     // equal flex basis
-    max-width: none; // no max-width limiting it
+    flex: 1;         // takes remaining space (original)
+    align-items: stretch;
+    padding-bottom: 1px; // mirrors button padding to align visual baseline
+    box-sizing: border-box; // include padding in the stretched height
   }
 
   .imageWrapper {
-    max-width: 100%; // fill its half instead of clamping to 681px
+    max-width: 681px; // original max-width
+    height: calc(100% - 24px); // leave space to align with button padding
+    aspect-ratio: auto;
   }
 }
 
