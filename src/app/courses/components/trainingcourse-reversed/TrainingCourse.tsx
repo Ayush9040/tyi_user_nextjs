@@ -23,7 +23,7 @@ type TrainingCourseItem = {
 }
 
 // Icon background colors
-const iconBgs = ['#ECF0F3', '#fdf1ff', '#F9FBE7']
+const iconBgs = ['#ecf0f3', '#fdf1ff', '##f9fbe7', '#fbe9e7', '#f1f8e9', '#f1f8e9']
 
 // Single banner image (right side + mobile expanded image)
 const trainingBanner = '/assets/courses/certificate-banner.webp'
@@ -35,7 +35,7 @@ const trainingItems: TrainingCourseItem[] = [
         description:
             'An introductory yoga program combining theory, lifestyle experience, and foundational asana training.',
         iconBg: iconBgs[0],
-        icon: '/assets/courses/training-1.svg',
+        icon: '/assets/courses/course-card-1.svg',
         image: trainingBanner,
         imageMobile: trainingBanner,
         link: '/courses',
@@ -47,7 +47,7 @@ const trainingItems: TrainingCourseItem[] = [
         description:
             'Build on your foundation with deeper asana practice, anatomy, and practical teaching exposure.',
         iconBg: iconBgs[1],
-        icon: '/assets/courses/training-2.svg',
+        icon: '/assets/courses/course-card-2.svg',
         image: trainingBanner,
         imageMobile: trainingBanner,
         link: '/courses',
@@ -59,7 +59,7 @@ const trainingItems: TrainingCourseItem[] = [
         description:
             'Advance your journey with intensive practice, philosophy, and mentorship for professional teachers.',
         iconBg: iconBgs[2],
-        icon: '/assets/courses/training-3.svg',
+        icon: '/assets/courses/course-card-3.svg',
         image: trainingBanner,
         imageMobile: trainingBanner,
         link: '/courses',
@@ -71,7 +71,7 @@ const trainingItems: TrainingCourseItem[] = [
         description:
             'Advance your journey with intensive practice, philosophy, and mentorship for professional teachers.',
         iconBg: iconBgs[2],
-        icon: '/assets/courses/training-3.svg',
+        icon: '/assets/courses/course-card-4.svg',
         image: trainingBanner,
         imageMobile: trainingBanner,
         link: '/courses',
@@ -83,7 +83,7 @@ const trainingItems: TrainingCourseItem[] = [
         description:
             'Advance your journey with intensive practice, philosophy, and mentorship for professional teachers.',
         iconBg: iconBgs[2],
-        icon: '/assets/courses/training-3.svg',
+        icon: '/assets/courses/course-card-5.svg',
         image: trainingBanner,
         imageMobile: trainingBanner,
         link: '/courses',
@@ -95,7 +95,7 @@ const trainingItems: TrainingCourseItem[] = [
         description:
             'Advance your journey with intensive practice, philosophy, and mentorship for professional teachers.',
         iconBg: iconBgs[2],
-        icon: '/assets/courses/training-3.svg',
+        icon: '/assets/courses/course-card-6.svg',
         image: trainingBanner,
         imageMobile: trainingBanner,
         link: '/courses',
