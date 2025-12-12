@@ -1,3 +1,28 @@
+@use 'sass:color';
+
+// ===============================
+// VARIABLES
+// ===============================
+$signature-bg: #ffffff;
+$signature-text-primary: #1a1a1a;
+$signature-text-secondary: #262626;
+$signature-brand-primary: #ff6347;
+$signature-brand-secondary: #111827;
+$signature-accordion-bg: #fff4e6;
+$signature-accordion-border: #deb887;
+$signature-accordion-icon-bg-1: #ecf0f3;
+$signature-accordion-icon-bg-2: #f3e5f5;
+$signature-accordion-icon-bg-3: #f9fbe7;
+$signature-accordion-icon-bg-4: #fbe9e7;
+$signature-accordion-icon-bg-5: #f1f8e9;
+$signature-decorative-text: #ffe8d7;
+
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+  'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+$font-family-decorative: 'Joti One', serif;
+
+
 // =======================================
 // FEATURED TRAINING CARDS (NEW SECTION)
 // =======================================
