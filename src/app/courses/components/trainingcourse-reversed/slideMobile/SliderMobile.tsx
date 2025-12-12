@@ -12,20 +12,20 @@ const highlightCourses = [
     {
         id: 1,
         title:
-            '200-Hours Basic YTTC – BTTC 1 Month (Batch 1 Online & On Campus-English',
+            'Certificate Yoga Therapy Course - Online & On Campus',
         description:
             'Comprehensive training to build a strong foundation in yoga teaching.',
-        image: '/assets/courses/training-1.webp',
+        image: '/assets/courses/certificate-card-1.webp',
         enrollLink: '/courses',
         detailsLink: '/courses',
     },
     {
         id: 2,
         title:
-            '500-Hours Intermediate Yoga Teacher Training Course - ITTC 3 months (Online - English)',
+            'Certificate Program on Yoga for Lung Cancer - Online',
         description:
             'Advanced training deepen practice with in-depth teaching skills.',
-        image: '/assets/courses/training-2.webp',
+        image: '/assets/courses/certificate-card-2.webp',
         enrollLink: '/courses',
         detailsLink: '/courses',
     },
