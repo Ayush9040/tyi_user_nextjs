@@ -1057,7 +1057,7 @@ $font-family-decorative: 'Joti One', serif;
    just shrink fonts & image so it fits even at 320px */
    @media (max-width: 1023px) {
     .trainingHighlightSection {
-      padding: 8px 16px 8px 16px;
+      display: none; // Hide slider below 1024px
     }
   
     .trainingHighlightCard {
@@ -1176,6 +1176,7 @@ $font-family-decorative: 'Joti One', serif;
   /* 2 cards in a row on desktop, responsive width and no breaking */
   @media (min-width: 1024px) {
     .trainingHighlightSection {
+      display: block; // Show slider above 1024px
       padding: 0px 80px 16px 80px;
     }
   
