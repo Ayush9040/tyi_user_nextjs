@@ -37,7 +37,7 @@ $font-family-decorative: 'Joti One', serif;
 .trainingCourse {
   width: 100%;
   padding: 25px 16px 20px 16px;
-  background: linear-gradient(180deg, #ffe7d1 0%, #ffe7d100 100%);
+  background: linear-gradient(180deg,#FFF5E7 0%, #FFFFFF 24.3%);
 }
 
 .container {
@@ -1198,7 +1198,7 @@ $font-family-decorative: 'Joti One', serif;
   /* 2 cards in a row on desktop, responsive width and no breaking */
   @media (min-width: 1024px) {
     .trainingHighlightSection {
-      padding: 0px 80px 16px 80px;
+      padding: 0px 80px 46px 80px;
     }
     
     .desktopSlider {
