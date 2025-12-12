@@ -1,0 +1,1397 @@
+@use 'sass:color';
+
+// ===============================
+// VARIABLES
+// ===============================
+$signature-bg: #ffffff;
+$signature-text-primary: #1a1a1a;
+$signature-text-secondary: #262626;
+$signature-brand-primary: #ff6347;
+$signature-brand-secondary: #111827;
+$signature-accordion-bg: #fff4e6;
+$signature-accordion-border: #deb887;
+$signature-accordion-icon-bg-1: #ecf0f3;
+$signature-accordion-icon-bg-2: #f3e5f5;
+$signature-accordion-icon-bg-3: #f9fbe7;
+$signature-accordion-icon-bg-4: #fbe9e7;
+$signature-accordion-icon-bg-5: #f1f8e9;
+$signature-decorative-text: #ffe8d7;
+
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+  'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+$font-family-decorative: 'Joti One', serif;
+
+// ===============================
+// BASE / MOBILE-FIRST (< 768px)
+// ===============================
+
+.outerSection {
+  position: relative;
+  width: 100%;
+  background-color: $signature-bg;
+  margin-top: -1px
+}
+
+// same idea as .coursesHero – gradient background + padding
+.trainingCourse {
+  width: 100%;
+  padding: 25px 16px 20px 16px;
+  background: linear-gradient(180deg, #ffe7d1 0%, #ffe7d100 100%);
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px; // restricted like sibling component
+  margin: 0 auto;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+// Header Section
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2em;
+  color: $signature-text-primary;
+  margin: 0;
+  width: 100%;
+  color: #0d0d0d;
+}
+
+.description {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5em;
+  color: $signature-text-secondary;
+  margin: 0;
+  width: 100%;
+  max-width: 730px;
+  color: #262626 !important;
+}
+
+.mobileDescription {
+  display: block;
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5em;
+  color: $signature-text-secondary;
+  margin: 0;
+  width: 100%;
+  color: #262626;
+}
+
+.desktopDescription {
+  display: none;
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.556em;
+  color: $signature-text-secondary;
+  margin: 0;
+  width: 100%;
+  color: #262626;
+}
+
+// Main Content: Accordion + Image
+.content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+// Mobile Accordion Container (< 768px)
+.mobileAccordionContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// Mobile Accordion Card (with image inside)
+.mobileAccordionItem {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.mobileAccordionExpanded {
+  background: transparent;
+}
+
+.mobileAccordionCollapsed {
+  background: transparent;
+}
+
+// Mobile Card Image Wrapper (at top of card)
+.mobileCardImageWrapper {
+  width: 100%;
+  height: 260px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  background: #ecf0f3;
+}
+
+.mobileCardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+// Mobile Card Content (below image)
+.mobileCardContent {
+  width: 100%;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+// Expanded card content
+.mobileAccordionExpanded .mobileCardContent {
+  background: $signature-accordion-bg;
+  border: 1px solid $signature-accordion-border;
+  border-radius: 0 0 16px 16px;
+}
+
+// Collapsed card content
+.mobileAccordionCollapsed .mobileCardContent {
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+}
+
+.mobileCardHeader {
+  width: 100%;
+  padding: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 244, 230, 0.3);
+  }
+}
+
+// Expanded state header padding
+.mobileAccordionExpanded .mobileCardHeader {
+  padding: 24px;
+}
+
+// Mobile Expanded Content
+.mobileExpandedContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 24px 24px 24px;
+  padding-left: 76px;
+}
+
+.volunteerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $signature-brand-primary;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 4px 0;
+  transition: transform 0.2s ease, gap 0.2s ease;
+  width: fit-content;
+
+  &:hover {
+    transform: translateX(4px);
+    gap: 8px;
+  }
+}
+
+.volunteerLinkText {
+  font-family: $font-family;
+  font-weight: 600;
+}
+
+// Mobile View More Container
+.mobileViewMoreContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin-top: 0;
+}
+
+.mobileViewMoreButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $signature-brand-secondary;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1em;
+  padding: 4px 0;
+  transition: transform 0.2s ease, gap 0.2s ease;
+}
+
+.mobileViewMoreText {
+  font-family: $font-family;
+  font-weight: 600;
+  border-bottom: 0.5px solid #000000;
+}
+
+// Left Side: Accordion Container (Desktop only)
+.accordionContainer {
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  gap: 0;
+}
+
+// Desktop Image Container - hide on mobile
+.imageContainer {
+  display: none;
+}
+
+.accordion {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// Accordion Item Base
+.accordionItem {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+// Expanded Item
+.accordionItemExpanded {
+  background-color: $signature-accordion-bg;
+  border: 1px solid $signature-accordion-border;
+}
+
+.expandedItem {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+// Collapsed Item
+.accordionItemCollapsed {
+  background: transparent;
+  border: none;
+}
+
+.collapsedItem {
+  width: 100%;
+  padding: 24px;
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: rgba(255, 244, 230, 0.3);
+  }
+
+  &:focus {
+    outline: 2px solid $signature-brand-primary;
+    outline-offset: 2px;
+  }
+}
+
+// Icon + Title Row
+.iconTitleRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.iconWrapper {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  flex-shrink: 0;
+}
+
+.iconImage {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.accordionTitle {
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.22em;
+  color: $signature-text-primary;
+  margin: 0;
+  flex: 1;
+}
+
+// Expanded Content
+.expandedContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 0 0 52px;
+  width: 100%;
+}
+
+.accordionDescription {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5em;
+  color: $signature-text-primary;
+  margin: 0;
+}
+
+.learnMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $signature-brand-secondary;
+  text-decoration: none;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 4px 0;
+  transition: transform 0.2s ease, gap 0.2s ease;
+  width: fit-content;
+
+  &:hover {
+    transform: translateX(4px);
+    gap: 8px;
+  }
+
+  &:active {
+    transform: translateX(2px);
+  }
+}
+
+.learnMoreText {
+  font-family: $font-family;
+  font-weight: 600;
+}
+
+.chevronIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+// View More Button Container
+.viewMoreContainer {
+  width: 100%;
+  padding: 24px 24px 24px 0px;
+  margin-top: 0;
+}
+
+// Desktop: Right Side Image Container
+.desktopImageContainer {
+  width: 100%;
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+// base: reduced height via aspect ratio, overridden at some breakpoints
+.imageWrapper {
+  width: 100%;
+  max-width: 681px;
+  height: auto;
+  aspect-ratio: 681 / 420;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: $signature-accordion-icon-bg-1;
+}
+
+.offeringImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.3s ease;
+}
+
+.decorativeText {
+  position: absolute;
+  left: 0px;
+  top: 0;
+  width: 90px;
+  height: 39px;
+  font-family: $font-family-decorative;
+  font-weight: 400;
+  line-height: 1.334em;
+  color: $signature-decorative-text;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.9;
+}
+
+.decorativeText img {
+  width: 100%;
+  height: 100%;
+}
+
+// ===============================
+// TABLET (≥ 768px)
+// ===============================
+@media (min-width: 768px) {
+  .trainingCourse {
+    padding: 40px 32px 40px 32px;
+  }
+
+  .container {
+    gap: 48px;
+    margin-top: 0px;
+  }
+
+  .header {
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .mobileDescription {
+    display: none;
+  }
+
+  .desktopDescription {
+    display: block;
+    font-size: 16px;
+  }
+
+  .description {
+    display: none;
+  }
+
+  .content {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .accordionTitle {
+    font-size: 18px;
+    line-height: 1.222em;
+  }
+
+  .accordionDescription {
+    font-size: 15px;
+  }
+
+  .desktopImageContainer {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .decorativeText {
+    display: block;
+  }
+
+  .mobileViewMoreContainer {
+    display: none;
+  }
+}
+
+// ===============================
+// DESKTOP (≥ 1024px)
+// ===============================
+@media (min-width: 1024px) {
+  .trainingCourse {
+    padding: 46px 80px 32px 80px;
+  }
+
+  .container {
+    gap: 44px;
+  }
+
+  .header {
+    align-items: center;
+    text-align: center;
+  }
+
+  .title {
+    font-size: 48px;
+    color: #1a1a1a;
+  }
+
+  .decorativeText {
+    width: 160px;
+    height: 59px;
+    left: 0;
+  }
+
+  .desktopDescription {
+    font-size: 18px;
+    line-height: 1.556em;
+    max-width: 980px;
+  }
+
+  .content {
+    gap: 34px;
+  }
+
+  // widened column so card desc fits in ~2 lines
+  .accordionContainer {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 520px;
+    width: 520px;
+  }
+
+  .accordionDescription {
+    font-size: 15px;
+    line-height: 1.5em;
+  }
+
+  .desktopImageContainer {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    justify-content: flex-start;
+    max-width: 681px;
+  }
+
+  .mobileAccordionContainer {
+    display: none;
+  }
+}
+
+/* ≥1024px: lock image height so it lines up with cards + button */
+@media (min-width: 1024px) {
+  .desktopImageContainer {
+    align-items: stretch;
+  }
+
+  .imageWrapper {
+    height: 460px; // << adjust this value to match the bottom of the CourseDetailsButton
+    aspect-ratio: auto;
+  }
+}
+
+@media (min-width: 1200px) {
+  .content {
+    gap: 64px;
+  }
+}
+
+// ===============================
+// LARGE DESKTOP (≥ 1440px)
+// ===============================
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1216px; // match sibling
+    gap: 64px;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.21em;
+    width: auto;
+    max-width: 726px;
+  }
+
+  .description {
+    font-size: 18px;
+    line-height: 1.556em;
+    width: auto;
+    max-width: 751.9px;
+  }
+
+  .content {
+    flex-direction: row;
+    gap: 64px;
+    align-items: flex-start;
+  }
+
+  .accordionContainer {
+    flex: 0 0 520px;
+    width: 520px;
+  }
+
+  .accordion {
+    gap: 12px;
+  }
+
+  .expandedItem {
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .collapsedItem {
+    padding: 24px;
+  }
+
+  .iconTitleRow {
+    gap: 16px;
+  }
+
+  .iconWrapper {
+    padding: 6px;
+  }
+
+  .expandedContent {
+    gap: 16px;
+    padding: 0 0 0 52px;
+  }
+
+  .viewMoreContainer {
+    padding: 24px 24px 24px 0px;
+  }
+
+  .imageWrapper {
+    max-width: 681px;
+    border-radius: 16px;
+    aspect-ratio: auto;
+    height: 460px; // match button alignment on large screens as well
+  }
+
+  .decorativeText {
+    position: absolute;
+    left: 0px;
+    top: 0;
+    width: 241px;
+    height: 59px;
+    font-family: $font-family-decorative;
+    font-weight: 400;
+    line-height: 1.334em;
+    color: $signature-decorative-text;
+    pointer-events: none;
+    z-index: 1;
+    display: block;
+  }
+}
+
+// TABLET W/ BUTTON AT BOTTOM (768px–1023px)
+@media (min-width: 768px) and (max-width: 1023px) {
+  .content {
+    flex-direction: row;
+    flex-wrap: wrap; // allow items to wrap to next line
+    align-items: flex-start;
+  }
+
+  .mobileAccordionContainer {
+    flex: 1 1 50%; // left column
+  }
+
+  .desktopImageContainer {
+    display: flex;
+    flex: 1 1 50%; // right column
+  }
+
+  .mobileViewMoreContainer {
+    display: flex;           // re-enable the button in this range
+    flex-basis: 100%;        // take full width, new row
+    justify-content: center; // center the button
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .desktopImageContainer {
+    display: none !important; // force hide image
+  }
+}
+
+
+
+// 1024px–1439px: restore original width distribution (40/60) with height matching
+@media (min-width: 1024px) and (max-width: 1441px) {
+  .content {
+    align-items: stretch; // so both columns grow/shrink vertically together
+  }
+
+  .accordionContainer {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 520px; // fixed width (original)
+    width: 520px;    // fixed width (original)
+  }
+
+  .desktopImageContainer {
+    display: flex;
+    flex: 1;         // takes remaining space (original)
+    align-items: stretch;
+    padding-bottom: 1px; // mirrors button padding to align visual baseline
+    box-sizing: border-box; // include padding in the stretched height
+  }
+
+  .imageWrapper {
+    max-width: 681px; // original max-width
+    height: calc(100% - 24px); // leave space to align with button padding
+    aspect-ratio: auto;
+  }
+}
+
+
+// =======================================
+// FEATURED TRAINING CARDS (NEW SECTION)
+// =======================================
+
+.trainingHighlightSection {
+  width: 100%;
+  padding: 8px 16px 8px 16px;
+  background-color: $signature-bg;
+}
+
+.trainingHighlightContainer {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+
+  // slick list spacing hack: keeps outer padding same, adds gap between slides
+ // ✅ allow "peek" next card + variable width to work nicely
+ :global(.slick-list) {
+  // margin: 0 -px;      // keep your spacing hack
+  overflow: hidden;
+  padding-right: 64px; // ✅ controls how much next card is visible
+}
+
+// ✅ important for variableWidth
+:global(.slick-track) {
+  display: flex !important;
+  align-items: stretch;
+}
+
+:global(.slick-slide) {
+  height: auto;
+}
+
+// ✅ react-slick wraps each slide inside an extra div — shrink wrap it
+:global(.slick-slide > div) {
+  display: inline-block; // critical
+  height: 100%;
+}
+
+  // slick dots styling (match TransformationCard)
+  :global(.slick-dots) {
+    bottom: -8px;
+    list-style: none;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    position: absolute;
+
+    li {
+      width: 8px;
+      height: 8px;
+      margin: 0;
+      padding: 0;
+      flex-shrink: 0;
+
+      button {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.2) !important;
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        border: none;
+        cursor: pointer;
+        font-size: 0;
+        line-height: 0;
+        transition: background 0.3s ease, background-color 0.3s ease,
+          transform 0.3s ease;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.4) !important;
+          background-color: rgba(0, 0, 0, 0.4) !important;
+        }
+
+        &:before {
+          display: none !important;
+          content: none !important;
+        }
+      }
+    }
+  }
+
+  // active dot color using course accent
+  :global(.slick-dots li.slick-active button),
+  :global(.slick-dots .slick-active button) {
+    background: rgba(188, 79, 49, 1) !important;
+    background-color: rgba(188, 79, 49, 1) !important;
+    transform: scale(1.2) !important;
+  }
+
+  :global(.slick-dots li.slick-active button::before) {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+.trainingHighlightSlide {
+  padding: 0 8px 36px 0; // space for dots below
+  width: fit-content;
+  max-width: 680px; // tweak if needed
+}
+
+.trainingHighlightCard {
+  // width: 100%;
+  width: auto;
+  background: #ffffff;
+  border-radius: 20.65px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 20px 24px;
+  gap: 18px;
+}
+
+
+/* TOP AREA: left + right side equal height */
+.trainingHighlightTop {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  flex: 1 1 auto;
+  align-items: center; // center both columns when left is short
+}
+
+.trainingHighlightLeft {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trainingHighlightRight {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px; // keep the image column tall even if left content is short
+}
+
+.trainingHighlightImage {
+  width: 227px;
+  height: 280px;
+  min-height: 280px;
+  border-radius: 15.48px;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* Title + Description */
+.trainingHighlightTextBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trainingHighlightTitle {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4;
+  color: $signature-text-primary;
+}
+
+.trainingHighlightDescription {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.6;
+  color: $signature-text-secondary;
+}
+
+/* Meta items – 4 single-line rows */
+.trainingHighlightMetaList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trainingHighlightMetaItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.metaIconWrapper {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+}
+
+.metaSingleLine {
+  font-family: $font-family;
+  font-weight: 500;
+  font-size: 13px;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================
+   BUTTONS — SAME ROW, EQUAL WIDTH
+   ========================================== */
+.trainingHighlightActions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 12px;
+  justify-content: stretch;
+  align-items: stretch;
+}
+
+/* Make BOTH buttons equal width */
+.enrollButton,
+.learnMoreButton {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 10.33px 20.66px;
+  height: 46.475px;
+  border-radius: 5.16px;
+
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Learn More FIRST */
+.learnMoreButton {
+  order: 1;
+  border: 1.03px solid #111827;
+  background: transparent;
+  color: #111827;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: #111827;
+    color: white;
+  }
+}
+
+/* Enroll Now SECOND */
+.enrollButton {
+  order: 2;
+  border: none;
+  background: rgba(202, 70, 37, 1); // required color
+  color: white;
+  transition: all 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background: color.scale(rgba(202, 70, 37, 1), $lightness: -5%);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+/* Desktop slider: show above 1024px, hide below */
+.desktopSlider {
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .desktopSlider {
+    display: none; // Hide desktop slider below 1024px
+  }
+}
+
+/* Mobile slider: hide above 1024px, show below */
+.mobileSlider {
+  display: none; // Hide mobile slider by default (above 1024px)
+}
+
+@media (max-width: 1023px) {
+  .mobileSlider {
+    display: block; // Show mobile slider below 1024px
+  }
+}
+
+/* Below 1024px: keep LEFT content + RIGHT image + BOTTOM buttons,
+   just shrink fonts & image so it fits even at 320px */
+   @media (max-width: 1023px) {
+    .trainingHighlightSection {
+      // display: none; // Removed - now controlled by .desktopSlider and .mobileSlider classes
+    }
+  
+    .trainingHighlightCard {
+      padding: 16px 12px 16px 12px;
+      gap: 12px;
+    }
+  
+    .trainingHighlightTop {
+      flex-direction: row;   // keep row (no stacking)
+      gap: 12px;
+      align-items: center;
+    }
+  
+    .trainingHighlightLeft {
+      gap: 10px;
+    }
+  
+    .trainingHighlightTitle {
+      font-size: 16px;
+      line-height: 1.35;
+    }
+  
+    .trainingHighlightDescription {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  
+    .trainingHighlightMetaList {
+      gap: 6px;
+    }
+  
+    .metaIconWrapper {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+  
+      img {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  
+    .metaSingleLine {
+      font-size: 12px;
+    }
+  
+    .trainingHighlightRight {
+      align-items: center;
+      min-height: 210px;
+    }
+  
+    .trainingHighlightImage {
+      width: 150px;
+      height: 210px; // maintain aspect ratio-ish but smaller
+      min-height: 210px;
+    }
+  
+    .trainingHighlightActions {
+      gap: 10px;
+    }
+  
+    .enrollButton,
+    .learnMoreButton {
+      font-size: 13px;
+      padding: 8px 12px;
+      height: 40px;
+    }
+  }
+  
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .trainingHighlightSection {
+      padding: 8px 32px 8px 32px;
+    }
+  }
+  
+  /* Extra-small screens down to ~320px: even more compact */
+  @media (max-width: 480px) {
+    .trainingHighlightSection {
+      padding: 20px 10px 8px 10px;
+    }
+  
+    .trainingHighlightCard {
+      padding: 14px 10px 14px 10px;
+    }
+  
+    .trainingHighlightTop {
+      gap: 8px;
+    }
+  
+    .trainingHighlightTitle {
+      font-size: 14px;
+    }
+  
+    .trainingHighlightDescription {
+      font-size: 12px;
+    }
+  
+    .metaSingleLine {
+      font-size: 11px;
+    }
+  
+    .trainingHighlightImage {
+      width: 120px;
+      height: 168px;
+      min-height: 168px;
+    }
+  
+    .enrollButton,
+    .learnMoreButton {
+      font-size: 12px;
+      padding: 8px 8px;
+      height: 38px;
+    }
+  }
+  
+  /* 2 cards in a row on desktop, responsive width and no breaking */
+  @media (min-width: 1024px) {
+    .trainingHighlightSection {
+      padding: 0px 80px 16px 80px;
+    }
+    
+    .desktopSlider {
+      display: block; // Show desktop slider above 1024px
+    }
+    
+    .mobileSlider {
+      display: none; // Hide mobile slider above 1024px
+    }
+  
+    .trainingHighlightContainer {
+      max-width: 1280px;
+    }
+  
+    .trainingHighlightCard {
+      // width: 100%;
+      width: auto;
+      max-width: none; // avoid fixed widths causing wrapping
+    }
+  
+    .trainingHighlightTop {
+      align-items: center;
+    }
+  }
+  
+  /* Desktop mid-range (1024px–1299px): allow left to compress so image stays fixed */
+  @media (min-width: 1024px) and (max-width: 1299px) {
+    .trainingHighlightTop {
+      gap: 16px; // tighten space between columns
+    }
+  
+    .trainingHighlightLeft {
+      flex: 1 1 0;
+      min-width: 0; // permit text to wrap instead of forcing overflow
+    }
+  
+    .trainingHighlightRight {
+      flex: 0 0 210px; // keep image column stable
+      min-height: 280px;
+    }
+  
+    .trainingHighlightImage {
+      width: 210px;
+      max-width: 100%;
+      height: 280px;
+      min-height: 280px;
+    }
+  
+    .metaSingleLine {
+      white-space: normal;
+    }
+  }
+  
+  /* Larger desktops */
+  @media (min-width: 1440px) {
+    .trainingHighlightContainer {
+      max-width: 1216px;
+      gap: 32px;
+    }
+  
+    .trainingHighlightCard {
+      padding: 28px 28px 22px 28px;
+    }
+  }
+  
+  /* Ensure image height matches left content from 300px to 600px */
+  // @media (min-width: 300px) and (max-width: 600px) {
+  //   .trainingHighlightTop {
+  //     align-items: stretch; // make both columns equal height
+  //   }
+  
+  //   .trainingHighlightRight {
+  //     align-self: stretch;  // ensure the image column stretches fully
+  //     display: flex;
+  //     justify-content: center;
+  //   }
+  
+  //   .trainingHighlightImage {
+  //     height: 100%;        // match the height of the left content
+  //     width: 120px;        // keep it narrow for mobile (adjust as you like)
+  //     max-width: 40vw;     // optional: prevent it from getting too wide
+  //     object-fit: cover;
+  //   }
+  //   .trainingHighlightMetaList {
+  //     gap: 4px;
+  //   }
+    
+  // }
+  
+  
+  /* Super small screens: fix overflow and balance (≤ 420px) */
+  @media (max-width: 420px) {
+    .trainingHighlightTop {
+      align-items: stretch;
+    }
+  
+    /* Allow both columns to shrink inside the card */
+    // .trainingHighlightLeft,
+    // .trainingHighlightRight {
+    //   min-width: 0;
+    // }
+  
+    /* Let left side give away more space */
+    .trainingHighlightLeft {
+      flex: 1 1 auto;
+    }
+  
+    /* Fix a safe width for the image column so it stays inside */
+    .trainingHighlightRight {
+      flex: 0 0 110px; // image column ~110px wide
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+  
+    .trainingHighlightImage {
+      width: 100%;
+      height: 100%;    // fill the right column height
+      object-fit: cover;
+      max-height: 100%;
+    }
+  
+    /* IMPORTANT: allow text to wrap, otherwise left can't shrink */
+    .metaSingleLine {
+      white-space: normal;        // was nowrap
+      overflow: visible;          // no ellipsis needed here
+      text-overflow: clip;
+      font-size: 11px;            // slightly smaller for tight screens
+    }
+  
+    /* Tighten space between the 4 list items */
+    .trainingHighlightMetaList {
+      gap: 3px;
+    }
+  
+    .trainingHighlightCard {
+      padding-inline: 10px;
+    }
+  }
+  
+  
+  // /* Ensure image height matches left content & reduce left width (300px–600px) */
+  @media (min-width: 300px) and (max-width: 600px) {
+  
+    .trainingHighlightTop {
+      align-items: center; 
+    }
+  
+    .trainingHighlightImage {
+      height: 210px;        
+      min-height: 210px;
+      width: auto;          // Let width be naturally determined by height
+      max-width: 120px;     // keeps it controlled
+      object-fit: cover;
+    }
+  }
+  
+  /* =======================================
+     HINDI TEXT DECORATION
+     ======================================= */
+  .hindiTextBar {
+    width: 100vw;                    // full-bleed to the viewport edges
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);     // centers the 100vw block to the viewport
+    display: flex;
+    justify-content: flex-end;       // align graphic to the right edge
+    padding: 0 20px 0 0;              // minimal inset so it visually touches the edge
+  }
+  
+  .hindiTextImage {
+    width: clamp(60px, 18vw, 220px); // desktop baseline, slight inset via parent padding
+    height: auto;
+    display: block;
+  }
+  
+  @media (max-width: 1023px) {
+    .hindiTextBar {
+      padding-right: clamp(6px, 2vw, 12px); // slight inset on tablets/large phones
+    }
+  
+    .hindiTextImage {
+      width: clamp(40px, 32vw, 170px); // reduce size for S/M viewports
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .hindiTextBar {
+      padding-top: 6px;               // small top padding on narrow screens
+      padding-right: clamp(4px, 3vw, 10px);
+    }
+  
+    .hindiTextImage {
+      width: clamp(28px, 42vw, 120px); // slightly smaller on narrow phones
+    }
+  }

@@ -5,6 +5,7 @@ import styles from './styles.module.scss';
 import ChooseCards from './components/choose/ChooseCard';
 import TransformationCard from './components/transformation/TransformationCard';
 import TrainingCourse from './components/training/TrainingCourse';
+import TrainingCourseReversed from './components/trainingcourse-reversed/TrainingCourse';
 
 export default function CoursesPage() {
     return (
@@ -115,6 +116,8 @@ export default function CoursesPage() {
             <TransformationCard />
 
             <TrainingCourse />
+
+            <TrainingCourseReversed />
 
             <Footer />
         </main>

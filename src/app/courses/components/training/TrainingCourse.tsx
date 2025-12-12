@@ -23,7 +23,7 @@ type TrainingCourseItem = {
 }
 
 // Icon background colors
-const iconBgs = ['#ECF0F3', '#F3E5F5', '#F9FBE7']
+const iconBgs = ['#ECF0F3', '#fdf1ff', '#F9FBE7']
 
 // Single banner image (right side + mobile expanded image)
 const trainingBanner = '/assets/courses/training-banner.webp'
