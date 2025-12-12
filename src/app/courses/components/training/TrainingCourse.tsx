@@ -127,10 +127,16 @@ const TrainingCourse = () => {
     const highlightSliderSettings = {
         dots: true,
         arrows: false,
-        infinite: false,
+        infinite: true,
         speed: 400,
-        slidesToShow: isDesktop ? 2 : 1,
+
+        // ✅ variable width needs slidesToShow = 1
+        slidesToShow: 1,
         slidesToScroll: 1,
+
+        // ✅ key options
+        variableWidth: true,
+        swipeToSlide: true,
         adaptiveHeight: true,
     }
 
