@@ -12,7 +12,14 @@ $font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Robo
 // ===============================
 .outerSection {
   width: 100%;
-  background: $bg;
+  background: linear-gradient(180deg, #FFF5E7 0%, #FFFFFF 100%);
+}
+
+// ≥ 1024px use solid bg
+@media (min-width: 1024px) {
+  .outerSection {
+    background: $bg;
+  }
 }
 
 .container {
@@ -25,7 +32,7 @@ $font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Robo
 }
 
 // ===============================
-// TITLE (center)
+// TITLE
 // ===============================
 .title {
   font-family: $font-family-base;
@@ -34,27 +41,28 @@ $font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Robo
   font-size: 24px;
   line-height: 1.25;
   text-align: center;
-
-  // Figma-ish width behavior (not hard padding)
   max-width: 1080px;
   padding-top: 1px;
-  margin: 0;
-  margin-bottom: 10px;
+  margin: 0 0 10px 0;
 }
 
 // ===============================
 // LOGOS
 // ===============================
-.logo {
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-}
-
 .logoWrap {
+  width: 140px;
+  height: 120px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 // Desktop row (default hidden on mobile)
@@ -86,24 +94,33 @@ $font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Robo
   max-width: 560px;
 }
 
-// Description (mobile/tablet style per Figma)
 .description {
   margin: 14px 0 0 0;
   font-family: $font-family-base;
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  letter-spacing: 0;
   text-align: center;
   color: $text;
 }
 
+// ===============================
+// < 1024px: reduce logo size ✅
+// ===============================
+@media (max-width: 1023px) {
+  .logoWrap {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+// Mobile title tweak
 @media screen and (max-width: 768px) {
-  .title{
+  .title {
     font-size: 32px;
     padding: 0 20px;
-  line-height: 1.40;
-  margin-bottom: 0;
+    line-height: 1.4;
+    margin-bottom: 0;
   }
 }
 

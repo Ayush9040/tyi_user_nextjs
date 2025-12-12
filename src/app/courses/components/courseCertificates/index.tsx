@@ -5,9 +5,9 @@ import Image from 'next/image';
 import styles from './styles.module.scss';
 
 type CertificateItem = {
-    src: string; // add your image path
+    src: string;
     alt: string;
-    description?: string; // shown only under 1024px
+    description?: string;
 };
 
 const certificates: CertificateItem[] = [
@@ -26,12 +26,14 @@ const certificates: CertificateItem[] = [
     {
         src: '/assets/courses/certificate-yoga-alliance.webp',
         alt: 'Yoga Alliance',
-        description: 'Yoga Alliance is involved with advocating for self- regulation in the yoga industry.',
+        description:
+            'Yoga Alliance is involved with advocating for self- regulation in the yoga industry.',
     },
     {
         src: '/assets/courses/certificate-iayt.webp',
         alt: 'IAYT',
-        description: 'Yoga Alliance is involved with advocating for self- regulation in the yoga industry.',
+        description:
+            'Yoga Alliance is involved with advocating for self- regulation in the yoga industry.',
     },
 ];
 
@@ -58,17 +60,21 @@ export default function CourseCertificates() {
                     ))}
                 </div>
 
-                {/* Mobile/Tablet (<1024px): stacked like screenshot */}
+                {/* Mobile/Tablet (<1024px): stacked */}
                 <div className={styles.mobileList}>
                     {certificates.map((item) => (
                         <div key={item.alt} className={styles.mobileItem}>
-                            <Image
-                                src={item.src}
-                                alt={item.alt}
-                                width={120}
-                                height={120}
-                                className={styles.logo}
-                            />
+                            {/* ✅ IMPORTANT FIX: use logoWrap here too */}
+                            <div className={styles.logoWrap}>
+                                <Image
+                                    src={item.src}
+                                    alt={item.alt}
+                                    width={120}
+                                    height={120}
+                                    className={styles.logo}
+                                />
+                            </div>
+
                             {item.description ? (
                                 <p className={styles.description}>{item.description}</p>
                             ) : null}
