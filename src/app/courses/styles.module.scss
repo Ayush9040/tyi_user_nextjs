@@ -1,33 +1,22 @@
 @use 'sass:color';
 
 // ===============================
-// VARIABLES
+// VARIABLES (keep yours)
 // ===============================
 $course-bg: #ffffff;
 $course-text-primary: #1a1a1a;
 $course-text-secondary: #262626;
 
-// keep same font tokens
 $font-family: 'Inter', 'Open Sans', sans-serif;
-
 $font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
   'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
   'Helvetica Neue', sans-serif;
 
-// original accent (if used elsewhere)
-$accent: #ff5b2e;
-
-// hero-style tokens (copied from sibling hero file)
-$hero-bg-gradient-start: rgba(255, 213, 170, 1); // #FFD5AA
-$hero-bg-gradient-end: rgba(253, 215, 180, 0.8); // #FDD7B4
-$hero-text-primary: #ffffff;
-$hero-text-secondary: #d9d9d9;
-$hero-brand-primary: #ff6347; // Light/Color/Brand/primary
-$hero-brand-secondary: #111827;
+$hero-brand-primary: #ff6347;
 $hero-background-white: #ffffff;
 
 // ============================================
-// BASE / MOBILE-FIRST STYLES (< 768px)
+// BASE / MOBILE-FIRST ( stacked by default )
 // ============================================
 
 .outerSection {
@@ -38,8 +27,7 @@ $hero-background-white: #ffffff;
 
 .coursesHero {
   width: 100%;
-  // equal top & bottom on mobile, slightly smaller than desktop
-  padding: 25px 16px 80px 16px;
+  padding: 25px 16px 25px 16px;
   background: linear-gradient(180deg, #ffe7d1 0%, #ffe7d100 100%);
 }
 
@@ -48,15 +36,19 @@ $hero-background-white: #ffffff;
   max-width: 1440px;
   margin: 0 auto;
   margin-top: 20px;
+
   display: flex;
-  flex-direction: column; // < 1300px: stacked
+  flex-direction: column; // ✅ default stacked
   gap: 32px;
+
+  min-width: 0;
 }
 
 /* COLUMNS */
 .leftColumn,
 .rightColumn {
   width: 100%;
+  min-width: 0;
 }
 
 .leftColumn {
@@ -65,21 +57,19 @@ $hero-background-white: #ffffff;
   gap: 24px;
 }
 
-/* on stacked layout, images appear below text */
 .rightColumn {
   display: flex;
   justify-content: center;
 }
 
-/* LEFT SIDE HEADER/TEXT – CENTERED FOR STACKED LAYOUT */
-
+/* LEFT CONTENT (stacked alignment) */
 .heroHeader {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  align-items: center;      // center for <1300
-  text-align: center;       // center for <1300
+  align-items: center;
+  text-align: center;
 }
 
 .title {
@@ -93,12 +83,6 @@ $hero-background-white: #ffffff;
   max-width: 900px;
 }
 
-/* MOBILE: each phrase can be its own line (if used) */
-.titleLine {
-  display: block;
-  white-space: nowrap;
-}
-
 .description {
   font-family: $font-family-base;
   font-weight: 400;
@@ -110,23 +94,19 @@ $hero-background-white: #ffffff;
   max-width: 900px;
 }
 
-/* CTA BUTTON */
-
 .heroActions {
   display: flex;
   align-items: center;
-  justify-content: center; // CENTER for <1300px
+  justify-content: center;
   width: 100%;
 }
 
-/* EXACT Program Finder / secondaryButton style for Explore button */
 .ctaButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 20px; // Mobile padding
-  // width: 100%;        // full-width on mobile
-  height: 44px;       // Mobile height
+  padding: 12px 20px;
+  height: 44px;
   border-radius: 999px;
   background: $hero-brand-primary;
   color: $hero-background-white;
@@ -134,18 +114,14 @@ $hero-background-white: #ffffff;
   font-weight: 600;
   font-size: 14px;
   line-height: 1em;
-  text-align: center;
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   cursor: pointer;
   border: none;
+  transition: transform 0.2s ease;
 
   &:active {
     transform: scale(0.98);
   }
 }
-
-/* STATS – SINGLE ROW, CENTERED FOR STACKED LAYOUT */
 
 .statsRow {
   margin-top: 24px;
@@ -157,14 +133,12 @@ $hero-background-white: #ffffff;
   flex-wrap: wrap;
 }
 
-/* Divider visible on ALL breakpoints */
 .statItem {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 4px;
-  width: auto;
 
   border-right: 0.5px solid rgba(64, 64, 64, 1);
   padding-right: 16px;
@@ -180,9 +154,8 @@ $hero-background-white: #ffffff;
 .statNumber {
   font-family: $font-family;
   font-weight: 800;
-  font-size: 28px; // mobile original
+  font-size: 28px;
   line-height: 1.2em;
-  letter-spacing: -0.02em;
   color: black;
   white-space: nowrap;
 }
@@ -190,59 +163,107 @@ $hero-background-white: #ffffff;
 .statLabel {
   font-family: $font-family;
   font-weight: 400;
-  font-size: 14px; // mobile original
+  font-size: 14px;
   line-height: 1.4em;
-  letter-spacing: -0.02em;
   color: rgba(64, 64, 64, 1);
 }
 
-/* RIGHT SIDE IMAGE STACK – MOBILE / STACKED */
+/* ===========================================================
+   RIGHT IMAGE STACK — ✅ KEEP EXACTLY AS-IS
+   =========================================================== */
 
 .heroImageStack {
   position: relative;
   width: 100%;
-  max-width: 560px;
+
+  /* ----- GROUP SIZE (scales smoothly 375 -> 1440) ----- */
+  --stack-w: clamp(343px, calc(343px + (100vw - 375px) * 0.2986), 661px);
+  --stack-h: clamp(
+    279.32px,
+    calc(279.32px + (100vw - 375px) * 0.2432),
+    538.28px
+  );
+
+  /* ----- HERO 1 (top big) ----- */
+  --h1-w: clamp(298.37px, calc(298.37px + (100vw - 375px) * 0.2597), 575px);
+  --h1-h: clamp(195.11px, calc(195.11px + (100vw - 375px) * 0.1698), 376px);
+  --h1-x: clamp(44.63px, calc(44.63px + (100vw - 375px) * 0.03884), 86px);
+  --h1-y: 0px;
+  --h1-r: clamp(
+    9.88525px,
+    calc(9.88525px + (100vw - 375px) * 0.00861),
+    19.05px
+  );
+
+  /* ----- HERO 2 (bottom-left) ----- */
+  --h2-w: clamp(154.12px, calc(154.12px + (100vw - 375px) * 0.13415), 297px);
+  --h2-h: clamp(112.6px, calc(112.6px + (100vw - 375px) * 0.09803), 217px);
+  --h2-x: 0px;
+  --h2-y: clamp(
+    141.29px,
+    calc(141.29px + (100vw - 375px) * 0.1229),
+    272.14px
+  );
+  --h2-r: clamp(
+    4.94003px,
+    calc(4.94003px + (100vw - 375px) * 0.00430),
+    9.52px
+  );
+
+  /* ----- HERO 3 (bottom-right) ----- */
+  --h3-w: clamp(183.69px, calc(183.69px + (100vw - 375px) * 0.15982), 354px);
+  --h3-h: clamp(128.69px, calc(128.69px + (100vw - 375px) * 0.11197), 248px);
+  --h3-x: clamp(159.31px, calc(159.31px + (100vw - 375px) * 0.13867), 307px);
+  --h3-y: clamp(
+    150.63px,
+    calc(150.63px + (100vw - 375px) * 0.13097),
+    290.14px
+  );
+  --h3-r: clamp(
+    9.88525px,
+    calc(9.88525px + (100vw - 375px) * 0.00861),
+    19.05px
+  );
+
+  width: var(--stack-w);
+  height: var(--stack-h);
+  max-width: 100%;
   margin: 0 auto;
 }
 
+/* All figures are absolutely positioned in the stack */
 .heroImageMain,
 .heroImageSmall {
-  position: relative;
+  position: absolute;
   overflow: hidden;
-  border-radius: 12px;
-  background-color: #f3f3f3;
+  background: #f3f3f3;
 }
 
 .heroImageMain {
-  width: 100%;
-  padding-bottom: 60%; // aspect ratio
+  left: var(--h1-x);
+  top: var(--h1-y);
+  width: var(--h1-w);
+  height: var(--h1-h);
+  border-radius: var(--h1-r);
 }
 
-.heroImageBottomRow {
-  display: flex;
-  gap: 16px;
-  margin-top: -72px; // overlap into main
-  padding-left: 40px;
-  padding-right: 16px;
-}
-
-.heroImageSmall {
-  flex: 1 1 0;
-  width: 100%;
-  padding-bottom: 50%; // a bit taller for hero 2 & 3 on mobile
-}
-
-/* HERO 2 (LEFT SMALL IMAGE) — SHIFT LEFT */
 .heroImageSmallLeft {
-  transform: translate(-18px, 12px);
+  left: var(--h2-x);
+  top: var(--h2-y);
+  width: var(--h2-w);
+  height: var(--h2-h);
+  border-radius: var(--h2-r);
 }
 
-/* HERO 3 (RIGHT SMALL IMAGE) — SHIFT RIGHT */
 .heroImageSmallRight {
-  transform: translate(18px, 32px);
+  left: var(--h3-x);
+  top: var(--h3-y);
+  width: var(--h3-w);
+  height: var(--h3-h);
+  border-radius: var(--h3-r);
 }
 
-/* Next.js Image fill support */
+/* Next Image fill */
 .heroImageMain :global(img),
 .heroImageSmall :global(img) {
   position: absolute;
@@ -252,22 +273,16 @@ $hero-background-white: #ffffff;
   object-fit: cover;
 }
 
-// ============================================
-// TABLET STYLES (≥ 768px)
-// ============================================
-
+/* ============================================
+// TABLET (≥ 768px)
+// ============================================ */
 @media (min-width: 768px) {
   .coursesHero {
-    // equal top & bottom, more than mobile
-    padding: 40px 32px 110px 32px;
+    padding: 40px 32px 40px 32px;
   }
 
   .container {
     gap: 48px;
-  }
-
-  .heroHeader {
-    gap: 24px;
   }
 
   .title {
@@ -276,15 +291,6 @@ $hero-background-white: #ffffff;
 
   .description {
     font-size: 16px;
-  }
-
-  .titleLine {
-    display: inline;
-    white-space: normal;
-  }
-
-  .titleLine:nth-child(3) {
-    display: block;
   }
 
   .statsRow {
@@ -300,17 +306,6 @@ $hero-background-white: #ffffff;
     margin-top: 8px;
   }
 
-  .heroImageMain {
-    padding-bottom: 56%;
-  }
-
-  .heroImageBottomRow {
-    margin-top: -80px;
-    padding-left: 56px;
-    padding-right: 24px;
-  }
-
-  /* match hero secondaryButton tablet behavior */
   .ctaButton {
     width: auto;
     min-width: 120px;
@@ -319,55 +314,61 @@ $hero-background-white: #ffffff;
   }
 }
 
-// ============================================
-// WIDE TABLET / SMALL DESKTOP (≥ 1024px & < 1300px)
-// STILL STACKED: TEXT ON TOP, IMAGES BELOW, CENTERED
-// ============================================
-
-@media (min-width: 1024px) and (max-width: 1299px) {
+/* ============================================
+// ✅ KEEP STACKED FROM 1024px TO 1329px (prevents image breaking)
+// ============================================ */
+@media (min-width: 1024px) {
   .coursesHero {
-    // equal top & bottom
-    padding: 40px 80px 110px 80px;
+    padding: 40px 80px 40px 80px;
   }
 
-  .title {
-    font-size: 44px;
+  /* ✅ DO NOT switch to row here */
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 48px;
   }
 
-  .description {
-    font-size: 18px;
-    line-height: 1.556em;
+  /* keep stacked alignment */
+  .heroHeader {
+    align-items: center;
+    text-align: center;
   }
 
+  .heroActions {
+    justify-content: center;
+  }
+
+  .statsRow {
+    justify-content: center;
+  }
+
+  .statItem {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* keep image stack centered in stacked layout */
   .heroImageStack {
-    max-width: 720px;
+    margin: 0 auto;
   }
 
-  .heroImageBottomRow {
-    margin-top: -96px;
-    padding-left: 80px;
-    padding-right: 40px;
-    gap: 24px;
-  }
-
-  .heroImageSmall {
-    padding-bottom: 45%;
+  .ctaButton {
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 99, 71, 0.3);
+      background: color.adjust($hero-brand-primary, $lightness: 5%);
+    }
   }
 }
 
-// ============================================
-// DESKTOP STYLES (≥ 1300px)
-// TWO-COLUMN LAYOUT
-// ============================================
-
-@media (min-width: 1300px) {
-  .coursesHero {
-    // equal top & bottom
-    padding: 50px 80px 110px 80px;
-  }
-
+/* ============================================
+// ✅ TWO-COLUMN ONLY FROM 1330px+ (layout-only change)
+// ============================================ */
+@media (min-width: 1330px) {
   .container {
-    flex-direction: row;       // now 2 columns
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 56px;
@@ -385,102 +386,35 @@ $hero-background-white: #ffffff;
   }
 
   .heroHeader {
-    align-items: flex-start;   // back to left-aligned for wide desktop
+    align-items: flex-start;
     text-align: left;
   }
 
-  /* ≥1300px → left-aligned button */
   .heroActions {
     justify-content: flex-start;
   }
 
-  .title {
-    font-size: 48px;
-  }
-
-  .description {
-    font-size: 18px;
-    line-height: 1.556em;
-  }
-
   .statsRow {
     justify-content: flex-start;
-    gap: 40px;
   }
 
   .statItem {
     align-items: flex-start;
     text-align: left;
-    // border-right / padding already defined in base, no override needed
   }
 
-  .statNumber {
-    font-size: 38px;
-  }
-
-  .statLabel {
-    margin-top: 8px;
-  }
-
-  /* RIGHT IMAGES – DESKTOP LAYOUT */
-
+  /* keep stack aligned nicely on desktop */
   .heroImageStack {
-    width: 100%;
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-  }
-
-  .heroImageMain {
-    width: 90%;
-    padding-bottom: 60%;
-  }
-
-  .heroImageBottomRow {
-    width: 100%;
-    margin-top: -96px;
-    padding-left: 0;
-    padding-right: 0;
-    gap: 24px;
-  }
-
-  .heroImageSmall {
-    flex: 0 0 auto;
-    width: 50%;
-    padding-bottom: 45%;
-  }
-
-  .heroImageSmallLeft {
-    width: 50%;
-    transform: translate(-100px, -8px);
-    padding-bottom: 150px;
-  }
-
-  .heroImageSmallRight {
-    width: 54%;
-    transform: translate(-111px, 40px);
-    padding-bottom: 220px;
-  }
-
-  /* MATCH hero secondaryButton hover exactly */
-  .ctaButton {
-    &:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(255, 99, 71, 0.3);
-      background: color.adjust($hero-brand-primary, $lightness: 5%);
-    }
+    margin: 0;
   }
 }
 
-// ============================================
-// LARGE DESKTOP STYLES (≥ 1440px)
-// ============================================
-
+/* ============================================
+// LARGE DESKTOP (≥ 1440px) — match your perfect layout
+// ============================================ */
 @media (min-width: 1440px) {
   .coursesHero {
-    // equal top & bottom
-    padding: 80px 80px 120px 80px;
+    padding: 80px 80px 80px 80px;
   }
 
   .container {
@@ -488,92 +422,24 @@ $hero-background-white: #ffffff;
     margin: 0 auto;
   }
 
-  .heroHeader {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto 0 0;
-    gap: 16px;
-  }
-
   .title {
     font-size: 48px;
     line-height: 1.21em;
-    width: auto;
-    max-width: 900px;
-  }
-
-  .titleLine:first-child {
-    white-space: nowrap;
   }
 
   .description {
     font-size: 18px;
     line-height: 1.556em;
-    width: auto;
-    max-width: 980px;
-  }
-
-  .statItem {
-    gap: 0;
-    width: fit-content;
   }
 
   .statNumber {
     font-size: 42px;
-    line-height: 1.7142857142857142em;
-    width: 116px;
-    height: 46px;
-    display: flex;
-    align-items: center;
-  }
-
-  .statLabel {
-    font-size: 17px;
-    line-height: 1.55em;
-    margin-top: 11.89px;
-    width: 123px;
-    height: 31px;
-  }
-
-  .heroImageStack {
-    width: 100%;
-    max-width: 100%;
-    align-items: center;
-  }
-
-  .heroImageMain {
-    width: 88%;
-    padding-bottom: 60%;
-  }
-
-  .heroImageBottomRow {
-    width: 100%;
-    margin-top: -110px;
-    padding-left: 0;
-    padding-right: 0;
-    gap: 24px;
-  }
-
-  .heroImageSmall {
-    padding-bottom: 40%;
-  }
-  .heroImageSmallLeft {
-    width: 50%;
-    transform: translate(-100px, -8px);
-    padding-bottom: 150px;
-  }
-
-  .heroImageSmallRight {
-    width: 59%;
-    transform: translate(-111px, 40px);
-    padding-bottom: 220px;
   }
 }
 
-// ============================================
-// SMALL MOBILE TYPOGRAPHY OVERRIDES (< 768px)
-// ============================================
-
+/* ============================================
+// SMALL MOBILE TYPOGRAPHY OVERRIDES
+// ============================================ */
 @media (max-width: 767px) {
   .title {
     font-size: 32px;
@@ -584,10 +450,33 @@ $hero-background-white: #ffffff;
     font-size: 13px;
     line-height: 1.5;
   }
+}
 
-  // explicit full-width button on small mobile
-  .ctaButton {
-    // width: 100%;
-    min-width: 120px;
+
+@media (min-width: 1300px) and (max-width: 1441px) {
+  .container {
+    flex-direction: row;
+    align-items: center;
+
+    /* remove the unnecessary middle spacing */
+    justify-content: space-between;
+    gap: 0;          /* <- kills the added center gap */
+    column-gap: 0;   /* safety */
+  }
+
+  /* Let the image column size to its content so it doesn't
+     overflow out of the padded container (the flush-right bug) */
+  .rightColumn {
+    flex: 0 0 auto;          /* <- critical: no forced 50% */
+    width: auto;
+    max-width: 100%;
+    justify-content: flex-end; /* keep same intent */
+  }
+
+  /* Left column takes the remaining space */
+  .leftColumn {
+    flex: 1 1 0;
+    max-width: none;
+    min-width: 0;
   }
 }
