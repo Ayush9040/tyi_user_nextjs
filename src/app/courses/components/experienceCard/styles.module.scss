@@ -407,6 +407,8 @@ $domain: #ca4625;
     --exp-mobile-img-mt: -106px;
     --exp-mobile-img-row-h: 420px;
     --exp-mobile-person-mt: -70px;
+    
+    --exp-left-min-h: 0px;
   }
 
   .experienceCard {
@@ -542,7 +544,7 @@ $domain: #ca4625;
 // ===============================
 @media (min-width: 1024px) {
   .eventsCard {
-    padding: 46px 80px 106px 80px;
+    padding: 46px 80px 80px 80px;
     background: #ffffff;
   }
 
@@ -576,6 +578,9 @@ $domain: #ca4625;
 
     display: flex;
     flex-direction: column;
+
+    min-height: var(--exp-left-min-h);
+    justify-content: center;
   }
 
   .cardTitle {
@@ -631,6 +636,7 @@ $domain: #ca4625;
     --exp-circle-y: 98px;
 
     --exp-head-cutoff: 46%;
+    --exp-left-min-h: 295px;
   }
 }
 
@@ -665,6 +671,6 @@ $domain: #ca4625;
 @media (min-width: 1440px) {
   .container {
     max-width: 1216px;
-    gap: 64px;
+    gap: 4px;
   }
 }
