@@ -24,16 +24,10 @@ $domain: #ca4625;
   --exp-left-max: 820px;
   --exp-right-mt: 0px;
 
-  // ✅ mobile image lift control
   --exp-mobile-img-mt: 0px;
-
-  // ✅ NEW: reserve a row height for the image under 1024px
   --exp-mobile-img-row-h: 420px;
-
-  // ✅ NEW: pull Name/Domain up under 1024px (reduces empty space under image)
   --exp-mobile-person-mt: 0px;
 
-  // RIGHT SIDE CONTROLS (defaults)
   --exp-wrap-size: 360px;
   --exp-wrap-offset-y: 0px;
 
@@ -127,6 +121,117 @@ $domain: #ca4625;
   font-size: 18px;
   line-height: 1;
 }
+
+// ===============================
+// ✅ SLICK WRAPPER + DOTS (same pattern as reference)
+// ===============================
+.sliderContainer {
+  width: 100%;
+  position: relative;
+
+  // :global(.slick-list) {
+  //   margin: 0 -8px; // match slide padding
+  // }
+
+  :global(.slick-dots) {
+    bottom: -40px;
+    list-style: none;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    position: absolute;
+
+    li {
+      width: 8px;
+      height: 8px;
+      margin: 0;
+      padding: 0;
+      flex-shrink: 0;
+
+      button {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.2) !important;
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        border: none;
+        cursor: pointer;
+        font-size: 0;
+        line-height: 0;
+        transition: background 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.4) !important;
+          background-color: rgba(0, 0, 0, 0.4) !important;
+        }
+
+        &:before {
+          display: none !important;
+          content: none !important;
+        }
+      }
+    }
+  }
+
+  :global(.slick-dots li.slick-active button),
+  :global(.slick-dots .slick-active button) {
+    background: rgba(188, 79, 49, 1) !important;
+    background-color: rgba(188, 79, 49, 1) !important;
+    transform: scale(1.2) !important;
+  }
+
+  :global(.slick-dots li.slick-active button::before) {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+.slide {
+  padding: 36px 8px;
+}
+
+@media (max-width: 1200px) {
+  .slide {
+    padding: 0 8px;
+    margin-bottom: 0px;
+  }
+  .sliderContainer {  
+    :global(.slick-dots) {
+      bottom: -45px;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .slide {
+    padding: 0;
+    margin-bottom: 10px;
+  }
+  .sliderContainer {  
+    :global(.slick-dots) {
+      bottom: -15px;
+    }
+  }
+}
+
+
+@media (max-width: 500px) {
+  .slide {
+    padding: 0;
+    margin-bottom: 40px;
+  }
+  .sliderContainer {  
+    :global(.slick-dots) {
+      bottom: -1px;
+    }
+  }
+}
+
 
 // ===============================
 // CARD (mobile stacked)
@@ -288,7 +393,6 @@ $domain: #ca4625;
 // =====================================================
 @media (max-width: 1024px) {
   .outerSection {
-    // exact verified values (do not change)
     --exp-wrap-size: 420px;
     --exp-wrap-offset-y: 0px;
 
@@ -300,14 +404,9 @@ $domain: #ca4625;
 
     --exp-head-cutoff: 44%;
 
-    // required value
     --exp-mobile-img-mt: -106px;
-
-    // keep reserved height (prevents overlap/cropping issues)
     --exp-mobile-img-row-h: 420px;
-
-    // ✅ NEW: reduce space below image by pulling person upward
-    --exp-mobile-person-mt: -70px; // tweak: -40px to -120px
+    --exp-mobile-person-mt: -70px;
   }
 
   .experienceCard {
@@ -343,8 +442,6 @@ $domain: #ca4625;
 
   .person {
     grid-row: 4;
-
-    // ✅ pull Name/Domain up to reduce the leftover reserved space
     margin-top: var(--exp-mobile-person-mt);
   }
 }
@@ -372,19 +469,13 @@ $domain: #ca4625;
     overflow: visible;
   }
 
-  .outerSection {
-    --exp-mobile-img-mt: -106px;
-    // you can optionally tweak only on very small screens:
-    // --exp-mobile-person-mt: -100px;
-  }
-
   .visualWrap {
     width: min(var(--exp-wrap-size), 100%);
     height: min(var(--exp-wrap-size), 100%);
   }
 
-  .cardTitle { 
-    font-size: 24px; 
+  .cardTitle {
+    font-size: 24px;
     margin: 10px 0 0 0;
   }
 
@@ -398,13 +489,12 @@ $domain: #ca4625;
     --exp-head-cutoff: 44%;
     --exp-mobile-img-mt: -106px;
     --exp-mobile-img-row-h: 420px;
-    // ✅ NEW: reduce space below image by pulling person upward
-    --exp-mobile-person-mt: -50px; // tweak: -40px to -120px
+    --exp-mobile-person-mt: -50px;
   }
 }
 
 // ===============================
-// TABLET (≥ 768px) — still <1024 tweaks only
+// TABLET (≥ 768px)
 // ===============================
 @media (min-width: 768px) {
   .eventsCard {
