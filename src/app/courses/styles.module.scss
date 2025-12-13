@@ -286,7 +286,7 @@ $hero-background-white: #ffffff;
   }
 
   .title {
-    font-size: 36px;
+    font-size: 48px;
   }
 
   .description {
@@ -478,5 +478,47 @@ $hero-background-white: #ffffff;
     flex: 1 1 0;
     max-width: none;
     min-width: 0;
+  }
+}
+
+/* ============================================
+// ✅ Keep 3 stats in one row down to 300px
+// ============================================ */
+@media (max-width: 392px) and (min-width: 300px) {
+  .statsRow {
+    flex-wrap: nowrap;           /* <-- prevents 3rd item dropping */
+    justify-content: space-between;
+    gap: 0;                      /* <-- remove gap; we’ll rely on padding */
+    width: 100%;
+  }
+
+  .statItem {
+    flex: 1 1 0;                 /* <-- each item shares width evenly */
+    min-width: 0;                /* <-- allows shrinking */
+    padding-right: 8px;          /* smaller spacing so 3 fit */
+    margin-right: 8px;
+  }
+
+  .statNumber {
+    font-size: clamp(22px, 7vw, 28px);
+  }
+
+  .statLabel {
+    font-size: clamp(12px, 3.6vw, 14px);
+  }
+}
+
+/* Optional: below 300px, allow wrapping again (if needed) */
+@media (max-width: 299px) {
+  .statsRow {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .statItem {
+    padding-right: 0;
+    margin-right: 0;
+    border-right: none;
   }
 }
