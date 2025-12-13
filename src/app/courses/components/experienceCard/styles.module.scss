@@ -43,6 +43,7 @@ $domain: #ca4625;
 }
 
 .eventsCard {
+  position: relative;
   width: 100%;
   padding: 25px 16px 35px 16px;
   background: linear-gradient(180deg, #fff5e7 0%, #ffffff 100%);
@@ -699,5 +700,64 @@ $domain: #ca4625;
     --exp-mobile-img-mt: -106px;
     --exp-mobile-img-row-h: 420px;
     --exp-mobile-person-mt: -50px;
+  }
+}
+
+
+.backToTop {
+  position: absolute;
+  bottom: 32px;
+  right: 32px;   // ✅ bottom-right
+  left: auto;    // ✅ ensure left doesn’t apply
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backToTopCircle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff7ec;
+}
+
+.backToTopIcon {
+  position: relative;
+  width: 39.2px;
+  height: 39.2px;
+  // transform: rotate(0deg); 
+  /* Figma rotation */
+  // transform: matrix(0, -1, -1, 0, 0, 0);
+
+  img {
+    object-fit: contain;
+    filter: none;
+  }
+}
+
+/* Arrow color */
+.backToTopIcon :global(svg path) {
+  fill: #fdd8a4;
+}
+
+@media (max-width: 1023px) {
+  .backToTop {
+    width: 50px;
+    height: 50px;
+    bottom: 14px;
+    right: 16px;
+  }
+
+  .backToTopIcon {
+    width: 30px;
+    height: 30px;
   }
 }
