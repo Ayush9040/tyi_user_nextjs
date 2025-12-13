@@ -72,7 +72,15 @@ const ExperienceCard = () => {
                         </p>
 
                         <a className={styles.exploreMore} href="#" aria-label="Explore more">
-                            Explore more <span className={styles.exploreIcon} aria-hidden>↗</span>
+                            <span>Explore more</span>
+                            <Image
+                                src="/assets/courses/explore-arrow.svg"
+                                alt=""
+                                width={16}
+                                height={16}
+                                className={styles.exploreArrow}
+                                aria-hidden
+                            />
                         </a>
                     </div>
 

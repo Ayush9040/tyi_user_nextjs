@@ -117,10 +117,15 @@ $domain: #ca4625;
   gap: 8px;
 }
 
-.exploreIcon {
-  font-size: 18px;
-  line-height: 1;
+.exploreArrow {
+  display: inline-block;
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  transform: translateY(2px);
 }
+
+ 
 
 // ===============================
 // ✅ SLICK WRAPPER + DOTS (same pattern as reference)
@@ -672,5 +677,27 @@ $domain: #ca4625;
   .container {
     max-width: 1216px;
     gap: 4px;
+  }
+}
+
+// =====================================================
+// ✅ UNDER 370px ONLY: exact image/circle variable values
+// =====================================================
+@media (max-width: 370px) {
+  .outerSection {
+    --exp-wrap-size: 420px;
+    --exp-wrap-offset-y: 0px;
+
+    --exp-img-size: 487px;
+    --exp-img-y: 1px;
+
+    --exp-circle-size: 275px;
+    --exp-circle-y: 110px;
+
+    --exp-head-cutoff: 45%;
+
+    --exp-mobile-img-mt: -106px;
+    --exp-mobile-img-row-h: 420px;
+    --exp-mobile-person-mt: -50px;
   }
 }
