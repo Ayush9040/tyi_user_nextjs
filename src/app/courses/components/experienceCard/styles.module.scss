@@ -1,0 +1,458 @@
+// ===============================
+// VARIABLES
+// ===============================
+$signature-bg: #ffffff;
+$signature-text-primary: #1a1a1a;
+$signature-text-secondary: #676767;
+
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+  'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+
+$accent: #ff6347; // Explore more
+$domain: #ca4625; // Domain text
+
+// ===============================
+// BASE / MOBILE-FIRST
+// ===============================
+.outerSection {
+  position: relative;
+  width: 100%;
+  background-color: $signature-bg;
+  margin-top: -1px;
+
+  // =========================================================
+  // CONTROLS
+  // =========================================================
+  --exp-left-max: 820px;  // desktop override below
+  --exp-right-mt: 0px;    // desktop override below
+
+  // =========================================================
+  // RIGHT SIDE CONTROLS
+  // =========================================================
+  --exp-wrap-size: 360px;
+  --exp-wrap-offset-y: 0px;
+
+  --exp-img-size: 360px;
+  --exp-img-x: 0px;
+  --exp-img-y: -18px;
+
+  --exp-circle-size: 235px;
+  --exp-circle-x: 0px;
+  --exp-circle-y: 42px;
+
+  --exp-head-cutoff: 42%;
+}
+
+.eventsCard {
+  width: 100%;
+  padding: 25px 16px 35px 16px;
+  background: linear-gradient(180deg, #fff5e7 0%, #ffffff 100%);
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2em;
+  margin: 0;
+  width: 100%;
+  color: #0d0d0d;
+}
+
+.mobileDescription {
+  display: block;
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5em;
+  margin: 0;
+  width: 100%;
+  color: $signature-text-secondary;
+}
+
+.desktopDescription {
+  display: none;
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.556em;
+  margin: 0;
+  width: 100%;
+  color: $signature-text-secondary;
+}
+
+.exploreMore {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 17.45px;
+  line-height: 1;
+  color: $accent;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exploreIcon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+// ===============================
+// CARD (mobile stacked)
+// ===============================
+.experienceCard {
+  width: 100%;
+  max-width: 1280px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+}
+
+// ✅ Left column: single source of truth for width
+.cardLeft {
+  width: 100%;
+}
+
+.cardTitle {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.25;
+  color: #1c1c1c;
+  margin: 0 0 14px 0;
+  text-align: center;
+}
+
+.cardDesc {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  color: $signature-text-secondary;
+  margin: 0;
+  text-align: center;
+}
+
+.person {
+  margin-top: 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.name {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  color: #1c1c1c;
+}
+
+.domain {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  color: $domain;
+}
+
+// ===============================
+// RIGHT SIDE (your current image logic)
+// ===============================
+.cardRight {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+
+  margin-top: var(--exp-right-mt);
+}
+
+.visualWrap {
+  position: relative;
+  width: var(--exp-wrap-size);
+  height: var(--exp-wrap-size);
+  overflow: visible;
+
+  transform: translateY(var(--exp-wrap-offset-y));
+}
+
+.circleBg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--exp-circle-size);
+  height: var(--exp-circle-size);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%)
+    translateX(var(--exp-circle-x))
+    translateY(var(--exp-circle-y));
+
+  background: linear-gradient(180deg, rgba(254, 147, 77, 0) 0%, #fe934d 100%);
+  box-shadow: 0px 2.62px 2.62px rgba(0, 0, 0, 0.25);
+
+  z-index: 1;
+}
+
+.imageInCircle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--exp-img-size);
+  height: var(--exp-img-size);
+
+  transform: translate(-50%, -50%)
+    translateX(var(--exp-img-x))
+    translateY(var(--exp-img-y));
+
+  z-index: 2;
+
+  clip-path: circle(
+    calc(var(--exp-circle-size) / 2)
+    at
+    calc(50% + var(--exp-circle-x))
+    calc(50% + var(--exp-circle-y))
+  );
+}
+
+.imageAboveCircle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--exp-img-size);
+  height: var(--exp-img-size);
+
+  transform: translate(-50%, -50%)
+    translateX(var(--exp-img-x))
+    translateY(var(--exp-img-y));
+
+  z-index: 3;
+
+  clip-path: inset(0 0 var(--exp-head-cutoff) 0);
+}
+
+.personImg {
+  object-fit: contain;
+  object-position: center;
+}
+
+// ===============================
+// TABLET (≥ 768px)
+// ===============================
+@media (min-width: 768px) {
+  .eventsCard {
+    padding: 40px 32px 40px 32px;
+  }
+
+  .container {
+    gap: 48px;
+    margin-top: 0px;
+  }
+
+  .header {
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .mobileDescription {
+    display: none;
+  }
+
+  .desktopDescription {
+    display: block;
+    font-size: 16px;
+    max-width: 980px;
+  }
+
+  .cardTitle {
+    font-size: 30px;
+    text-align: center;
+  }
+
+  .cardDesc {
+    font-size: 18px;
+    text-align: center;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .outerSection {
+    --exp-wrap-size: 420px;
+    --exp-wrap-offset-y: 0px;
+
+    --exp-img-size: 420px;
+    --exp-img-y: -22px;
+
+    --exp-circle-size: 275px;
+    --exp-circle-y: 52px;
+
+    --exp-head-cutoff: 44%;
+  }
+}
+
+// ===============================
+// DESKTOP (≥ 1024px)
+// ===============================
+@media (min-width: 1024px) {
+  .eventsCard {
+    padding: 46px 80px 46px 80px;
+    background: #ffffff;
+  }
+
+  .container {
+    gap: 44px;
+    margin-top: 0;
+  }
+
+  .title {
+    font-size: 48px;
+    color: $signature-text-primary;
+  }
+
+  .desktopDescription {
+    font-size: 18px;
+    line-height: 1.556em;
+    max-width: 980px;
+  }
+
+  .experienceCard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between; // ✅ keep space-between
+  }
+
+  // ✅ LEFT COLUMN expands as a whole (title + desc together)
+  .cardLeft {
+    flex: 1 1 auto;
+    max-width: var(--exp-left-max);
+    min-width: 0;
+
+    // ensure the text area behaves like a column
+    display: flex;
+    flex-direction: column;
+  }
+
+  // ✅ remove individual max-width constraints on desktop
+  .cardTitle {
+    font-size: 35.66px;
+    line-height: 60.18px;
+    text-align: left;
+    max-width: none; // ✅ important
+  }
+
+  .cardDesc {
+    font-size: 26.75px;
+    line-height: 35.66px;
+    text-align: left;
+    max-width: none; // ✅ important
+    margin: 0;       // ✅ remove auto-centering artifacts
+  }
+
+  .person {
+    align-items: flex-start;
+  }
+
+  .name {
+    font-size: 34.58px;
+  }
+
+  .domain {
+    font-size: 26.75px;
+  }
+
+  // Right side stays fixed width
+  .cardRight {
+    justify-content: flex-end;
+    width: var(--exp-wrap-size);
+    flex: 0 0 auto;
+  }
+
+  .outerSection {
+    // ✅ Increase this to widen entire left column (title+desc) and reduce gap
+    --exp-left-max: 900px;
+
+    // ✅ move image up
+    --exp-right-mt: -86px;
+
+    // right-side config (your existing)
+    --exp-wrap-size: 300px;
+    --exp-wrap-offset-y: -28px;
+
+    --exp-img-size: 560px;
+    --exp-img-y: 1px;
+
+    --exp-circle-size: 300px;
+    --exp-circle-y: 98px;
+
+    --exp-head-cutoff: 46%;
+  }
+}
+
+// ===============================
+// UNDER 1440px (reduce only card typography)
+// ===============================
+@media (max-width: 1440px) and (min-width: 1024px) {
+  .cardTitle {
+    font-size: 32px;
+    line-height: 48px;
+  }
+
+  .cardDesc {
+    font-size: 18px;
+    line-height: 30px;
+    margin-bottom: 30px;
+  }
+
+  .name {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  .domain {
+    font-size: 22px;
+  }
+}
+
+// ===============================
+// LARGE DESKTOP (≥ 1440px)
+// ===============================
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1216px;
+    gap: 64px;
+  }
+}

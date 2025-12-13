@@ -8,6 +8,7 @@ import TrainingCourse from './components/training/TrainingCourse';
 import TrainingCourseReversed from './components/trainingcourse-reversed/TrainingCourse';
 import CourseCertificates from './components/courseCertificates';
 import EventsCard from './components/events';
+import ExperienceCard from './components/experienceCard';
 
 export default function CoursesPage() {
     return (
@@ -124,6 +125,8 @@ export default function CoursesPage() {
             <EventsCard />
 
             <CourseCertificates />
+
+            <ExperienceCard />
 
             <Footer />
         </main>
