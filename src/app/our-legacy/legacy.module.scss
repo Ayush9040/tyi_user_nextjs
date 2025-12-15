@@ -195,7 +195,7 @@ $text-primary: #000000;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  padding: 60px 20px 60px;
+  padding: 0px 20px 60px;
   width: 100%;
   max-width: 500px;
   margin: 0 auto;
@@ -208,7 +208,7 @@ $text-primary: #000000;
     flex-wrap: nowrap;
     max-width: 100%;
     gap: 10px;
-    padding: 60px 15px 60px;
+    padding: 30px 15px 60px;
     justify-content: center;
     overflow-x: hidden;
     // background-color: #FFE7D1;
@@ -242,6 +242,14 @@ $text-primary: #000000;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
+  // Mobile: ensure non-active thumbnails don't have fixed height
+  @media (max-width: 767px) {
+    &:not(.active) {
+      aspect-ratio: 3/4;
+      height: auto;
+    }
+  }
+
   @media (min-width: 768px) and (max-width: 1024px) {
     flex-shrink: 0;
     width: 115px;
@@ -270,6 +278,30 @@ $text-primary: #000000;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
     transform: scale(1.05) translateY(-5px);
     z-index: 10;
+
+    // Less than 300px: height 180px
+    @media (max-width: 320px) {
+      height: 180px !important;
+      border-radius: 8.1px;
+      border: 2px solid #FF6347 !important;
+      aspect-ratio: auto;
+    }
+
+    // 380px: height 210px
+    @media (min-width: 325px) and (max-width: 424px) {
+      height: 210px !important;
+      border-radius: 8.1px;
+      border: 2px solid #FF6347 !important;
+      aspect-ratio: auto;
+    }
+
+    // Mobile 425px to 767px: specific height and border styling - ONLY for selected thumbnail
+    @media (min-width: 425px) and (max-width: 767px) {
+      height: 250px !important;
+      border-radius: 8.1px;
+      border: 2px solid #FF6347 !important;
+      aspect-ratio: auto;
+    }
 
     @media (min-width: 768px) and (max-width: 1024px) {
       transform: scale(1.15) translateY(-10px);
@@ -530,11 +562,18 @@ $text-primary: #000000;
 
 .largeImage {
   width: 100%;
-  height: auto;
-  max-height: 500px;
+  // height: auto;
+  // max-height: 500px;
   border-radius: 20px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
   object-fit: cover;
+}
+
+.yogendraLargeImage {
+  @media (min-width: 1024px) and (max-width: 1024px) {
+    // max-height: 650px;
+    height: 550px;
+  }
 }
 
 .founderNameDesktop {
@@ -777,6 +816,14 @@ $text-primary: #000000;
   border-radius: 16px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   border: 1px solid #e5e5e5;
+}
+
+.specialInlineImage {
+  @media (min-width: 1024px) and (max-width: 1024px) {
+    min-height: 450px;
+    // height: auto;
+    object-fit: cover;
+  }
 }
 
 .imageCaption {

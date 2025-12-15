@@ -3,7 +3,9 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import GallerySection from './GallerySection'
 import styles from './legacy.module.scss'
+import galleryStyles from './GallerySection.module.scss'
 
 interface BiographySection {
   text: string
@@ -15,6 +17,12 @@ interface BiographySection {
   imagePosition?: 'left' | 'right'
 }
 
+interface GalleryImage {
+  src: string
+  alt: string
+  className: string
+}
+
 interface Founder {
   id: number
   name: string
@@ -24,7 +32,7 @@ interface Founder {
   largeImage: string
   biography: string[]
   detailedBiography?: BiographySection[]
-  gallery?: string[]
+  gallery?: GalleryImage[][]
 }
 
 const founders: Founder[] = [
@@ -79,20 +87,99 @@ const founders: Founder[] = [
       },
     ],
     gallery: [
-      '/legacy/yogendra_full.webp',
-      '/legacy/yogendra_fam.webp',
-      '/legacy/yogendra-himself.webp',
-      '/legacy/yoga_institution_newyork.webp',
-
-      '/legacy/yogendra_friend.webp',
-      '/legacy/yogendra_slider.webp',
-      '/legacy/yogendra_full.webp',
-      '/legacy/yogendra_fam.webp',
-      '/legacy/yogendra-himself.webp',
-      '/legacy/yoga_institution_newyork.webp',
-
-      '/legacy/yogendra_friend.webp',
-      '/legacy/yogendra_slider.webp',
+      // First slide - 6 images
+      [
+        {
+          src: '/legacy/yogendra_full.webp',
+          alt: 'Yogendra portrait',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yogendra_fam.webp',
+          alt: 'Yogendra with family',
+          className: galleryStyles.imageSquare,
+        },
+      
+        {
+          src: '/legacy/yogendra-himself.webp',
+          alt: 'Yogendra in meditative pose',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yoga_institution_newyork.webp',
+          alt: 'The Yoga Institute Harriman, NY, U.S.A.',
+          className: galleryStyles.imageWide,
+        },
+        {
+          src: '/legacy/yogendra_slider.webp',
+          alt: 'Yogendra with group',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yogendra_friend.webp',
+          alt: 'Yogendra with friends',
+          className: galleryStyles.imageSquare,
+        },
+      ],
+      // Second slide - 6 images
+      [
+        {
+          src: '/legacy/yogendra_full.webp',
+          alt: 'Yogendra portrait',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yogendra_fam.webp',
+          alt: 'Yogendra with family',
+          className: galleryStyles.imageSquare,
+        },
+      
+        {
+          src: '/legacy/yogendra-himself.webp',
+          alt: 'Yogendra in meditative pose',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yoga_institution_newyork.webp',
+          alt: 'The Yoga Institute Harriman, NY, U.S.A.',
+          className: galleryStyles.imageWide,
+        },
+        {
+          src: '/legacy/yogendra_slider.webp',
+          alt: 'Yogendra with group',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yogendra_friend.webp',
+          alt: 'Yogendra with friends',
+          className: galleryStyles.imageSquare,
+        },
+        // {
+        //   src: '/legacy/yogendra_friend.webp',
+        //   alt: 'Yogendra with friends',
+        //   className: galleryStyles.imageSquare,
+        // },
+        // {
+        //   src: '/legacy/yogendra_full.webp',
+        //   alt: 'Yogendra portrait',
+        //   className: galleryStyles.imageSquare,
+        // },
+        // {
+        //   src: '/legacy/yogendra_fam.webp',
+        //   alt: 'Yogendra with family',
+        //   className: galleryStyles.imageSquare,
+        // },
+        // {
+        //   src: '/legacy/yoga_institution_newyork.webp',
+        //   alt: 'The Yoga Institute Harriman, NY, U.S.A.',
+        //   className: galleryStyles.imageWide,
+        // },
+        // {
+        //   src: '/legacy/yogendra-himself.webp',
+        //   alt: 'Yogendra in meditative pose',
+        //   className: galleryStyles.imageSquare,
+        // },
+      ],
     ],
   },
   {
@@ -148,7 +235,6 @@ const founders: Founder[] = [
 export default function LegacyPage() {
   const [selectedFounder, setSelectedFounder] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
-  const [currentPage, setCurrentPage] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
@@ -180,7 +266,6 @@ export default function LegacyPage() {
       const mobile = window.innerWidth < 1024
       if (mobile !== isMobile) {
         setIsMobile(mobile)
-        setCurrentPage(0) // Reset page when switching between mobile/desktop
       }
     }
     
@@ -200,53 +285,13 @@ export default function LegacyPage() {
     return () => clearInterval(interval)
   }, [isAutoPlaying])
 
-  useEffect(() => {
-    // Reset gallery page when founder changes
-    setCurrentPage(0)
-  }, [selectedFounder])
-
-  // Ensure currentPage is valid when gallery changes
-  useEffect(() => {
-    const galleryImages = founders[selectedFounder]?.gallery || []
-    const imagesPerPage = 3 // Always show 3 images per page (2 on top, 1 below)
-    const totalPages = Math.max(1, Math.ceil(galleryImages.length / imagesPerPage))
-    if (currentPage >= totalPages && totalPages > 0) {
-      setCurrentPage(Math.max(0, totalPages - 1))
-    }
-  }, [selectedFounder, currentPage])
-
   const handleFounderClick = (index: number) => {
     setSelectedFounder(index)
     setIsAutoPlaying(false)
-    setCurrentPage(0) // Reset gallery when changing founder
   }
 
   const currentFounder = founders[selectedFounder]
   const galleryImages = currentFounder.gallery || []
-  const imagesPerPage = 3 // Always show 3 images per page (2 on top, 1 below)
-  const totalPages = Math.max(1, Math.ceil(galleryImages.length / imagesPerPage))
-
-  const handlePrevGallery = () => {
-    if (currentPage > 0) {
-      setCurrentPage((prev) => Math.max(0, prev - 1))
-    }
-  }
-
-  const handleNextGallery = () => {
-    if (currentPage < totalPages - 1) {
-      setCurrentPage((prev) => Math.min(totalPages - 1, prev + 1))
-    }
-  }
-
-  // Calculate visible images for current page
-  // Ensure currentPage is within valid range
-  const safeCurrentPage = Math.max(0, Math.min(currentPage, totalPages - 1))
-  const startIndex = safeCurrentPage * imagesPerPage
-  const endIndex = Math.min(startIndex + imagesPerPage, galleryImages.length)
-  const visibleImages = galleryImages.slice(startIndex, endIndex)
-  
-  // Use safeCurrentPage for display calculations
-  const displayStartIndex = safeCurrentPage * imagesPerPage
 
   return (
    
@@ -314,7 +359,11 @@ export default function LegacyPage() {
             height={500}
             quality={95}
             priority
-            className={styles.largeImage}
+            className={`${styles.largeImage} ${
+              currentFounder.largeImage === '/legacy/yogendra_ji.webp' 
+                ? styles.yogendraLargeImage 
+                : ''
+            }`}
           />
         </div>
       </div>
@@ -371,7 +420,12 @@ export default function LegacyPage() {
                   width={350}
                   height={450}
                   quality={90}
-                  className={styles.inlineImage}
+                  className={`${styles.inlineImage} ${
+                    section.inlineImage.src === '/legacy/Yogendra_ early_years.webp' ||
+                    section.inlineImage.src === '/legacy/The_Yoga_Institute_New_York.webp'
+                      ? styles.specialInlineImage
+                      : ''
+                  }`}
                 />
                 {section.inlineImage.caption && (
                   <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
@@ -386,57 +440,7 @@ export default function LegacyPage() {
       ))}
 
       {galleryImages.length > 0 && (
-        <div className={styles.galleryCarousel}>
-          <button
-            className={styles.carouselArrow}
-            onClick={handlePrevGallery}
-            disabled={currentPage === 0}
-            aria-label="Previous images"
-          >
-            <Image
-              src="/images/leftarrow.svg"
-              alt="Previous"
-              width={20}
-              height={20}
-            />
-          </button>
-
-          <div className={styles.galleryWrapper}>
-            <div className={styles.gallery}>
-              {visibleImages.map((image, index) => {
-                const globalIndex = displayStartIndex + index
-                const imageKey = `${currentFounder.id}-${globalIndex}-${image}`
-                return (
-                  <div key={imageKey} className={styles.galleryItem}>
-                    <Image
-                      src={image}
-                      alt={`${currentFounder.name} - Gallery image ${globalIndex + 1}`}
-                      width={633}
-                      height={310}
-                      quality={85}
-                      className={styles.galleryImage}
-                      style={{ width: '100%', height: 'auto' }}
-                    />
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-
-          <button
-            className={styles.carouselArrow}
-            onClick={handleNextGallery}
-            disabled={currentPage >= totalPages - 1}
-            aria-label="Next images"
-          >
-            <Image
-              src="/images/rightarrow.svg"
-              alt="Next"
-              width={20}
-              height={20}
-            />
-          </button>
-        </div>
+        <GallerySection imageSets={galleryImages} />
       )}
     </div>
   </article>
