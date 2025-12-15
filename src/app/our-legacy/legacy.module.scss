@@ -153,6 +153,44 @@ $text-primary: #000000;
 }
 
 // Thumbnails Section
+// .thumbnailsSection {
+//   display: grid;
+//   grid-template-columns: repeat(2, 1fr);
+//   gap: 16px;
+//   padding: 60px 20px 60px;
+//   width: 100%;
+//   max-width: 500px;
+//   margin: 0 auto;
+//   // background-color: #FFE7D1;
+//   border-bottom: none!important;
+//   justify-items: center;
+
+
+//   @media (min-width: 1024px) {
+//     display: flex;
+//     flex-wrap: nowrap;
+//     max-width: 100%;
+//     gap: 32px;
+//     padding: 60px 20px 60px;
+//     justify-content: center;
+//     overflow-x: visible;
+//     overflow-y: visible;
+//     position: relative;
+//     // background-color: #FFE7D1;
+//   }
+
+//   @media (min-width: 1200px) {
+//     gap: 32px;
+//     padding: 60px 60px 60px;
+//   }
+
+//   @media (min-width: 1440px) {
+//     gap: 32px;
+//     padding: 60px 100px 60px;
+//   }
+// }
+
+// Thumbnails Section
 .thumbnailsSection {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -165,31 +203,98 @@ $text-primary: #000000;
   border-bottom: none!important;
   justify-items: center;
 
-
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) and (max-width: 1024px) {
     display: flex;
     flex-wrap: nowrap;
     max-width: 100%;
-    gap: 12px;
-    padding: 60px 20px 60px;
+    gap: 10px;
+    padding: 60px 15px 60px;
     justify-content: center;
-    overflow-x: visible;
-    overflow-y: visible;
-    position: relative;
+    overflow-x: hidden;
+    // background-color: #FFE7D1;
+  }
+
+  @media (min-width: 1025px) {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    gap: 20px;
+    padding: 60px 40px 60px;
+    justify-content: center;
     // background-color: #FFE7D1;
   }
 
   @media (min-width: 1200px) {
-    gap: 20px;
-    padding: 60px 60px 60px;
-  }
-
-  @media (min-width: 1440px) {
     gap: 24px;
-    padding: 60px 100px 60px;
+    padding: 60px 60px 60px;
   }
 }
 
+.thumbnail {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 3/4;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    flex-shrink: 0;
+    width: 115px;
+    height: 145px;
+    max-width: none;
+  }
+
+  @media (min-width: 1025px) {
+    flex-shrink: 0;
+    width: 160px;
+    height: 200px;
+    max-width: none;
+  }
+
+  @media (min-width: 1200px) {
+    width: 180px;
+    height: 220px;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  &.active {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    transform: scale(1.05) translateY(-5px);
+    z-index: 10;
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+      transform: scale(1.15) translateY(-10px);
+      margin-left: 8.625px;
+      margin-right: 8.625px;
+    }
+
+    @media (min-width: 1025px) {
+      transform: scale(1.25) translateY(-15px);
+      margin-left: 20px;
+      margin-right: 20px;
+    }
+
+    @media (min-width: 1200px) {
+      margin-left: 22.5px;
+      margin-right: 22.5px;
+    }
+  }
+}
+
+.thumbnailImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .mobileIntroNote {
   display: block;
   font-family: var(--font-inter), sans-serif;
@@ -206,88 +311,73 @@ $text-primary: #000000;
   }
 }
 
-.thumbnail {
-  position: relative;
-  width: 100%;
-  max-width: 200px;
-  aspect-ratio: 3/4;
-  border-radius: 16px;
-  overflow: hidden;
-  cursor: pointer;
-  border: none;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+// .thumbnail {
+//   position: relative;
+//   width: 100%;
+//   max-width: 200px;
+//   aspect-ratio: 3/4;
+//   border-radius: 16px;
+//   overflow: hidden;
+//   cursor: pointer;
+//   border: none;
+//   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+//   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
 
-  @media (min-width: 1024px) {
-    flex-shrink: 0;
-    width: 140px;
-    height: 175px;
-    max-width: none;
-  }
+//   @media (min-width: 1024px) {
+//     flex-shrink: 0;
+//     width: 140px;
+//     height: 175px;
+//     max-width: none;
+//   }
 
-  @media (min-width: 1200px) {
-    width: 160px;
-    height: 200px;
-  }
+//   @media (min-width: 1200px) {
+//     width: 160px;
+//     height: 200px;
+//   }
 
-  @media (min-width: 1440px) {
-    width: 180px;
-    height: 220px;
-  }
+//   @media (min-width: 1440px) {
+//     width: 180px;
+//     height: 220px;
+//   }
 
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  }
+//   &:hover {
+//     transform: translateY(-8px);
+//     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+//   }
 
-  &.active {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
-    transform: scale(1.05) translateY(-5px);
-    z-index: 10;
+//   &.active {
+//     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+//     transform: scale(1.05) translateY(-5px);
+//     z-index: 10;
 
 
-    @media (min-width: 1024px) {
-      transform: scale(1.2) translateY(-15px);
-      margin-left: 10px;
-      margin-right: 10px;
-      transform-origin: center center;
-    }
+//     @media (min-width: 1024px) {
+//       transform: scale(1.2) translateY(-15px);
+//       margin-left: 0;
+//       margin-right: 0;
+//       transform-origin: center center;
+//     }
 
-    @media (min-width: 1200px) {
-      transform: scale(1.25) translateY(-15px);
-      margin-left: 20px;
-      margin-right: 20px;
-    }
+//     @media (min-width: 1200px) {
+//       transform: scale(1.25) translateY(-15px);
+//       margin-left: 0;
+//       margin-right: 0;
+//     }
 
-    @media (min-width: 1440px) {
-      margin-left: 22.5px;
-      margin-right: 22.5px;
-    }
+//     @media (min-width: 1440px) {
+//       transform: scale(1.25) translateY(-15px);
+//       margin-left: 0;
+//       margin-right: 0;
+//     }
+//   }
+// }
 
-    // Remove left margin for first thumbnail and adjust transform origin
-    &:first-child {
-      @media (min-width: 1024px) {
-        margin-left: 0;
-        transform-origin: left center;
-      }
-    }
-
-    // Remove right margin for last thumbnail and adjust transform origin
-    &:last-child {
-      @media (min-width: 1024px) {
-        margin-right: 0;
-        transform-origin: right center;
-      }
-    }
-  }
-}
-
-.thumbnailImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+// .thumbnailImage {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
 
 // Biography Section
 .biographySection {
@@ -396,29 +486,13 @@ $text-primary: #000000;
 .additionalContent {
   width: 100%;
   margin-top: 20px;
-  margin-bottom: 0;
-  padding-bottom: 0;
 
   @media (min-width: 1024px) {
-    margin-top: 12px;
-    margin-bottom: 0;
-    padding-bottom: 0;
+    margin-top: 24px;
   }
 
-  @media (min-width: 1200px) {
-    margin-top: 16px;
-  }
-  
-  @media (min-width: 1440px) {
-    margin-top: 20px;
-  }
-  
-  // Remove spacing after image sections
-  .detailedSection:has(.inlineImageSection) {
-    @media (min-width: 1024px) {
-      margin-bottom: 0 !important;
-      padding-bottom: 0 !important;
-    }
+  @media (min-width: 1024px) {
+    margin-top: 28px;
   }
 }
 
@@ -452,11 +526,6 @@ $text-primary: #000000;
 .imageContainer {
   position: relative;
   width: 100%;
-  margin-bottom: 0;
-  
-  @media (min-width: 1024px) {
-    margin-bottom: 0;
-  }
 }
 
 .largeImage {
@@ -617,7 +686,7 @@ $text-primary: #000000;
   @media (min-width: 1024px) {
     font-size: 20px;
     line-height: 29.25px;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
   }
 
   &:first-of-type {
@@ -635,24 +704,7 @@ $text-primary: #000000;
   width: 100%;
 
   @media (min-width: 1024px) {
-    margin-bottom: 0 !important;
-    padding-bottom: 0 !important;
-  }
-  
-  // Add minimal spacing only between text-only sections
-  &:not(:last-child) {
-    @media (min-width: 1024px) {
-      margin-bottom: 0 !important;
-      padding-bottom: 0 !important;
-    }
-    
-    @media (min-width: 1200px) {
-      margin-bottom: 8px;
-    }
-    
-    @media (min-width: 1440px) {
-      margin-bottom: 12px;
-    }
+    margin-bottom: 24px;
   }
 }
 
@@ -660,42 +712,23 @@ $text-primary: #000000;
   display: flex;
   flex-direction: column !important;
   gap: 24px;
-  margin-bottom: 0 !important;
-  margin-top: 0 !important;
-  padding-bottom: 0 !important;
-  padding-top: 0 !important;
+  margin-bottom: 0;
 
 
   @media (min-width: 1024px) {
     flex-direction: row !important;
-    gap: 30px;
+    gap: 40px;
     align-items: flex-start;
-    margin-bottom: 0 !important;
-    margin-top: 0 !important;
-    padding-bottom: 0 !important;
-    padding-top: 0 !important;
   }
 
   @media (min-width: 1200px) {
-    gap: 40px;
-  }
-
-  @media (min-width: 1440px) {
     gap: 50px;
   }
 
   .biographyText {
     flex: 1;
-    margin-bottom: 0 !important;
-    margin-top: 0 !important;
+    margin-bottom: 0;
     width: 100%;
-    
-    @media (min-width: 1024px) {
-      margin-top: 0 !important;
-      margin-bottom: 0 !important;
-      padding-bottom: 0 !important;
-      padding-top: 0 !important;
-    }
   }
 }
 
@@ -716,25 +749,15 @@ $text-primary: #000000;
   width: 100%;
   max-width: 350px;
   margin: 0 auto;
-  margin-bottom: 0 !important;
-  margin-top: 0 !important;
-  padding-bottom: 0 !important;
-  padding-top: 0 !important;
 
   @media (min-width: 1024px) {
     max-width: 400px;
-    margin-bottom: 0 !important;
-    margin-top: 0 !important;
-    padding-bottom: 0 !important;
-    padding-top: 0 !important;
   }
 
   @media (min-width: 1024px) {
     width: 300px;
     max-width: 300px;
-    margin: 0 !important;
-    padding-bottom: 0 !important;
-    padding-top: 0 !important;
+    margin: 0;
   }
 
   @media (min-width: 1200px) {
@@ -746,25 +769,6 @@ $text-primary: #000000;
     width: 350px;
     max-width: 350px;
   }
-  
-  // Remove any spacing from Next.js Image component
-  :global(img) {
-    margin-bottom: 0 !important;
-    margin-top: 0 !important;
-    padding-bottom: 0 !important;
-    padding-top: 0 !important;
-    display: block;
-  }
-  
-  // Remove spacing from caption paragraph
-  p,
-  .imageCaption {
-    margin-bottom: 0 !important;
-    margin-top: 0 !important;
-    padding-bottom: 0 !important;
-    padding-top: 0 !important;
-    line-height: 1.1 !important;
-  }
 }
 
 .inlineImage {
@@ -773,42 +777,22 @@ $text-primary: #000000;
   border-radius: 16px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   border: 1px solid #e5e5e5;
-  margin-bottom: 0;
-  display: block;
-  
-  @media (min-width: 1024px) {
-    margin-bottom: 0;
-  }
 }
 
 .imageCaption {
   margin-top: 12px;
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-  padding-top: 0 !important;
   font-size: 14px;
   color: $primary-color;
   text-align: center;
   font-weight: 500;
-  line-height: 1.1;
-  display: block;
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1024px) and (max-width: 1024px) {
+    margin-top: 0;
     font-size: 15px;
-    margin-top: 4px;
-    margin-bottom: 0 !important;
-    padding-bottom: 0 !important;
-    padding-top: 0 !important;
-    line-height: 1.1;
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 1025px) {
     font-size: 16px;
-    margin-top: 6px;
-  }
-  
-  @media (min-width: 1440px) {
-    margin-top: 8px;
   }
 }
 
