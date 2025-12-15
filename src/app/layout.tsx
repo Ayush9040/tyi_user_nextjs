@@ -212,7 +212,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           `
         }} />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${openSans.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable}`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${openSans.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
         {children}
       </body>
     </html>

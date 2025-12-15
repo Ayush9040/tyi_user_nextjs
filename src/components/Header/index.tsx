@@ -274,7 +274,7 @@ const Header = () => {
         {/* Second Row: Logo, Navigation, Buttons */}
         <div className="tyi-header-main-row">
           <div className="tyi-header-brand">
-            <Link href={DISABLED_HREF} aria-label="The Yoga Institute home">
+            <Link href='/' aria-label="The Yoga Institute home">
               <Image
                 src="/assets/header/logo.svg"
                 alt="The Yoga Institute logo"

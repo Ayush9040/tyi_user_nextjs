@@ -7,6 +7,8 @@ import { useRouter } from 'next/navigation'
 import Pagination from 'react-js-pagination'
 import './BlogLandingPage.scss'
 import { domains } from '@/lib/endPoints'
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 // TypeScript Interfaces
 interface Blog {
@@ -949,7 +951,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   }, []);
 
   return (
-    <>
+    <main>
+      <Header />
 
       {/* Header Menu Bar */}
       <div className="blog-header-menu-bar-centered">
@@ -961,7 +964,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             aria-label="Scroll left"
             style={{ display: canScrollLeft && menuData.length > 0 ? 'inline-flex' : 'none' }}
           >
-            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Left.svg'} alt="arrow-left" width={24} height={24} unoptimized />
+            <Image src={'/psychotherapy-counselling/images/Arrow_Left.svg'} alt="arrow-left" width={24} height={24} unoptimized />
           </button>
 
           <div className="blog-header-menu-desktop-scroll" ref={scrollRef}>
@@ -999,7 +1002,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                       {cat.name}
                       {cat.subcategories && cat.subcategories.length > 0 && (
                         <span className="dropdown-arrow">
-                          <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized />
+                          <Image src={'/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized />
                         </span>
                       )}
                     </button>
@@ -1102,7 +1105,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                         >
                                           <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
                                           <div className="blog-header-menu-blog-excerpt">
-                                            Read Article <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
+                                            Read Article <Image src={'/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
                                           </div>
                                         </Link>
                                       ))}
@@ -1125,7 +1128,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                           router.push('/blogs');
                                         }}
                                       >
-                                        See all Blogs <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                                        See all Blogs <Image src={'/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
                                       </div>
                                     </>
                                   )}
@@ -1169,7 +1172,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                     >
                                       <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
                                       <div className="blog-header-menu-blog-excerpt">
-                                        Read Article <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
+                                        Read Article <Image src={'/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
                                       </div>
                                     </Link>
                                   ))}
@@ -1191,7 +1194,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                       router.push('/blogs');
                                     }}
                                   >
-                                    See all Blogs <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                                    See all Blogs <Image src={'/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
                                   </div>
                                 </>
                               )}
@@ -1214,7 +1217,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             aria-label="Scroll right"
             style={{ display: canScrollRight && menuData.length > 0 ? 'inline-flex' : 'none' }}
           >
-            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="arrow-right" width={24} height={24} unoptimized />
+            <Image src={'/psychotherapy-counselling/images/Arrow_Right.svg'} alt="arrow-right" width={24} height={24} unoptimized />
           </button>
         </div>
       </div>
@@ -1222,7 +1225,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       {/* Mobile Navigation */}
       <div className="blog-header-menu-mobile">
         <button className="blog-header-menu-mobile-btn" onClick={handleMobileMenuOpen}>
-          All category <span className="dropdown-arrow"><Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized /></span>
+          All category <span className="dropdown-arrow"><Image src={'/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized /></span>
         </button>
       </div>
       {/* Mobile Menu Modal/Drawer */}
@@ -1451,7 +1454,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                             }
                           }}
                         >
-                          See all blogs <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                          See all blogs <Image src={'/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
                         </div>
                       )}
 
@@ -1507,7 +1510,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         <div className={`blog-hero-section`}>
           {/* LCP Image - optimized for performance */}
           <Image
-            src="/psychotherapy-counselling/psychotherapy-counselling/images/blog_desktop.svg"
+            src="/psychotherapy-counselling/images/blog_desktop.svg"
             alt="Yoga Resources and insights"
             className="blog-hero-bg-image blog-hero-bg-desktop"
             priority
@@ -1517,7 +1520,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             unoptimized={false}
           />
           <Image
-            src="/psychotherapy-counselling/psychotherapy-counselling/images/blog_mobile.svg"
+            src="/psychotherapy-counselling/images/blog_mobile.svg"
             alt="Yoga Resources and insights"
             className="blog-hero-bg-image blog-hero-bg-mobile"
             priority
@@ -1729,17 +1732,17 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
               }, 100);
             }}
               style={{ cursor: 'pointer' }}>Home</span>
-            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+            <Image src={'/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
             <span>{selectedCategoryData?.name}</span>
             {selectedSubcategoryData && (
               <>
-                <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+                <Image src={'/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
                 <span>{selectedSubcategoryData.name}</span>
               </>
             )}
             {selectedLeafCategoryData && (
               <>
-                <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+                <Image src={'/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
                 <span>{selectedLeafCategoryData.name}</span>
               </>
             )}
@@ -1837,7 +1840,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
               }, 100);
             }}
               style={{ cursor: 'pointer' }}>Home</span>
-            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+            <Image src={'/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
             <span>{selectedCategoryData?.name}</span>
           </div>
           <div className="latest_researches-header">
@@ -1930,7 +1933,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       )}
 
       {/* <Footer /> */}
-    </>
+      <Footer />
+    </main>
   );
 }
 

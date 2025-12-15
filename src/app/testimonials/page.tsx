@@ -9,7 +9,7 @@ const TestimonialClient = dynamic(() => import('./TestimonialClient'));
 
 export default function TestimonialPage() {
   return (
-    <main>
+    <main className={styles.wrapper}>
       <Header />
 
       <section

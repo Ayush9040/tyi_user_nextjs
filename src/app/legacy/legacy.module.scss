@@ -7,6 +7,8 @@ $bg-light: #f9f9f9;
 
 // Container to remove header border
 .legacyPageContainer {
+  max-width: 1440px;
+  margin: 0 auto;
   :global(.tyi-header) {
     border-bottom: 0 !important;
     box-shadow: none !important;

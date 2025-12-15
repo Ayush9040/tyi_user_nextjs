@@ -17,6 +17,11 @@ $font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
 // BASE / MOBILE-FIRST STYLES (< 768px)
 // ============================================
 
+.wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
 .outerSection {
   position: relative;
   width: 100%;
