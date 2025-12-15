@@ -81,12 +81,17 @@ const founders: Founder[] = [
     gallery: [
       '/legacy/yogendra_full.webp',
       '/legacy/yogendra_fam.webp',
-      '/legacy/yogendra_slider.webp',
-      '/legacy/yoga_institution_newyork.webp',
       '/legacy/yogendra-himself.webp',
+      '/legacy/yoga_institution_newyork.webp',
+
       '/legacy/yogendra_friend.webp',
+      '/legacy/yogendra_slider.webp',
       '/legacy/yogendra_full.webp',
       '/legacy/yogendra_fam.webp',
+      '/legacy/yogendra-himself.webp',
+      '/legacy/yoga_institution_newyork.webp',
+
+      '/legacy/yogendra_friend.webp',
       '/legacy/yogendra_slider.webp',
     ],
   },
@@ -147,9 +152,32 @@ export default function LegacyPage() {
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
+    // Override global overflow-x hidden on desktop to allow thumbnails to scale fully
+    const handleOverflow = () => {
+      if (window.innerWidth >= 1024) {
+        document.documentElement.style.overflowX = 'visible'
+        document.body.style.overflowX = 'visible'
+      } else {
+        document.documentElement.style.overflowX = ''
+        document.body.style.overflowX = ''
+      }
+    }
+    
+    handleOverflow()
+    window.addEventListener('resize', handleOverflow)
+    
+    return () => {
+      window.removeEventListener('resize', handleOverflow)
+      // Restore original overflow settings on unmount
+      document.documentElement.style.overflowX = ''
+      document.body.style.overflowX = ''
+    }
+  }, [])
+
+  useEffect(() => {
     // Check if mobile on mount and window resize
     const checkMobile = () => {
-      const mobile = window.innerWidth < 768
+      const mobile = window.innerWidth < 1024
       if (mobile !== isMobile) {
         setIsMobile(mobile)
         setCurrentPage(0) // Reset page when switching between mobile/desktop
@@ -177,6 +205,16 @@ export default function LegacyPage() {
     setCurrentPage(0)
   }, [selectedFounder])
 
+  // Ensure currentPage is valid when gallery changes
+  useEffect(() => {
+    const galleryImages = founders[selectedFounder]?.gallery || []
+    const imagesPerPage = 3 // Always show 3 images per page (2 on top, 1 below)
+    const totalPages = Math.max(1, Math.ceil(galleryImages.length / imagesPerPage))
+    if (currentPage >= totalPages && totalPages > 0) {
+      setCurrentPage(Math.max(0, totalPages - 1))
+    }
+  }, [selectedFounder, currentPage])
+
   const handleFounderClick = (index: number) => {
     setSelectedFounder(index)
     setIsAutoPlaying(false)
@@ -185,39 +223,30 @@ export default function LegacyPage() {
 
   const currentFounder = founders[selectedFounder]
   const galleryImages = currentFounder.gallery || []
-  const imagesPerPage = isMobile ? 3 : 6 // Show 3 images on mobile, 6 on desktop
-  const totalPages = Math.ceil(galleryImages.length / imagesPerPage)
-
-  console.log('Gallery debug:', {
-    isMobile,
-    galleryImagesLength: galleryImages.length,
-    imagesPerPage,
-    totalPages,
-    currentPage
-  })
+  const imagesPerPage = 3 // Always show 3 images per page (2 on top, 1 below)
+  const totalPages = Math.max(1, Math.ceil(galleryImages.length / imagesPerPage))
 
   const handlePrevGallery = () => {
-    console.log('Prev clicked, current page:', currentPage)
-    setCurrentPage((prev) => {
-      const newPage = Math.max(0, prev - 1)
-      console.log('New page:', newPage)
-      return newPage
-    })
+    if (currentPage > 0) {
+      setCurrentPage((prev) => Math.max(0, prev - 1))
+    }
   }
 
   const handleNextGallery = () => {
-    console.log('Next clicked, current page:', currentPage, 'total pages:', totalPages)
-    setCurrentPage((prev) => {
-      const newPage = Math.min(totalPages - 1, prev + 1)
-      console.log('New page:', newPage)
-      return newPage
-    })
+    if (currentPage < totalPages - 1) {
+      setCurrentPage((prev) => Math.min(totalPages - 1, prev + 1))
+    }
   }
 
-  const visibleImages = galleryImages.slice(
-    currentPage * imagesPerPage,
-    (currentPage + 1) * imagesPerPage
-  )
+  // Calculate visible images for current page
+  // Ensure currentPage is within valid range
+  const safeCurrentPage = Math.max(0, Math.min(currentPage, totalPages - 1))
+  const startIndex = safeCurrentPage * imagesPerPage
+  const endIndex = Math.min(startIndex + imagesPerPage, galleryImages.length)
+  const visibleImages = galleryImages.slice(startIndex, endIndex)
+  
+  // Use safeCurrentPage for display calculations
+  const displayStartIndex = safeCurrentPage * imagesPerPage
 
   return (
    
@@ -230,7 +259,7 @@ export default function LegacyPage() {
             Honoring the Founders Whose Vision Lights Our Path
           </h1>
           <p className={styles.description}>
-            From their pioneering vision to today's digital-first world, we continue their legacy by crafting high-impact short videos that help brands connect, inspire, and grow.
+            From their pioneering vision to today&apos;s digital-first world, we continue their legacy by crafting high-impact short videos that help brands connect, inspire, and grow.
           </p>
         </section>
 
@@ -257,165 +286,9 @@ export default function LegacyPage() {
           ))}
         </section>
 
-
-{/* 
-        <section className={styles.biographySection} aria-live="polite">
-          
-          <article className={styles.biographyContent}>
-            <div className={styles.topSection}>
-              <div className={styles.leftColumn}>
-                <div className={styles.imageContainer}>
-                  <Image
-                    src={currentFounder.largeImage}
-                    alt={currentFounder.name}
-                    width={400}
-                    height={500}
-                    quality={95}
-                    priority
-                    className={styles.largeImage}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.rightColumn}>
-                <div className={styles.headerRow}>
-                  <h2 className={styles.founderNameDesktop}>{currentFounder.name}</h2>
-                  <div className={styles.founderInfoRight}>
-                    <p className={styles.founderRoleRight}>{currentFounder.role}</p>
-                    <p className={styles.founderYearsRight}>{currentFounder.years}</p>
-                  </div>
-                </div>
-
-                <header className={styles.mobileHeader}>
-                  <h2 className={styles.founderNameMobile}>{currentFounder.name}</h2>
-                  <p className={styles.founderRole}>{currentFounder.role}</p>
-                  <p className={styles.founderYearsMobile}>{currentFounder.years}</p>
-                </header>
-                
-                {currentFounder.biography[0] && (
-                  <p className={styles.biographyText}>
-                    {currentFounder.biography[0]}
-                  </p>
-                )}
-
-                {currentFounder.biography[1] && (
-                  <p className={`${styles.biographyText} ${styles.secondParagraphDesktop}`}>
-                    {currentFounder.biography[1]}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {currentFounder.biography[1] && (
-              <div className={styles.secondParagraph}>
-                <p className={styles.biographyText}>
-                  {currentFounder.biography[1]}
-                </p>
-              </div>
-            )}
-
-            {currentFounder.biography.length > 2 && (
-              <div className={styles.fullWidthSection}>
-                <p className={styles.biographyText}>
-                  {currentFounder.biography[2]}
-                </p>
-              </div>
-            )}
-
-            <div className={styles.additionalContent}>
-              {currentFounder.detailedBiography && currentFounder.detailedBiography.map((section, index) => (
-                <div key={`detailed-${index}`} className={styles.detailedSection}>
-                  {section.inlineImage ? (
-                    <div className={`${styles.inlineImageSection} ${section.imagePosition === 'left' ? styles.imageLeft : styles.imageRight}`}>
-                      {section.imagePosition === 'left' && (
-                        <div className={styles.inlineImageContainer}>
-                          <Image
-                            src={section.inlineImage.src}
-                            alt={section.inlineImage.alt}
-                            width={320}
-                            height={240}
-                            quality={90}
-                            className={styles.inlineImage}
-                          />
-                          {section.inlineImage.caption && (
-                            <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
-                          )}
-                        </div>
-                      )}
-                      <p className={styles.biographyText}>{section.text}</p>
-                      {section.imagePosition !== 'left' && (
-                        <div className={styles.inlineImageContainer}>
-                          <Image
-                            src={section.inlineImage.src}
-                            alt={section.inlineImage.alt}
-                            width={350}
-                            height={450}
-                            quality={90}
-                            className={styles.inlineImage}
-                          />
-                          {section.inlineImage.caption && (
-                            <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <p className={styles.biographyText}>{section.text}</p>
-                  )}
-                </div>
-              ))}
-
-              {galleryImages.length > 0 && (
-                <div className={styles.galleryCarousel}>
-                  <button
-                    className={styles.carouselArrow}
-                    onClick={handlePrevGallery}
-                    disabled={currentPage === 0}
-                    aria-label="Previous images"
-                  >
-                    <Image
-                      src="/images/leftarrow.svg"
-                      alt="Previous"
-                      width={40}
-                      height={40}
-                    />
-                  </button>
-
-                  <div className={styles.galleryWrapper}>
-                    <div className={styles.gallery}>
-                      {visibleImages.map((image, index) => (
-                        <div key={index} className={styles.galleryItem}>
-                          <Image
-                            src={image}
-                            alt={`${currentFounder.name} - Gallery image ${currentPage * imagesPerPage + index + 1}`}
-                            width={400}
-                            height={300}
-                            quality={85}
-                            className={styles.galleryImage}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <button
-                    className={styles.carouselArrow}
-                    onClick={handleNextGallery}
-                    disabled={currentPage >= totalPages - 1}
-                    aria-label="Next images"
-                  >
-                    <Image
-                      src="/images/rightarrow.svg"
-                      alt="Next"
-                      width={40}
-                      height={40}
-                    />
-                  </button>
-                </div>
-              )}
-            </div>
-          </article>
-        </section> */}
+        <p className={styles.mobileIntroNote}>
+          You have selected {currentFounder.name}, and their remarkable achievements are highlighted below — a legacy that transformed modern yoga.
+        </p>
 
         <section className={styles.biographySection} aria-live="polite">
   <article className={styles.biographyContent}>
@@ -490,37 +363,21 @@ export default function LegacyPage() {
         <div key={`detailed-${index}`} className={styles.detailedSection}>
           {section.inlineImage ? (
             <div className={`${styles.inlineImageSection} ${section.imagePosition === 'left' ? styles.imageLeft : styles.imageRight}`}>
-              {section.imagePosition === 'left' && (
-                <div className={styles.inlineImageContainer}>
-                  <Image
-                    src={section.inlineImage.src}
-                    alt={section.inlineImage.alt}
-                    width={320}
-                    height={240}
-                    quality={90}
-                    className={styles.inlineImage}
-                  />
-                  {section.inlineImage.caption && (
-                    <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
-                  )}
-                </div>
-              )}
+
+              <div className={styles.inlineImageContainer}>
+                <Image
+                  src={section.inlineImage.src}
+                  alt={section.inlineImage.alt}
+                  width={350}
+                  height={450}
+                  quality={90}
+                  className={styles.inlineImage}
+                />
+                {section.inlineImage.caption && (
+                  <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
+                )}
+              </div>
               <p className={styles.biographyText}>{section.text}</p>
-              {section.imagePosition !== 'left' && (
-                <div className={styles.inlineImageContainer}>
-                  <Image
-                    src={section.inlineImage.src}
-                    alt={section.inlineImage.alt}
-                    width={350}
-                    height={450}
-                    quality={90}
-                    className={styles.inlineImage}
-                  />
-                  {section.inlineImage.caption && (
-                    <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
-                  )}
-                </div>
-              )}
             </div>
           ) : (
             <p className={styles.biographyText}>{section.text}</p>
@@ -539,25 +396,30 @@ export default function LegacyPage() {
             <Image
               src="/images/leftarrow.svg"
               alt="Previous"
-              width={40}
-              height={40}
+              width={20}
+              height={20}
             />
           </button>
 
           <div className={styles.galleryWrapper}>
             <div className={styles.gallery}>
-              {visibleImages.map((image, index) => (
-                <div key={index} className={styles.galleryItem}>
-                  <Image
-                    src={image}
-                    alt={`${currentFounder.name} - Gallery image ${currentPage * imagesPerPage + index + 1}`}
-                    width={400}
-                    height={300}
-                    quality={85}
-                    className={styles.galleryImage}
-                  />
-                </div>
-              ))}
+              {visibleImages.map((image, index) => {
+                const globalIndex = displayStartIndex + index
+                const imageKey = `${currentFounder.id}-${globalIndex}-${image}`
+                return (
+                  <div key={imageKey} className={styles.galleryItem}>
+                    <Image
+                      src={image}
+                      alt={`${currentFounder.name} - Gallery image ${globalIndex + 1}`}
+                      width={633}
+                      height={310}
+                      quality={85}
+                      className={styles.galleryImage}
+                      style={{ width: '100%', height: 'auto' }}
+                    />
+                  </div>
+                )
+              })}
             </div>
           </div>
 
@@ -570,8 +432,8 @@ export default function LegacyPage() {
             <Image
               src="/images/rightarrow.svg"
               alt="Next"
-              width={40}
-              height={40}
+              width={20}
+              height={20}
             />
           </button>
         </div>
@@ -585,3 +447,25 @@ export default function LegacyPage() {
   )
             
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
