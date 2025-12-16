@@ -874,3 +874,104 @@ $font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     height: 100%;
   }
 }
+
+/* =========================================================
+   EXTRA-SMALL MOBILE MODAL (≤ 500px) — Figma match
+   (only affects modal under 500px; doesn’t disturb others)
+   ========================================================= */
+   @media (max-width: 500px), (max-height: 500px) {
+    .videoModalOverlay {
+      padding: 16px; /* keep breathing space around 343px modal */
+    }
+  
+    .videoModal {
+      width: 343px;
+      max-width: 343px;
+      height: 243.91px;
+      max-height: 243.91px;
+  
+      aspect-ratio: auto; /* override any aspect-ratio rules */
+      border-radius: 0;
+  
+      /* Figma: gradient overlay + white base */
+      background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.4) 0%,
+          rgba(0, 0, 0, 0) 100%
+        ),
+        #ffffff;
+  
+      box-shadow: none; /* optional: closer to figma flat look */
+      overflow: hidden;
+    }
+  
+    /* Close button — top-right, small pill */
+    .videoModalClose {
+      top: 5.5px;
+      right: 5.5px;
+  
+      min-width: 46px;
+      height: 18.76px;
+  
+      padding: 2.38px 8px;
+      border-radius: 2.38194px;
+  
+      background: rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+  
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 14px;
+    }
+  
+    /* Center play button — Figma sizes */
+    .playPauseButton {
+      width: 65.07px;
+      height: 36.8px;
+      border-radius: 3.58994px;
+  
+      background: rgba(202, 70, 37, 0.8);
+    }
+  
+    .playIcon {
+      width: 17.95px;
+      height: 17.95px;
+    }
+  
+    /* Keep video/iframe filling the fixed modal size */
+    .videoWrapper,
+    .videoIframe,
+    .customVideo {
+      width: 100%;
+      height: 100%;
+    }
+  
+    /* If you want the “blurred bg” feel when using <video> poster/image */
+    .customVideo {
+      object-fit: cover;
+    }
+  }
+  
+
+  /* Page-only max width after 1440px */
+/* Full-viewport white background only for this page */
+.pageShell {
+  width: 100%;
+  // background: #fff;
+    /* TOP pink → BOTTOM white */
+  background: linear-gradient(
+    180deg,
+    #FFE7D1 0%,
+    rgba(255, 231, 209, 0) 420px
+  ),
+  #ffffff;
+  
+}
+
+/* Limit content (Header + section + Footer are still inside main visually) */
+.pageWrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  // background: #fff;
+  
+}
