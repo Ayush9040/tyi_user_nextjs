@@ -4,22 +4,19 @@ import Image from 'next/image';
 import styles from './styles.module.scss';
 import ChooseCards from './components/choose/ChooseCard';
 import TransformationCard from './components/transformation/TransformationCard';
-import TrainingCourse from './components/training/TrainingCourse';
-import TrainingCourseReversed from './components/trainingcourse-reversed/TrainingCourse';
 import CourseCertificates from './components/courseCertificates';
 import EventsCard from './components/events';
 import ExperienceCard from './components/experienceCard';
+
+// ✅ NEW: client renderer that fetches API and alternates TrainingCourse layouts
+import CoursesTrainingSections from './components/training/CoursesTrainingSections';
 
 export default function CoursesPage() {
     return (
         <main>
             <Header />
 
-            <section
-                id="courses"
-                className={styles.outerSection}
-                aria-labelledby="courses-heading"
-            >
+            <section id="courses" className={styles.outerSection} aria-labelledby="courses-heading">
                 <section
                     className={styles.coursesHero}
                     role="region"
@@ -46,10 +43,7 @@ export default function CoursesPage() {
                                 </button>
                             </div>
 
-                            <section
-                                className={styles.statsRow}
-                                aria-label="Institute key statistics"
-                            >
+                            <section className={styles.statsRow} aria-label="Institute key statistics">
                                 <div className={styles.statItem}>
                                     <div className={styles.statNumber}>100+</div>
                                     <div className={styles.statLabel}>Years Legacy</div>
@@ -68,12 +62,8 @@ export default function CoursesPage() {
                         </div>
 
                         {/* RIGHT COLUMN – OVERLAPPING IMAGES */}
-                        <aside
-                            className={styles.rightColumn}
-                            aria-label="People practicing yoga and meditation"
-                        >
+                        <aside className={styles.rightColumn} aria-label="People practicing yoga and meditation">
                             <div className={styles.heroImageStack}>
-                                {/* TOP BIG IMAGE */}
                                 <figure className={styles.heroImageMain}>
                                     <Image
                                         src="/assets/courses/hero-1.webp"
@@ -84,11 +74,8 @@ export default function CoursesPage() {
                                     />
                                 </figure>
 
-                                {/* BOTTOM OVERLAPPING IMAGES */}
                                 <div className={styles.heroImageBottomRow}>
-                                    <figure
-                                        className={`${styles.heroImageSmall} ${styles.heroImageSmallLeft}`}
-                                    >
+                                    <figure className={`${styles.heroImageSmall} ${styles.heroImageSmallLeft}`}>
                                         <Image
                                             src="/assets/courses/hero-2.webp"
                                             alt="Group yoga session"
@@ -97,9 +84,7 @@ export default function CoursesPage() {
                                         />
                                     </figure>
 
-                                    <figure
-                                        className={`${styles.heroImageSmall} ${styles.heroImageSmallRight}`}
-                                    >
+                                    <figure className={`${styles.heroImageSmall} ${styles.heroImageSmallRight}`}>
                                         <Image
                                             src="/assets/courses/hero-3.webp"
                                             alt="People meditating in a studio"
@@ -115,19 +100,18 @@ export default function CoursesPage() {
             </section>
 
             <ChooseCards />
-
             <TransformationCard />
 
-            <TrainingCourse />
-
-            <TrainingCourseReversed />
+            {/* ✅ REPLACED:
+          <TrainingCourse />
+          <TrainingCourseReversed />
+         ✅ Now rendered from API, alternating layouts based on API item count
+      */}
+            <CoursesTrainingSections />
 
             <EventsCard />
-
             <CourseCertificates />
-
             <ExperienceCard />
-
             <Footer />
         </main>
     );

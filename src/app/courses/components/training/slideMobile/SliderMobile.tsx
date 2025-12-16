@@ -8,50 +8,22 @@ import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import styles from './slider.module.scss'
 
-const highlightCourses = [
-    {
-        id: 1,
-        title:
-            '200-Hours Basic YTTC – BTTC 1 Month (Batch 1 Online & On Campus-English',
-        description:
-            'Comprehensive training to build a strong foundation in yoga teaching.',
-        image: '/assets/courses/training-1.webp',
-        enrollLink: '/courses',
-        detailsLink: '/courses',
-    },
-    {
-        id: 2,
-        title:
-            '500-Hours Intermediate Yoga Teacher Training Course - ITTC 3 months (Online - English)',
-        description:
-            'Advanced training deepen practice with in-depth teaching skills.',
-        image: '/assets/courses/training-2.webp',
-        enrollLink: '/courses',
-        detailsLink: '/courses',
-    },
-    {
-        id: 3,
-        title: '21-Day Immersive Yoga & Lifestyle Program',
-        description:
-            'Structured daily practice with guided sessions, satsangs, and lifestyle routines to build consistency.',
-        image: '/assets/courses/training-1.webp',
-        enrollLink: '/courses',
-        detailsLink: '/courses',
-    },
-    {
-        id: 4,
-        title: 'Weekend Yoga Detox & Rejuvenation Camp',
-        description:
-            'Short-format camp focusing on restorative asanas, relaxation, and mindful eating habits.',
-        image: '/assets/courses/training-1.webp',
-        enrollLink: '/courses',
-        detailsLink: '/courses',
-    },
-]
+// ✅ API-driven type (same shape as old highlightCourses objects)
+type HighlightCourse = {
+    id: string | number
+    title: string
+    description: string
+    image: string
+    enrollLink: string
+    detailsLink: string
+}
 
-const TrainingCourse = () => {
+type Props = {
+    courses: HighlightCourse[]
+}
+
+const SliderMobile = ({ courses }: Props) => {
     const [isDesktop, setIsDesktop] = useState<boolean>(false)
-
 
     useEffect(() => {
         const updateViewport = () => {
@@ -63,6 +35,7 @@ const TrainingCourse = () => {
         return () => window.removeEventListener('resize', updateViewport)
     }, [])
 
+    // ✅ EXACT SAME SETTINGS as old working code
     const highlightSliderSettings = {
         dots: true,
         arrows: false,
@@ -73,8 +46,14 @@ const TrainingCourse = () => {
         adaptiveHeight: true,
     }
 
+    // ✅ keep behavior safe (no markup change)
+    const highlightCourses = courses ?? []
+
     return (
-        <section className={styles.trainingHighlightSection} aria-label="Featured Teacher Training Cards">
+        <section
+            className={styles.trainingHighlightSection}
+            aria-label="Featured Teacher Training Cards"
+        >
             <div className={styles.trainingHighlightContainer}>
                 <Slider {...highlightSliderSettings}>
                     {highlightCourses.map((course) => (
@@ -170,7 +149,10 @@ const TrainingCourse = () => {
                                     <Link href={course.enrollLink} className={styles.enrollButton}>
                                         Enroll Now
                                     </Link>
-                                    <Link href={course.detailsLink} className={styles.learnMoreButton}>
+                                    <Link
+                                        href={course.detailsLink}
+                                        className={styles.learnMoreButton}
+                                    >
                                         Learn More
                                     </Link>
                                 </div>
@@ -183,4 +165,4 @@ const TrainingCourse = () => {
     )
 }
 
-export default TrainingCourse
+export default SliderMobile
