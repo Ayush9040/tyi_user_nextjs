@@ -1396,3 +1396,49 @@ $font-family-decorative: 'Joti One', serif;
     }
   }
   
+
+  /* =========================================================
+   FIX: Right image must ALWAYS match left accordion height
+   (no fixed height; accordion drives row height)
+   ========================================================= */
+@media (min-width: 1024px) {
+  .content {
+    align-items: stretch;
+    --tc-image-bottom-offset: 24px; /* control this */
+  }
+
+  .desktopImageContainer {
+    position: relative;
+    align-self: stretch;
+    min-height: 0;
+
+    /* IMPORTANT: no !important here, we actually want this padding */
+    padding-bottom: var(--tc-image-bottom-offset);
+    box-sizing: border-box;
+  }
+
+  .imageWrapper {
+    position: absolute;
+
+    /* don't use inset:0; it prevents bottom control */
+    top: 0;
+    left: 0;
+    right: 0;
+
+    /* KEY: this creates the bottom gap */
+    bottom: var(--tc-image-bottom-offset);
+
+    width: 100%;
+    height: auto !important;        /* let top/bottom define height */
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+  }
+
+  .offeringImage {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    display: block;
+  }
+}
