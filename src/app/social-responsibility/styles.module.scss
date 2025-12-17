@@ -1,0 +1,3206 @@
+@use 'sass:color';
+
+// Design Tokens
+$sr-hero-bg: #ffffff;
+$sr-text-primary: #1a1a1a;
+$sr-text-secondary: #4d4d4d;
+$sr-tagline-color: #999999;
+$sr-button-bg: #ff6347;
+$sr-button-text: #ffffff;
+$sr-stat-divider: rgba(0, 0, 0, 0.1);
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+.pageContainer {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: visible;
+  min-height: auto;
+  border: none;
+  border-top: none;
+  border-bottom: none;
+}
+
+// Hero Section
+.heroSection {
+  width: 100%;
+  background-color: $sr-hero-bg;
+  padding-top: 20px;
+  padding-bottom: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 400px;
+  height: auto;
+  flex-shrink: 0;
+
+  @media (min-width: 768px) {
+    padding-top: 30px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 40px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 600px;
+  }
+
+  @media (min-width: 1440px) {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+.contentWrapper {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+// Content Area (Left - 2/3 width on desktop)
+.contentArea {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0;
+
+  @media (min-width: 1024px) {
+    width: 66.666%;
+    padding-right: 60px;
+    gap: 28px;
+  }
+}
+
+.tagline {
+  font-family: $font-family;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $sr-tagline-color;
+  margin: 0;
+  line-height: 1.5;
+
+  @media (min-width: 768px) {
+    font-size: 13px;
+  }
+}
+
+.heading {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 32px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #141414;
+  margin: 0;
+  max-width: 100%;
+  font-variant-numeric: lining-nums proportional-nums;
+  width: fit-content;
+  height: auto;
+  padding: 0;
+
+  @media (min-width: 768px) {
+    font-size: 42px;
+    width: 683px;
+    height: 102px;
+    display: flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 42px;
+    line-height: 100%;
+    width: 683px;
+    height: 102px;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 42px;
+    line-height: 100%;
+    width: 683px;
+    height: 102px;
+  }
+}
+
+.description {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 22.72px;
+  letter-spacing: 0%;
+  color: #404040;
+  margin: 0;
+  max-width: 100%;
+  font-variant-numeric: lining-nums proportional-nums;
+  width: fit-content;
+  height: auto;
+  padding: 0;
+
+  @media (min-width: 768px) {
+    font-size: 16px;
+    line-height: 22.72px;
+    width: 683px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 16px;
+    line-height: 22.72px;
+    width: 683px;
+    height: 46px;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 16px;
+    line-height: 22.72px;
+    width: 683px;
+    height: 46px;
+  }
+}
+
+.donateButton {
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 600;
+  color: $sr-button-text;
+  background-color: $sr-button-bg;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  width: fit-content;
+  align-self: flex-start;
+
+  @media (min-width: 768px) {
+    padding: 16px 36px;
+    font-size: 17px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 99, 71, 0.4);
+    background-color: color.adjust($sr-button-bg, $lightness: -5%);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Stats Container
+.statsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    margin-top: 16px;
+  }
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  @media (min-width: 768px) {
+    padding-right: 24px;
+  }
+}
+
+.statNumber {
+  font-family: $font-family;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $sr-text-primary;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 36px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 40px;
+  }
+}
+
+.statLabel {
+  font-family: $font-family;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: $sr-text-primary;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 15px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+.statDivider {
+  display: none;
+}
+
+// Image Area (Right - 1/3 width on desktop)
+.imageArea {
+  width: 100%;
+  margin-top: 40px;
+  position: relative;
+
+  @media (min-width: 1024px) {
+    position: absolute;
+    width: 720.23px;
+    height: 658px;
+    left: 719.77px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-top: 0;
+  }
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: visible;
+  border-top-left-radius: 19.05px;
+  border-bottom-left-radius: 19.05px;
+
+  @media (min-width: 768px) {
+    height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 0;
+}
+
+.imageGradient {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0) 65.03%,
+    #FFFFFF 98.1%
+  );
+  pointer-events: none;
+  z-index: 1;
+  border-top-left-radius: 19.05px;
+  border-bottom-left-radius: 19.05px;
+  opacity: 1;
+}
+
+// Annam Brahma Section
+.annamBrahmaSection {
+  width: 100%;
+  background-color: $sr-hero-bg;
+  padding-top: 80px;
+  padding-bottom: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+
+  @media (min-width: 768px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 600px;
+  }
+
+  @media (min-width: 1440px) {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+.annamBrahmaWrapper {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 513px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: flex-start;
+  border-radius: 19px;
+  overflow: visible;
+  opacity: 1;
+  position: relative;
+  z-index: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    gap: 26px;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    height: auto;
+    gap: 16px;
+    align-items: flex-start;
+    overflow: visible;
+  }
+
+  @media (min-width: 1440px) {
+    gap: 26px;
+  }
+}
+
+.annamBrahmaImageArea {
+  width: 100%;
+  position: relative;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  order: 3;
+
+  @media (min-width: 768px) {
+    order: 2;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 0 auto;
+    max-width: 480px;
+    width: 480px;
+    order: 1;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    width: 528px;
+  }
+}
+
+.annamBrahmaImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 16.57px;
+  background-color: #f5f5f5;
+  display: block;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 480px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+}
+
+.annamBrahmaImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+}
+
+.annamBrahmaContent {
+  width: 100%;
+  max-width: 726px;
+  min-height: 491px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  // padding: 0 24px 40px 24px;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  order: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 726px;
+    min-height: 491px;
+    gap: 20px;
+    order: 1;
+    // padding: 0 40px 50px 40px;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    max-width: 726px;
+    min-width: 0;
+    min-height: 491px;
+    height: auto;
+    gap: 20px;
+    order: 2;
+    padding-left: 0;
+    margin-left: 0;
+    // padding: 0 50px 60px 50px;
+  }
+}
+
+.annamBrahmaHeading {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 125%;
+  letter-spacing: 0.03em;
+  color: #000000;
+  opacity: 1;
+  margin: 0;
+  margin-bottom: 20px;
+  padding: 0;
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    font-size: 32px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 36px;
+    max-width: 726px;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 36px;
+    line-height: 125%;
+    letter-spacing: 0.03em;
+    color: #000000;
+    width: 726px;
+    height: 45px;
+    opacity: 1;
+  }
+}
+
+.annamBrahmaDescription {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  color: #4A5565;
+  text-align: justify;
+  margin: 0;
+  max-width: 100%;
+  font-variant-numeric: lining-nums proportional-nums;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: fit-content;
+    height: auto;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: fit-content;
+    height: auto;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: fit-content;
+    height: auto;
+  }
+}
+
+.annamBrahmaStats {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 726px;
+  min-height: 95px;
+  height: auto;
+  opacity: 1;
+  border: none;
+  border-bottom: none;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+.annamBrahmaStatItem {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 150px;
+  min-height: 95px;
+  height: auto;
+  opacity: 1;
+
+  @media (min-width: 1024px) {
+    width: 150px;
+    max-width: 150px;
+  }
+}
+
+.annamBrahmaStatNumber {
+  font-family: $font-family;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FF6B4C;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 44px;
+  }
+}
+
+.annamBrahmaStatLabel {
+  position: static;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+  color: #404040;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 31px;
+  opacity: 1;
+  margin: 0;
+  margin-top: 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    width: auto;
+    max-width: 150px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+.annamBrahmaStatItem:nth-child(3) {
+  max-width: 100%;
+  min-height: auto;
+  height: auto;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    max-width: 152px;
+    min-height: 95px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 152px;
+    max-width: 152px;
+  }
+}
+
+.annamBrahmaStatItem:nth-child(3) .annamBrahmaStatLabel {
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    max-width: 152px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 152px;
+  }
+}
+
+.annamBrahmaStatItem:nth-child(5) .annamBrahmaStatLabel {
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    max-width: 126px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 180px;
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+.annamBrahmaStatDivider {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+    width: 1px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0 12px;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1024px) {
+    margin: 0 20px;
+  }
+
+  @media (min-width: 1440px) {
+    margin: 0 24px;
+  }
+}
+
+.annamBrahmaCTAs {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  margin-top: 21px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.annamBrahmaDonateLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #FF6B4C;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.annamBrahmaLearnLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #4A5565;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.annamBrahmaArrowIcon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.annamBrahmaDonateLink:hover .annamBrahmaArrowIcon,
+.annamBrahmaLearnLink:hover .annamBrahmaArrowIcon {
+  transform: translateX(2px);
+}
+
+// Police Section
+.policeSection {
+  width: 100%;
+  background-color: $sr-hero-bg;
+  padding-top: 80px;
+  padding-bottom: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+
+  @media (min-width: 768px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 600px;
+  }
+
+  @media (min-width: 1440px) {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+.policeWrapper {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 513px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: flex-start;
+  border-radius: 19px;
+  overflow: visible;
+  opacity: 1;
+  position: relative;
+  z-index: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    gap: 26px;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    height: auto;
+    gap: 16px;
+    align-items: flex-start;
+    overflow: visible;
+  }
+
+  @media (min-width: 1440px) {
+    gap: 26px;
+  }
+}
+
+.policeContent {
+  width: 100%;
+  max-width: 726px;
+  min-height: 491px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  order: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 726px;
+    min-height: 491px;
+    gap: 20px;
+    order: 1;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    max-width: 726px;
+    min-width: 0;
+    min-height: 491px;
+    height: auto;
+    gap: 20px;
+    order: 1;
+    padding-left: 0;
+    margin-left: 0;
+  }
+}
+
+.policeImageArea {
+  width: 100%;
+  position: relative;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  order: 3;
+
+  @media (min-width: 768px) {
+    order: 2;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 0 auto;
+    max-width: 480px;
+    width: 480px;
+    order: 2;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    width: 528px;
+  }
+}
+
+.policeImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: visible;
+  border-radius: 16.57px;
+  background-color: #f5f5f5;
+  display: block;
+
+  @media (min-width: 768px) {
+    height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 480px;
+    height: 513px;
+    border-top-right-radius: 16.57px;
+    border-bottom-right-radius: 16.57px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+  }
+}
+
+.policeImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+}
+
+.policeHeading {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 125%;
+  letter-spacing: 0.03em;
+  color: #000000;
+  opacity: 1;
+  margin: 0;
+  margin-bottom: 20px;
+  padding: 0;
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    font-size: 32px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 36px;
+    max-width: 726px;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 36px;
+    line-height: 125%;
+    letter-spacing: 0.03em;
+    color: #000000;
+    width: 726px;
+    height: 45px;
+    opacity: 1;
+  }
+}
+
+.policeDescription {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  color: #4A5565;
+  text-align: justify;
+  margin: 0;
+  max-width: 100%;
+  font-variant-numeric: lining-nums proportional-nums;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.policeStats {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 726px;
+  min-height: 95px;
+  height: auto;
+  opacity: 1;
+  border: none;
+  border-bottom: none;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+.policeStatItem {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  width: 150px;
+  height: 95px;
+  opacity: 1;
+}
+
+.policeStatNumber {
+  font-family: $font-family;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FF6B4C;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 44px;
+  }
+}
+
+.policeStatLabel {
+  position: static;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+  color: #404040;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 31px;
+  opacity: 1;
+  margin: 0;
+  margin-top: 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    position: absolute;
+    top: 64px;
+    width: 150px;
+    max-width: 150px;
+    height: 31px;
+    margin-top: 0;
+  }
+}
+
+.policeStatItem:nth-child(3) {
+  width: 152px;
+  height: 95px;
+  opacity: 1;
+}
+
+.policeStatItem:nth-child(3) .policeStatLabel {
+  // left: 230px;
+  width: 152px;
+}
+
+.policeStatItem:nth-child(5) .policeStatLabel {
+  // left: 462px;
+  width: 126px;
+}
+
+.policeStatDivider {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+    width: 1px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0 24px;
+    flex-shrink: 0;
+  }
+}
+
+.policeCTAs {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  margin-top: 21px;
+  align-items: center;
+  flex-wrap: wrap;
+  border: none;
+  border-top: none;
+}
+
+.policeDonateLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #FF6B4C;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.policeLearnLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #4A5565;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.policeArrowIcon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.policeDonateLink:hover .policeArrowIcon,
+.policeLearnLink:hover .policeArrowIcon {
+  transform: translateX(2px);
+}
+
+// Truckasana Section
+.truckasanaSection {
+  width: 100%;
+  background-color: $sr-hero-bg;
+  padding-top: 80px;
+  padding-bottom: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  border: none;
+  border-top: none;
+  border-bottom: none;
+
+  @media (min-width: 768px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 600px;
+  }
+
+  @media (min-width: 1440px) {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+.truckasanaWrapper {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 513px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  border-radius: 19px;
+  overflow: visible;
+  opacity: 1;
+  position: relative;
+  z-index: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    gap: 26px;
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    height: auto;
+    gap: 16px;
+    overflow: visible;
+  }
+
+  @media (min-width: 1440px) {
+    gap: 26px;
+  }
+}
+
+.truckasanaImageArea {
+  width: 100%;
+  position: relative;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  order: 3;
+
+  @media (min-width: 768px) {
+    order: 2;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 0 auto;
+    max-width: 480px;
+    width: 480px;
+    order: 1;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    width: 528px;
+  }
+}
+
+.truckasanaImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 16.57px;
+  background-color: #f5f5f5;
+  display: block;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 480px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+}
+
+.truckasanaImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+}
+
+.truckasanaContent {
+  width: 100%;
+  max-width: 726px;
+  min-height: 491px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  order: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 726px;
+    min-height: 491px;
+    gap: 20px;
+    order: 1;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    max-width: 726px;
+    min-width: 0;
+    min-height: 491px;
+    height: auto;
+    gap: 20px;
+    order: 2;
+  }
+}
+
+.truckasanaHeading {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 36px;
+  line-height: 125%;
+  letter-spacing: 0.03em;
+  color: #000000;
+  width: 726px;
+  height: 45px;
+  opacity: 1;
+  margin: 0;
+  margin-bottom: 20px;
+  padding: 0;
+
+  @media (min-width: 768px) {
+    font-size: 36px;
+    line-height: 125%;
+    letter-spacing: 0.03em;
+    color: #000000;
+    width: 726px;
+    height: 45px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 36px;
+    line-height: 125%;
+    letter-spacing: 0.03em;
+    color: #000000;
+    width: 726px;
+    height: 45px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 36px;
+    line-height: 125%;
+    letter-spacing: 0.03em;
+    color: #000000;
+    width: 726px;
+    height: 45px;
+    opacity: 1;
+  }
+}
+
+.truckasanaDescription {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  color: #4A5565;
+  text-align: justify;
+  margin: 0;
+  max-width: 100%;
+  font-variant-numeric: lining-nums proportional-nums;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: fit-content;
+    height: auto;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.truckasanaStats {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 726px;
+  min-height: 95px;
+  height: auto;
+  opacity: 1;
+  border: none;
+  border-bottom: none;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+.truckasanaStatItem {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 150px;
+  min-height: 95px;
+  height: auto;
+  opacity: 1;
+
+  @media (min-width: 1024px) {
+    width: 150px;
+    max-width: 150px;
+  }
+}
+
+.truckasanaStatNumber {
+  font-family: $font-family;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FF6B4C;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 44px;
+  }
+}
+
+.truckasanaStatLabel {
+  position: static;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+  color: #404040;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 31px;
+  opacity: 1;
+  margin: 0;
+  margin-top: 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    width: auto;
+    max-width: 150px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+.truckasanaStatItem:nth-child(3) {
+  max-width: 100%;
+  min-height: auto;
+  height: auto;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    max-width: 152px;
+    min-height: 95px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 152px;
+    max-width: 152px;
+  }
+}
+
+.truckasanaStatItem:nth-child(3) .truckasanaStatLabel {
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    max-width: 152px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 152px;
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+.truckasanaStatItem:nth-child(5) .truckasanaStatLabel {
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    max-width: 126px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 180px;
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+.truckasanaStatDivider {
+  width: 1px;
+  height: 60px;
+  background-color: rgba(0, 0, 0, 0.1);
+  margin: 0 12px;
+  flex-shrink: 0;
+
+  @media (min-width: 1024px) {
+    margin: 0 20px;
+  }
+
+  @media (min-width: 1440px) {
+    margin: 0 24px;
+  }
+}
+
+.truckasanaCTAs {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  margin-top: 21px;
+  align-items: center;
+  flex-wrap: wrap;
+  border: none;
+  border-top: none;
+}
+
+.truckasanaDonateLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #FF6B4C;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.truckasanaLearnLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #4A5565;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.truckasanaArrowIcon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.truckasanaDonateLink:hover .truckasanaArrowIcon,
+.truckasanaLearnLink:hover .truckasanaArrowIcon {
+  transform: translateX(2px);
+}
+
+// Yoga for Transgender Community Section
+.transgenderSection {
+  width: 100%;
+  background-color: $sr-hero-bg;
+  padding-top: 80px;
+  padding-bottom: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  border: none;
+  border-top: none;
+  border-bottom: none;
+
+  @media (min-width: 768px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 600px;
+  }
+
+  @media (min-width: 1440px) {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+.transgenderWrapper {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 513px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: flex-start;
+  border-radius: 19px;
+  overflow: visible;
+  opacity: 1;
+  position: relative;
+  z-index: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    gap: 26px;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    height: auto;
+    gap: 16px;
+    align-items: flex-start;
+    overflow: visible;
+  }
+
+  @media (min-width: 1440px) {
+    gap: 26px;
+  }
+}
+
+.transgenderContent {
+  width: 100%;
+  max-width: 726px;
+  min-height: 491px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  order: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 726px;
+    min-height: 491px;
+    gap: 20px;
+    order: 1;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    max-width: 726px;
+    min-width: 0;
+    min-height: 491px;
+    height: auto;
+    gap: 20px;
+    order: 1;
+    padding-left: 0;
+    margin-left: 0;
+  }
+}
+
+.transgenderImageArea {
+  width: 100%;
+  position: relative;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  order: 3;
+
+  @media (min-width: 768px) {
+    order: 2;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 0 auto;
+    max-width: 480px;
+    width: 480px;
+    order: 2;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    width: 528px;
+  }
+}
+
+.transgenderImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 16.57px;
+  background-color: #f5f5f5;
+  display: block;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 480px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+  }
+
+  @media (min-width: 1440px) {
+    width: 528px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+}
+
+.transgenderImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+}
+
+.transgenderHeading {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 125%;
+  letter-spacing: 0.03em;
+  color: #000000;
+  opacity: 1;
+  margin: 0;
+  margin-bottom: 20px;
+  padding: 0;
+  max-width: 726px;
+
+  @media (min-width: 768px) {
+    font-size: 32px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 36px;
+    max-width: 726px;
+  }
+}
+
+.transgenderDescription {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  color: #4A5565;
+  text-align: justify;
+  margin: 0;
+  max-width: 100%;
+  font-variant-numeric: lining-nums proportional-nums;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.transgenderStats {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 726px;
+  min-height: 95px;
+  height: auto;
+  opacity: 1;
+  border: none;
+  border-bottom: none;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+.transgenderStatItem {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: auto;
+  height: auto;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    width: 150px;
+    max-width: 150px;
+    min-height: 95px;
+    height: 95px;
+  }
+}
+
+.transgenderStatNumber {
+  font-family: $font-family;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FF6B4C;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 44px;
+  }
+}
+
+.transgenderStatLabel {
+  position: static;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+  color: #404040;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 31px;
+  opacity: 1;
+  margin: 0;
+  margin-top: 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    position: absolute;
+    top: 64px;
+    width: 150px;
+    max-width: 150px;
+    height: 31px;
+    margin-top: 0;
+  }
+}
+
+.transgenderStatItem:nth-child(3) {
+  width: 152px;
+  height: 95px;
+  opacity: 1;
+}
+
+.transgenderStatItem:nth-child(3) .transgenderStatLabel {
+  // left: 230px;
+  width: 152px;
+}
+
+.transgenderStatItem:nth-child(5) .transgenderStatLabel {
+  // left: 462px;
+  width: 126px;
+}
+
+.transgenderStatDivider {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+    width: 1px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0 12px;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1024px) {
+    margin: 0 20px;
+  }
+
+  @media (min-width: 1440px) {
+    margin: 0 24px;
+  }
+}
+
+.transgenderCTAs {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  margin-top: 21px;
+  align-items: center;
+}
+
+.transgenderDonateLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #FF6B4C;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.transgenderLearnLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #4A5565;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.transgenderArrowIcon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.transgenderDonateLink:hover .transgenderArrowIcon,
+.transgenderLearnLink:hover .transgenderArrowIcon {
+  transform: translateX(2px);
+}
+
+// Yoga for Special need kids Section
+.specialKidsSection {
+  width: 100%;
+  background-color: $sr-hero-bg;
+  padding-top: 80px;
+  padding-bottom: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+
+  @media (min-width: 768px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 600px;
+  }
+
+  @media (min-width: 1440px) {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+.specialKidsWrapper {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 513px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: flex-start;
+  border-radius: 19px;
+  overflow: visible;
+  opacity: 1;
+  position: relative;
+  z-index: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    gap: 26px;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    height: auto;
+    gap: 16px;
+    align-items: flex-start;
+    overflow: visible;
+  }
+
+  @media (min-width: 1440px) {
+    gap: 26px;
+  }
+}
+
+.specialKidsImageArea {
+  width: 100%;
+  position: relative;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  order: 3;
+
+  @media (min-width: 768px) {
+    order: 2;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 0 auto;
+    max-width: 480px;
+    width: 480px;
+    order: 1;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    width: 528px;
+  }
+}
+
+.specialKidsImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 16.57px;
+  background-color: #f5f5f5;
+  display: block;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 480px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+}
+
+.specialKidsImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+}
+
+.specialKidsOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.1) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.specialKidsContent {
+  width: 100%;
+  max-width: 726px;
+  min-height: 491px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  order: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 726px;
+    min-height: 491px;
+    gap: 20px;
+    order: 1;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    max-width: 726px;
+    min-width: 0;
+    min-height: 491px;
+    height: auto;
+    gap: 20px;
+    order: 2;
+    padding-left: 0;
+    margin-left: 0;
+  }
+}
+
+.specialKidsHeading {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 125%;
+  letter-spacing: 0.03em;
+  color: #000000;
+  opacity: 1;
+  margin: 0;
+  margin-bottom: 20px;
+  padding: 0;
+  max-width: 726px;
+
+  @media (min-width: 768px) {
+    font-size: 32px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 36px;
+    max-width: 726px;
+  }
+}
+
+.specialKidsDescription {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  color: #4A5565;
+  text-align: justify;
+  margin: 0;
+  max-width: 100%;
+  font-variant-numeric: lining-nums proportional-nums;
+  width: fit-content;
+  height: auto;
+  padding: 0;
+
+  @media (min-width: 768px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: fit-content;
+    height: auto;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: fit-content;
+    height: auto;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: fit-content;
+    height: auto;
+  }
+}
+
+.specialKidsStats {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 726px;
+  min-height: 95px;
+  height: auto;
+  opacity: 1;
+  border: none;
+  border-bottom: none;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+.specialKidsStatItem {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: auto;
+  height: auto;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    width: 150px;
+    max-width: 150px;
+    min-height: 95px;
+    height: 95px;
+  }
+}
+
+.specialKidsStatNumber {
+  font-family: $font-family;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FF6B4C;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 44px;
+  }
+}
+
+.specialKidsStatLabel {
+  position: static;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+  color: #404040;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 31px;
+  opacity: 1;
+  margin: 0;
+  margin-top: 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    position: absolute;
+    top: 64px;
+    width: 150px;
+    max-width: 150px;
+    height: 31px;
+    margin-top: 0;
+  }
+}
+
+.specialKidsStatItem:nth-child(3) {
+  width: 100%;
+  max-width: 100%;
+  min-height: auto;
+  height: auto;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    width: 152px;
+    height: 95px;
+  }
+}
+
+.specialKidsStatItem:nth-child(3) .specialKidsStatLabel {
+  width: 100%;
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    width: 152px;
+    max-width: 152px;
+  }
+}
+
+.specialKidsStatItem:nth-child(5) .specialKidsStatLabel {
+  width: 100%;
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    width: 126px;
+    max-width: 126px;
+  }
+}
+
+.specialKidsStatDivider {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+    width: 1px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0 12px;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1024px) {
+    margin: 0 20px;
+  }
+
+  @media (min-width: 1440px) {
+    margin: 0 24px;
+  }
+}
+
+.specialKidsCTAs {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  margin-top: 21px;
+  align-items: center;
+  flex-wrap: wrap;
+  border: none;
+  border-top: none;
+}
+
+.specialKidsDonateLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #FF6B4C;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.specialKidsLearnLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #4A5565;
+  text-decoration: none;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.specialKidsArrowIcon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.specialKidsDonateLink:hover .specialKidsArrowIcon,
+.specialKidsLearnLink:hover .specialKidsArrowIcon {
+  transform: translateX(2px);
+}
+
+// Trees Plantation Section
+.treesPlantationSection {
+  width: 100%;
+  background-color: $sr-hero-bg;
+  padding-top: 80px;
+  padding-bottom: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  border: none;
+  border-top: none;
+  border-bottom: none;
+
+  @media (min-width: 768px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 80px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    min-height: 600px;
+  }
+
+  @media (min-width: 1440px) {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+.treesPlantationWrapper {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 513px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: flex-start;
+  border-radius: 19px;
+  overflow: visible;
+  opacity: 1;
+  position: relative;
+  z-index: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    gap: 26px;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 513px;
+    height: auto;
+    gap: 16px;
+    align-items: flex-start;
+    overflow: visible;
+  }
+
+  @media (min-width: 1440px) {
+    gap: 26px;
+  }
+}
+
+.treesPlantationContent {
+  width: 100%;
+  max-width: 726px;
+  min-height: 491px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  order: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 726px;
+    min-height: 491px;
+    gap: 20px;
+    order: 1;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    max-width: 726px;
+    min-width: 0;
+    min-height: 491px;
+    height: auto;
+    gap: 20px;
+    order: 1;
+    padding-left: 0;
+    margin-left: 0;
+  }
+}
+
+.treesPlantationImageArea {
+  width: 100%;
+  position: relative;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  order: 3;
+
+  @media (min-width: 768px) {
+    order: 2;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 0 auto;
+    max-width: 480px;
+    width: 480px;
+    order: 2;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    width: 528px;
+  }
+}
+
+.treesPlantationImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 16.57px;
+  background-color: #f5f5f5;
+  display: block;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 480px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 528px;
+    height: 513px;
+    border-radius: 16.57px;
+    opacity: 1;
+  }
+}
+
+.treesPlantationImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+}
+
+.treesPlantationHeading {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 125%;
+  letter-spacing: 0.03em;
+  color: #000000;
+  opacity: 1;
+  margin: 0;
+  margin-bottom: 20px;
+  padding: 0;
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    font-size: 32px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 36px;
+    max-width: 726px;
+  }
+}
+
+.treesPlantationDescription {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  color: #4A5565;
+  text-align: justify;
+  margin: 0;
+  max-width: 100%;
+  font-variant-numeric: lining-nums proportional-nums;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 20px;
+    line-height: 28px;
+    width: fit-content;
+    height: auto;
+  }
+}
+
+.treesPlantationStats {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 726px;
+  min-height: 95px;
+  height: auto;
+  opacity: 1;
+  border: none;
+  border-bottom: none;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+.treesPlantationStatItem {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-height: auto;
+  height: auto;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    width: auto;
+    max-width: 150px;
+    min-height: 95px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 150px;
+    max-width: 150px;
+  }
+}
+
+.treesPlantationStatNumber {
+  font-family: $font-family;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FF6B4C;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 44px;
+  }
+}
+
+.treesPlantationStatLabel {
+  position: static;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+  color: #404040;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 31px;
+  opacity: 1;
+  margin: 0;
+  margin-top: 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    width: auto;
+    max-width: 150px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+.treesPlantationStatItem:nth-child(3) {
+  max-width: 100%;
+  min-height: auto;
+  height: auto;
+  opacity: 1;
+
+  @media (min-width: 768px) {
+    max-width: 152px;
+    min-height: 95px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 152px;
+    max-width: 152px;
+  }
+}
+
+.treesPlantationStatItem:nth-child(3) .treesPlantationStatLabel {
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    max-width: 152px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 152px;
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+.treesPlantationStatItem:nth-child(5) .treesPlantationStatLabel {
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    max-width: 126px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 180px;
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+.treesPlantationStatDivider {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+    width: 1px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0 12px;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1024px) {
+    margin: 0 20px;
+  }
+
+  @media (min-width: 1440px) {
+    margin: 0 24px;
+  }
+}
+
+.treesPlantationCTAs {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  margin-top: 21px;
+  align-items: center;
+  flex-wrap: wrap;
+  border: none;
+  border-top: none;
+}
+
+.treesPlantationDonateLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #FF6B4C;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.treesPlantationLearnLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 400;
+  color: #4A5565;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: gap 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    font-size: 17px;
+  }
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.treesPlantationArrowIcon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.treesPlantationDonateLink:hover .treesPlantationArrowIcon,
+.treesPlantationLearnLink:hover .treesPlantationArrowIcon {
+  transform: translateX(2px);
+}
+
+// Bottom CTA Section
+.bottomCTASection {
+  // width: 1440px;
+  // height: 432px;
+  position: relative;
+  // top: 4372px;
+  margin-top: 60px;
+  padding-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  flex-shrink: 0;
+  visibility: visible;
+  opacity: 1;
+  background: rgba(255, 241, 228, 0.5);
+
+  @media (min-width: 768px) {
+    // width: 1440px;
+    // height: 432px;
+    margin-top: 60px;
+    padding-top: 0;
+  }
+
+  @media (min-width: 1024px) {
+    // width: 1440px;
+    // height: 432px;
+    margin-top: 60px;
+    padding-top: 0;
+  }
+}
+
+.bottomCTABackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.bottomCTABackgroundImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+.bottomCTADarkOverlay {
+  display: none;
+}
+
+.bottomCTAContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  text-align: center;
+
+  @media (min-width: 768px) {
+    padding: 100px 40px;
+    gap: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 120px 80px;
+    gap: 48px;
+  }
+}
+
+.bottomCTAText {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.3;
+  color: #000000;
+  margin: 0;
+  max-width: 800px;
+
+  @media (min-width: 768px) {
+    font-size: 36px;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+}
+
+.bottomCTADonateButton {
+  font-family: $font-family;
+  font-size: 18px;
+  font-weight: 600;
+  color: $sr-button-text;
+  background-color: $sr-button-bg;
+  border: none;
+  border-radius: 999px;
+  padding: 16px 40px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  width: fit-content;
+
+  @media (min-width: 768px) {
+    padding: 18px 48px;
+    font-size: 20px;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 20px 56px;
+    font-size: 22px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 99, 71, 0.4);
+    background-color: color.adjust($sr-button-bg, $lightness: -5%);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
