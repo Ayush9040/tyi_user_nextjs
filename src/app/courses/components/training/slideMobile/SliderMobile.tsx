@@ -16,6 +16,12 @@ type HighlightCourse = {
     image: string
     enrollLink: string
     detailsLink: string
+
+    // ✅ NEW (meta text from API mapping)
+    startDatesText: string
+    languagesText: string
+    courseTypeText: string
+    durationText: string
 }
 
 type Props = {
@@ -84,7 +90,7 @@ const SliderMobile = ({ courses }: Props) => {
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
-                                                    Start Dates : 7 Dec + 12 More
+                                                    {course.startDatesText}
                                                 </span>
                                             </div>
 
@@ -98,7 +104,7 @@ const SliderMobile = ({ courses }: Props) => {
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
-                                                    Language : English
+                                                    {course.languagesText}
                                                 </span>
                                             </div>
 
@@ -112,7 +118,7 @@ const SliderMobile = ({ courses }: Props) => {
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
-                                                    Course Type : Online & On Camps
+                                                    {course.courseTypeText}
                                                 </span>
                                             </div>
 
@@ -126,7 +132,7 @@ const SliderMobile = ({ courses }: Props) => {
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
-                                                    Duration : 21 days
+                                                    {course.durationText}
                                                 </span>
                                             </div>
                                         </div>

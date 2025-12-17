@@ -33,6 +33,12 @@ type SliderCard = {
     image?: string;
     enrollLink: string;
     detailsLink: string;
+
+    // ✅ added (API meta text)
+    startDatesText: string;
+    languagesText: string;
+    courseTypeText: string;
+    durationText: string;
 };
 
 function stripHtml(input: string) {
@@ -47,6 +53,11 @@ function normalizeHref(url?: string, slug?: string) {
 
 function pickFirstImage(...candidates: Array<string | undefined>) {
     return candidates.find(Boolean);
+}
+
+// ✅ added (used for startDates/languages)
+function joinNonEmpty(arr?: string[]) {
+    return (arr ?? []).map((s) => (s ?? '').trim()).filter(Boolean).join(', ');
 }
 
 function mapPrimaryPages(primaryPages: PrimaryPage[] | undefined): AccordionItem[] {
@@ -75,8 +86,18 @@ function mapSecondaryPages(secondaryPages: SecondaryPage[] | undefined): SliderC
         const course = s.courseId;
         const title = course?.title || '';
         const description = stripHtml(course?.desc || s.description || '') || '';
-        const image = pickFirstImage(course?.courseCardImages?.[0], course?.bannerImages?.[0]);
+        const image = pickFirstImage(
+            course?.courseCardImages?.[0],
+            course?.bannerImages?.[0],
+            '/assets/courses/training-1.webp' // safe fallback to avoid layout breaks
+        );
         const href = normalizeHref(undefined, course?.courseSlug);
+
+        // ✅ meta from API
+        const startDates = joinNonEmpty(course?.startDates);
+        const languages = joinNonEmpty(course?.languages);
+        const courseType = (course?.courseType ?? '').trim();
+        const duration = (course?.schedule?.timings ?? '').trim(); // no duration field in response; using timings
 
         return {
             id: s._id || course?._id || `${idx}`,
@@ -85,6 +106,11 @@ function mapSecondaryPages(secondaryPages: SecondaryPage[] | undefined): SliderC
             image,
             enrollLink: href,
             detailsLink: href,
+
+            startDatesText: startDates ? `Start Dates : ${startDates}` : 'Start Dates : -',
+            languagesText: languages ? `Language : ${languages}` : 'Language : -',
+            courseTypeText: courseType ? `Course Type : ${courseType}` : 'Course Type : -',
+            durationText: duration ? `Duration : ${duration}` : 'Duration : -',
         };
     });
 }
@@ -333,33 +359,34 @@ export default function TrainingCourseReversed({ block }: { block: CourseBlock }
                                                 <p className={styles.trainingHighlightDescription}>{course.description}</p>
                                             </div>
 
+                                            {/* ✅ SAME MARKUP, ONLY TEXT COMES FROM API */}
                                             <div className={styles.trainingHighlightMetaList}>
                                                 <div className={styles.trainingHighlightMetaItem}>
                                                     <span className={styles.metaIconWrapper}>
                                                         <Image src="/assets/courses/dates.svg" alt="Start dates icon" width={20} height={20} />
                                                     </span>
-                                                    <span className={styles.metaSingleLine}>Start Dates : 7 Dec + 12 More</span>
+                                                    <span className={styles.metaSingleLine}>{course.startDatesText}</span>
                                                 </div>
 
                                                 <div className={styles.trainingHighlightMetaItem}>
                                                     <span className={styles.metaIconWrapper}>
                                                         <Image src="/assets/courses/language.svg" alt="Language icon" width={20} height={20} />
                                                     </span>
-                                                    <span className={styles.metaSingleLine}>Language : English</span>
+                                                    <span className={styles.metaSingleLine}>{course.languagesText}</span>
                                                 </div>
 
                                                 <div className={styles.trainingHighlightMetaItem}>
                                                     <span className={styles.metaIconWrapper}>
                                                         <Image src="/assets/courses/coursetype.svg" alt="Course type icon" width={20} height={20} />
                                                     </span>
-                                                    <span className={styles.metaSingleLine}>Course Type : Online & On Camps</span>
+                                                    <span className={styles.metaSingleLine}>{course.courseTypeText}</span>
                                                 </div>
 
                                                 <div className={styles.trainingHighlightMetaItem}>
                                                     <span className={styles.metaIconWrapper}>
                                                         <Image src="/assets/courses/duration.svg" alt="Duration icon" width={20} height={20} />
                                                     </span>
-                                                    <span className={styles.metaSingleLine}>Duration : 21 days</span>
+                                                    <span className={styles.metaSingleLine}>{course.durationText}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -395,6 +422,17 @@ export default function TrainingCourseReversed({ block }: { block: CourseBlock }
                     <SliderMobile courses={sliderCards} />
                 </div>
             </section>
+
+            <div className={styles.hindiTextBar}>
+                <Image
+                    src="/assets/courses/hindi-text.svg"
+                    alt="Hindi decorative text"
+                    width={280}
+                    height={74}
+                    className={styles.hindiTextImage}
+                    priority
+                />
+            </div>
         </section>
     );
 }
