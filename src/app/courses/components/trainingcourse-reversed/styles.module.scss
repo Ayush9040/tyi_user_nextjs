@@ -775,7 +775,7 @@ $font-family-decorative: 'Joti One', serif;
 
 .trainingHighlightSection {
   width: 100%;
-  padding: 8px 16px 8px 16px;
+  // padding: 8px 16px 8px 16px;
   background-color: $signature-bg;
 }
 
@@ -1145,11 +1145,11 @@ $font-family-decorative: 'Joti One', serif;
     }
   }
   
-  @media (min-width: 768px) and (max-width: 1023px) {
-    .trainingHighlightSection {
-      padding: 8px 32px 8px 32px;
-    }
-  }
+  // @media (min-width: 768px) and (max-width: 1023px) {
+  //   .trainingHighlightSection {
+  //     padding: 8px 32px 8px 32px;
+  //   }
+  // }
   
   /* Extra-small screens down to ~320px: even more compact */
   @media (max-width: 480px) {
