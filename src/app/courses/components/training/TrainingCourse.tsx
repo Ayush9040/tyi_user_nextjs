@@ -9,7 +9,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import styles from './styles.module.scss';
 import CourseDetailsButton from '../CourseDetailsButton';
 import SliderMobile from './slideMobile/SliderMobile';
-import type { CourseBlock, PrimaryPage, SecondaryPage } from '../training/CoursesTrainingSections';
+import type { CourseBlock, TrainingSection, PrimaryPage, SecondaryPage } from '../../types';
 
 // keep your existing UI palette (style only, not dummy content)
 const iconBgs = ['#ECF0F3', '#fdf1ff', '#F9FBE7', '#fbe9e7', '#f1f8e9', '#f1f8e9'];
@@ -31,7 +31,7 @@ type SliderCard = {
     id: string;
     title: string;
     description: string;
-    image?: string;
+    image: string;
     enrollLink: string;
     detailsLink: string;
 
@@ -71,12 +71,7 @@ function mapPrimaryPages(primaryPages: PrimaryPage[] | undefined): AccordionItem
             course?.bannerImages?.[0],
             course?.courseCardImages?.[0]
         );
-        const iconSrc = pickFirstImage(
-            // using API content only (no hardcoded svg)
-            p.image,
-            course?.courseCardImages?.[0],
-            course?.bannerImages?.[0]
-        );
+        const iconSrc = p.masterIcon?.image || ACCORDION_ICON_SRC;
 
         return {
             id: p._id || course?._id || `${idx}`,
@@ -100,7 +95,7 @@ function mapSecondaryPages(secondaryPages: SecondaryPage[] | undefined): SliderC
             course?.courseCardImages?.[0],
             course?.bannerImages?.[0],
             '/assets/courses/training-1.webp' // safe fallback to avoid layout breaks
-        );
+        ) || '';
 
         const href = normalizeHref(undefined, course?.courseSlug);
 
@@ -126,7 +121,7 @@ function mapSecondaryPages(secondaryPages: SecondaryPage[] | undefined): SliderC
     });
 }
 
-export default function TrainingCourse({ block }: { block: CourseBlock }) {
+export default function TrainingCourse({ block }: { block: TrainingSection }) {
     const accordionItems = useMemo(() => mapPrimaryPages(block.primaryPages), [block.primaryPages]);
     const sliderCards = useMemo(() => mapSecondaryPages(block.secondaryPages), [block.secondaryPages]);
 
@@ -213,7 +208,7 @@ export default function TrainingCourse({ block }: { block: CourseBlock }) {
                                                     <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
                                                         {/* ✅ single svg for all items */}
                                                         <Image
-                                                            src={ACCORDION_ICON_SRC}
+                                                            src={item.iconSrc || ACCORDION_ICON_SRC}
                                                             alt=""
                                                             width={24}
                                                             height={24}
@@ -274,7 +269,7 @@ export default function TrainingCourse({ block }: { block: CourseBlock }) {
                                                     <div className={styles.iconTitleRow}>
                                                         <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
                                                             <Image
-                                                                src={ACCORDION_ICON_SRC}
+                                                                src={item.iconSrc || ACCORDION_ICON_SRC}
                                                                 alt=""
                                                                 width={24}
                                                                 height={24}
@@ -317,7 +312,7 @@ export default function TrainingCourse({ block }: { block: CourseBlock }) {
                                                     <div className={styles.iconTitleRow}>
                                                         <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
                                                             <Image
-                                                                src={ACCORDION_ICON_SRC}
+                                                                src={item.iconSrc || ACCORDION_ICON_SRC}
                                                                 alt=""
                                                                 width={24}
                                                                 height={24}

@@ -40,6 +40,11 @@ export interface PrimaryPage {
     image?: string;
     url?: string;
     courseId?: CourseId;
+    masterIcon?: {
+        _id: string;
+        title: string;
+        image: string;
+    } | any;
 }
 
 export interface SecondaryPage {

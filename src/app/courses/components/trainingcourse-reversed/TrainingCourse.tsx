@@ -9,7 +9,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import styles from './styles.module.scss';
 import CourseDetailsButton from '../CourseDetailsButton';
 import SliderMobile from './slideMobile/SliderMobile';
-import type { CourseBlock, PrimaryPage, SecondaryPage } from '../training/CoursesTrainingSections';
+import type { CourseBlock, TrainingSection, PrimaryPage, SecondaryPage } from '../../types';
 
 const iconBgs = ['#ecf0f3', '#fdf1ff', '#f9fbe7', '#fbe9e7', '#f1f8e9', '#f1f8e9'];
 
@@ -30,7 +30,7 @@ type SliderCard = {
     id: string;
     title: string;
     description: string;
-    image?: string;
+    image: string;
     enrollLink: string;
     detailsLink: string;
 
@@ -66,7 +66,7 @@ function mapPrimaryPages(primaryPages: PrimaryPage[] | undefined): AccordionItem
         const title = p.title || course?.title || '';
         const description = p.description || stripHtml(course?.desc || '') || '';
         const image = pickFirstImage(p.image, course?.bannerImages?.[0], course?.courseCardImages?.[0]);
-        const iconSrc = pickFirstImage(p.image, course?.courseCardImages?.[0], course?.bannerImages?.[0]);
+        const iconSrc = p.masterIcon?.image || ACCORDION_ICON_SRC;
 
         return {
             id: p._id || course?._id || `${idx}`,
@@ -90,7 +90,7 @@ function mapSecondaryPages(secondaryPages: SecondaryPage[] | undefined): SliderC
             course?.courseCardImages?.[0],
             course?.bannerImages?.[0],
             '/assets/courses/training-1.webp' // safe fallback to avoid layout breaks
-        );
+        ) || '';
         const href = normalizeHref(undefined, course?.courseSlug);
 
         // ✅ meta from API
@@ -115,7 +115,7 @@ function mapSecondaryPages(secondaryPages: SecondaryPage[] | undefined): SliderC
     });
 }
 
-export default function TrainingCourseReversed({ block }: { block: CourseBlock }) {
+export default function TrainingCourseReversed({ block }: { block: TrainingSection }) {
     const accordionItems = useMemo(() => mapPrimaryPages(block.primaryPages), [block.primaryPages]);
     const sliderCards = useMemo(() => mapSecondaryPages(block.secondaryPages), [block.secondaryPages]);
 
@@ -187,16 +187,14 @@ export default function TrainingCourseReversed({ block }: { block: CourseBlock }
                                             >
                                                 <div className={styles.iconTitleRow}>
                                                     <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
-                                                        {item.iconSrc ? (
-                                                            <Image
-                                                                src={ACCORDION_ICON_SRC}
-                                                                alt=""
-                                                                width={24}
-                                                                height={24}
-                                                                className={styles.iconImage}
-                                                                aria-hidden="true"
-                                                            />
-                                                        ) : null}
+                                                        <Image
+                                                            src={item.iconSrc || ACCORDION_ICON_SRC}
+                                                            alt=""
+                                                            width={24}
+                                                            height={24}
+                                                            className={styles.iconImage}
+                                                            aria-hidden="true"
+                                                        />
                                                     </div>
                                                     <h3 className={styles.accordionTitle}>{item.title}</h3>
                                                 </div>
@@ -268,16 +266,14 @@ export default function TrainingCourseReversed({ block }: { block: CourseBlock }
                                                 <div className={styles.expandedItem}>
                                                     <div className={styles.iconTitleRow}>
                                                         <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
-                                                            {item.iconSrc ? (
-                                                                <Image
-                                                                    src={ACCORDION_ICON_SRC}
-                                                                    alt=""
-                                                                    width={24}
-                                                                    height={24}
-                                                                    className={styles.iconImage}
-                                                                    aria-hidden="true"
-                                                                />
-                                                            ) : null}
+                                                            <Image
+                                                                src={item.iconSrc || ACCORDION_ICON_SRC}
+                                                                alt=""
+                                                                width={24}
+                                                                height={24}
+                                                                className={styles.iconImage}
+                                                                aria-hidden="true"
+                                                            />
                                                         </div>
                                                         <h3 className={styles.accordionTitle}>{item.title}</h3>
                                                     </div>
@@ -313,16 +309,14 @@ export default function TrainingCourseReversed({ block }: { block: CourseBlock }
                                                 <button className={styles.collapsedItem} onClick={() => setActiveItem(item.id)} aria-expanded="false">
                                                     <div className={styles.iconTitleRow}>
                                                         <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
-                                                            {item.iconSrc ? (
-                                                                <Image
-                                                                    src={ACCORDION_ICON_SRC}
-                                                                    alt=""
-                                                                    width={24}
-                                                                    height={24}
-                                                                    className={styles.iconImage}
-                                                                    aria-hidden="true"
-                                                                />
-                                                            ) : null}
+                                                            <Image
+                                                                src={item.iconSrc || ACCORDION_ICON_SRC}
+                                                                alt=""
+                                                                width={24}
+                                                                height={24}
+                                                                className={styles.iconImage}
+                                                                aria-hidden="true"
+                                                            />
                                                         </div>
                                                         <h3 className={styles.accordionTitle}>{item.title}</h3>
                                                     </div>
