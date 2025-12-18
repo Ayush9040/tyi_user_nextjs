@@ -1,0 +1,371 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  margin: 0 auto;
+  width: 100%;
+  min-height: 200px;
+  visibility: visible;
+  opacity: 1;
+}
+
+.swiperContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.swiperWrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.swiperTrack {
+  display: flex;
+  transition: transform 0.5s ease;
+  width: 100%;
+}
+
+.slide {
+  min-width: 100%;
+  padding: 0 0px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.collageGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 5px;
+  height: 600px;
+  width: 100%;
+  visibility: visible;
+  opacity: 1;
+
+  @media (max-width: 639px) {
+    height: 32vh;
+    min-height: 200px;
+  }
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+
+  // Default/mobile heights
+  height: 47%;
+
+  // Hide on mobile (below 640px)
+  @media (max-width: 639px) {
+    display: none;
+  }
+
+  // 768px breakpoint - increase top row height
+  @media (min-width: 768px) and (max-width: 1023px) {
+    height: 65%;
+  }
+
+  // 1024px breakpoint - same as lines 45-60
+  @media (min-width: 1024px) {
+    height: 60%;
+  }
+
+  // 1440px breakpoint
+  @media (min-width: 1440px) {
+    height: 60%;
+  }
+
+  // 4K breakpoint
+  @media (min-width: 2560px) {
+    height: 60%;
+  }
+}
+
+.mobileTopRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  height: 47%;
+  margin-bottom: 2px;
+  width: 100%;
+
+  // Hide on desktop (640px and above)
+  @media (min-width: 640px) {
+    display: none;
+  }
+}
+
+.mobileTopRowSingle {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  height: 47%;
+  margin-bottom: 2px;
+  width: 100%;
+
+  // Hide on desktop (640px and above)
+  @media (min-width: 640px) {
+    display: none;
+  }
+}
+
+.mobileBottomRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  height: 53%;
+  width: 100%;
+
+  // Hide on desktop (640px and above)
+  @media (min-width: 640px) {
+    display: none;
+  }
+}
+
+.bottomRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  grid-auto-flow: row;
+  align-items: stretch;
+
+  // Default/mobile heights
+  height: 45%;
+
+  // Hide on mobile (below 640px)
+  @media (max-width: 639px) {
+    display: none;
+  }
+
+  // 768px breakpoint
+  @media (min-width: 768px) and (max-width: 1023px) {
+    height: 35%;
+  }
+
+  // 1024px breakpoint - same as lines 45-60
+  @media (min-width: 1024px) {
+    height: 65%;
+  }
+
+  // 1440px breakpoint
+  @media (min-width: 1440px) {
+    height: 65%;
+  }
+
+  // 4K breakpoint
+  @media (min-width: 2560px) {
+    height: 65%;
+  }
+}
+
+.collageItem {
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 3px;
+  position: relative;
+  min-width: 0; // Prevent grid items from overflowing
+  width: 100%;
+  height: 100%;
+
+  // Apply grid-column span to items with imageWide class
+  &:global(.imageWide),
+  &[class*="imageWide"] {
+    grid-column: span 2;
+  }
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.collageItem:hover .image {
+  transform: scale(1.05);
+}
+
+.imageSquare {
+  width: 100%;
+  height: 100%;
+}
+
+.imageWide {
+  width: 100%;
+  height: 100%;
+}
+
+.imageTall {
+  width: 100%;
+  height: 100%;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 18px;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.navButton:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.navButton:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.left {
+  left: 20px;
+}
+
+.right {
+  right: 35px;
+}
+
+.galleryPopup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  font-size: 36px;
+  color: #fff;
+  background: none;
+  border: 2px solid #2196f3;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 10001;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: rgba(33, 150, 243, 0.2);
+  }
+}
+
+.popupNavButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 48px;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  cursor: pointer;
+  z-index: 10001;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.popupImageContainer {
+  max-width: 90vw;
+  max-height: 90vh;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  display: block;
+  margin: 0 auto;
+}
+
+.popupImage {
+  border-radius: 12px;
+}
+
+@media (max-width: 639px) {
+  .container {
+    padding: 30px 0px 0px 0px;
+  }
+
+  .collageGrid {
+    gap: 2px;
+  }
+
+  .navButton {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .left {
+    left: 20px;
+  }
+
+  .right {
+    right: 20px;
+  }
+
+  .mobileTopRow {
+    height: 47%;
+  }
+
+  .mobileBottomRow {
+    height: 53%;
+  }
+
+  .closeButton {
+    top: 16px;
+    right: 16px;
+    font-size: 28px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .popupNavButton {
+    font-size: 36px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .popupImageContainer {
+    max-width: 95vw;
+    max-height: 85vh;
+  }
+}

@@ -111,7 +111,7 @@ export default function Legacy() {
               worlds first yoga center, transforming lives and training
               100,000+ teachers worldwide.
             </p>
-            <Link href="/legacy" className={styles.ctaLink}>
+            <Link href="/our-legacy" className={styles.ctaLink}>
               <span className={styles.ctaText}>View Our Legacy</span>
              <Image src="/icons/arrow_tilt.svg" alt="Arrow Right" width={20} height={20} />
             </Link>

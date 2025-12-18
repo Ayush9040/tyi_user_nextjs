@@ -3,7 +3,9 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import GallerySection from './GallerySection'
 import styles from './legacy.module.scss'
+import galleryStyles from './GallerySection.module.scss'
 
 interface BiographySection {
   text: string
@@ -15,6 +17,12 @@ interface BiographySection {
   imagePosition?: 'left' | 'right'
 }
 
+interface GalleryImage {
+  src: string
+  alt: string
+  className: string
+}
+
 interface Founder {
   id: number
   name: string
@@ -24,7 +32,7 @@ interface Founder {
   largeImage: string
   biography: string[]
   detailedBiography?: BiographySection[]
-  gallery?: string[]
+  gallery?: GalleryImage[][]
 }
 
 const founders: Founder[] = [
@@ -79,15 +87,99 @@ const founders: Founder[] = [
       },
     ],
     gallery: [
-      '/legacy/yogendra_full.webp',
-      '/legacy/yogendra_fam.webp',
-      '/legacy/yogendra_slider.webp',
-      '/legacy/yoga_institution_newyork.webp',
-      '/legacy/yogendra-himself.webp',
-      '/legacy/yogendra_friend.webp',
-      '/legacy/yogendra_full.webp',
-      '/legacy/yogendra_fam.webp',
-      '/legacy/yogendra_slider.webp',
+      // First slide - 6 images
+      [
+        {
+          src: '/legacy/yogendra_full.webp',
+          alt: 'Yogendra portrait',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yogendra_fam.webp',
+          alt: 'Yogendra with family',
+          className: galleryStyles.imageSquare,
+        },
+      
+        {
+          src: '/legacy/yogendra-himself.webp',
+          alt: 'Yogendra in meditative pose',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yoga_institution_newyork.webp',
+          alt: 'The Yoga Institute Harriman, NY, U.S.A.',
+          className: galleryStyles.imageWide,
+        },
+        {
+          src: '/legacy/yogendra_slider.webp',
+          alt: 'Yogendra with group',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yogendra_friend.webp',
+          alt: 'Yogendra with friends',
+          className: galleryStyles.imageSquare,
+        },
+      ],
+      // Second slide - 6 images
+      [
+        {
+          src: '/legacy/yogendra_full.webp',
+          alt: 'Yogendra portrait',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yogendra_fam.webp',
+          alt: 'Yogendra with family',
+          className: galleryStyles.imageSquare,
+        },
+      
+        {
+          src: '/legacy/yogendra-himself.webp',
+          alt: 'Yogendra in meditative pose',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yoga_institution_newyork.webp',
+          alt: 'The Yoga Institute Harriman, NY, U.S.A.',
+          className: galleryStyles.imageWide,
+        },
+        {
+          src: '/legacy/yogendra_slider.webp',
+          alt: 'Yogendra with group',
+          className: galleryStyles.imageSquare,
+        },
+        {
+          src: '/legacy/yogendra_friend.webp',
+          alt: 'Yogendra with friends',
+          className: galleryStyles.imageSquare,
+        },
+        // {
+        //   src: '/legacy/yogendra_friend.webp',
+        //   alt: 'Yogendra with friends',
+        //   className: galleryStyles.imageSquare,
+        // },
+        // {
+        //   src: '/legacy/yogendra_full.webp',
+        //   alt: 'Yogendra portrait',
+        //   className: galleryStyles.imageSquare,
+        // },
+        // {
+        //   src: '/legacy/yogendra_fam.webp',
+        //   alt: 'Yogendra with family',
+        //   className: galleryStyles.imageSquare,
+        // },
+        // {
+        //   src: '/legacy/yoga_institution_newyork.webp',
+        //   alt: 'The Yoga Institute Harriman, NY, U.S.A.',
+        //   className: galleryStyles.imageWide,
+        // },
+        // {
+        //   src: '/legacy/yogendra-himself.webp',
+        //   alt: 'Yogendra in meditative pose',
+        //   className: galleryStyles.imageSquare,
+        // },
+      ],
     ],
   },
   {
@@ -143,16 +235,37 @@ const founders: Founder[] = [
 export default function LegacyPage() {
   const [selectedFounder, setSelectedFounder] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
-  const [currentPage, setCurrentPage] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    // Override global overflow-x hidden on desktop to allow thumbnails to scale fully
+    const handleOverflow = () => {
+      if (window.innerWidth >= 1024) {
+        document.documentElement.style.overflowX = 'visible'
+        document.body.style.overflowX = 'visible'
+      } else {
+        document.documentElement.style.overflowX = ''
+        document.body.style.overflowX = ''
+      }
+    }
+    
+    handleOverflow()
+    window.addEventListener('resize', handleOverflow)
+    
+    return () => {
+      window.removeEventListener('resize', handleOverflow)
+      // Restore original overflow settings on unmount
+      document.documentElement.style.overflowX = ''
+      document.body.style.overflowX = ''
+    }
+  }, [])
 
   useEffect(() => {
     // Check if mobile on mount and window resize
     const checkMobile = () => {
-      const mobile = window.innerWidth < 768
+      const mobile = window.innerWidth < 1024
       if (mobile !== isMobile) {
         setIsMobile(mobile)
-        setCurrentPage(0) // Reset page when switching between mobile/desktop
       }
     }
     
@@ -172,52 +285,13 @@ export default function LegacyPage() {
     return () => clearInterval(interval)
   }, [isAutoPlaying])
 
-  useEffect(() => {
-    // Reset gallery page when founder changes
-    setCurrentPage(0)
-  }, [selectedFounder])
-
   const handleFounderClick = (index: number) => {
     setSelectedFounder(index)
     setIsAutoPlaying(false)
-    setCurrentPage(0) // Reset gallery when changing founder
   }
 
   const currentFounder = founders[selectedFounder]
   const galleryImages = currentFounder.gallery || []
-  const imagesPerPage = isMobile ? 3 : 6 // Show 3 images on mobile, 6 on desktop
-  const totalPages = Math.ceil(galleryImages.length / imagesPerPage)
-
-  console.log('Gallery debug:', {
-    isMobile,
-    galleryImagesLength: galleryImages.length,
-    imagesPerPage,
-    totalPages,
-    currentPage
-  })
-
-  const handlePrevGallery = () => {
-    console.log('Prev clicked, current page:', currentPage)
-    setCurrentPage((prev) => {
-      const newPage = Math.max(0, prev - 1)
-      console.log('New page:', newPage)
-      return newPage
-    })
-  }
-
-  const handleNextGallery = () => {
-    console.log('Next clicked, current page:', currentPage, 'total pages:', totalPages)
-    setCurrentPage((prev) => {
-      const newPage = Math.min(totalPages - 1, prev + 1)
-      console.log('New page:', newPage)
-      return newPage
-    })
-  }
-
-  const visibleImages = galleryImages.slice(
-    currentPage * imagesPerPage,
-    (currentPage + 1) * imagesPerPage
-  )
 
   return (
    
@@ -257,165 +331,9 @@ export default function LegacyPage() {
           ))}
         </section>
 
-
-{/* 
-        <section className={styles.biographySection} aria-live="polite">
-          
-          <article className={styles.biographyContent}>
-            <div className={styles.topSection}>
-              <div className={styles.leftColumn}>
-                <div className={styles.imageContainer}>
-                  <Image
-                    src={currentFounder.largeImage}
-                    alt={currentFounder.name}
-                    width={400}
-                    height={500}
-                    quality={95}
-                    priority
-                    className={styles.largeImage}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.rightColumn}>
-                <div className={styles.headerRow}>
-                  <h2 className={styles.founderNameDesktop}>{currentFounder.name}</h2>
-                  <div className={styles.founderInfoRight}>
-                    <p className={styles.founderRoleRight}>{currentFounder.role}</p>
-                    <p className={styles.founderYearsRight}>{currentFounder.years}</p>
-                  </div>
-                </div>
-
-                <header className={styles.mobileHeader}>
-                  <h2 className={styles.founderNameMobile}>{currentFounder.name}</h2>
-                  <p className={styles.founderRole}>{currentFounder.role}</p>
-                  <p className={styles.founderYearsMobile}>{currentFounder.years}</p>
-                </header>
-                
-                {currentFounder.biography[0] && (
-                  <p className={styles.biographyText}>
-                    {currentFounder.biography[0]}
-                  </p>
-                )}
-
-                {currentFounder.biography[1] && (
-                  <p className={`${styles.biographyText} ${styles.secondParagraphDesktop}`}>
-                    {currentFounder.biography[1]}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {currentFounder.biography[1] && (
-              <div className={styles.secondParagraph}>
-                <p className={styles.biographyText}>
-                  {currentFounder.biography[1]}
-                </p>
-              </div>
-            )}
-
-            {currentFounder.biography.length > 2 && (
-              <div className={styles.fullWidthSection}>
-                <p className={styles.biographyText}>
-                  {currentFounder.biography[2]}
-                </p>
-              </div>
-            )}
-
-            <div className={styles.additionalContent}>
-              {currentFounder.detailedBiography && currentFounder.detailedBiography.map((section, index) => (
-                <div key={`detailed-${index}`} className={styles.detailedSection}>
-                  {section.inlineImage ? (
-                    <div className={`${styles.inlineImageSection} ${section.imagePosition === 'left' ? styles.imageLeft : styles.imageRight}`}>
-                      {section.imagePosition === 'left' && (
-                        <div className={styles.inlineImageContainer}>
-                          <Image
-                            src={section.inlineImage.src}
-                            alt={section.inlineImage.alt}
-                            width={320}
-                            height={240}
-                            quality={90}
-                            className={styles.inlineImage}
-                          />
-                          {section.inlineImage.caption && (
-                            <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
-                          )}
-                        </div>
-                      )}
-                      <p className={styles.biographyText}>{section.text}</p>
-                      {section.imagePosition !== 'left' && (
-                        <div className={styles.inlineImageContainer}>
-                          <Image
-                            src={section.inlineImage.src}
-                            alt={section.inlineImage.alt}
-                            width={350}
-                            height={450}
-                            quality={90}
-                            className={styles.inlineImage}
-                          />
-                          {section.inlineImage.caption && (
-                            <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <p className={styles.biographyText}>{section.text}</p>
-                  )}
-                </div>
-              ))}
-
-              {galleryImages.length > 0 && (
-                <div className={styles.galleryCarousel}>
-                  <button
-                    className={styles.carouselArrow}
-                    onClick={handlePrevGallery}
-                    disabled={currentPage === 0}
-                    aria-label="Previous images"
-                  >
-                    <Image
-                      src="/images/leftarrow.svg"
-                      alt="Previous"
-                      width={40}
-                      height={40}
-                    />
-                  </button>
-
-                  <div className={styles.galleryWrapper}>
-                    <div className={styles.gallery}>
-                      {visibleImages.map((image, index) => (
-                        <div key={index} className={styles.galleryItem}>
-                          <Image
-                            src={image}
-                            alt={`${currentFounder.name} - Gallery image ${currentPage * imagesPerPage + index + 1}`}
-                            width={400}
-                            height={300}
-                            quality={85}
-                            className={styles.galleryImage}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <button
-                    className={styles.carouselArrow}
-                    onClick={handleNextGallery}
-                    disabled={currentPage >= totalPages - 1}
-                    aria-label="Next images"
-                  >
-                    <Image
-                      src="/images/rightarrow.svg"
-                      alt="Next"
-                      width={40}
-                      height={40}
-                    />
-                  </button>
-                </div>
-              )}
-            </div>
-          </article>
-        </section> */}
+        <p className={styles.mobileIntroNote}>
+          You have selected {currentFounder.name}, and their remarkable achievements are highlighted below — a legacy that transformed modern yoga.
+        </p>
 
         <section className={styles.biographySection} aria-live="polite">
   <article className={styles.biographyContent}>
@@ -441,7 +359,11 @@ export default function LegacyPage() {
             height={500}
             quality={95}
             priority
-            className={styles.largeImage}
+            className={`${styles.largeImage} ${
+              currentFounder.largeImage === '/legacy/yogendra_ji.webp' 
+                ? styles.yogendraLargeImage 
+                : ''
+            }`}
           />
         </div>
       </div>
@@ -490,37 +412,26 @@ export default function LegacyPage() {
         <div key={`detailed-${index}`} className={styles.detailedSection}>
           {section.inlineImage ? (
             <div className={`${styles.inlineImageSection} ${section.imagePosition === 'left' ? styles.imageLeft : styles.imageRight}`}>
-              {section.imagePosition === 'left' && (
-                <div className={styles.inlineImageContainer}>
-                  <Image
-                    src={section.inlineImage.src}
-                    alt={section.inlineImage.alt}
-                    width={320}
-                    height={240}
-                    quality={90}
-                    className={styles.inlineImage}
-                  />
-                  {section.inlineImage.caption && (
-                    <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
-                  )}
-                </div>
-              )}
+
+              <div className={styles.inlineImageContainer}>
+                <Image
+                  src={section.inlineImage.src}
+                  alt={section.inlineImage.alt}
+                  width={350}
+                  height={450}
+                  quality={90}
+                  className={`${styles.inlineImage} ${
+                    section.inlineImage.src === '/legacy/Yogendra_ early_years.webp' ||
+                    section.inlineImage.src === '/legacy/The_Yoga_Institute_New_York.webp'
+                      ? styles.specialInlineImage
+                      : ''
+                  }`}
+                />
+                {section.inlineImage.caption && (
+                  <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
+                )}
+              </div>
               <p className={styles.biographyText}>{section.text}</p>
-              {section.imagePosition !== 'left' && (
-                <div className={styles.inlineImageContainer}>
-                  <Image
-                    src={section.inlineImage.src}
-                    alt={section.inlineImage.alt}
-                    width={350}
-                    height={450}
-                    quality={90}
-                    className={styles.inlineImage}
-                  />
-                  {section.inlineImage.caption && (
-                    <p className={styles.imageCaption}>{section.inlineImage.caption}</p>
-                  )}
-                </div>
-              )}
             </div>
           ) : (
             <p className={styles.biographyText}>{section.text}</p>
@@ -529,52 +440,7 @@ export default function LegacyPage() {
       ))}
 
       {galleryImages.length > 0 && (
-        <div className={styles.galleryCarousel}>
-          <button
-            className={styles.carouselArrow}
-            onClick={handlePrevGallery}
-            disabled={currentPage === 0}
-            aria-label="Previous images"
-          >
-            <Image
-              src="/images/leftarrow.svg"
-              alt="Previous"
-              width={40}
-              height={40}
-            />
-          </button>
-
-          <div className={styles.galleryWrapper}>
-            <div className={styles.gallery}>
-              {visibleImages.map((image, index) => (
-                <div key={index} className={styles.galleryItem}>
-                  <Image
-                    src={image}
-                    alt={`${currentFounder.name} - Gallery image ${currentPage * imagesPerPage + index + 1}`}
-                    width={400}
-                    height={300}
-                    quality={85}
-                    className={styles.galleryImage}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <button
-            className={styles.carouselArrow}
-            onClick={handleNextGallery}
-            disabled={currentPage >= totalPages - 1}
-            aria-label="Next images"
-          >
-            <Image
-              src="/images/rightarrow.svg"
-              alt="Next"
-              width={40}
-              height={40}
-            />
-          </button>
-        </div>
+        <GallerySection imageSets={galleryImages} />
       )}
     </div>
   </article>
@@ -585,3 +451,25 @@ export default function LegacyPage() {
   )
             
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -951,7 +951,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   }, []);
 
   return (
-    <main>
+    <main className="blog_wrapper">
       <Header />
 
       {/* Header Menu Bar */}
