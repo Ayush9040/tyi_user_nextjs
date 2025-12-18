@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
@@ -71,17 +72,17 @@ const ExperienceCard = () => {
                             These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
                         </p>
 
-                        <a className={styles.exploreMore} href="#" aria-label="Explore more">
-                            <span>Explore more</span>
+                        <Link href="#" className={styles.exploreMoreLink} aria-label="Explore more">
+                            <span className={styles.exploreMoreText}>Explore more</span>
                             <Image
-                                src="/assets/courses/explore-arrow.svg"
-                                alt=""
-                                width={16}
-                                height={16}
-                                className={styles.exploreArrow}
-                                aria-hidden
+                                src="/icons/arrow_tilt.svg"
+                                alt="Arrow Right"
+                                width={20}
+                                height={20}
+                                className={styles.chevronIcon}
+                                aria-hidden="true"
                             />
-                        </a>
+                        </Link>
                     </div>
 
                     {/* ✅ Slider wrapper */}
