@@ -1,36 +1,18 @@
 @use 'sass:color';
 
-// ===============================
-// VARIABLES
-// ===============================
-$signature-bg: #ffffff;
-$signature-text-primary: #1a1a1a;
-$signature-text-secondary: #262626;
-$signature-brand-primary: #ff6347;
-$signature-brand-secondary: #111827;
-$signature-accordion-bg: #fff4e6;
-$signature-accordion-border: #deb887;
-$signature-accordion-icon-bg-1: #ecf0f3;
-$signature-accordion-icon-bg-2: #f3e5f5;
-$signature-accordion-icon-bg-3: #f9fbe7;
-$signature-accordion-icon-bg-4: #fbe9e7;
-$signature-accordion-icon-bg-5: #f1f8e9;
-$signature-decorative-text: #ffe8d7;
-
 $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
   'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
   sans-serif;
-$font-family-decorative: 'Joti One', serif;
 
-
-// =======================================
-// FEATURED TRAINING CARDS (NEW SECTION)
-// =======================================
+$primary: #11141b;
+$card-border: #d9d9d9;
+$accent: #ca4625;
 
 .trainingHighlightSection {
   width: 100%;
-  padding: 8px 16px 8px 16px;
-  background-color: $signature-bg;
+  background: #fff;
+  /* keep your existing spacing if needed; Figma card padding is handled inside card */
+  padding: 8px 16px;
 }
 
 .trainingHighlightContainer {
@@ -39,12 +21,12 @@ $font-family-decorative: 'Joti One', serif;
   margin: 0 auto;
   position: relative;
 
-  // slick list spacing hack: keeps outer padding same, adds gap between slides
+  /* slick spacing */
   :global(.slick-list) {
-    margin: 0 -8px; // must match slide horizontal padding
+    margin: 0 -8px;
   }
 
-  // slick dots styling (match TransformationCard)
+  /* slick dots (unchanged) */
   :global(.slick-dots) {
     bottom: -8px;
     list-style: none;
@@ -62,7 +44,6 @@ $font-family-decorative: 'Joti One', serif;
       height: 8px;
       margin: 0;
       padding: 0;
-      flex-shrink: 0;
 
       button {
         width: 8px;
@@ -70,17 +51,14 @@ $font-family-decorative: 'Joti One', serif;
         padding: 0;
         border-radius: 50%;
         background: rgba(0, 0, 0, 0.2) !important;
-        background-color: rgba(0, 0, 0, 0.2) !important;
         border: none;
         cursor: pointer;
         font-size: 0;
         line-height: 0;
-        transition: background 0.3s ease, background-color 0.3s ease,
-          transform 0.3s ease;
+        transition: background 0.3s ease, transform 0.3s ease;
 
         &:hover {
           background: rgba(0, 0, 0, 0.4) !important;
-          background-color: rgba(0, 0, 0, 0.4) !important;
         }
 
         &:before {
@@ -91,457 +69,245 @@ $font-family-decorative: 'Joti One', serif;
     }
   }
 
-  // active dot color using course accent
-  :global(.slick-dots li.slick-active button),
-  :global(.slick-dots .slick-active button) {
+  :global(.slick-dots li.slick-active button) {
     background: rgba(188, 79, 49, 1) !important;
-    background-color: rgba(188, 79, 49, 1) !important;
     transform: scale(1.2) !important;
-  }
-
-  :global(.slick-dots li.slick-active button::before) {
-    display: none !important;
-    content: none !important;
   }
 }
 
 .trainingHighlightSlide {
-  padding: 0 8px 36px; // space for dots below
+  padding: 0 8px 36px;
 }
 
+/* =========================
+   CARD — FIGMA BASE
+   Card: 630x444
+   Inner frame: 580x394 centered => padding 25px all sides
+   ========================= */
 .trainingHighlightCard {
   width: 100%;
+  max-width: 630px;          /* matches Figma card width */
+  min-height: 444px;         /* matches Figma card height */
   background: #ffffff;
-  border-radius: 20.65px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border: 1px solid $card-border;
+  border-radius: 20.6452px;
+
   display: flex;
   flex-direction: column;
-  padding: 24px 24px 20px 24px;
-  gap: 18px;
+
+  padding: 25px;             /* (630-580)/2 and (444-394)/2 */
+  gap: 30px;                 /* Figma Frame gap: 30 */
+  box-sizing: border-box;
 }
 
-/* TOP AREA: left + right side equal height */
+/* TOP AREA (Group height 318): left(329) + gap(24) + image(227) = 580 */
 .trainingHighlightTop {
   display: flex;
-  flex-direction: row;
-  gap: 24px;
-  flex: 1 1 auto;
+  align-items: stretch;
+  gap: 24px;                 /* Figma spacing between content and image */
 }
 
 .trainingHighlightLeft {
-  flex: 1;
+  flex: 1 1 329px;           /* Figma content width */
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  justify-content: center;
+  gap: 24px;                 /* Figma content gap */
 }
 
 .trainingHighlightRight {
-  flex-shrink: 0;
+  flex: 0 0 auto;
   display: flex;
   align-items: stretch;
   justify-content: center;
 }
 
+/* Image: 227 x 318, radius 15.48 */
 .trainingHighlightImage {
-  width: 227px;
-  height: 100%;
+  width: clamp(140px, 28vw, 227px);
+  aspect-ratio: 227 / 318;
+  height: auto;
   border-radius: 15.48px;
   object-fit: cover;
   object-position: center;
 }
 
-/* Title + Description */
+/* Title + description (Figma) */
 .trainingHighlightTextBlock {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 12px; /* Figma heading/desc stack spacing */
 }
 
 .trainingHighlightTitle {
   font-family: $font-family;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 1.4;
-  color: $signature-text-primary;
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(16px, 2.0vw, 20px);
+  line-height: 1.5; /* 30px at 20px */
+  letter-spacing: -0.005em;
+  color: $primary;
+  margin: 0;
 }
 
 .trainingHighlightDescription {
   font-family: $font-family;
+  font-style: normal;
   font-weight: 400;
-  font-size: 14px;
-  line-height: 1.6;
-  color: $signature-text-secondary;
+  font-size: clamp(13px, 1.7vw, 16.5246px);
+  line-height: 1.51; /* ~25px at 16.5246 */
+  letter-spacing: -0.005em;
+  color: $primary;
+  margin: 0;
 }
 
-/* Meta items – 4 single-line rows */
+/* Meta list (Figma: gap 12, icon+text gap 6.2, icon 24.79) */
 .trainingHighlightMetaList {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .trainingHighlightMetaItem {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 8px;
+  gap: 6.2px;
+  min-width: 0;
 }
 
+/* NOTE: Figma icons are not in a grey circle.
+   Your UI currently has a circle wrapper — to match Figma, remove bg + radius. */
 .metaIconWrapper {
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
-  border-radius: 50%;
-  background: #f3f4f6;
+  width: clamp(20px, 2.4vw, 24.79px);
+  height: clamp(20px, 2.4vw, 24.79px);
+  min-width: clamp(20px, 2.4vw, 24.79px);
+
   display: flex;
   align-items: center;
   justify-content: center;
 
+  background: transparent;     /* Figma */
+  border-radius: 0;            /* Figma */
+
   img {
-    width: 18px;
-    height: 18px;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
   }
 }
 
 .metaSingleLine {
   font-family: $font-family;
-  font-weight: 500;
-  font-size: 13px;
-  color: #111827;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(12px, 1.45vw, 14.459px);
+  line-height: 17px;
+  letter-spacing: -0.005em;
+  color: $primary;
+
+  display: flex;
+  align-items: center;
+
+  /* allow wrap on small screens */
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
-/* ==========================================
-   BUTTONS — SAME ROW, EQUAL WIDTH
-   ========================================== */
+/* Buttons row (Figma gap 17.56, height 46.48, padding 10.3279 20.6557) */
 .trainingHighlightActions {
   display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  gap: 12px;
-  justify-content: stretch;
+  gap: 17.56px;
   align-items: stretch;
 }
 
-/* Make BOTH buttons equal width */
-.enrollButton,
+/* equal-ish layout like Figma widths */
 .learnMoreButton {
   flex: 1 1 0;
-  width: auto;
   min-width: 0;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  padding: 10.3279px 20.6557px;
+  height: 46.48px;
 
-  padding: 10.33px 20.66px;
-  height: 46.475px;
-  border-radius: 5.16px;
+  border: 1.03279px solid #c4c4c4;
+  border-radius: 5.16393px;
 
   font-family: $font-family;
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: 400;
+  font-size: clamp(14px, 2.0vw, 18.5902px);
+  line-height: 22px;
+  color: #000;
   text-decoration: none;
-  cursor: pointer;
-}
-
-/* Learn More FIRST */
-.learnMoreButton {
-  order: 1;
-  border: 1.03px solid #111827;
   background: transparent;
-  color: #111827;
-  transition: all 0.15s ease;
-
-  &:hover {
-    background: #111827;
-    color: white;
-  }
+  text-transform: none;
 }
 
-/* Enroll Now SECOND */
 .enrollButton {
-  order: 2;
-  border: none;
-  background: rgba(202, 70, 37, 1); // required color
-  color: white;
-  transition: all 0.15s ease;
+  flex: 1 1 0;
+  min-width: 0;
 
-  &:hover {
-    transform: translateY(-1px);
-    background: color.scale(rgba(202, 70, 37, 1), $lightness: -5%);
-  }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10.3279px 20.6557px;
+  height: 46.48px;
+
+  border: none;
+  border-radius: 5.16393px;
+
+  font-family: $font-family;
+  font-weight: 500;
+  font-size: clamp(14px, 2.0vw, 18.5902px);
+  line-height: 22px;
+  color: #fff;
+  text-decoration: none;
+  background: $accent;
+  text-transform: capitalize;
 }
 
-/* ==========================================
-   RESPONSIVE
-   ========================================== */
-
-/* Below 1024px: keep LEFT content + RIGHT image + BOTTOM buttons,
-   just shrink fonts & image so it fits even at 320px */
+/* =========================
+   RESPONSIVE (1024 → 375)
+   Keep layout row; just tighten padding/gaps so it doesn’t overflow.
+   ========================= */
 @media (max-width: 1023px) {
-  .trainingHighlightSection {
-    padding: 8px 16px 8px 16px;
-  }
-
   .trainingHighlightCard {
-    padding: 16px 12px 16px 12px;
-    gap: 12px;
+    /* keep Figma feel but adapt for small screens */
+    max-width: 630px;
+    width: 100%;
+    min-height: auto;
+
+    padding: clamp(14px, 3.5vw, 25px);
+    gap: clamp(18px, 4vw, 30px);
   }
 
   .trainingHighlightTop {
-    flex-direction: row;   // keep row (no stacking)
-    gap: 12px;
-    align-items: stretch;
+    gap: clamp(10px, 3.5vw, 24px);
   }
 
-  .trainingHighlightLeft {
-    gap: 10px;
+  .trainingHighlightActions {
+    gap: clamp(10px, 4vw, 17.56px);
   }
 
-  .trainingHighlightTitle {
-    font-size: 16px;
-    line-height: 1.35;
+  .learnMoreButton,
+  .enrollButton {
+    height: 46.48px; /* keep consistent */
+    padding: 10.3279px 20.6557px;
   }
+}
 
-  .trainingHighlightDescription {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .trainingHighlightMetaList {
-    gap: 6px;
-  }
-
-  .metaIconWrapper {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-
-    img {
-      width: 16px;
-      height: 16px;
-    }
-  }
-
-  .metaSingleLine {
-    font-size: 12px;
-  }
-
-  .trainingHighlightRight {
-    align-items: center;
-  }
-
-  .trainingHighlightImage {
-    width: 150px;
-    height: 210px; // maintain aspect ratio-ish but smaller
-  }
-
+/* extra tight at very small widths */
+@media (max-width: 420px) {
   .trainingHighlightActions {
     gap: 10px;
   }
 
-  .enrollButton,
-  .learnMoreButton {
-    font-size: 13px;
-    padding: 8px 12px;
-    height: 40px;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .trainingHighlightSection {
-    padding: 8px 32px 8px 32px;
-  }
-}
-
-/* Extra-small screens down to ~320px: even more compact */
-@media (max-width: 480px) {
-  .trainingHighlightSection {
-    padding: 20px 10px 8px 10px;
-  }
-
-  .trainingHighlightCard {
-    padding: 14px 10px 14px 10px;
-  }
-
-  .trainingHighlightTop {
-    gap: 8px;
-  }
-
-  .trainingHighlightTitle {
-    font-size: 14px;
-  }
-
-  .trainingHighlightDescription {
-    font-size: 12px;
-  }
-
-  .metaSingleLine {
-    font-size: 11px;
-  }
-
-  .trainingHighlightImage {
-    width: 120px;
-    height: 168px;
-  }
-
-  .enrollButton,
-  .learnMoreButton {
-    font-size: 12px;
-    padding: 8px 8px;
-    height: 38px;
-  }
-}
-
-/* 2 cards in a row on desktop, responsive width and no breaking */
-@media (min-width: 1024px) {
-  .trainingHighlightSection {
-    padding: 0px 0px 16px 0px;
-  }
-
-  .trainingHighlightContainer {
-    max-width: 1280px;
-  }
-
-  .trainingHighlightCard {
-    width: 100%;
-    max-width: none; // avoid fixed widths causing wrapping
-  }
-
-  .trainingHighlightTop {
-    align-items: stretch;
-  }
-}
-
-/* Desktop mid-range (1024px–1299px): allow left to compress so image stays fixed */
-@media (min-width: 1024px) and (max-width: 1299px) {
-  .trainingHighlightTop {
-    gap: 16px; // tighten space between columns
-  }
-
-  .trainingHighlightLeft {
-    flex: 1 1 0;
-    min-width: 0; // permit text to wrap instead of forcing overflow
-  }
-
-  .trainingHighlightRight {
-    flex: 0 0 210px; // keep image column stable
-  }
-
-  .trainingHighlightImage {
-    width: 210px;
-    max-width: 100%;
-    height: auto;
-  }
-
-  .metaSingleLine {
-    white-space: normal;
-  }
-}
-
-/* Larger desktops */
-@media (min-width: 1440px) {
-  .trainingHighlightContainer {
-    max-width: 1216px;
-    gap: 32px;
-  }
-
-  .trainingHighlightCard {
-    padding: 28px 28px 22px 28px;
-  }
-}
-
-/* Ensure image height matches left content from 300px to 600px */
-// @media (min-width: 300px) and (max-width: 600px) {
-//   .trainingHighlightTop {
-//     align-items: stretch; // make both columns equal height
-//   }
-
-//   .trainingHighlightRight {
-//     align-self: stretch;  // ensure the image column stretches fully
-//     display: flex;
-//     justify-content: center;
-//   }
-
-//   .trainingHighlightImage {
-//     height: 100%;        // match the height of the left content
-//     width: 120px;        // keep it narrow for mobile (adjust as you like)
-//     max-width: 40vw;     // optional: prevent it from getting too wide
-//     object-fit: cover;
-//   }
-//   .trainingHighlightMetaList {
-//     gap: 4px;
-//   }
-  
-// }
-
-
-/* Super small screens: fix overflow and balance (≤ 420px) */
-@media (max-width: 420px) {
-  .trainingHighlightTop {
-    align-items: stretch;
-  }
-
-  /* Allow both columns to shrink inside the card */
-  // .trainingHighlightLeft,
-  // .trainingHighlightRight {
-  //   min-width: 0;
-  // }
-
-  /* Let left side give away more space */
-  .trainingHighlightLeft {
-    flex: 1 1 auto;
-  }
-
-  /* Fix a safe width for the image column so it stays inside */
-  .trainingHighlightRight {
-    flex: 0 0 110px; // image column ~110px wide
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-  }
-
-  .trainingHighlightImage {
-    width: 100%;
-    height: 100%;    // fill the right column height
-    object-fit: cover;
-    max-height: 100%;
-  }
-
-  /* IMPORTANT: allow text to wrap, otherwise left can't shrink */
-  .metaSingleLine {
-    white-space: normal;        // was nowrap
-    overflow: visible;          // no ellipsis needed here
-    text-overflow: clip;
-    font-size: 11px;            // slightly smaller for tight screens
-  }
-
-  /* Tighten space between the 4 list items */
-  .trainingHighlightMetaList {
-    gap: 3px;
-  }
-
-  .trainingHighlightCard {
-    padding-inline: 10px;
-  }
-}
-
-
-// /* Ensure image height matches left content & reduce left width (300px–600px) */
-@media (min-width: 300px) and (max-width: 600px) {
-
-  .trainingHighlightTop {
-    align-items: stretch; 
-  }
-
-  .trainingHighlightImage {
-    height: 100%;        
-    width: auto;          // Let width be naturally determined by height
-    max-width: 120px;     // keeps it controlled
-    object-fit: cover;
+  .learnMoreButton,
+  .enrollButton {
+    padding: 10px 12px;
   }
 }

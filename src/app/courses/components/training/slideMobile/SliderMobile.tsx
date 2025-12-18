@@ -19,6 +19,7 @@ type HighlightCourse = {
 
     // ✅ NEW (meta text from API mapping)
     startDatesText: string
+    startDatesList?: string[]
     languagesText: string
     courseTypeText: string
     durationText: string
@@ -90,7 +91,23 @@ const SliderMobile = ({ courses }: Props) => {
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
-                                                    {course.startDatesText}
+                                                    {course.startDatesList &&
+                                                        course.startDatesList.length > 0 ? (
+                                                        <>
+                                                            Start Dates :{' '}
+                                                            <span style={{ fontWeight: 600 }}>
+                                                                {course.startDatesList[0]}
+                                                            </span>
+                                                            {course.startDatesList.length > 1 && (
+                                                                <span style={{ fontWeight: 400 }}>
+                                                                    {' '}
+                                                                    + {course.startDatesList.length - 1} more
+                                                                </span>
+                                                            )}
+                                                        </>
+                                                    ) : (
+                                                        course.startDatesText
+                                                    )}
                                                 </span>
                                             </div>
 

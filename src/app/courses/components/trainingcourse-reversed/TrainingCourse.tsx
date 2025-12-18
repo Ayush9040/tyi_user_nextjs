@@ -34,8 +34,9 @@ type SliderCard = {
     enrollLink: string;
     detailsLink: string;
 
-    // ✅ added (API meta text)
+    // ✅ saved (API meta text)
     startDatesText: string;
+    startDatesList?: string[]; // ✅ added for custom rendering
     languagesText: string;
     courseTypeText: string;
     durationText: string;
@@ -94,7 +95,8 @@ function mapSecondaryPages(secondaryPages: SecondaryPage[] | undefined): SliderC
         const href = normalizeHref(undefined, course?.courseSlug);
 
         // ✅ meta from API
-        const startDates = joinNonEmpty(course?.startDates);
+        const validStartDates = (course?.startDates ?? []).map((s) => (s ?? '').trim()).filter(Boolean);
+        const startDatesString = validStartDates.join(', ');
         const languages = joinNonEmpty(course?.languages);
         const courseType = (course?.courseType ?? '').trim();
         const duration = (course?.schedule?.timings ?? '').trim(); // no duration field in response; using timings
@@ -107,7 +109,8 @@ function mapSecondaryPages(secondaryPages: SecondaryPage[] | undefined): SliderC
             enrollLink: href,
             detailsLink: href,
 
-            startDatesText: startDates ? `Start Dates : ${startDates}` : 'Start Dates : -',
+            startDatesText: validStartDates.length > 0 ? `Start Dates : ${startDatesString}` : 'Start Dates : -',
+            startDatesList: validStartDates,
             languagesText: languages ? `Language : ${languages}` : 'Language : -',
             courseTypeText: courseType ? `Course Type : ${courseType}` : 'Course Type : -',
             durationText: duration ? `Duration : ${duration}` : 'Duration : -',
@@ -359,7 +362,18 @@ export default function TrainingCourseReversed({ block }: { block: TrainingSecti
                                                     <span className={styles.metaIconWrapper}>
                                                         <Image src="/assets/courses/dates.svg" alt="Start dates icon" width={20} height={20} />
                                                     </span>
-                                                    <span className={styles.metaSingleLine}>{course.startDatesText}</span>
+                                                    <span className={styles.metaSingleLine}>
+                                                        {course.startDatesList && course.startDatesList.length > 0 ? (
+                                                            <>
+                                                                Start Dates : <span style={{ fontWeight: 600 }}>{course.startDatesList[0]}</span>
+                                                                {course.startDatesList.length > 1 && (
+                                                                    <span style={{ fontWeight: 400 }}> + {course.startDatesList.length - 1} more</span>
+                                                                )}
+                                                            </>
+                                                        ) : (
+                                                            course.startDatesText
+                                                        )}
+                                                    </span>
                                                 </div>
 
                                                 <div className={styles.trainingHighlightMetaItem}>
