@@ -3,54 +3,15 @@
 import { useEffect, useState } from 'react';
 import TrainingCourse from '../training/TrainingCourse';
 import TrainingCourseReversed from '../trainingcourse-reversed/TrainingCourse';
-
-type ApiCourseListResponse = {
-    fromCache: boolean;
-    page: number;
-    limit: number;
-    count: number;
-    totalPages: number;
-    data: CourseBlock[];
-};
-
-export type CourseBlock = {
-    _id: string;
-    title: string;
-    subTitle?: string;
-    primaryPages?: PrimaryPage[];
-    secondaryPages?: SecondaryPage[];
-};
-
-export type PrimaryPage = {
-    _id: string;
-    title?: string;
-    description?: string;
-    image?: string;
-    url?: string;
-    courseId?: CourseId;
-};
-
-export type SecondaryPage = {
-    _id: string;
-    description?: string;
-    courseId?: CourseId;
-};
-
-export type CourseId = {
-    _id: string;
-    title?: string;
-    courseSlug?: string;
-    desc?: string;
-    bannerImages?: string[];
-    courseCardImages?: string[];
-    startDates?: string[];
-    languages?: string[];
-    courseType?: string;
-    schedule?: {
-        days?: string;
-        timings?: string;
-    };
-};
+import TransformationCard from '../transformation/TransformationCard';
+import EventsCard from '../events';
+import {
+    ApiCourseListResponse,
+    CourseBlock,
+    TransformationSection,
+    TrainingSection,
+    EventsSection
+} from '../../types';
 
 const fetchCourses = async (): Promise<ApiCourseListResponse | undefined> => {
     try {
@@ -71,23 +32,44 @@ export default function CoursesTrainingSections() {
     useEffect(() => {
         (async () => {
             const res = await fetchCourses();
-            setBlocks(res?.data ?? []);
+            if (res?.data) {
+                // Sort by order
+                const sorted = [...res.data].sort((a, b) => a.order - b.order);
+                setBlocks(sorted);
+            }
         })();
     }, []);
 
     if (!blocks.length) return null;
 
+    let trainingIndex = 0; // To track alternation for Type 2
+
     return (
         <>
-            {blocks.map((block, idx) => {
-                // ✅ Alternating sequence: 0,1,0,1...
-                const isNormal = idx % 2 === 0;
+            {blocks.map((block) => {
+                // Type 1: Trending / Transformation
+                if (block.type === 1) {
+                    return <TransformationCard key={block._id} data={block as TransformationSection} />;
+                }
 
-                return isNormal ? (
-                    <TrainingCourse key={block._id} block={block} />
-                ) : (
-                    <TrainingCourseReversed key={block._id} block={block} />
-                );
+                // Type 3: Events
+                if (block.type === 3) {
+                    return <EventsCard key={block._id} data={block as EventsSection} />;
+                }
+
+                // Type 2: Normal Training Courses
+                if (block.type === 2) {
+                    const isNormal = trainingIndex % 2 === 0;
+                    trainingIndex++; // Increment specific to Type 2
+
+                    return isNormal ? (
+                        <TrainingCourse key={block._id} block={block as TrainingSection} />
+                    ) : (
+                        <TrainingCourseReversed key={block._id} block={block as TrainingSection} />
+                    );
+                }
+
+                return null;
             })}
         </>
     );

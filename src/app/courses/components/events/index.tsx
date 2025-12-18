@@ -8,87 +8,27 @@ import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import styles from './styles.module.scss'
 
-type EventType = 'Weekly' | 'Monthly'
+import { EventsSection } from '../../types';
 
-type EventCardItem = {
-    id: string
-    type: EventType
-    title: string
-    description: string
-    upcomingDates: string
-    everyText: string
-    imageSrc: string
-    imageAlt: string
-    enquireHref: string
-    applyHref: string
+interface EventsCardProps {
+    data: EventsSection;
 }
 
-const cards: EventCardItem[] = [
-    {
-        id: '1',
-        type: 'Weekly',
-        title: 'Satsang',
-        description: 'Experience life lessons through skits, discourse & wisdom by Dr. Hansaji.',
-        upcomingDates: '16 nov',
-        everyText: 'Every Sun : 9:00 AM and 10.30 AM',
-        imageSrc: '/assets/courses/events-1.webp',
-        imageAlt: 'Satsang',
-        enquireHref: '#',
-        applyHref: '#',
-    },
-    {
-        id: '2',
-        type: 'Weekly',
-        title: 'Full moon Meditation',
-        description: 'Free yoga OPD & health checkups for holistic healing & well-being.',
-        upcomingDates: '15 nov',
-        everyText: 'Every Sat : 2:00 PM - 5:00 PM',
-        imageSrc: '/assets/courses/events-2.webp',
-        imageAlt: 'Full moon Meditation weekly',
-        enquireHref: '#',
-        applyHref: '#',
-    },
-    {
-        id: '3',
-        type: 'Monthly',
-        title: 'Full Moon Meditation',
-        description: 'Experience life lessons through skits, discourse & wisdom by Dr. Hansaji.',
-        upcomingDates: '16 nov',
-        everyText: 'Every Sunday, 9:00 AM and 10.30 AM',
-        imageSrc: '/assets/courses/events-3.webp',
-        imageAlt: 'Full Moon Meditation monthly',
-        enquireHref: '#',
-        applyHref: '#',
-    },
-    {
-        id: '4',
-        type: 'Monthly',
-        title: 'Yoga by the Sea',
-        description: 'Experience life lessons through skits, discourse & wisdom by Dr. Hansaji.',
-        upcomingDates: '16 nov',
-        everyText: 'Every Sunday, 9:00 AM and 10.30 AM',
-        imageSrc: '/assets/courses/events-4.webp',
-        imageAlt: 'Yoga by the Sea',
-        enquireHref: '#',
-        applyHref: '#',
-    },
-]
-
-const EventsCard = () => {
-    const [slidesToShow, setSlidesToShow] = useState<number>(1)
+const EventsCard = ({ data }: EventsCardProps) => {
+    const [slidesToShow, setSlidesToShow] = useState<number>(1);
 
     useEffect(() => {
         const updateViewport = () => {
-            const w = window.innerWidth
-            if (w >= 1200) setSlidesToShow(4)
-            else if (w >= 768) setSlidesToShow(2)
-            else setSlidesToShow(1)
-        }
+            const w = window.innerWidth;
+            if (w >= 1200) setSlidesToShow(4);
+            else if (w >= 768) setSlidesToShow(2);
+            else setSlidesToShow(1);
+        };
 
-        updateViewport()
-        window.addEventListener('resize', updateViewport)
-        return () => window.removeEventListener('resize', updateViewport)
-    }, [])
+        updateViewport();
+        window.addEventListener('resize', updateViewport);
+        return () => window.removeEventListener('resize', updateViewport);
+    }, []);
 
     const sliderSettings = {
         dots: true,
@@ -98,74 +38,121 @@ const EventsCard = () => {
         slidesToShow,
         slidesToScroll: 1,
         adaptiveHeight: true,
-    }
+    };
+
+    if (!data) return null;
+
+    const cards = data.secondaryPages || [];
 
     return (
         <section className={styles.outerSection}>
-            <section className={styles.eventsCard} role="region" aria-label="Weekly & Monthly Events">
+            <section
+                className={styles.eventsCard}
+                role="region"
+                aria-label={data.title}
+            >
                 <div className={styles.container}>
                     {/* 1st section (Header) */}
                     <div className={styles.header}>
-                        <h2 className={styles.title}>Weekly & Monthly Events</h2>
+                        <h2 className={styles.title}>{data.title}</h2>
 
                         <p className={styles.mobileDescription}>
-                            Volunteering is the ultimate solution if you want to give back to society in a meaningful way.
-                            Come, be a part of The Yoga Institute’s Volunteer Family by working for our social initiatives
-                            or the Institute&apos;s other activities.
+                            {data.subTitle}
                         </p>
 
                         <p className={styles.desktopDescription}>
-                            Volunteering is the ultimate solution if you want to give back to society in a meaningful way.
-                            Come, be a part of The Yoga Institute’s Volunteer Family by working for our social initiatives
-                            or the Institute&apos;s other activities.
+                            {data.subTitle}
                         </p>
                     </div>
 
                     {/* 2nd section (Slider Cards) */}
                     <div className={styles.eventsSliderWrap}>
                         <Slider {...sliderSettings}>
-                            {cards.map((item) => (
-                                <div key={item.id} className={styles.eventsSlide}>
-                                    <article className={styles.card}>
-                                        <div className={styles.imageWrap}>
-                                            <Image
-                                                src={item.imageSrc}
-                                                alt={item.imageAlt}
-                                                width={305}
-                                                height={218}
-                                                className={styles.cardImage}
-                                            />
-                                            <span className={styles.badge}>{item.type}</span>
-                                        </div>
+                            {cards.map((item) => {
+                                const course = item.courseId;
+                                const imageSrc = course?.bannerImages?.[0] || '/assets/courses/hero-1.webp';
+                                const title = course?.title || 'Event';
+                                const desc = item.description || course?.desc || '';
+                                const type = course?.courseType || 'Event';
+                                const id = item._id;
 
-                                        <div className={styles.cardBody}>
-                                            <h3 className={styles.cardTitle}>{item.title}</h3>
-                                            <p className={styles.cardDesc}>{item.description}</p>
 
-                                            <p className={styles.upcomingText}>
-                                                Upcoming Dates : <span>{item.upcomingDates}</span>
-                                            </p>
+                                // Mapping Schedule
+                                // Refined Date Formatting: Remove suffixes, year, ranges.
+                                const startDates = course?.startDates?.[0];
+                                let upcomingDates = 'TBD';
 
-                                            <p className={styles.everyText}>{item.everyText}</p>
+                                if (startDates) {
+                                    // Take first part of range "1st Oct 2025 - ..." -> "1st Oct 2025"
+                                    const firstDatePart = startDates.split('-')[0].trim();
+                                    // Match "1st Oct" or "20th Oct" etc. Ignore year.
+                                    // Regex: digits, optional suffix, space, word characters
+                                    const match = firstDatePart.match(/^(\d+)(?:st|nd|rd|th)?\s+([a-zA-Z]+)/i);
+                                    if (match) {
+                                        upcomingDates = `${match[1]} ${match[2]}`;
+                                    } else {
+                                        upcomingDates = firstDatePart;
+                                    }
+                                }
 
-                                            <div className={styles.cardActions}>
-                                                <Link href={item.enquireHref} className={styles.enquireBtn}>
-                                                    Enquire
-                                                </Link>
-                                                <Link href={item.applyHref} className={styles.applyBtn}>
-                                                    Apply Now
-                                                </Link>
+                                const days = course?.schedule?.days || '';
+                                const timings = course?.schedule?.timings || '';
+                                const shortDay = days.slice(0, 3);
+
+                                const everyText = (days && timings)
+                                    ? `Every ${shortDay} : ${timings}`
+                                    : 'Check details';
+
+
+                                return (
+                                    <div key={id} className={styles.eventsSlide}>
+                                        <article className={styles.card}>
+                                            <div className={styles.imageWrap}>
+                                                <Image
+                                                    src={imageSrc}
+                                                    alt={title}
+                                                    width={305}
+                                                    height={218}
+                                                    className={styles.cardImage}
+                                                />
+                                                <span className={styles.badge}>{type}</span>
                                             </div>
-                                        </div>
-                                    </article>
-                                </div>
-                            ))}
+
+                                            <div className={styles.cardBody}>
+                                                <h3 className={styles.cardTitle}>{title}</h3>
+                                                <p className={styles.cardDesc} dangerouslySetInnerHTML={{ __html: desc }}></p>
+
+                                                <p className={styles.upcomingText}>
+                                                    Upcoming Dates : <span>{upcomingDates}</span>
+                                                </p>
+
+                                                <p className={styles.everyText}>{everyText}</p>
+
+                                                <div className={styles.cardActions}>
+                                                    <Link
+                                                        href={`/courses/${course?.courseSlug || '#'}`}
+                                                        className={styles.enquireBtn}
+                                                    >
+                                                        Enquire
+                                                    </Link>
+                                                    <Link
+                                                        href={`/courses/${course?.courseSlug || '#'}`}
+                                                        className={styles.applyBtn}
+                                                    >
+                                                        Apply Now
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </div>
+                                );
+                            })}
                         </Slider>
                     </div>
                 </div>
             </section>
         </section>
-    )
-}
+    );
+};
 
-export default EventsCard
+export default EventsCard;

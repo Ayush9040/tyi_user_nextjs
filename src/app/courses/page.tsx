@@ -3,9 +3,7 @@ import Footer from '@/components/Footer';
 import Image from 'next/image';
 import styles from './styles.module.scss';
 import ChooseCards from './components/choose/ChooseCard';
-import TransformationCard from './components/transformation/TransformationCard';
 import CourseCertificates from './components/courseCertificates';
-import EventsCard from './components/events';
 import ExperienceCard from './components/experienceCard';
 
 // ✅ NEW: client renderer that fetches API and alternates TrainingCourse layouts
@@ -100,7 +98,6 @@ export default function CoursesPage() {
             </section>
 
             <ChooseCards />
-            <TransformationCard />
 
             {/* ✅ REPLACED:
           <TrainingCourse />
@@ -109,7 +106,6 @@ export default function CoursesPage() {
       */}
             <CoursesTrainingSections />
 
-            <EventsCard />
             <CourseCertificates />
             <ExperienceCard />
             <Footer />
