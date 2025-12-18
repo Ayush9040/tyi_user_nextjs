@@ -238,6 +238,19 @@ export default function LegacyPage() {
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
+    // Handle query parameter for founder selection
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      const founderParam = params.get('founder')
+      if (founderParam === 'yogendraji') {
+        // Shri Yogendra ji is at index 1 (id: 2)
+        setSelectedFounder(1)
+        setIsAutoPlaying(false)
+      }
+    }
+  }, [])
+
+  useEffect(() => {
     // Override global overflow-x hidden on desktop to allow thumbnails to scale fully
     const handleOverflow = () => {
       if (window.innerWidth >= 1024) {
