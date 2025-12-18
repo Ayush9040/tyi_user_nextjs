@@ -1078,10 +1078,6 @@ $font-family-decorative: 'Joti One', serif;
 /* Below 1024px: keep LEFT content + RIGHT image + BOTTOM buttons,
    just shrink fonts & image so it fits even at 320px */
    @media (max-width: 1023px) {
-    .trainingHighlightSection {
-      // display: none; // Removed - now controlled by .desktopSlider and .mobileSlider classes
-    }
-  
     .trainingHighlightCard {
       padding: 16px 12px 16px 12px;
       gap: 12px;
@@ -1360,13 +1356,11 @@ $font-family-decorative: 'Joti One', serif;
      HINDI TEXT DECORATION
      ======================================= */
   .hindiTextBar {
-    width: 100vw;                    // full-bleed to the viewport edges
+    width: 100%;                     // Match parent container (1440px max)
     position: relative;
-    left: 50%;
-    transform: translateX(-50%);     // centers the 100vw block to the viewport
     display: flex;
-    justify-content: flex-end;       // align graphic to the right edge
-    padding: 0 20px 0 0;              // minimal inset so it visually touches the edge
+    justify-content: flex-end;       // Align to right
+    padding: 0 20px 0 0;             // Keep original right padding
   }
   
   .hindiTextImage {

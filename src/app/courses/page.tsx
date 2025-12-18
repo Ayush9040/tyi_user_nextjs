@@ -11,104 +11,106 @@ import CoursesTrainingSections from './components/training/CoursesTrainingSectio
 
 export default function CoursesPage() {
     return (
-        <main>
-            <Header />
+        <main className={styles.mainWrapper}>
+            <div className={styles.maxWidthContainer}>
+                <Header />
 
-            <section id="courses" className={styles.outerSection} aria-labelledby="courses-heading">
-                <section
-                    className={styles.coursesHero}
-                    role="region"
-                    aria-label="Courses at The Yoga Institute"
-                >
-                    <div className={styles.container}>
-                        {/* LEFT COLUMN (UNCHANGED) */}
-                        <div className={styles.leftColumn}>
-                            <header className={styles.heroHeader}>
-                                <h1 id="courses-heading" className={styles.title}>
-                                    Begin Your Journey to a Healthier, Calmer You
-                                </h1>
-                                <p className={styles.description}>
-                                    Every course has been designed to deliver organic and holistic
-                                    results by incorporating 103 years of legacy, research, and
-                                    knowledge. Choose now from our innumerable courses to get
-                                    started on your journey of transformation!
-                                </p>
-                            </header>
+                <section id="courses" className={styles.outerSection} aria-labelledby="courses-heading">
+                    <section
+                        className={styles.coursesHero}
+                        role="region"
+                        aria-label="Courses at The Yoga Institute"
+                    >
+                        <div className={styles.container}>
+                            {/* LEFT COLUMN (UNCHANGED) */}
+                            <div className={styles.leftColumn}>
+                                <header className={styles.heroHeader}>
+                                    <h1 id="courses-heading" className={styles.title}>
+                                        Begin Your Journey to a Healthier, Calmer You
+                                    </h1>
+                                    <p className={styles.description}>
+                                        Every course has been designed to deliver organic and holistic
+                                        results by incorporating 103 years of legacy, research, and
+                                        knowledge. Choose now from our innumerable courses to get
+                                        started on your journey of transformation!
+                                    </p>
+                                </header>
 
-                            <div className={styles.heroActions}>
-                                <button type="button" className={styles.ctaButton}>
-                                    Explore Courses
-                                </button>
+                                <div className={styles.heroActions}>
+                                    <button type="button" className={styles.ctaButton}>
+                                        Explore Courses
+                                    </button>
+                                </div>
+
+                                <section className={styles.statsRow} aria-label="Institute key statistics">
+                                    <div className={styles.statItem}>
+                                        <div className={styles.statNumber}>100+</div>
+                                        <div className={styles.statLabel}>Years Legacy</div>
+                                    </div>
+
+                                    <div className={styles.statItem}>
+                                        <div className={styles.statNumber}>10M+</div>
+                                        <div className={styles.statLabel}>Live Impacted</div>
+                                    </div>
+
+                                    <div className={styles.statItem}>
+                                        <div className={styles.statNumber}>50+</div>
+                                        <div className={styles.statLabel}>Countries</div>
+                                    </div>
+                                </section>
                             </div>
 
-                            <section className={styles.statsRow} aria-label="Institute key statistics">
-                                <div className={styles.statItem}>
-                                    <div className={styles.statNumber}>100+</div>
-                                    <div className={styles.statLabel}>Years Legacy</div>
-                                </div>
+                            {/* RIGHT COLUMN – OVERLAPPING IMAGES */}
+                            <aside className={styles.rightColumn} aria-label="People practicing yoga and meditation">
+                                <div className={styles.heroImageStack}>
+                                    <figure className={styles.heroImageMain}>
+                                        <Image
+                                            src="/assets/courses/hero-1.webp"
+                                            alt="Meditation close-up in yoga class"
+                                            fill
+                                            priority
+                                            sizes="(min-width: 1024px) 520px, 100vw"
+                                        />
+                                    </figure>
 
-                                <div className={styles.statItem}>
-                                    <div className={styles.statNumber}>10M+</div>
-                                    <div className={styles.statLabel}>Live Impacted</div>
-                                </div>
+                                    <div className={styles.heroImageBottomRow}>
+                                        <figure className={`${styles.heroImageSmall} ${styles.heroImageSmallLeft}`}>
+                                            <Image
+                                                src="/assets/courses/hero-2.webp"
+                                                alt="Group yoga session"
+                                                fill
+                                                sizes="(min-width: 1024px) 320px, 50vw"
+                                            />
+                                        </figure>
 
-                                <div className={styles.statItem}>
-                                    <div className={styles.statNumber}>50+</div>
-                                    <div className={styles.statLabel}>Countries</div>
+                                        <figure className={`${styles.heroImageSmall} ${styles.heroImageSmallRight}`}>
+                                            <Image
+                                                src="/assets/courses/hero-3.webp"
+                                                alt="People meditating in a studio"
+                                                fill
+                                                sizes="(min-width: 1024px) 320px, 50vw"
+                                            />
+                                        </figure>
+                                    </div>
                                 </div>
-                            </section>
+                            </aside>
                         </div>
-
-                        {/* RIGHT COLUMN – OVERLAPPING IMAGES */}
-                        <aside className={styles.rightColumn} aria-label="People practicing yoga and meditation">
-                            <div className={styles.heroImageStack}>
-                                <figure className={styles.heroImageMain}>
-                                    <Image
-                                        src="/assets/courses/hero-1.webp"
-                                        alt="Meditation close-up in yoga class"
-                                        fill
-                                        priority
-                                        sizes="(min-width: 1024px) 520px, 100vw"
-                                    />
-                                </figure>
-
-                                <div className={styles.heroImageBottomRow}>
-                                    <figure className={`${styles.heroImageSmall} ${styles.heroImageSmallLeft}`}>
-                                        <Image
-                                            src="/assets/courses/hero-2.webp"
-                                            alt="Group yoga session"
-                                            fill
-                                            sizes="(min-width: 1024px) 320px, 50vw"
-                                        />
-                                    </figure>
-
-                                    <figure className={`${styles.heroImageSmall} ${styles.heroImageSmallRight}`}>
-                                        <Image
-                                            src="/assets/courses/hero-3.webp"
-                                            alt="People meditating in a studio"
-                                            fill
-                                            sizes="(min-width: 1024px) 320px, 50vw"
-                                        />
-                                    </figure>
-                                </div>
-                            </div>
-                        </aside>
-                    </div>
+                    </section>
                 </section>
-            </section>
 
-            <ChooseCards />
+                <ChooseCards />
 
-            {/* ✅ REPLACED:
+                {/* ✅ REPLACED:
           <TrainingCourse />
           <TrainingCourseReversed />
          ✅ Now rendered from API, alternating layouts based on API item count
       */}
-            <CoursesTrainingSections />
+                <CoursesTrainingSections />
 
-            <CourseCertificates />
-            <ExperienceCard />
-            <Footer />
+                <CourseCertificates />
+                <ExperienceCard />
+                <Footer />
+            </div>
         </main>
     );
 }

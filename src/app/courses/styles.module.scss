@@ -19,6 +19,23 @@ $hero-background-white: #ffffff;
 // BASE / MOBILE-FIRST ( stacked by default )
 // ============================================
 
+.mainWrapper {
+  width: 100%;
+  background-color: #ffffff;
+  background-image: linear-gradient(
+    180deg,
+    #FFE7D1 0%,
+    rgba(255, 231, 209, 0) 20%
+  );
+  min-height: 100vh;
+}
+
+.maxWidthContainer {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
 .outerSection {
   position: relative;
   width: 100%;
