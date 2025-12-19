@@ -8,7 +8,7 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import styles from './styles.module.scss';
 import CourseDetailsButton from '../CourseDetailsButton';
-import SliderMobile from './slideMobile/SliderMobile';
+import SliderMobile from '../training/slideMobile/SliderMobile';
 import type { CourseBlock, TrainingSection, PrimaryPage, SecondaryPage } from '../../types';
 
 const iconBgs = ['#ecf0f3', '#fdf1ff', '#f9fbe7', '#fbe9e7', '#f1f8e9', '#f1f8e9'];

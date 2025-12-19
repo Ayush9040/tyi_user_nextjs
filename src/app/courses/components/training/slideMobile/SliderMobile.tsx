@@ -169,14 +169,14 @@ const SliderMobile = ({ courses }: Props) => {
 
                                 {/* BOTTOM: buttons (full-width row, same for both cards) */}
                                 <div className={styles.trainingHighlightActions}>
-                                    <Link href={course.enrollLink} className={styles.enrollButton}>
-                                        Enroll Now
-                                    </Link>
                                     <Link
                                         href={course.detailsLink}
                                         className={styles.learnMoreButton}
                                     >
                                         Learn More
+                                    </Link>
+                                    <Link href={course.enrollLink} className={styles.enrollButton}>
+                                        Enroll Now
                                     </Link>
                                 </div>
                             </div>
