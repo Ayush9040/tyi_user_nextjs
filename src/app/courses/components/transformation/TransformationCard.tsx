@@ -3,6 +3,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -98,9 +99,9 @@ export default function TransformationCard({ data }: TransformationCardProps) {
                                                 ))}
                                             </div>
 
-                                            <button className={styles.ctaButton}>
+                                            <Link href={slide.url || '/'} className={styles.ctaButton}>
                                                 View Course Details
-                                            </button>
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>
