@@ -86,7 +86,7 @@ $accent: #ca4625;
    ========================= */
 .trainingHighlightCard {
   width: 100%;
-  max-width: 630px;          /* matches Figma card width */
+  // max-width: 630px;          /* matches Figma card width */
   min-height: 444px;         /* matches Figma card height */
   background: #ffffff;
   border: 1px solid $card-border;
@@ -277,7 +277,7 @@ $accent: #ca4625;
 @media (max-width: 1023px) {
   .trainingHighlightCard {
     /* keep Figma feel but adapt for small screens */
-    max-width: 630px;
+    // max-width: 630px;
     width: 100%;
     min-height: auto;
 
