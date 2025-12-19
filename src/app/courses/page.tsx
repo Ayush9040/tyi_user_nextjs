@@ -8,8 +8,25 @@ import ExperienceCard from './components/experienceCard';
 
 // ✅ NEW: client renderer that fetches API and alternates TrainingCourse layouts
 import CoursesTrainingSections from './components/training/CoursesTrainingSections';
+import { ApiCourseListResponse } from './types';
 
-export default function CoursesPage() {
+const fetchCourses = async (): Promise<ApiCourseListResponse | undefined> => {
+    try {
+        const response = await fetch(
+            'https://tyi-test.theyogainstitute.org/cms-redis-api/v1/courseList/user/courses',
+            { cache: 'no-store' }
+        );
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error fetching courses:', error);
+    }
+};
+
+export default async function CoursesPage() {
+    const res = await fetchCourses();
+    const blocks = res?.data ? [...res.data].sort((a, b) => a.order - b.order) : [];
+
     return (
         <main className={styles.mainWrapper}>
             <div className={styles.maxWidthContainer}>
@@ -105,7 +122,7 @@ export default function CoursesPage() {
           <TrainingCourseReversed />
          ✅ Now rendered from API, alternating layouts based on API item count
       */}
-                <CoursesTrainingSections />
+                <CoursesTrainingSections blocks={blocks} />
 
                 <CourseCertificates />
                 <ExperienceCard />
@@ -114,3 +131,4 @@ export default function CoursesPage() {
         </main>
     );
 }
+
