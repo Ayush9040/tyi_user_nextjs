@@ -1,0 +1,392 @@
+// ===============================
+// VARIABLES
+// ===============================
+$signature-bg: #ffffff;
+$signature-text-primary: #1a1a1a;
+$signature-text-secondary: #262626;
+
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+  'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+
+// ===============================
+// BASE / MOBILE-FIRST (< 768px)
+// ===============================
+
+.outerSection {
+  position: relative;
+  width: 100%;
+  background-color: $signature-bg;
+  margin-top: -1px;
+}
+
+.eventsCard {
+  width: 100%;
+  padding: 25px 16px 35px 16px;
+  background: linear-gradient(180deg, #fff8ed 0%, #ffffff 100%);
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2em;
+  margin: 0;
+  width: 100%;
+  color: #0d0d0d;
+}
+
+.mobileDescription {
+  display: block;
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5em;
+  margin: 0;
+  width: 100%;
+  color: $signature-text-secondary;
+}
+
+.desktopDescription {
+  display: none;
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.556em;
+  margin: 0;
+  width: 100%;
+  color: $signature-text-secondary;
+}
+
+// ===============================
+// TABLET (≥ 768px)
+// ===============================
+@media (min-width: 768px) {
+  .eventsCard {
+    padding: 40px 32px 40px 32px;
+  }
+
+  .container {
+    gap: 48px;
+    margin-top: 0px;
+  }
+
+  .header {
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .mobileDescription {
+    display: none;
+  }
+
+  .desktopDescription {
+    display: block;
+    font-size: 16px;
+  }
+}
+
+// ===============================
+// DESKTOP (≥ 1024px)
+// ===============================
+@media (min-width: 1024px) {
+  .eventsCard {
+    padding: 46px 80px 46px 80px;
+  }
+
+  .container {
+    gap: 44px;
+  }
+
+  .title {
+    font-size: 48px;
+    color: $signature-text-primary;
+  }
+
+  .desktopDescription {
+    font-size: 18px;
+    line-height: 1.556em;
+    max-width: 980px;
+  }
+}
+
+// ===============================
+// LARGE DESKTOP (≥ 1440px)
+// ===============================
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1216px;
+    gap: 64px;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.21em;
+    width: auto;
+    max-width: 726px;
+  }
+
+  .desktopDescription {
+    width: auto;
+    max-width: 751.9px;
+    font-size: 18px;
+    line-height: 1.556em;
+  }
+}
+
+// ===============================
+// CARDS SECTION
+// ===============================
+.cardsGrid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  @media (min-width: 768px) {
+    .cardsGrid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+  }
+  
+  @media (min-width: 1200px) {
+    .cardsGrid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+  }
+  
+  .card {
+    background: #ffffff;
+    border-radius: 15.53px;
+    overflow: hidden;
+    background-color: rgba(252, 251, 249, 1);
+  }
+  
+  .imageWrap {
+    position: relative;
+    width: 100%;
+  }
+  
+  .cardImage {
+    width: 100%;
+    height: 218px; // figma
+    object-fit: cover;
+    border-radius: 15.53px; // figma (image radius)
+  }
+  
+  .badge {
+    position: absolute;
+    left: 0;
+    top: 180.65px; // figma
+    width: 132.23974609375px; // figma
+    height: 37.74229431152344px; // figma
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 10.09px 16.31px 11.65px 16.31px; // figma
+    gap: 7.77px; // figma
+  
+    background: rgba(255, 244, 242, 0.9); // figma
+    border-top-right-radius: 15.53px; // figma
+  
+    font-family: $font-family;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 126%;
+    color: rgba(202, 70, 37, 1);
+  }
+  
+  .cardBody {
+    padding: 14px 16px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .cardTitle {
+    margin: 0;
+    font-family: $font-family;
+    font-weight: 600; // figma
+    font-size: 18px; // figma
+    line-height: 126%; // figma
+    letter-spacing: -0.5%; // figma
+    color: #0d0d0d;
+  }
+  
+  .cardDesc {
+    margin: 0;
+    font-family: $font-family;
+    font-weight: 400; // figma
+    font-size: 14px; // figma
+    line-height: 24.79px; // figma
+    letter-spacing: -0.5%; // figma
+    color: rgba(38, 38, 38, 1);
+  }
+  
+  .upcomingText {
+    margin: 0;
+    font-family: $font-family;
+    font-weight: 600; // figma
+    font-size: 16px; // figma
+    line-height: 24.79px; // figma
+    letter-spacing: -0.5%; // figma
+    color: rgba(13, 13, 13, 1);
+  }
+  
+  .everyText {
+    margin: 0;
+    font-family: $font-family;
+    font-weight: 600; // figma
+    font-size: 14px; // figma
+    line-height: 24.79px; // figma
+    letter-spacing: -0.5%; // figma
+    color: rgba(13, 13, 13, 1);
+  }
+  
+  .cardActions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  
+  .enquireBtn,
+  .applyBtn {
+    width: 120px; // figma
+    height: 30px; // figma
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 10px 20px; // figma
+    gap: 10px; // figma
+    border-radius: 5px; // figma
+  
+    font-family: $font-family;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  
+  .enquireBtn {
+    border: 1px solid rgba(196, 196, 196, 1); // figma
+    background: #ffffff;
+    color: rgba(13, 13, 13, 1);
+  }
+  
+  .applyBtn {
+    background: rgba(202, 70, 37, 1); // figma
+    color: #ffffff;
+    border: 1px solid rgba(202, 70, 37, 1);
+  }
+  
+/* ===============================
+   SLICK WRAPPER (same style as reference)
+   =============================== */
+
+   .eventsSliderWrap {
+    width: 100%;
+    position: relative;
+  
+    /* slick list spacing hack: keeps outer padding same, adds gap between slides */
+    :global(.slick-list) {
+      margin: 0 -8px; /* must match slide horizontal padding */
+    }
+  
+    /* dots styling (same as reference) */
+    :global(.slick-dots) {
+      bottom: -8px;
+      list-style: none;
+      display: flex !important;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      position: absolute;
+  
+      li {
+        width: 8px;
+        height: 8px;
+        margin: 0;
+        padding: 0;
+        flex-shrink: 0;
+  
+        button {
+          width: 8px;
+          height: 8px;
+          padding: 0;
+          border-radius: 50%;
+          background: rgba(0, 0, 0, 0.2) !important;
+          background-color: rgba(0, 0, 0, 0.2) !important;
+          border: none;
+          cursor: pointer;
+          font-size: 0;
+          line-height: 0;
+          transition: background 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+  
+          &:hover {
+            background: rgba(0, 0, 0, 0.4) !important;
+            background-color: rgba(0, 0, 0, 0.4) !important;
+          }
+  
+          &:before {
+            display: none !important;
+            content: none !important;
+          }
+        }
+      }
+    }
+  
+    /* active dot */
+    :global(.slick-dots li.slick-active button),
+    :global(.slick-dots .slick-active button) {
+      background: rgba(188, 79, 49, 1) !important;
+      background-color: rgba(188, 79, 49, 1) !important;
+      transform: scale(1.2) !important;
+    }
+  
+    :global(.slick-dots li.slick-active button::before) {
+      display: none !important;
+      content: none !important;
+    }
+  }
+  
+  /* each slide padding + dots space */
+  .eventsSlide {
+    padding: 0 8px; /* match reference: horizontal gap + space for dots */
+  }
+
+@media screen and (max-width: 768px) {
+      /* each slide padding + dots space */
+  .eventsSlide {
+    padding: 0 8px 22px; /* match reference: horizontal gap + space for dots */
+  }
+}

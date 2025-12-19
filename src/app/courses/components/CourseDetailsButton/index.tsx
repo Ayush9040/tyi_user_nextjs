@@ -1,16 +1,19 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import styles from './styles.module.scss';
 
-interface CourseDetailsButtonProps
-    extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface CourseDetailsButtonProps {
     children?: React.ReactNode;
+    className?: string;
+    href?: string;
 }
 
 const CourseDetailsButton: React.FC<CourseDetailsButtonProps> = ({
     children = 'View Course Details',
     className,
+    href = '#',
     ...rest
 }) => {
     const buttonClassName = className
@@ -18,9 +21,9 @@ const CourseDetailsButton: React.FC<CourseDetailsButtonProps> = ({
         : styles.ctaButton;
 
     return (
-        <button className={buttonClassName} {...rest}>
+        <Link href={href} className={buttonClassName} {...rest}>
             {children}
-        </button>
+        </Link>
     );
 };
 
