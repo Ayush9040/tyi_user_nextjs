@@ -1,46 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import TrainingCourse from '../training/TrainingCourse';
 import TrainingCourseReversed from '../trainingcourse-reversed/TrainingCourse';
 import TransformationCard from '../transformation/TransformationCard';
 import EventsCard from '../events';
 import {
-    ApiCourseListResponse,
     CourseBlock,
     TransformationSection,
     TrainingSection,
     EventsSection
 } from '../../types';
 
-const fetchCourses = async (): Promise<ApiCourseListResponse | undefined> => {
-    try {
-        const response = await fetch(
-            'https://tyi-test.theyogainstitute.org/cms-redis-api/v1/courseList/user/courses',
-            { cache: 'no-store' }
-        );
-        const data = await response.json();
-        return data;
-    } catch (error) {
-        console.error('Error fetching courses:', error);
-    }
-};
-
-export default function CoursesTrainingSections() {
-    const [blocks, setBlocks] = useState<CourseBlock[]>([]);
-
-    useEffect(() => {
-        (async () => {
-            const res = await fetchCourses();
-            if (res?.data) {
-                // Sort by order
-                const sorted = [...res.data].sort((a, b) => a.order - b.order);
-                setBlocks(sorted);
-            }
-        })();
-    }, []);
-
-    if (!blocks.length) return null;
+export default function CoursesTrainingSections({ blocks }: { blocks: CourseBlock[] }) {
+    if (!blocks?.length) return null;
 
     let trainingIndex = 0; // To track alternation for Type 2
 
