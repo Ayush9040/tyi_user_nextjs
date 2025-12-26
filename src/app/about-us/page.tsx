@@ -18,7 +18,7 @@ const FACTS_DATA = [
   {
     yearRange: '1957 to 1961',
     title: 'Recognition, Research & Government Collaboration',
-    description: 'Central Government of India commissions The Yoga Institute to conduct a survey of ‘Yogis in India’. Dr. William S. Kroger, the well-known Professor of Psychosomatic Medicine of Chicago, stated in honour of Shri Yogendraji, “Your work is of tremendous importance to medical advances. Am deeply impressed by your sound and scientific approach.” The Central Government recognised The Yoga Institute as a special training institute of Yoga and research. Dr. Jayadeva carried out an extensive survey of Yoga Literature from the prehistoric period and published details of 150 Yoga centers in the book ‘Yoga in Modern Life.’',
+    description: 'Central Government of India commissions The Yoga Institute to conduct a survey of ‘Yogis in India’. Dr. William S. Kroger, the well-known Professor of Psychosomatic Medicine of Chicago, stated in honour of Shri Yogendraji, "Your work is of tremendous importance to medical advances. Am deeply impressed by your sound and scientific approach.” The Central Government recognised The Yoga Institute as a special training institute of Yoga and research. Dr. Jayadeva carried out an extensive survey of Yoga Literature from the prehistoric period and published details of 150 Yoga centers in the book ‘Yoga in Modern Life.’',
     image: '/about-us/research.svg',
     alt: 'Recognition, Research & Government Collaboration',
   },
@@ -38,9 +38,9 @@ const FACTS_DATA = [
   },
   {
     type: 'gallery',
-    yearRange: '2000 - Present',
-    title: 'Global Recognition & Community Impact',
-    description: 'The Institute continues to expand its reach through community programs, police training camps, and women\'s welfare initiatives. Our efforts have been recognized with prestigious awards and continued government collaboration, bringing the benefits of Yoga to every section of society.',
+    yearRange: '1963 to 1970',
+    title: 'Presidential Visits, Scientific Validation & Research Expansion',
+    description: 'Dr. Zakir Hussain, former President of India, visited the Institute in Dec 1963.Collation and Publication of Hatha Yoga Pradipika by Dr. Jayadeva Yogendra. X-Ray research on Kechari Mudra published by The Yoga Institute. This gave further credibility to the technique.Radiological studies on Yogendra Pranayama were conducted by Dr. L. Kurulkar. Research in the history of Yoga tracing Vedic Upanishad era, pre and post- classical period of Patanjali. Dr. S. Radhakrishnan, former President of India, visited the Institute. The Yoga Institute launched the Medical Research Unit for research on psychosomatic and psychiatric diseases in accord with The Central Council for Research in Indian Medicine and Homeopathy.',
     galleryImages: [
       '/about-us/gallery_1.svg', // Col 1 Top
       '/about-us/gallery_2.svg', // Col 1 Bottom
@@ -49,6 +49,15 @@ const FACTS_DATA = [
       '/about-us/gallery_5.svg', // Col 3 Bottom
     ],
     alt: 'Gallery',
+  },
+  {
+    yearRange: '1980 - 1995',
+  },
+  {
+    yearRange: '1996 - 2010',
+  },
+  {
+    yearRange: '2011 - Present',
   }
 ];
 
@@ -59,7 +68,17 @@ export default function AboutUsPage() {
 
   const handleTimelineClick = (index: number) => {
     setActiveFactIndex(index);
-    // Only update the active index, no automatic scrolling
+    const targetRef = contentRefs.current[index];
+    if (targetRef) {
+      const headerOffset = 100; // Adjust for sticky header height if any
+      const elementPosition = targetRef.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
   };
 
   return (
@@ -217,6 +236,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
+          {/* Blessings Section */}
         <section className={styles.blessingsSection}>
           <div className={styles.blessingsContainer}>
             <div className={styles.blessingsTopRow}>
@@ -249,6 +269,8 @@ export default function AboutUsPage() {
             </p>
           </div>
         </section>
+
+          {/* Facts Section */}
         <section className={styles.factsSection}>
           <div className={styles.factsHeader}>
             <h2 className={styles.factsTitle}>The Yoga Institute Facts</h2>
@@ -260,14 +282,15 @@ export default function AboutUsPage() {
 
           <div className={styles.timelineContainer} ref={timelineRef}>
             <div className={styles.timelineTrack}>
-              {/* Background Line */}
-              <div className={styles.timelineBaseLine}></div>
-
-              {/* Active Progress Line */}
-              <div
-                className={styles.timelineProgressBar}
-                style={{ width: `${(activeFactIndex / (FACTS_DATA.length - 1)) * 100}%` }}
-              ></div>
+              {/* Continuous Line Segments */}
+              <div className={styles.timelineLineContainer}>
+                {FACTS_DATA.slice(0, -1).map((_, index) => (
+                  <div
+                    key={index}
+                    className={`${styles.timelineLineSegment} ${index < activeFactIndex ? styles.active : ''}`}
+                  ></div>
+                ))}
+              </div>
 
               {/* Dots */}
               <div className={styles.timelineDotsContainer}>
@@ -289,8 +312,11 @@ export default function AboutUsPage() {
                       )}
                     </div>
                     {fact.yearRange && (
-                      <div className={styles.yearRangeLabel}>
+                      <div className={`${styles.yearRangeLabel} ${index === activeFactIndex ? styles.active : ''}`}>
                         {fact.yearRange}
+                        {index === activeFactIndex && (
+                          <div className={styles.activeArrow}></div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -300,8 +326,10 @@ export default function AboutUsPage() {
           </div>
 
           <div className={styles.factsContentContainer}>
-            {FACTS_DATA.map((fact: any, index) => (
-              fact.type === 'gallery' ? (
+            {FACTS_DATA.map((fact: any, index) => {
+              if (!fact.title) return null; // Skip rendering content for nodes without titles
+
+              return fact.type === 'gallery' ? (
                 // Gallery Layout
                 <div
                   key={index}
@@ -334,7 +362,7 @@ export default function AboutUsPage() {
                 // Standard Layout
                 <div
                   key={index}
-                  className={`${styles.factBlock} ${index % 2 !== 0 ? styles.reversed : ''}`}
+                  className={`${styles.factBlock} ${index % 2 !== 0 ? styles.reversed : ''} ${index === activeFactIndex ? styles.active : ''}`}
                   ref={(el) => { if (el) contentRefs.current[index] = el; }}
                 >
                   <div className={styles.factImageWrapper}>
@@ -355,8 +383,8 @@ export default function AboutUsPage() {
                     </p>
                   </div>
                 </div>
-              )
-            ))}
+              );
+            })}
           </div>
         </section>
       </main>

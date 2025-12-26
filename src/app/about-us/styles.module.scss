@@ -55,7 +55,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (min-width: 1024px) {
     padding-top: 80px;
     padding-bottom: 120px;
-    padding-left: 80px;
+    padding-left: 40px; // Middle Desktop Range (1024-1365)
+    padding-right: 40px;
+  }
+
+  @media (min-width: 1366px) {
+    padding-left: 80px; // Standard Desktop (1366+)
     padding-right: 80px;
   }
 
@@ -76,7 +81,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (min-width: 1024px) {
     flex-direction: row;
     align-items: flex-start;
-    gap: 60px;
+    gap: 40px; // Reduced gap for fluid range
+  }
+
+  @media (min-width: 1366px) {
+    gap: 60px; // Restore original gap
   }
 }
 
@@ -91,8 +100,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   box-sizing: border-box;
 
   @media (min-width: 1024px) {
-    width: 635px;
-    height: 336px;
+    flex: 1;
+    height: auto;
     gap: 12px;
   }
 }
@@ -153,7 +162,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (min-width: 1024px) {
-    width: 635px;
+    flex: 1;
     font-size: 48px;
     line-height: 60px;
   }
@@ -186,7 +195,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (min-width: 1024px) {
-    width: 635px;
+    flex: 1;
     font-size: 18px;
     line-height: 30px;
   }
@@ -201,16 +210,20 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   flex-shrink: 0;
 
   @media (min-width: 1024px) {
-    width: 40%;
+    width: 42%; // Fluid percentage to prevent text overlap
+  }
+
+  @media (min-width: 1366px) {
+    width: 40%; // Locked percentage (effectively fixed in 1440 max-width)
   }
 }
 
 .imageCollage {
   position: relative;
-  width: 615px;
-  height: 416px;
-  min-width: 615px;
-  min-height: 416px;
+  width: 100%;
+  max-width: 615px;
+  height: auto;
+  aspect-ratio: 615 / 416;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
@@ -221,12 +234,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   box-shadow: 0px 2.77px 2.77px 0px rgba(0, 0, 0, 0.25);
   flex-shrink: 0;
 
-  @media (max-width: 767px) {
+  @media (max-width: 1023px) {
     width: 100%;
     max-width: 615px;
     min-width: auto;
     height: auto;
-    min-height: auto;
     aspect-ratio: 615 / 416;
   }
 
@@ -289,33 +301,42 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   background-color: #FFFFFF;
   display: flex;
   flex-direction: column;
-
-  @media (min-width: 768px) {
-    padding: 100px 40px;
-  }
+  padding: 60px 24px;
+  gap: 30px; // Gap 30px as requested
+  opacity: 1;
 
   @media (min-width: 1024px) {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 60px 80px;
-    height: 867px;
-    gap: 30px;
+    padding: 60px 40px; // Middle Desktop
+    min-height: 867px;
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
   }
 }
 
 .instituteWrapper {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  // gap: 29.25px;
   align-items: stretch;
 
   @media (min-width: 1024px) {
     flex-direction: row;
     align-items: flex-start;
-    gap: 60px;
+    gap: 20px; // Fluid gap
+    height: auto;
+    min-height: 490px;
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  @media (min-width: 1366px) {
+    height: 490px;
+    gap: 29.25px; // Restore original gap
   }
 }
 
@@ -326,8 +347,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   justify-content: flex-start;
 
   @media (min-width: 1024px) {
-    width: 55%;
+    width: 42%; // Column width for fluid range
     flex-shrink: 0;
+  }
+
+  @media (min-width: 1366px) {
+    width: auto; // Let child fixed width or flex handle it
+    flex: 0 0 auto;
   }
 }
 
@@ -347,8 +373,27 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (min-width: 1024px) {
-    height: 600px;
-    min-height: 600px;
+    width: 100%; // Fill its 42% column
+    height: auto;
+    aspect-ratio: 534 / 490;
+    opacity: 1;
+    transform: rotate(0deg);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 93.47%, rgba(0, 0, 0, 0.4) 100%);
+      pointer-events: none;
+    }
+  }
+
+  @media (min-width: 1366px) {
+    width: 534px; // Restore fixed width
+    height: 490px;
   }
 }
 
@@ -369,9 +414,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   transform: rotate(0deg);
 
   @media (min-width: 1024px) {
-    width: 717px;
-    height: 434px;
+    width: 58%; // Column width for fluid range
+    height: auto;
     gap: 30px;
+  }
+
+  @media (min-width: 1366px) {
+    width: auto;
+    flex: 1; // Take remaining space in 1280px grid
   }
 }
 
@@ -382,8 +432,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   font-size: 45.75px;
   line-height: 125%;
   letter-spacing: 3%;
-  width: 489px;
-  height: 57px;
+  width: 100%;
+  max-width: 489px;
+  height: auto;
   color: #000000;
   margin: 0;
   box-sizing: border-box;
@@ -418,8 +469,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   line-height: 28px;
   letter-spacing: 0%;
   text-align: justify;
-  width: 717px;
-  height: 336px;
+  width: 100%;
+  max-width: 717px;
+  height: auto;
   color: #4A5565;
   margin: 0;
   box-sizing: border-box;
@@ -443,9 +495,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1024px) {
     width: 100%;
+    max-width: none; // Fluid width in middle range
     font-size: 20px;
     line-height: 28px;
     text-align: justify;
+  }
+
+  @media (min-width: 1366px) {
+    max-width: 717px; // Restore fixed max-width
   }
 }
 
@@ -466,9 +523,10 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (min-width: 1024px) {
-    width: 1280px;
-    height: 112px;
-    gap: 32px;
+    width: 100%;
+    max-width: 1280px;
+    height: auto;
+    gap: 30px;
     margin-top: 0;
     text-align: justify;
   }
@@ -498,40 +556,35 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 .legacySection {
   width: 100%;
   background: linear-gradient(180deg, #FFF4E9 0%, #FFF4E9 100%);
-  padding: 80px 24px;
+  padding: 60px 24px;
+  min-height: 728px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
   opacity: 1;
   transform: rotate(0deg);
-
-  @media (min-width: 768px) {
-    padding: 100px 40px;
-  }
+  overflow: hidden;
 
   @media (min-width: 1024px) {
-    padding: 120px 80px;
-    max-width: 1440px;
-    margin: 0 auto;
-    min-height: 848px;
-    // height: auto;
+    padding: 60px 40px; // Middle Desktop
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
   }
 }
 
 .legacyHeader {
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto 60px;
+  max-width: 1280px; // Width 1280 as requested
+  margin: 0 auto;
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 24px;
   align-items: center;
 
-  @media (min-width: 768px) {
-    margin-bottom: 80px;
-    gap: 28px;
-  }
-
   @media (min-width: 1024px) {
-    margin-bottom: 100px;
     gap: 32px;
   }
 }
@@ -556,7 +609,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1024px) {
     font-size: 48px;
-    width: 726px;
+    width: auto;
+    max-width: 726px;
+    height: auto;
+  }
+
+  @media (min-width: 1366px) {
+    width: 726px; // Restore fixed width
     height: 58px;
   }
 }
@@ -620,13 +679,17 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   flex-direction: column;
   opacity: 1;
   transform: rotate(0deg);
+  margin: 0 auto;
 
   @media (min-width: 1024px) {
-    width: 1280px;
-    min-height: 498px;
-    height: auto;
-    gap: 29.09px;
-    margin: 0;
+    width: 100%;
+    max-width: 1280px;
+    min-height: auto;
+    gap: 30px;
+  }
+
+  @media (min-width: 1366px) {
+    width: 1280px; // Restore absolute width
   }
 }
 
@@ -654,7 +717,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     padding: 0px;
     gap: 26px;
     margin-bottom: 0;
-    width: 1280px;
+    width: 100%;
+    max-width: 1280px;
     min-height: 437px;
     height: auto;
   }
@@ -712,9 +776,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   transform: rotate(0deg);
 
   @media (min-width: 1024px) {
-    width: 951px;
-    height: 435px;
+    flex: 1; // Fluid width in middle range
+    height: auto;
     gap: 24px;
+  }
+
+  @media (min-width: 1366px) {
+    width: 951px; // Restore fixed width
   }
 }
 
@@ -847,42 +915,42 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   background-color: #FFFFFF;
   padding: 60px 24px;
   overflow: hidden;
-
-  @media (min-width: 768px) {
-    padding: 80px 40px;
-  }
+  min-height: 693px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  opacity: 1;
 
   @media (min-width: 1024px) {
-    padding: 100px 80px;
+    padding: 60px 40px; // Middle Desktop
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
   }
 }
 
 .blessingsContainer {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1280px; // Width 1280 as requested
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 30px; // Use a gap that works for both mobile and desktop
+  gap: 30px;
   align-items: flex-start;
-
-  @media (min-width: 1024px) {
-    width: 1280px;
-    gap: 40px;
-  }
 }
 
 .blessingsTopRow {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 30px;
   align-items: flex-start;
 
   @media (min-width: 1024px) {
     flex-direction: row;
     align-items: flex-start;
-    gap: 60px;
+    gap: 29.25px; // Precise gap as requested
   }
 }
 
@@ -893,8 +961,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   gap: 24px;
 
   @media (min-width: 1024px) {
-    width: 60%;
-    gap: 32px;
+    width: 58%; // Fluid width
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1366px) {
+    width: 717px; // Restore fixed width
   }
 }
 
@@ -905,10 +977,6 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   line-height: 1.2;
   color: #000000;
   margin: 0;
-
-  @media (min-width: 768px) {
-    font-size: 36px;
-  }
 
   @media (min-width: 1024px) {
     font-size: 40px;
@@ -929,17 +997,26 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   margin: 0;
   font-weight: 500;
   text-align: left;
+  opacity: 1;
+  transform: rotate(0deg);
 
   @media (min-width: 768px) {
     font-size: 18px;
   }
 
   @media (min-width: 1024px) {
-    width: 717px;
+    width: 100%;
+    height: auto; // Fluid height in middle range
     font-size: 20px;
     line-height: 28px;
     letter-spacing: 0%;
     text-align: justify;
+    font-weight: 500;
+  }
+
+  @media (min-width: 1366px) {
+    width: 717px;
+    height: 392px; // Restore fixed dimensions
   }
 }
 
@@ -957,8 +1034,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (min-width: 1024px) {
-    width: 1280px;
-    min-height: 140px; // Using min-height for safety
+    width: 100%;
+    max-width: 1280px;
+    min-height: auto;
     font-size: 20px;
     line-height: 28px;
     letter-spacing: 0%;
@@ -968,25 +1046,29 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
 .blessingsImageWrapper {
   position: relative;
-  width: 100%;
-  height: 300px;
-  border-radius: 20px;
+  width: 534px;
+  height: 523px;
+  border-radius: 9.75px;
   overflow: hidden;
   flex-shrink: 0;
+  opacity: 1;
+  transform: rotate(0deg);
 
-  @media (min-width: 768px) {
-    height: 400px;
+  @media (max-width: 1023px) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 534 / 523;
   }
 
   @media (min-width: 1024px) {
-    width: 303px; // Set to image width or keep responsive? Reference implied side image. 
-    // Re-evaluating: user didn't specify width for image wrapper here, but previous section was 303px.
-    // If we want it to fit 1280 (717 text + 60 gap + ? image) = 
-    // 1280 - 717 - 60 = 503px remaining. 
-    // Let's keep flex-basis or % logic or auto. Previous was 40% ~ 512px.
-    width: 40%;
+    width: 40%; // Fluid width (increased from 38% for better balance)
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 534 / 523;
+  }
+
+  @media (min-width: 1366px) {
+    width: 534px; // Restore fixed width
+    height: 523px;
   }
 }
 
@@ -1002,16 +1084,26 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   width: 100%;
   background-color: #FFFFFF;
   padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
   overflow: hidden;
+  opacity: 1;
 
   @media (min-width: 1024px) {
-    padding: 80px 80px;
+    padding: 60px 40px; // Middle Desktop
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
   }
 }
 
 .factsHeader {
+  width: 100%;
+  max-width: 1280px; // Width 1280 as requested
+  margin: 0 auto 30px;
   text-align: center;
-  margin-bottom: 60px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1073,61 +1165,39 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .timelineTrack {
-  display: block; // Changed from flex
-  min-width: 1000px;
+  display: flex;
+  min-width: 1200px;
   padding: 0 40px;
   position: relative;
-  height: 180px; // Increased height to accommodate yearRange labels below dots
-  display: flex;
+  height: 180px;
   align-items: flex-start;
   padding-top: 20px;
   padding-bottom: 20px;
 }
 
-.timelineBaseLine {
+.timelineLineContainer {
   position: absolute;
-  top: 52px; // Center of active dot: 20px padding + 32px (half of 64px active dot)
-  left: 40px; // Match padding
-  right: 40px; // Match padding
-  height: 2px;
-  background-color: #FFAB91; // Base peach color
-  transform: translateY(-50%); // Perfectly center the line
+  top: 72px; // Centered with active dot: 20px track top + 20px wrapper top + 32px (half of 64px)
+  left: 40px; // Track padding (align with first dot wrapper edge)
+  right: 40px; // Track padding (align with last dot wrapper edge)
+  display: flex;
+  align-items: center;
   z-index: 1;
+  // Account for half widths of first and last dot wrappers
+  // Using fixed wrapper width (120px) means center is at 60px
+  padding: 0 60px; // Center of 120px wrappers
 }
 
-.timelineProgressBar {
-  position: absolute;
-  top: 52px; // Center of active dot: 20px padding + 32px (half of 64px active dot)
-  left: 40px;
-  height: 4px; // Slightly thicker for active line?
-  background: linear-gradient(90deg, #FF5722 0%, #FF8A65 100%);
-  transform: translateY(-50%); // Perfectly center the line
-  z-index: 2;
-  transition: width 2s cubic-bezier(0.4, 0, 0.2, 1); // Slow, smooth travel animation
-  max-width: calc(100% - 80px); // Prevent overshooting
-  box-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
-  
-  // Animated glow effect
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 20px;
-    height: 100%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
-    animation: pulseGlow 2s ease-in-out infinite;
-  }
-}
+.timelineLineSegment {
+  flex: 1;
+  height: 2px;
+  background-color: #FFAB91;
+  transition: all 0.5s ease;
 
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scaleX(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scaleX(1.2);
+  &.active {
+    background-color: #FF5722;
+    height: 4px;
+    box-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
   }
 }
 
@@ -1147,50 +1217,69 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   justify-content: flex-start;
   gap: 0;
   position: relative;
-  // Position wrapper so dots center on timeline line at 52px
-  // Active dot (64px) center = 32px, so wrapper top = 52px - 32px = 20px
   padding-top: 20px;
-  min-height: 120px; // Ensure space for dot + yearRange
+  min-height: 120px;
+  width: 120px; // Fixed width for equal spacing
+  flex-shrink: 0;
 }
 
 .yearRangeLabel {
   font-family: 'Inter', $font-family;
-  font-size: 18px;
+  font-size: 14px; // Smaller as seen in image
   font-weight: 700;
-  color: #FF5722;
+  color: #FFAB91;
   white-space: nowrap;
   text-align: center;
-  // Position below the dots - use absolute positioning relative to wrapper
-  // Active dot bottom: 20px (padding) + 64px (height) = 84px
-  // Add small gap below
   position: absolute;
-  top: 88px; // 20px padding + 64px active dot + 4px gap
+  top: 100px; // Positioned below the dots
   left: 50%;
   transform: translateX(-50%);
   z-index: 6;
   display: block;
   width: max-content;
-  
+  transition: all 0.5s ease;
+
+  &.active {
+    font-size: 32px;
+    color: #BD542C;
+    top: 110px;
+    letter-spacing: -0.01em;
+  }
+
   @media (min-width: 768px) {
-    font-size: 20px;
-    top: 90px;
+    font-size: 16px;
+
+    &.active {
+      font-size: 30px;
+      top: 120px;
+    }
   }
 }
 
+// .activeArrow {
+//   width: 0;
+//   height: 0;
+//   border-left: 8px solid transparent;
+//   border-right: 8px solid transparent;
+//   border-bottom: 8px solid #FF5722;
+//   position: absolute;
+//   bottom: -12px;
+//   left: 50%;
+//   transform: translateX(-50%);
+// }
+
 .timelineDot {
-  width: 24px;
-  height: 24px;
+  width: 16px; // Much smaller as seen in image
+  height: 16px;
   border-radius: 50%;
   background-color: #FFAB91;
   cursor: pointer;
   position: relative;
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); // Smooth size change with easing
-  border: 2px solid white; // Optional: adds separation from line
-  // Center regular dots on timeline line
-  // Line is at 52px from track top = 32px from wrapper top (52px - 20px padding)
-  // Regular dot center (12px) needs to be at 32px, so margin-top = 32px - 12px = 20px
-  margin-top: 20px;
-  
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid white;
+  margin-top: 24px; // Center at 72px: 20px padding + 24px margin + 8px half = 52px? 
+  // Wait, relative to track top: 20 (track) + 20 (wrapper) + 24 (margin) + 8 (half) = 72px. PERFECT.
+
   // Hover effect
   &:hover {
     transform: scale(1.2);
@@ -1215,7 +1304,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     // Active dot centers perfectly on line (no margin needed)
     // Line is at 32px from wrapper top, active dot center is 32px, so margin-top = 0
     margin-top: 0;
-    
+
     // Pulsing ring effect
     &::before {
       content: '';
@@ -1240,9 +1329,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     transform: scale(1);
     background-color: #FFAB91;
   }
+
   50% {
     transform: scale(1.3);
   }
+
   100% {
     transform: scale(1);
     background-color: #FF5722;
@@ -1254,9 +1345,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     transform: scale(0.4);
     opacity: 0.5;
   }
+
   50% {
     transform: scale(1.1);
   }
+
   100% {
     transform: scale(1);
     opacity: 1;
@@ -1268,6 +1361,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     transform: scale(1);
     opacity: 0.8;
   }
+
   100% {
     transform: scale(1.5);
     opacity: 0;
@@ -1279,6 +1373,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     opacity: 0;
     transform: scale(0.5);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -1308,7 +1403,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   margin: 0 auto;
 
   @media (min-width: 1024px) {
-    width: 1280px;
+    width: 100%;
+    max-width: 1280px;
   }
 }
 
@@ -1320,8 +1416,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1024px) {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center; // Center vertically
     gap: 60px;
+    scroll-margin-top: 150px; // Add scroll margin for better alignment
 
     &.reversed {
       flex-direction: row-reverse;
@@ -1332,22 +1429,63 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 .factImageWrapper {
   width: 100%;
   border-radius: 20px;
-  overflow: hidden;
+  overflow: visible; // Allow callout arrow to be visible
   flex-shrink: 0;
-  background-color: #FFF4E9; // Light background for image frame if transparent
-  padding: 0; // Or padding if the "card" look requires it
+  position: relative;
+  transition: all 0.3s ease;
 
   @media (min-width: 1024px) {
-    width: 450px; // Fixed width for images based on reference balance
-    height: auto;
+    width: 398px;
+    height: 259px;
+  }
+
+  // Active callout frame
+  &::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    width: 24px;
+    height: 24px;
+    background: #FBD9BA;
+    transform: rotate(45deg);
+    border-radius: 4px 0 0 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    background: #FBD9BA;
+    border-radius: 24px;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .active & {
+
+    &::before,
+    &::after {
+      opacity: 1;
+    }
   }
 }
 
 .factImage {
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 20px;
+  position: relative;
+  z-index: 2; // Above callout frame
 }
 
 .factTextContent {
@@ -1402,19 +1540,25 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 .galleryGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 10px;
   width: 100%;
+  opacity: 1;
+  transform: rotate(0deg);
 
   @media (min-width: 768px) {
     grid-template-columns: 1fr 1fr 1fr; // 3 Columns
-    height: 600px; // Fixed height for collage effect
+    width: 100%;
+    max-width: 1280px;
+    height: auto;
+    aspect-ratio: 1280 / 567;
+    margin: 0 auto;
   }
 }
 
 .gridColumn {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
   height: 100%;
 }
 
