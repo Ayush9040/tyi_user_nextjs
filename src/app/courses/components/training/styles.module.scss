@@ -30,7 +30,13 @@ $font-family-decorative: 'Joti One', serif;
   position: relative;
   width: 100%;
   background-color: $signature-bg;
-  margin-top: -1px
+  margin-top: -1px;
+  --section-bottom-spacing: 0px; // Default spacing, can be adjusted
+}
+
+.outerSection.withoutHindiText {
+  --section-bottom-spacing: 40px; // Adjustable spacing when Hindi text is not shown
+  padding-bottom: var(--section-bottom-spacing);
 }
 
 // same idea as .coursesHero – gradient background + padding

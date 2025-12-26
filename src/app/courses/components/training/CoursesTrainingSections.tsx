@@ -32,10 +32,11 @@ export default function CoursesTrainingSections({ blocks }: { blocks: CourseBloc
                 // Type 2: Normal Training Courses
                 if (block.type === 2) {
                     const isNormal = trainingIndex % 2 === 0;
+                    const isFirstTrainingCourse = isNormal && trainingIndex === 0;
                     trainingIndex++; // Increment specific to Type 2
 
                     return isNormal ? (
-                        <TrainingCourse key={block._id} block={block as TrainingSection} />
+                        <TrainingCourse key={block._id} block={block as TrainingSection} isFirstTrainingCourse={isFirstTrainingCourse} />
                     ) : (
                         <TrainingCourseReversed key={block._id} block={block as TrainingSection} />
                     );

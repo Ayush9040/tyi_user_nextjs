@@ -430,17 +430,6 @@ export default function TrainingCourseReversed({ block }: { block: TrainingSecti
                     <SliderMobile courses={sliderCards} />
                 </div>
             </section>
-
-            <div className={styles.hindiTextBar}>
-                <Image
-                    src="/assets/courses/hindi-text.svg"
-                    alt="Hindi decorative text"
-                    width={280}
-                    height={74}
-                    className={styles.hindiTextImage}
-                    priority
-                />
-            </div>
         </section>
     );
 }
