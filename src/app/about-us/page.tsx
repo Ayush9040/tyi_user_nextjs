@@ -141,6 +141,7 @@ export default function AboutUsPage() {
         {/* The Yoga Institute Section */}
         <section className={styles.instituteSection}>
           <div className={styles.instituteWrapper}>
+            <h2 className={styles.instituteHeading}>The Yoga Institute</h2>
             <div className={styles.instituteImageArea}>
               <div className={styles.instituteImageWrapper}>
                 <Image
@@ -154,7 +155,6 @@ export default function AboutUsPage() {
               </div>
             </div>
             <div className={styles.instituteContentArea}>
-              <h2 className={styles.instituteHeading}>The Yoga Institute</h2>
               <p className={styles.instituteDescription}>
                 The Yoga Institute, established by Shri Yogendra Ji in 1918 is the world’s oldest Yoga Center. Being the world’s first established yoga center, the institute has served as a foundation for the evolution of yoga throughout the world. Its 100 year old legacy is suffused with the ideals, wisdom and practice of Yoga and the yogic way of life. This legacy is also the source of a deep, unwavering, global commitment to self-transformation through Yoga. As part of its commitment to this legacy, the Institute has trained more more than 100000 yoga teachers across the globe and has transformed the lives of millions who sought inner transformation, mental peace, and healthy living. The Institute’s significant contribution to Yoga education, standardization of yoga practices, research, and experiential learning has been widely recognized.
               </p>
@@ -192,6 +192,8 @@ export default function AboutUsPage() {
 
           <div className={styles.legacyBody}>
             <div className={styles.legacyCard}>
+              <h3 className={styles.legacyName}>Shri Yogendra ji</h3>
+              <p className={styles.legacyRole}>FOUNDER AND OUR INSPIRATION</p>
               <div className={styles.legacyImageArea}>
                 <div className={styles.legacyImageWrapper}>
                   <Image
@@ -205,8 +207,6 @@ export default function AboutUsPage() {
                 </div>
               </div>
               <div className={styles.legacyContentArea}>
-                <h3 className={styles.legacyName}>Shri Yogendra ji</h3>
-                <p className={styles.legacyRole}>FOUNDER AND OUR INSPIRATION</p>
                 <p className={styles.legacyParagraph}>
                   In 1918, Shri Yogendra ji, the Father of Modern Yoga Renaissance, founded The Yoga Institute in Mumbai to bring powerful Yogic techniques to householders. His teachings that help establish a connection with one's true nature, and his well-researched techniques have inspired inception of the Nispand App.
                 </p>
@@ -236,7 +236,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-          {/* Blessings Section */}
+        {/* Blessings Section */}
         <section className={styles.blessingsSection}>
           <div className={styles.blessingsContainer}>
             <div className={styles.blessingsTopRow}>
@@ -270,7 +270,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-          {/* Facts Section */}
+        {/* Facts Section */}
         <section className={styles.factsSection}>
           <div className={styles.factsHeader}>
             <h2 className={styles.factsTitle}>The Yoga Institute Facts</h2>
