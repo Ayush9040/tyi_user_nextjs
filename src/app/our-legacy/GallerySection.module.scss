@@ -47,7 +47,7 @@
 
   @media (max-width: 639px) {
     height: 32vh;
-    min-height: 200px;
+    min-height: 400px;
   }
 }
 
@@ -90,7 +90,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2px;
-  height: 87%;
+  height: 47%;
   margin-bottom: 2px;
   width: 100%;
 
