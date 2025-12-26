@@ -840,7 +840,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     font-size: 20px;
     line-height: 30px;
     text-align: justify;
-    width: 926px;
+    max-width: 926px;
+    width: 100%;
     min-height: 120px;
   }
 }
@@ -1166,7 +1167,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
 .timelineTrack {
   display: flex;
-  min-width: 1200px;
+  min-width: 1000px;
+
+  @media (min-width: 1200px) {
+    min-width: 1200px;
+  }
+
   padding: 0 40px;
   position: relative;
   height: 180px;
@@ -1240,17 +1246,24 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   transition: all 0.5s ease;
 
   &.active {
-    font-size: 32px;
+    font-size: 24px;
     color: #BD542C;
-    top: 110px;
+    top: 105px;
     letter-spacing: -0.01em;
+    transform: translateX(-85%); // Shift further left to prevent cut-off at 1024
+
+    @media (min-width: 1366px) {
+      font-size: 32px;
+      top: 110px;
+      transform: translateX(-50%); // Restore center on larger screens
+    }
   }
 
   @media (min-width: 768px) {
     font-size: 16px;
 
     &.active {
-      font-size: 30px;
+      font-size: 20px;
       top: 120px;
     }
   }
