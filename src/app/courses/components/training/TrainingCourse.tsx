@@ -162,7 +162,7 @@ export default function TrainingCourse({ block, isFirstTrainingCourse = false }:
     if (!accordionItems.length && !sliderCards.length) return null;
 
     return (
-        <section className={`${styles.outerSection} ${!isFirstTrainingCourse ? styles.withoutHindiText : ''}`}>
+        <section className={`${styles.outerSection} ${!isFirstTrainingCourse && block.secondaryPages && block.secondaryPages.length > 0 ? styles.withoutHindiText : ''}`}>
             <section className={styles.trainingCourse} role="region" aria-label="Training Courses">
                 <div className={styles.container}>
                     {/* Header Content */}
