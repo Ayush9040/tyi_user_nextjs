@@ -59,6 +59,8 @@ $font-family-decorative: 'Joti One', serif;
 // Header Section
 .header {
   width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 16px;
