@@ -92,10 +92,10 @@ export default function AboutUsPage() {
                 <span className={styles.taglineText}>About us</span>
               </div>
               <h1 className={styles.heading}>
-                India's Oldest Yoga Institute — Our Journey
+                India&apos;s Oldest Yoga Institute — Our Journey
               </h1>
               <p className={styles.description}>
-                Founded in 1918 by Shri Yogendra ji, The Yoga Institute stands as the world's oldest organized Yoga center, preserving a 100-year legacy of classical Yoga traditions. Guided today by Dr. Hansaji Yogendra, we continue to share the wisdom of holistic Yoga, touching millions with simple, powerful teachings.
+                Founded in 1918 by Shri Yogendra ji, The Yoga Institute stands as the world&apos;s oldest organized Yoga center, preserving a 100-year legacy of classical Yoga traditions. Guided today by Dr. Hansaji Yogendra, we continue to share the wisdom of holistic Yoga, touching millions with simple, powerful teachings.
               </p>
             </div>
             <div className={styles.imageArea}>
@@ -208,10 +208,10 @@ export default function AboutUsPage() {
               </div>
               <div className={styles.legacyContentArea}>
                 <p className={styles.legacyParagraph}>
-                  In 1918, Shri Yogendra ji, the Father of Modern Yoga Renaissance, founded The Yoga Institute in Mumbai to bring powerful Yogic techniques to householders. His teachings that help establish a connection with one's true nature, and his well-researched techniques have inspired inception of the Nispand App.
+                  In 1918, Shri Yogendra ji, the Father of Modern Yoga Renaissance, founded The Yoga Institute in Mumbai to bring powerful Yogic techniques to householders. His teachings that help establish a connection with one&apos;s true nature, and his well-researched techniques have inspired inception of the Nispand App.
                 </p>
                 <p className={styles.legacyParagraph}>
-                  Yogendra Ji's work drew the attention of researchers and scientists from all over the world. Experts and scholars from various universities began visiting the institute for further studies. He took a scientific approach to the study of Yoga, which was never done before. Yogendra ji firmly believed that people must be educated about Yoga before they start practicing it. Some of his greatest works are Hatha Yoga Simplified, Asana Simplified, Hygiene Simplified, and so on
+                  Yogendra Ji&apos;s work drew the attention of researchers and scientists from all over the world. Experts and scholars from various universities began visiting the institute for further studies. He took a scientific approach to the study of Yoga, which was never done before. Yogendra ji firmly believed that people must be educated about Yoga before they start practicing it. Some of his greatest works are Hatha Yoga Simplified, Asana Simplified, Hygiene Simplified, and so on
                 </p>
                 <Link href="/our-legacy?founder=yogendraji" className={styles.readMoreLink}>
                   Read More
@@ -245,7 +245,7 @@ export default function AboutUsPage() {
                 <div className={styles.blessingsTextWrapper}>
                   <p className={styles.blessingsParagraph}>
                     Namaskar!<br />
-                    "Give every day the chance to become the most beautiful day of your life."<br />
+                    &quot;Give every day the chance to become the most beautiful day of your life.&quot;<br />
                     Life is beautiful; it should be experienced with an abundance of joy and prosperity. But worry is a master-thief who constantly steals from us our moments of joy, our time with those we love most and our bliss. Caught in unending cycles of worry, we neglect what we should cherish most. But the power to choose beauty, to choose joy, to make everyday beautiful is available to you in the art and science of Yoga. With Yoga you can choose balance, invite equanimity and calibrate your life towards abundance.<br />
                     Yoga: these four letters strung together with the matrix of your life can alter the foundations of your life and the genesis of your consciousness.<br />
                     Give yoga a chance and watch it transform your life, work, relationships and your world. Timeless and perceptive, Yoga is there to bestow its grace upon you; all you have to do is embrace it.
