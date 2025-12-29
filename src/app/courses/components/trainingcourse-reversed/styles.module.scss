@@ -1164,7 +1164,8 @@ $accent: #ca4625;
     .offeringImage {
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover;
+      object-fit: fill;
+      object-position: center;
       display: block;
     }
   }
