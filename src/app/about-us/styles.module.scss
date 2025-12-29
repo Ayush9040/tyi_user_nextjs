@@ -1,0 +1,1636 @@
+@use 'sass:color';
+
+// Design Tokens
+$about-text-primary: #1a1a1a;
+$about-text-secondary: #4d4d4d;
+$about-tagline-bg: #f5f5f5;
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+.pageContainer {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  max-width: 1440px;
+  margin: 0 auto;
+
+  // Remove border-bottom from header
+  :global(.tyi-header) {
+    border-bottom: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: visible;
+  min-height: auto;
+}
+
+// Hero Section with Gradient Background
+.heroSection {
+  width: 100%;
+  background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 50%);
+  padding-top: 40px;
+  padding-bottom: 80px;
+  padding-left: 24px;
+  padding-right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  @media (min-width: 768px) {
+    padding-top: 60px;
+    padding-bottom: 100px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 80px;
+    padding-bottom: 120px;
+    padding-left: 40px; // Middle Desktop Range (1024-1365)
+    padding-right: 40px;
+  }
+
+  @media (min-width: 1366px) {
+    padding-left: 80px; // Standard Desktop (1366+)
+    padding-right: 80px;
+  }
+
+  @media (min-width: 1440px) {
+    padding-left: 120px;
+    padding-right: 120px;
+  }
+}
+
+.contentWrapper {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: relative;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px; // Reduced gap for fluid range
+  }
+
+  @media (min-width: 1366px) {
+    gap: 60px; // Restore original gap
+  }
+}
+
+// Content Area (Left Column - 60-70% width)
+.contentArea {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  box-sizing: border-box;
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    height: auto;
+    gap: 12px;
+  }
+}
+
+// Tagline Pill
+.taglinePill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 133px;
+  height: 42px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 21px;
+  border-top: 0.67px solid #FFD6A7;
+  border-width: 0.67px;
+  box-shadow: 0px 1px 2px -1px rgba(0, 0, 0, 0.1), 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+}
+
+.taglineText {
+  font-family: $font-family;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  color: $about-text-primary;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 15px;
+  }
+}
+
+.heading {
+  font-family: 'Inter', $font-family;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 48px;
+  line-height: 60px;
+  letter-spacing: 0%;
+  width: 100%;
+  height: auto;
+  min-height: auto;
+  color: #141414;
+  margin: 0;
+  font-variant-numeric: lining-nums proportional-nums;
+  display: block;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    font-size: 48px;
+    line-height: 60px;
+  }
+}
+
+.description {
+  font-family: 'Inter', $font-family;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 30px;
+  letter-spacing: 0px;
+  width: 100%;
+  height: auto;
+  color: #404040;
+  margin: 0;
+  font-variant-numeric: lining-nums proportional-nums;
+  display: block;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    max-width: 635px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    font-size: 18px;
+    line-height: 30px;
+  }
+}
+
+// Image Area (Right Column - 30-40% width)
+.imageArea {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  @media (min-width: 1024px) {
+    width: 42%; // Fluid percentage to prevent text overlap
+    padding-top: 70px; // Shift image down slightly at 1024
+  }
+
+  @media (min-width: 1366px) {
+    width: 40%; // Locked percentage (effectively fixed in 1440 max-width)
+    padding-top: 0; // Reset for larger screens
+  }
+}
+
+.imageCollage {
+  position: relative;
+  width: 100%;
+  max-width: 615px;
+  height: auto;
+  aspect-ratio: 615 / 416;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(251, 229, 208, 0.1) 0%, rgba(251, 229, 208, 0) 100%);
+  box-shadow: 0px 2.77px 2.77px 0px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+
+  @media (max-width: 1023px) {
+    width: 100%;
+    max-width: 615px;
+    min-width: auto;
+    height: auto;
+    aspect-ratio: 615 / 416;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    width: 100%;
+    max-width: 615px;
+    min-width: auto;
+    height: auto;
+    min-height: auto;
+    aspect-ratio: 615 / 416;
+  }
+}
+
+.imageLeftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  height: 100%;
+}
+
+.imageTopLeft {
+  position: relative;
+  width: 100%;
+  height: 50%;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.imageBottomLeft {
+  position: relative;
+  width: 100%;
+  height: 50%;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.imageRight {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.collageImage {
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+// The Yoga Institute Section
+.instituteSection {
+  width: 100%;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  padding: 60px 24px;
+  gap: 30px; // Gap 30px as requested
+  opacity: 1;
+
+  @media (min-width: 1024px) {
+    padding: 60px 40px; // Middle Desktop
+    min-height: 867px;
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
+  }
+}
+
+.instituteWrapper {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: stretch;
+
+  @media (min-width: 1024px) {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    grid-template-areas:
+      "image heading"
+      "image content";
+    gap: 20px 29.25px; // Row gap 20px, Column gap 29.25px
+    align-items: flex-start;
+    height: auto;
+    min-height: 490px;
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  @media (min-width: 1366px) {
+    height: 490px;
+    gap: 29.25px 29.25px;
+  }
+}
+
+.instituteImageArea {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  @media (min-width: 1024px) {
+    grid-area: image;
+    width: 100%; // Grid item takes full width of its area
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1366px) {
+    width: auto;
+  }
+}
+
+.instituteImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  min-height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  display: block;
+
+  @media (min-width: 768px) {
+    height: 500px;
+    min-height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%; // Fill its 42% column
+    height: auto;
+    aspect-ratio: 534 / 490;
+    opacity: 1;
+    transform: rotate(0deg);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 93.47%, rgba(0, 0, 0, 0.4) 100%);
+      pointer-events: none;
+    }
+  }
+
+  @media (min-width: 1366px) {
+    width: 534px; // Restore fixed width
+    height: 490px;
+  }
+}
+
+.instituteImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+.instituteContentArea {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: flex-start;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 1024px) {
+    grid-area: content;
+    width: 100%;
+    height: auto;
+    gap: 30px;
+  }
+
+  @media (min-width: 1366px) {
+    width: auto;
+  }
+}
+
+.instituteHeading {
+  font-family: 'Inter', $font-family;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 45.75px;
+  line-height: 125%;
+  letter-spacing: 3%;
+  width: 100%;
+  max-width: 489px;
+  height: auto;
+  color: #000000;
+  margin: 0;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    height: auto;
+    font-size: 28px; // Reduced to fit on one line
+    line-height: 125%;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    width: 100%;
+    max-width: 489px;
+    height: auto;
+    font-size: 38px;
+    line-height: 125%;
+  }
+
+  @media (min-width: 1024px) {
+    grid-area: heading;
+    width: 100%;
+    font-size: 45.75px;
+    line-height: 125%;
+  }
+}
+
+.instituteDescription {
+  font-family: 'Inter', $font-family;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  text-align: justify;
+  width: 100%;
+  max-width: 717px;
+  height: auto;
+  color: #4A5565;
+  margin: 0;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    height: auto;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: left;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    width: 100%;
+    max-width: 717px;
+    height: auto;
+    font-size: 18px;
+    line-height: 26px;
+    text-align: left;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: none; // Fluid width in middle range
+    font-size: 20px;
+    line-height: 28px;
+    text-align: justify;
+  }
+
+  @media (min-width: 1366px) {
+    max-width: 717px; // Restore fixed max-width
+  }
+}
+
+.instituteBottomContent {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) {
+    gap: 28px;
+    margin-top: 80px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 1280px;
+    height: auto;
+    gap: 30px;
+    margin-top: 0;
+    text-align: justify;
+  }
+}
+
+.instituteParagraph {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #4A5565;
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0%;
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+// Legacy of Our Foundation Section
+.legacySection {
+  width: 100%;
+  background: linear-gradient(180deg, #FFF4E9 0%, #FFF4E9 100%);
+  padding: 60px 24px;
+  min-height: 728px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  opacity: 1;
+  transform: rotate(0deg);
+  overflow: hidden;
+
+  @media (min-width: 1024px) {
+    padding: 60px 40px; // Middle Desktop
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
+  }
+}
+
+.legacyHeader {
+  width: 100%;
+  max-width: 1280px; // Width 1280 as requested
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+
+  @media (min-width: 1024px) {
+    gap: 32px;
+  }
+}
+
+.legacyTitle {
+  font-family: 'Inter', $font-family;
+  font-size: 32px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 100%;
+  color: #1A1A1A;
+  margin: 0;
+  text-align: center;
+  vertical-align: middle;
+  font-variant-numeric: lining-nums proportional-nums;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 48px;
+    width: auto;
+    max-width: 726px;
+    height: auto;
+  }
+
+  @media (min-width: 1366px) {
+    width: 726px; // Restore fixed width
+    height: 58px;
+  }
+}
+
+.legacySubtitle {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #262626;
+  margin: 0;
+  max-width: 800px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 18px;
+    line-height: 28px;
+    width: 717px;
+    height: 56px;
+  }
+}
+
+.exploreMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FF6347;
+  text-decoration: none;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+}
+
+.arrowIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.legacyBody {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: rotate(0deg);
+  margin: 0 auto;
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: auto;
+    gap: 30px;
+  }
+
+  @media (min-width: 1366px) {
+    width: 1280px; // Restore absolute width
+  }
+}
+
+.legacyCard {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto 60px;
+  border-radius: 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) {
+    padding: 50px;
+    gap: 50px;
+    margin-bottom: 80px;
+  }
+
+  @media (min-width: 1024px) {
+    display: grid;
+    grid-template-columns: 303px 1fr;
+    grid-template-areas:
+      "image name"
+      "image role"
+      "image content";
+    grid-template-rows: auto auto 1fr;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 20px 26px;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 437px;
+    height: auto;
+  }
+}
+
+.legacyImageArea {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (min-width: 1024px) {
+    grid-area: image;
+    width: 303px;
+    flex-shrink: 0;
+    padding-top: 80px; // Shift image down at 1024
+  }
+
+  @media (min-width: 1366px) {
+    padding-top: 0; // Reset for larger screens
+  }
+}
+
+.legacyImageWrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 100%);
+  display: block;
+  opacity: 1;
+  transform: rotate(0deg);
+  border-radius: 20px;
+  aspect-ratio: 3 / 4; // Ensure visibility on mobile
+
+  @media (min-width: 768px) {
+    height: 600px;
+    min-height: 600px;
+    max-width: 450px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 303px;
+    height: 437px;
+    // min-height: 537px;
+    min-height: 437px;
+    max-width: 303px;
+  }
+}
+
+.legacyImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+.legacyContentArea {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 1024px) {
+    grid-area: content;
+    flex: 1; // Fluid width in middle range
+    height: auto;
+    gap: 24px;
+  }
+
+  @media (min-width: 1366px) {
+    width: 951px; // Restore fixed width
+  }
+}
+
+.legacyName {
+  font-family: $font-family;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $about-text-primary;
+  margin: 0;
+
+  @media (min-width: 1024px) {
+    grid-area: name;
+    font-size: 40px;
+  }
+}
+
+.legacyRole {
+  font-family: $font-family;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FF6347;
+  margin: 0;
+
+  @media (min-width: 1024px) {
+    grid-area: role;
+  }
+
+  @media (min-width: 768px) {
+    font-size: 13px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 14px;
+  }
+}
+
+.legacyParagraph {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #0D0D0D;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0%;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 30px;
+    text-align: justify;
+    max-width: 926px;
+    width: 100%;
+    min-height: 120px;
+  }
+}
+
+.readMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1A1A;
+  text-decoration: none;
+  margin-top: 8px;
+  transition: opacity 0.2s;
+  width: fit-content;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+}
+
+.legacyPagination {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.paginationDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s;
+
+  &[aria-pressed="true"] {
+    background-color: #FF6347;
+    border-color: #FF6347;
+    width: 12px;
+    height: 12px;
+  }
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  @media (min-width: 768px) {
+    width: 14px;
+    height: 14px;
+
+    &[aria-pressed="true"] {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+// Blessings Section
+.blessingsSection {
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 60px 24px;
+  overflow: hidden;
+  min-height: 693px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  opacity: 1;
+
+  @media (min-width: 1024px) {
+    padding: 60px 40px; // Middle Desktop
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
+  }
+}
+
+.blessingsContainer {
+  width: 100%;
+  max-width: 1280px; // Width 1280 as requested
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.blessingsTopRow {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: flex-start;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 29.25px; // Precise gap as requested
+  }
+}
+
+.blessingsContent {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (min-width: 1024px) {
+    width: 58%; // Fluid width
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1366px) {
+    width: 717px; // Restore fixed width
+  }
+}
+
+.blessingsTitle {
+  font-family: 'Inter', $font-family;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000000;
+  margin: 0;
+
+  @media (min-width: 1024px) {
+    font-size: 40px;
+  }
+}
+
+.blessingsTextWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.blessingsParagraph {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4A5565;
+  margin: 0;
+  font-weight: 500;
+  text-align: left;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    height: auto; // Fluid height in middle range
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: 0%;
+    text-align: justify;
+    font-weight: 500;
+  }
+
+  @media (min-width: 1366px) {
+    width: 717px;
+    height: 392px; // Restore fixed dimensions
+  }
+}
+
+.blessingsBottomParagraph {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4A5565;
+  margin: 0;
+  font-weight: 500;
+  text-align: left;
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: auto;
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: 0%;
+    text-align: justify;
+  }
+}
+
+.blessingsImageWrapper {
+  position: relative;
+  width: 534px;
+  height: 523px;
+  border-radius: 9.75px;
+  overflow: hidden;
+  flex-shrink: 0;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (max-width: 1023px) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 534 / 523;
+  }
+
+  @media (min-width: 1024px) {
+    width: 40%; // Fluid width (increased from 38% for better balance)
+    margin-top: 50px; // Shift image down at 1024
+    aspect-ratio: 534 / 523;
+  }
+
+  @media (min-width: 1366px) {
+    width: 534px; // Restore fixed width
+    height: 523px;
+    margin-top: 0; // Reset for larger screens
+  }
+}
+
+.blessingsImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+// Facts Section
+.factsSection {
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  overflow: hidden;
+  opacity: 1;
+
+  @media (min-width: 1024px) {
+    padding: 60px 40px; // Middle Desktop
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
+  }
+}
+
+.factsHeader {
+  width: 100%;
+  max-width: 1280px; // Width 1280 as requested
+  margin: 0 auto 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.factsTitle {
+  font-family: 'Inter', $font-family;
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+
+  @media (min-width: 1024px) {
+    font-size: 40px;
+  }
+}
+
+.factsSubtitle {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  color: #4D4D4D;
+  max-width: 800px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.factsExploreLink {
+  color: #FF5722; // Orange accent
+  font-family: 'Inter', $font-family;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 14px;
+  margin-top: 8px;
+  display: inline-block;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Timeline
+.timelineContainer {
+  width: 100%;
+  // overflow-x: auto;
+  margin-bottom: 60px;
+  padding-bottom: 20px;
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.timelineTrack {
+  display: flex;
+  min-width: 1000px;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    min-width: auto;
+    width: 100%;
+  }
+
+  @media (min-width: 1200px) {
+    min-width: 1200px;
+  }
+
+  padding: 0 40px;
+  position: relative;
+  height: 180px;
+  align-items: flex-start;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.timelineLineContainer {
+  position: absolute;
+  top: 72px; // Centered with active dot: 20px track top + 20px wrapper top + 32px (half of 64px)
+  left: 40px; // Track padding (align with first dot wrapper edge)
+  right: 40px; // Track padding (align with last dot wrapper edge)
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  // Account for half widths of first and last dot wrappers
+  // Using fixed wrapper width (120px) means center is at 60px
+  padding: 0 60px; // Center of 120px wrappers
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    padding: 0 6.25%; // Align with center of scaling dots (1/16th of width)
+  }
+}
+
+.timelineLineSegment {
+  flex: 1;
+  height: 2px;
+  background-color: #FFAB91;
+  transition: all 0.5s ease;
+
+  &.active {
+    background-color: #FF5722;
+    height: 4px;
+    box-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
+  }
+}
+
+.timelineDotsContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+}
+
+.timelineDotWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  position: relative;
+  padding-top: 20px;
+  min-height: 120px;
+  width: 120px; // Fixed width for equal spacing
+  flex-shrink: 0;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    flex: 1;
+    width: auto;
+  }
+}
+
+.yearRangeLabel {
+  font-family: 'Inter', $font-family;
+  font-size: 14px; // Smaller as seen in image
+  font-weight: 700;
+  color: #FFAB91;
+  white-space: nowrap;
+  text-align: center;
+  position: absolute;
+  top: 100px; // Positioned below the dots
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: block;
+  width: max-content;
+  transition: all 0.5s ease;
+
+  &.active {
+    font-size: 24px;
+    color: #BD542C;
+    top: 105px;
+    letter-spacing: -0.01em;
+    transform: translateX(-85%); // Shift further left to prevent cut-off at 1024
+
+    @media (min-width: 1366px) {
+      font-size: 32px;
+      top: 110px;
+      transform: translateX(-50%); // Restore center on larger screens
+    }
+  }
+
+  @media (min-width: 768px) {
+    font-size: 16px;
+
+    &.active {
+      font-size: 20px;
+      top: 120px;
+    }
+  }
+}
+
+// .activeArrow {
+//   width: 0;
+//   height: 0;
+//   border-left: 8px solid transparent;
+//   border-right: 8px solid transparent;
+//   border-bottom: 8px solid #FF5722;
+//   position: absolute;
+//   bottom: -12px;
+//   left: 50%;
+//   transform: translateX(-50%);
+// }
+
+.timelineDot {
+  width: 16px; // Much smaller as seen in image
+  height: 16px;
+  border-radius: 50%;
+  background-color: #FFAB91;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid white;
+  margin-top: 24px; // Center at 72px: 20px padding + 24px margin + 8px half = 52px? 
+  // Wait, relative to track top: 20 (track) + 20 (wrapper) + 24 (margin) + 8 (half) = 72px. PERFECT.
+
+  // Hover effect
+  &:hover {
+    transform: scale(1.2);
+    box-shadow: 0 2px 8px rgba(255, 87, 34, 0.3);
+  }
+
+  &.filled {
+    background-color: #FF5722; // All previous dots become orange
+    animation: fillDot 0.6s ease-out;
+  }
+
+  &.active {
+    width: 64px;
+    height: 64px;
+    background-color: #FF5722;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(255, 87, 34, 0.5);
+    z-index: 10;
+    animation: activateDot 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    // Active dot centers perfectly on line (no margin needed)
+    // Line is at 32px from wrapper top, active dot center is 32px, so margin-top = 0
+    margin-top: 0;
+
+    // Pulsing ring effect
+    &::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid #FF5722;
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    .activeIcon {
+      display: block;
+      z-index: 11;
+      animation: fadeInScale 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+}
+
+@keyframes fillDot {
+  0% {
+    transform: scale(1);
+    background-color: #FFAB91;
+  }
+
+  50% {
+    transform: scale(1.3);
+  }
+
+  100% {
+    transform: scale(1);
+    background-color: #FF5722;
+  }
+}
+
+@keyframes activateDot {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// .timelineLine { ... } removed as it is replaced by continuous bars
+
+// Facts Content
+.factsContentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  max-width: 1440px; // Or match inner container width
+  margin: 0 auto;
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 1280px;
+  }
+}
+
+.factBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: flex-start; // Align top
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: center; // Center vertically
+    gap: 60px;
+    scroll-margin-top: 150px; // Add scroll margin for better alignment
+
+    &.reversed {
+      flex-direction: row-reverse;
+    }
+  }
+}
+
+.factImageWrapper {
+  width: 100%;
+  border-radius: 20px;
+  overflow: visible; // Allow callout arrow to be visible
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.3s ease;
+
+  @media (min-width: 1024px) {
+    width: 398px;
+    height: 259px;
+  }
+
+  // Active callout frame
+  &::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    width: 24px;
+    height: 24px;
+    background: #FBD9BA;
+    transform: rotate(45deg);
+    border-radius: 4px 0 0 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    background: #FBD9BA;
+    border-radius: 24px;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .active & {
+
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+.factImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
+  position: relative;
+  z-index: 2; // Above callout frame
+}
+
+.factTextContent {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.factHeading {
+  font-family: 'Inter', $font-family;
+  font-size: 24px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+
+  span {
+    color: #FF5722;
+    font-weight: 700;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 28px;
+  }
+}
+
+.factDescription {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4D4D4D;
+  margin: 0;
+  text-align: left;
+
+  @media (min-width: 1024px) {
+    text-align: justify;
+  }
+}
+
+// Gallery Block Styles
+.galleryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+.galleryTextContent {
+  width: 100%;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  width: 100%;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr 1fr; // 3 Columns
+    width: 100%;
+    max-width: 1280px;
+    height: auto;
+    aspect-ratio: 1280 / 567;
+    margin: 0 auto;
+  }
+}
+
+.gridColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.gridImageWrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: 1; // Default to equal flex
+  background-color: #EEE;
+
+  &.tall {
+    flex: 1; // Takes full height of column
+    height: 100%;
+  }
+
+  // Adjust flex heights for split columns if needed
+  // For now relying on equal split (50/50) for columns with 2 images
+}
+
+.gridImage {
+  object-fit: cover;
+}
