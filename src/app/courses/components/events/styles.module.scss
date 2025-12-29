@@ -285,7 +285,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
     color: #11141B; // figma Primary
     width: 100%;
     max-width: 257px; // figma
-    height: 50px; // figma
+    min-height: auto; // Allow height to adapt to content
+    height: auto; // Remove fixed height to avoid empty space
     align-self: stretch;
     flex-grow: 0;
     overflow: hidden;
@@ -455,11 +456,15 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
     padding: 0 8px; /* match reference: horizontal gap + space for dots */
   }
 
-/* Media query for 768px-1200px: two cards per row, cards should take full column width */
-@media screen and (min-width: 768px) and (max-width: 1200px) {
+/* Media query for 728px-1200px: two cards per row, cards should take full column width */
+@media screen and (min-width: 728px) and (max-width: 1200px) {
   .card {
     max-width: 100%; // Remove fixed width constraint so cards take full column width
     width: 100%;
+  }
+
+  .cardDesc {
+    max-width: 100%; // Allow description to use full available width in this range
   }
 
   .eventsSliderWrap {
