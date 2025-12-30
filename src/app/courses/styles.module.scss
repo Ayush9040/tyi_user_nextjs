@@ -540,3 +540,32 @@ $hero-background-white: #ffffff;
     border-right: none;
   }
 }
+
+/* ============================================
+   FIX: 300px–374px only (keep >375px untouched)
+   ============================================ */
+   @media (min-width: 350px) and (max-width: 374px) {
+    .heroImageStack {
+      width: 343px;        /* matches your clamp min */
+      height: 220.32px;    /* matches your clamp min */
+      transform: scale(0.78); /* 268 / 343 ≈ 0.781 */
+      transform-origin: top center;
+    }
+    .rightColumn {
+      justify-content: center;
+    }
+  }
+  
+   @media (min-width: 300px) and (max-width: 350px) {
+    .heroImageStack {
+      width: 300px;        /* matches your clamp min */
+      height: 200px;    /* matches your clamp min */
+      transform: scale(0.78); /* 268 / 343 ≈ 0.781 */
+      transform-origin: top center;
+      margin-left: -20px;
+    }
+    .rightColumn {
+      justify-content: start;
+    }
+  }
+  

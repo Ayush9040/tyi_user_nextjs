@@ -147,7 +147,7 @@ export default function TrainingCourseReversed({ block }: { block: TrainingSecti
     if (!accordionItems.length && !sliderCards.length) return null;
 
     return (
-        <section className={styles.outerSection}>
+        <section className={`${styles.outerSection} ${block.secondaryPages && block.secondaryPages.length > 0 ? styles.withoutHindiText : ''}`}>
             <section className={styles.trainingCourse} role="region" aria-label="Training Courses">
                 <div className={styles.container}>
                     <div className={styles.header}>
@@ -249,6 +249,8 @@ export default function TrainingCourseReversed({ block }: { block: TrainingSecti
                                         className={styles.offeringImage}
                                         priority
                                         loading="eager"
+                                        quality={100}
+                                        sizes="(min-width: 1024px) 681px, (min-width: 768px) 50vw, 100vw"
                                     />
                                 </div>
                             </div>
@@ -430,17 +432,6 @@ export default function TrainingCourseReversed({ block }: { block: TrainingSecti
                     <SliderMobile courses={sliderCards} />
                 </div>
             </section>
-
-            <div className={styles.hindiTextBar}>
-                <Image
-                    src="/assets/courses/hindi-text.svg"
-                    alt="Hindi decorative text"
-                    width={280}
-                    height={74}
-                    className={styles.hindiTextImage}
-                    priority
-                />
-            </div>
         </section>
     );
 }

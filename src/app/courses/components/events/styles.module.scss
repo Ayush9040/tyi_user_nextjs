@@ -182,128 +182,200 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
   }
   
   .card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 305px; // Figma card width
+    min-height: 500px; // Minimum height as per Figma, but can grow if needed
     background: #ffffff;
-    border-radius: 15.53px;
-    overflow: hidden;
-    background-color: rgba(252, 251, 249, 1);
+    border: 0.776511px solid #F1F1F1; // Figma border
+    border-radius: 15.5302px; // Figma border radius
+    overflow: hidden; // Keep hidden for border-radius, but ensure content fits
+    background-color: rgba(252, 251, 249, 1); // Figma Main Background
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    flex-grow: 0;
   }
   
   .imageWrap {
     position: relative;
     width: 100%;
+    flex-shrink: 0;
   }
   
   .cardImage {
     width: 100%;
     height: 218px; // figma
     object-fit: cover;
-    border-radius: 15.53px; // figma (image radius)
+    border-radius: 15.5302px; // Border radius on all four corners
   }
   
   .badge {
     position: absolute;
     left: 0;
-    top: 180.65px; // figma
-    width: 132.23974609375px; // figma
-    height: 37.74229431152344px; // figma
+    bottom: -0.39px; // figma (positioned at bottom of image)
+    width: 132.24px; // figma
+    height: 37.74px; // figma
     display: inline-flex;
     align-items: center;
     justify-content: center;
   
-    padding: 10.09px 16.31px 11.65px 16.31px; // figma
+    padding: 10.0946px 16.3067px 11.6477px 16.3067px; // figma
     gap: 7.77px; // figma
   
     background: rgba(255, 244, 242, 0.9); // figma
-    border-top-right-radius: 15.53px; // figma
+    border-radius: 0px 15.5302px 0px 0px; // figma (top-right corner only)
   
     font-family: $font-family;
     font-weight: 600;
-    font-size: 14px;
-    line-height: 126%;
-    color: rgba(202, 70, 37, 1);
+    font-size: 16px; // figma
+    line-height: 100%; // figma (16px)
+    letter-spacing: -0.01em; // figma
+    color: #CA4625; // figma
   }
   
   .cardBody {
-    padding: 14px 16px 16px 16px;
+    padding: 24px 24px 16px 24px; // Figma: left: 24px, width: 257px, added bottom padding for buttons
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    align-items: flex-start;
+    flex: 1 1 auto; // Allow cardBody to grow and shrink as needed
+    min-height: auto; // Changed from 0 to auto so content can expand
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cardBodySingleLine {
+    gap: 20px; // Figma: gap: 20px for single-line title
+  }
+
+  .cardBodyTwoLine {
+    gap: 14px; // Figma: gap: 14px for two-line title
   }
   
   .cardTitle {
     margin: 0;
+    padding: 0;
     font-family: $font-family;
     font-weight: 600; // figma
     font-size: 18px; // figma
-    line-height: 126%; // figma
-    letter-spacing: -0.5%; // figma
-    color: #0d0d0d;
+    line-height: 126%; // figma (23px for single line, 46px for two lines)
+    letter-spacing: -0.005em; // figma
+    color: #11141B; // figma Primary
+    width: 100%;
+    max-width: 257px; // figma (251.59px for single, 257px for two-line)
+    min-height: 23px; // Single line height (figma)
+    max-height: 46px; // Two line height (figma)
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: none;
+    flex-grow: 0;
   }
   
   .cardDesc {
     margin: 0;
+    padding: 0;
     font-family: $font-family;
     font-weight: 400; // figma
     font-size: 14px; // figma
-    line-height: 24.79px; // figma
-    letter-spacing: -0.5%; // figma
-    color: rgba(38, 38, 38, 1);
+    line-height: 25px; // figma (177% or 25px)
+    letter-spacing: -0.005em; // figma
+    color: #11141B; // figma Primary
+    width: 100%;
+    max-width: 257px; // figma
+    min-height: auto; // Allow height to adapt to content
+    height: auto; // Remove fixed height to avoid empty space
+    align-self: stretch;
+    flex-grow: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
   
   .upcomingText {
     margin: 0;
+    padding: 0;
     font-family: $font-family;
     font-weight: 600; // figma
     font-size: 16px; // figma
-    line-height: 24.79px; // figma
-    letter-spacing: -0.5%; // figma
-    color: rgba(13, 13, 13, 1);
+    line-height: 25px; // figma (155% or 25px)
+    letter-spacing: -0.005em; // figma
+    color: #11141B; // figma Primary
+    width: 100%;
+    max-width: 257px; // figma
+    height: 25px; // figma
+    align-self: stretch;
+    flex-grow: 0;
   }
-  
+
   .everyText {
     margin: 0;
+    padding: 0;
     font-family: $font-family;
     font-weight: 600; // figma
     font-size: 14px; // figma
-    line-height: 24.79px; // figma
-    letter-spacing: -0.5%; // figma
-    color: rgba(13, 13, 13, 1);
+    line-height: 25px; // figma (177% or 25px)
+    letter-spacing: -0.005em; // figma
+    color: #11141B; // figma Primary
+    width: 100%;
+    max-width: 257px; // figma
+    height: 25px; // figma
+    align-self: stretch;
+    flex-grow: 0;
   }
   
   .cardActions {
     display: flex;
-    gap: 12px;
-    margin-top: 8px;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 17px; // figma
+    width: 100%;
+    max-width: 257px; // figma
+    height: 30px; // figma
+    align-self: stretch;
+    flex-grow: 0;
+    margin-top: 0;
   }
   
   .enquireBtn,
   .applyBtn {
+    box-sizing: border-box;
     width: 120px; // figma
     height: 30px; // figma
     display: inline-flex;
-    align-items: center;
+    flex-direction: row;
     justify-content: center;
-  
+    align-items: center;
     padding: 10px 20px; // figma
     gap: 10px; // figma
     border-radius: 5px; // figma
-  
-    font-family: $font-family;
-    font-weight: 600;
-    font-size: 14px;
+    flex: none;
+    flex-grow: 0;
     text-decoration: none;
+    font-family: $font-family;
+    font-size: 16px; // figma
+    line-height: 19px; // figma
+    white-space: nowrap; // Prevent text from wrapping to multiple lines
+    cursor: pointer;
   }
-  
+
   .enquireBtn {
-    border: 1px solid rgba(196, 196, 196, 1); // figma
+    border: 1px solid #C4C4C4; // figma
     background: #ffffff;
-    color: rgba(13, 13, 13, 1);
+    color: #000000; // figma
+    font-weight: 400; // figma
   }
-  
+
   .applyBtn {
-    background: rgba(202, 70, 37, 1); // figma
-    color: #ffffff;
-    border: 1px solid rgba(202, 70, 37, 1);
+    background: #CA4625; // figma
+    color: #FFFFFF; // figma
+    border: 1px solid #CA4625;
+    font-weight: 500; // figma
+    text-transform: capitalize; // figma
   }
   
 /* ===============================
@@ -384,9 +456,45 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
     padding: 0 8px; /* match reference: horizontal gap + space for dots */
   }
 
+/* Media query for 728px-1200px: two cards per row, cards should take full column width */
+@media screen and (min-width: 728px) and (max-width: 1200px) {
+  .card {
+    max-width: 100%; // Remove fixed width constraint so cards take full column width
+    width: 100%;
+  }
+
+  .cardDesc {
+    max-width: 100%; // Allow description to use full available width in this range
+  }
+
+  .eventsSliderWrap {
+    :global(.slick-dots) {
+      bottom: -25px; // Change from -8px to 0 for this breakpoint
+    }
+  }
+}
+
 @media screen and (max-width: 768px) {
-      /* each slide padding + dots space */
+  /* each slide padding + dots space */
   .eventsSlide {
     padding: 0 8px 22px; /* match reference: horizontal gap + space for dots */
+  }
+
+  .card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .cardBody {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .cardTitle,
+  .cardDesc,
+  .upcomingText,
+  .everyText,
+  .cardActions {
+    max-width: 100%;
   }
 }

@@ -30,7 +30,13 @@ $font-family-decorative: 'Joti One', serif;
   position: relative;
   width: 100%;
   background-color: $signature-bg;
-  margin-top: -1px
+  margin-top: -1px;
+  --section-bottom-spacing: 0px; // Default spacing, can be adjusted
+}
+
+.outerSection.withoutHindiText {
+  --section-bottom-spacing: 40px; // Adjustable spacing when Hindi text is not shown
+  padding-bottom: var(--section-bottom-spacing);
 }
 
 // same idea as .coursesHero – gradient background + padding
@@ -53,6 +59,8 @@ $font-family-decorative: 'Joti One', serif;
 // Header Section
 .header {
   width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -740,8 +748,38 @@ $font-family-decorative: 'Joti One', serif;
 
 
 
-// 1024px–1439px: restore original width distribution (40/60) with height matching
-@media (min-width: 1024px) and (max-width: 1441px) {
+// 1024px–1200px: equal width distribution (50/50) with both resizing equally
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .content {
+    align-items: stretch; // so both columns grow/shrink vertically together
+  }
+
+  .accordionContainer {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;      // flexible width, equal to image container
+    min-width: 0;      // allow shrinking below content size
+    width: auto;       // remove fixed width
+  }
+
+  .desktopImageContainer {
+    display: flex;
+    flex: 1 1 0;       // flexible width, equal to accordion container
+    min-width: 0;      // allow shrinking below content size
+    align-items: stretch;
+    padding-bottom: 1px; // mirrors button padding to align visual baseline
+    box-sizing: border-box; // include padding in the stretched height
+  }
+
+  .imageWrapper {
+    max-width: 100%;   // allow full width of container
+    height: calc(100% - 24px); // leave space to align with button padding
+    aspect-ratio: auto;
+  }
+}
+
+// 1201px–1439px: restore original width distribution (40/60) with height matching
+@media (min-width: 1201px) and (max-width: 1441px) {
   .content {
     align-items: stretch; // so both columns grow/shrink vertically together
   }
@@ -1134,7 +1172,9 @@ $accent: #ca4625;
   .offeringImage {
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover;
+    object-fit: fill;
+    object-position: center;
+    // object-fit: cover;
     display: block;
   }
 }

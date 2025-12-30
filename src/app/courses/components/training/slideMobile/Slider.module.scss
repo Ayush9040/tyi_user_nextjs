@@ -311,3 +311,188 @@ $accent: #ca4625;
     padding: 10px 12px;
   }
 }
+
+/* =========================
+   FIGMA MOBILE DESIGN (<728px)
+   Figma font sizes and image dimensions, but responsive layout
+   ========================= */
+@media (max-width: 727px) {
+  .trainingHighlightSection {
+    padding: 8px 16px;
+    gap: 16px;
+  }
+
+  .trainingHighlightSlide {
+    padding: 0 8px 36px;
+  }
+
+  .trainingHighlightCard {
+    width: 100%;
+    min-height: auto;
+    border-radius: 12px;
+    padding: 14px;
+    gap: 12px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trainingHighlightTop {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    flex: 1;
+  }
+
+  .trainingHighlightLeft {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 13.07px;
+  }
+
+  .trainingHighlightTextBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 6.53px;
+    width: 100%;
+  }
+
+  .trainingHighlightTitle {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    width: 100%;
+    margin: 0;
+  }
+
+  .trainingHighlightDescription {
+    font-size: 10px;
+    line-height: 13px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    width: 100%;
+    margin: 0;
+  }
+
+  .trainingHighlightMetaList {
+    display: flex;
+    flex-direction: column;
+    gap: 6.53px;
+    width: 100%;
+  }
+
+  .trainingHighlightMetaItem {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 3.37px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .metaIconWrapper {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    flex: none;
+  }
+
+  .metaSingleLine {
+    font-size: 12px;
+    line-height: 15px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .trainingHighlightRight {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .trainingHighlightImage {
+    width: 123.59px;
+    height: 183.88px;
+    border-radius: 8.43px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .trainingHighlightActions {
+    display: flex;
+    flex-direction: row;
+    gap: 9.56px;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .learnMoreButton {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 25.3px;
+    padding: 5.62295px 11.2459px;
+    border: 0.562295px solid #c4c4c4;
+    border-radius: 2.81148px;
+    font-size: 10px;
+    line-height: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .enrollButton {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 25.3px;
+    padding: 5.62295px 11.2459px;
+    border-radius: 2.81148px;
+    font-size: 12px;
+    line-height: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Slide indicator dots - centered */
+  .trainingHighlightContainer {
+    :global(.slick-dots) {
+      width: auto;
+      height: 26px;
+      padding: 8px;
+      gap: 6px;
+      bottom: -8px;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      justify-content: center;
+    }
+
+    :global(.slick-dots li) {
+      width: auto;
+      height: auto;
+    }
+
+    :global(.slick-dots li button) {
+      width: 6px;
+      height: 6px;
+      background: #c7c7c7 !important;
+    }
+
+    :global(.slick-dots li.slick-active button) {
+      width: 10px;
+      height: 10px;
+      background: #bc4f31 !important;
+      transform: none !important;
+    }
+  }
+}

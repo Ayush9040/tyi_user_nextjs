@@ -86,8 +86,8 @@ const SliderMobile = ({ courses }: Props) => {
                                                     <Image
                                                         src="/assets/courses/dates.svg"
                                                         alt="Start dates icon"
-                                                        width={20}
-                                                        height={20}
+                                                        width={14}
+                                                        height={14}
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
@@ -116,8 +116,8 @@ const SliderMobile = ({ courses }: Props) => {
                                                     <Image
                                                         src="/assets/courses/language.svg"
                                                         alt="Language icon"
-                                                        width={20}
-                                                        height={20}
+                                                        width={14}
+                                                        height={14}
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
@@ -130,8 +130,8 @@ const SliderMobile = ({ courses }: Props) => {
                                                     <Image
                                                         src="/assets/courses/coursetype.svg"
                                                         alt="Course type icon"
-                                                        width={20}
-                                                        height={20}
+                                                        width={14}
+                                                        height={14}
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
@@ -144,8 +144,8 @@ const SliderMobile = ({ courses }: Props) => {
                                                     <Image
                                                         src="/assets/courses/duration.svg"
                                                         alt="Duration icon"
-                                                        width={20}
-                                                        height={20}
+                                                        width={14}
+                                                        height={14}
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
@@ -160,8 +160,8 @@ const SliderMobile = ({ courses }: Props) => {
                                         <Image
                                             src={course.image}
                                             alt={course.title}
-                                            width={227}
-                                            height={318}
+                                            width={124}
+                                            height={184}
                                             className={styles.trainingHighlightImage}
                                         />
                                     </div>

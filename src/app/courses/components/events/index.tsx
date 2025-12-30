@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import Slider from 'react-slick'
@@ -13,6 +13,88 @@ import { EventsSection } from '../../types';
 interface EventsCardProps {
     data: EventsSection;
 }
+
+interface CardItemProps {
+    item: any;
+    course: any;
+    imageSrc: string;
+    title: string;
+    desc: string;
+    type: string;
+    id: string;
+    upcomingDates: string;
+    everyText: string;
+}
+
+const CardItem = ({ item, course, imageSrc, title, desc, type, id, upcomingDates, everyText }: CardItemProps) => {
+    const titleRef = useRef<HTMLHeadingElement>(null);
+    const [isTwoLineTitle, setIsTwoLineTitle] = useState(false);
+
+    useEffect(() => {
+        const checkTitleLines = () => {
+            if (titleRef.current) {
+                // Use a small timeout to ensure DOM is fully rendered
+                setTimeout(() => {
+                    if (titleRef.current) {
+                        const lineHeight = parseFloat(getComputedStyle(titleRef.current).lineHeight);
+                        const height = titleRef.current.getBoundingClientRect().height;
+                        // If height is greater than 1.5x line height, it's likely two lines
+                        // Single line should be ~23px, two lines should be ~46px
+                        setIsTwoLineTitle(height > lineHeight * 1.5);
+                    }
+                }, 0);
+            }
+        };
+
+        checkTitleLines();
+        const resizeHandler = () => checkTitleLines();
+        window.addEventListener('resize', resizeHandler);
+        return () => window.removeEventListener('resize', resizeHandler);
+    }, [title]);
+
+    return (
+        <div className={styles.eventsSlide}>
+            <article className={styles.card}>
+                <div className={styles.imageWrap}>
+                    <Image
+                        src={imageSrc}
+                        alt={title}
+                        width={305}
+                        height={218}
+                        className={styles.cardImage}
+                    />
+                    <span className={styles.badge}>{type}</span>
+                </div>
+
+                <div className={`${styles.cardBody} ${isTwoLineTitle ? styles.cardBodyTwoLine : styles.cardBodySingleLine}`}>
+                    <h3 ref={titleRef} className={styles.cardTitle}>{title}</h3>
+                    <p className={styles.cardDesc} dangerouslySetInnerHTML={{ __html: desc }}></p>
+
+                    <p className={styles.upcomingText}>
+                        Upcoming Dates : <span>{upcomingDates}</span>
+                    </p>
+
+                    <p className={styles.everyText}>{everyText}</p>
+
+                    <div className={styles.cardActions}>
+                        <Link
+                            href={`/courses/${course?.courseSlug || '#'}`}
+                            className={styles.enquireBtn}
+                        >
+                            Enquire
+                        </Link>
+                        <Link
+                            href={`/courses/${course?.courseSlug || '#'}`}
+                            className={styles.applyBtn}
+                        >
+                            Apply Now
+                        </Link>
+                    </div>
+                </div>
+            </article>
+        </div>
+    );
+};
 
 const EventsCard = ({ data }: EventsCardProps) => {
     const [slidesToShow, setSlidesToShow] = useState<number>(1);
@@ -37,7 +119,7 @@ const EventsCard = ({ data }: EventsCardProps) => {
         speed: 400,
         slidesToShow,
         slidesToScroll: 1,
-        adaptiveHeight: true,
+        adaptiveHeight: true, // Changed back to true so cards can adapt to content
     };
 
     if (!data) return null;
@@ -105,46 +187,18 @@ const EventsCard = ({ data }: EventsCardProps) => {
 
 
                                 return (
-                                    <div key={id} className={styles.eventsSlide}>
-                                        <article className={styles.card}>
-                                            <div className={styles.imageWrap}>
-                                                <Image
-                                                    src={imageSrc}
-                                                    alt={title}
-                                                    width={305}
-                                                    height={218}
-                                                    className={styles.cardImage}
-                                                />
-                                                <span className={styles.badge}>{type}</span>
-                                            </div>
-
-                                            <div className={styles.cardBody}>
-                                                <h3 className={styles.cardTitle}>{title}</h3>
-                                                <p className={styles.cardDesc} dangerouslySetInnerHTML={{ __html: desc }}></p>
-
-                                                <p className={styles.upcomingText}>
-                                                    Upcoming Dates : <span>{upcomingDates}</span>
-                                                </p>
-
-                                                <p className={styles.everyText}>{everyText}</p>
-
-                                                <div className={styles.cardActions}>
-                                                    <Link
-                                                        href={`/courses/${course?.courseSlug || '#'}`}
-                                                        className={styles.enquireBtn}
-                                                    >
-                                                        Enquire
-                                                    </Link>
-                                                    <Link
-                                                        href={`/courses/${course?.courseSlug || '#'}`}
-                                                        className={styles.applyBtn}
-                                                    >
-                                                        Apply Now
-                                                    </Link>
-                                                </div>
-                                            </div>
-                                        </article>
-                                    </div>
+                                    <CardItem
+                                        key={id}
+                                        item={item}
+                                        course={course}
+                                        imageSrc={imageSrc}
+                                        title={title}
+                                        desc={desc}
+                                        type={type}
+                                        id={id}
+                                        upcomingDates={upcomingDates}
+                                        everyText={everyText}
+                                    />
                                 );
                             })}
                         </Slider>

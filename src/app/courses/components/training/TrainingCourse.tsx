@@ -124,7 +124,7 @@ function mapSecondaryPages(secondaryPages: SecondaryPage[] | undefined): SliderC
     });
 }
 
-export default function TrainingCourse({ block }: { block: TrainingSection }) {
+export default function TrainingCourse({ block, isFirstTrainingCourse = false }: { block: TrainingSection; isFirstTrainingCourse?: boolean }) {
     const accordionItems = useMemo(() => mapPrimaryPages(block.primaryPages), [block.primaryPages]);
     const sliderCards = useMemo(() => mapSecondaryPages(block.secondaryPages), [block.secondaryPages]);
 
@@ -162,7 +162,7 @@ export default function TrainingCourse({ block }: { block: TrainingSection }) {
     if (!accordionItems.length && !sliderCards.length) return null;
 
     return (
-        <section className={styles.outerSection}>
+        <section className={`${styles.outerSection} ${!isFirstTrainingCourse && block.secondaryPages && block.secondaryPages.length > 0 ? styles.withoutHindiText : ''}`}>
             <section className={styles.trainingCourse} role="region" aria-label="Training Courses">
                 <div className={styles.container}>
                     {/* Header Content */}
@@ -353,6 +353,8 @@ export default function TrainingCourse({ block }: { block: TrainingSection }) {
                                         className={styles.offeringImage}
                                         priority
                                         loading="eager"
+                                        quality={100}
+                                        sizes="(min-width: 1024px) 681px, (min-width: 768px) 50vw, 100vw"
                                     />
                                 </div>
                             </div>
@@ -450,16 +452,18 @@ export default function TrainingCourse({ block }: { block: TrainingSection }) {
                 </div>
             </section>
 
-            <div className={styles.hindiTextBar}>
-                <Image
-                    src="/assets/courses/hindi-text.svg"
-                    alt="Hindi decorative text"
-                    width={280}
-                    height={74}
-                    className={styles.hindiTextImage}
-                    priority
-                />
-            </div>
+            {isFirstTrainingCourse && (
+                <div className={styles.hindiTextBar}>
+                    <Image
+                        src="/assets/courses/hindi-text.svg"
+                        alt="Hindi decorative text"
+                        width={280}
+                        height={74}
+                        className={styles.hindiTextImage}
+                        priority
+                    />
+                </div>
+            )}
         </section>
     );
 }
