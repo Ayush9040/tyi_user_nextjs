@@ -333,7 +333,7 @@ export default function AboutUsPage() {
                       />
                     </div>
                   </div>
-                  <div className={styles.legacyContentArea}>
+                  <div className={`${styles.legacyContentArea} ${(index === 1 || index === 2 || index === 3) ? styles.reducedParagraphGap : ''}`}>
                     {legacy.description.map((paragraph, pIndex) => (
                       <p key={pIndex} className={styles.legacyParagraph}>
                         {paragraph}

@@ -785,6 +785,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     min-height: 437px;
     height: auto;
     margin: 0 auto;
+    align-content: flex-start; // Ensure content aligns neatly at top
   }
 
   &.active {
@@ -809,11 +810,19 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     grid-area: image;
     width: 303px;
     flex-shrink: 0;
-    padding-top: 80px; // Shift image down at 1024
+    padding-top: 0; // Align with top for neat layout at 1024
+    align-items: flex-start;
   }
 
   @media (min-width: 1366px) {
-    padding-top: 0; // Reset for larger screens
+    padding-top: 0;
+  }
+}
+
+// Target only the first legacy card (Shri Yogendra ji) at 1024px
+.legacyCard:first-child .legacyImageArea {
+  @media (min-width: 1024px) and (max-width: 1365px) {
+    padding-top: 20px; // Move image down a little
   }
 }
 
@@ -836,17 +845,18 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (min-width: 1024px) {
-    height: 600px;
-    min-height: 600px;
-    max-width: 450px;
-  }
-
-  @media (min-width: 1024px) {
     width: 303px;
     height: 437px;
-    // min-height: 537px;
     min-height: 437px;
     max-width: 303px;
+  }
+}
+
+// Target only the first legacy card (Shri Yogendra ji) at 1024px - increase image height
+.legacyCard:first-child .legacyImageWrapper {
+  @media (min-width: 1024px) and (max-width: 1365px) {
+    height: 480px; // Increased height
+    min-height: 480px;
   }
 }
 
@@ -867,15 +877,22 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1024px) {
     grid-area: content;
-    flex: 1; // Fluid width in middle range
+    flex: 1;
     height: auto;
     gap: 24px;
-    max-width: 926px; // Ensure consistent width for paragraphs
+    max-width: 926px;
+    align-self: flex-start; // Align content to top for neat layout
   }
 
   @media (min-width: 1366px) {
-    width: 951px; // Restore fixed width
-    max-width: 926px; // Keep consistent paragraph width
+    width: 951px;
+    max-width: 926px;
+  }
+
+  &.reducedParagraphGap {
+    @media (min-width: 1024px) {
+      gap: 8px;
+    }
   }
 }
 
@@ -890,6 +907,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (min-width: 1024px) {
     grid-area: name;
     font-size: 40px;
+    align-self: flex-start; // Ensure name aligns to top
   }
 }
 
@@ -902,16 +920,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   color: #FF6347;
   margin: 0;
 
-  @media (min-width: 1024px) {
-    grid-area: role;
-  }
-
   @media (min-width: 768px) {
     font-size: 13px;
   }
 
   @media (min-width: 1024px) {
+    grid-area: role;
     font-size: 14px;
+    align-self: flex-start; // Ensure role aligns to top
   }
 }
 
@@ -939,7 +955,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     text-align: justify;
     max-width: 100%;
     width: 100%;
-    min-height: 120px;
+    // min-height: 120px;
     // Ensure consistent line length by controlling first line
     text-align-last: left;
     // Prevent excessive word spacing in justify
@@ -1135,15 +1151,19 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     width: 100%;
     height: auto; // Fluid height in middle range
     font-size: 20px;
-    line-height: 28px;
     letter-spacing: 0%;
-    text-align: justify;
     font-weight: 500;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1365px) {
+    line-height: 28px;
+    text-align: justify;
   }
 
   @media (min-width: 1366px) {
     width: 717px;
     height: 392px; // Restore fixed dimensions
+    text-align: left;
   }
 }
 
