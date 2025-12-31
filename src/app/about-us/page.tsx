@@ -7,18 +7,61 @@ import Link from 'next/link'
 import styles from './styles.module.scss'
 import React, { useState, useRef, useEffect } from 'react'
 
+const LEGACY_DATA = [
+  {
+    name: 'Shri Yogendra ji',
+    role: 'FOUNDER AND OUR INSPIRATION',
+    image: '/about-us/yogendra_ji.svg',
+    description: [
+      'In 1918, Shri Yogendra ji, the Father of Modern Yoga Renaissance, founded The Yoga Institute in Mumbai to bring powerful Yogic techniques to householders. His teachings that help establish a connection with one\'s true nature, and his well-researched techniques have inspired inception of the Nispand App.',
+      'Yogendra Ji\'s work drew the attention of researchers and scientists from all over the world. Experts and scholars from various universities began visiting the institute for further studies. He took a scientific approach to the study of Yoga, which was never done before. Yogendra ji firmly believed that people must be educated about Yoga before they start practicing it. Some of his greatest works are Hatha Yoga Simplified, Asana Simplified, Hygiene Simplified, and so on'
+    ],
+    link: '/our-legacy?founder=yogendraji'
+  },
+  {
+    name: 'Smt. Sitadevi Yogendra',
+    role: 'CO-FOUNDER',
+    image: '/assets/legacy/sitadevi.webp',
+    description: [
+      'Smt. Sitadevi Yogendra was the devoted wife and partner of Shri Yogendra. She played a crucial role in establishing and running The Yoga Institute.',
+      'Her dedication and support were instrumental in the growth and success of the institute. She worked alongside Shri Yogendra ji to bring yoga to the common man and helped shape the institute\'s philosophy and approach to yoga education.'
+    ],
+    link: '/our-legacy?founder=sitadevi'
+  },
+  {
+    name: 'Dr. Jayadeva Yogendra',
+    role: 'DIRECTOR',
+    image: '/assets/legacy/jayadeva.webp',
+    description: [
+      'Dr. Jayadeva Yogendra, son of Shri Yogendra, continued his father\'s legacy and modernized the institute\'s approach to yoga.',
+      'He was instrumental in bringing scientific research and medical validation to yoga practices. Under his leadership, the Institute expanded its research programs and established collaborations with medical institutions worldwide.'
+    ],
+    link: '/our-legacy?founder=jayadeva'
+  },
+  {
+    name: 'Dr. Hansaji Yogendra',
+    role: 'DIRECTOR',
+    image: '/assets/legacy/hansaji.webp',
+    description: [
+      'Dr. Hansaji Yogendra is the current Director of The Yoga Institute. She has been instrumental in expanding the institute\'s reach globally.',
+      'Her teachings emphasize the holistic approach to yoga, integrating physical, mental, and spiritual well-being. Under her guidance, the Institute continues to evolve while maintaining its core values and traditions.'
+    ],
+    link: '/our-legacy?founder=hansaji'
+  }
+];
+
 const FACTS_DATA = [
   {
     yearRange: '1956 - 1976',
     title: 'Growth Peroid',
-    description: 'Dr. Jayadeva and Dr. Hansaji Yogendra have propelled the Institute to unprecedented excellence through their visionary leadership, deep wisdom, and compassionate service. Under their guidance, the Institute has evolved into a global beacon of authentic yoga education, pioneering world-class yoga therapy programs rooted in classical philosophy and modern scientific validation. Their dedication has not only strengthened the Institute’s therapeutic and holistic health offerings but also expanded its reach worldwide—building international collaborations, earning global recognition, and transforming countless lives. Through their efforts, the Institute continues to uphold its legacy while setting new benchmarks in yoga research, therapy, and conscious living.',
+    description: 'Dr. Jayadeva and Dr. Hansaji Yogendra have propelled the Institute to unprecedented excellence through their visionary leadership, deep wisdom, and compassionate service. Under their guidance, the Institute has evolved into a global beacon of authentic yoga education, pioneering world-class yoga therapy programs rooted in classical philosophy and modern scientific validation. Their dedication has not only strengthened the Institute\'s therapeutic and holistic health offerings but also expanded its reach worldwide - building international collaborations, earning global recognition, and transforming countless lives. Through their efforts, the Institute continues to uphold its legacy while setting new benchmarks in yoga research, therapy, and conscious living.',
     image: '/about-us/growth_period.svg',
     alt: 'Growth Period',
   },
   {
     yearRange: '1957 to 1961',
     title: 'Recognition, Research & Government Collaboration',
-    description: 'Central Government of India commissions The Yoga Institute to conduct a survey of ‘Yogis in India’. Dr. William S. Kroger, the well-known Professor of Psychosomatic Medicine of Chicago, stated in honour of Shri Yogendraji, "Your work is of tremendous importance to medical advances. Am deeply impressed by your sound and scientific approach.” The Central Government recognised The Yoga Institute as a special training institute of Yoga and research. Dr. Jayadeva carried out an extensive survey of Yoga Literature from the prehistoric period and published details of 150 Yoga centers in the book ‘Yoga in Modern Life.’',
+    description: 'Central Government of India commissions The Yoga Institute to conduct a survey of \'Yogis in India\'. Dr. William S. Kroger, the well-known Professor of Psychosomatic Medicine of Chicago, stated in honour of Shri Yogendraji, "Your work is of tremendous importance to medical advances. Am deeply impressed by your sound and scientific approach." The Central Government recognised The Yoga Institute as a special training institute of Yoga and research. Dr. Jayadeva carried out an extensive survey of Yoga Literature from the prehistoric period and published details of 150 Yoga centers in the book \'Yoga in Modern Life.\'',
     image: '/about-us/research.svg',
     alt: 'Recognition, Research & Government Collaboration',
   },
@@ -32,7 +75,7 @@ const FACTS_DATA = [
   {
     yearRange: '1972 to 1976',
     title: 'National Conferences, Policy Contributions & Published Findings',
-    description: 'The Yoga Institute organized the first All India Yoga Conference in which 88 Yoga centers participated from across the globe. Drafted Memorandum of Basic Guidelines for All India Seminar of Yoga, Science and Man, sponsored by the Ministry of Health, Government of India The results of the research (a long-term project) were published in book “Yoga and Therapy.”',
+    description: 'The Yoga Institute organized the first All India Yoga Conference in which 88 Yoga centers participated from across the globe. Drafted Memorandum of Basic Guidelines for All India Seminar of Yoga, Science and Man, sponsored by the Ministry of Health, Government of India The results of the research (a long-term project) were published in book "Yoga and Therapy."',
     image: '/about-us/national_conference.svg',
     alt: 'National Conferences',
   },
@@ -47,6 +90,7 @@ const FACTS_DATA = [
       '/about-us/gallery_3.svg', // Col 2 Tall
       '/about-us/gallery_4.svg', // Col 3 Top
       '/about-us/gallery_5.svg', // Col 3 Bottom
+      '/about-us/gallery_6.svg', // Col 3 Bottom
     ],
     alt: 'Gallery',
   },
@@ -63,8 +107,85 @@ const FACTS_DATA = [
 
 export default function AboutUsPage() {
   const [activeFactIndex, setActiveFactIndex] = useState(0);
+  const [activeLegacyIndex, setActiveLegacyIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const [timelineHeight, setTimelineHeight] = useState(0);
   const timelineRef = useRef<HTMLDivElement>(null);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const legacyCardWrapperRef = useRef<HTMLDivElement>(null);
+  const legacyCardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Detect mobile screen size and calculate timeline height
+  useEffect(() => {
+    const checkMobile = () => {
+      const mobile = window.innerWidth <= 767;
+      setIsMobile(mobile);
+      
+      // Calculate timeline height for vertical layout
+      if (mobile && timelineRef.current) {
+        const track = timelineRef.current.querySelector(`.${styles.timelineTrack}`) as HTMLElement;
+        if (track) {
+          setTimelineHeight(track.scrollHeight);
+        }
+      }
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    // Also update on mount and when active index changes
+    const timeoutId = setTimeout(checkMobile, 100);
+    
+    return () => {
+      clearTimeout(timeoutId);
+      window.removeEventListener('resize', checkMobile);
+    };
+  }, [activeFactIndex]);
+
+  // Update wrapper height when active card changes
+  useEffect(() => {
+    const updateHeight = () => {
+      const activeCard = legacyCardRefs.current[activeLegacyIndex];
+      if (activeCard && legacyCardWrapperRef.current) {
+        // Force a reflow to ensure card is rendered
+        activeCard.offsetHeight;
+        
+        // Use requestAnimationFrame to ensure DOM has fully updated
+        requestAnimationFrame(() => {
+          const rect = activeCard.getBoundingClientRect();
+          const height = activeCard.scrollHeight || activeCard.offsetHeight;
+          
+          if (height > 0 && legacyCardWrapperRef.current) {
+            legacyCardWrapperRef.current.style.height = `${height}px`;
+          }
+        });
+      }
+    };
+
+    // Delay to ensure card transition has started
+    const timeoutId = setTimeout(updateHeight, 100);
+    
+    // Also update on window resize and image load
+    const handleResize = () => {
+      updateHeight();
+    };
+    
+    window.addEventListener('resize', handleResize);
+    
+    // Update when images load
+    const images = document.querySelectorAll('.legacyCard img');
+    images.forEach(img => {
+      img.addEventListener('load', updateHeight);
+    });
+    
+    return () => {
+      clearTimeout(timeoutId);
+      window.removeEventListener('resize', handleResize);
+      images.forEach(img => {
+        img.removeEventListener('load', updateHeight);
+      });
+    };
+  }, [activeLegacyIndex]);
 
   const handleTimelineClick = (index: number) => {
     setActiveFactIndex(index);
@@ -92,7 +213,7 @@ export default function AboutUsPage() {
                 <span className={styles.taglineText}>About us</span>
               </div>
               <h1 className={styles.heading}>
-                India&apos;s Oldest Yoga Institute — Our Journey
+                India&apos;s Oldest Yoga <br /> Institute — Our Journey
               </h1>
               <p className={styles.description}>
                 Founded in 1918 by Shri Yogendra ji, The Yoga Institute stands as the world&apos;s oldest organized Yoga center, preserving a 100-year legacy of classical Yoga traditions. Guided today by Dr. Hansaji Yogendra, we continue to share the wisdom of holistic Yoga, touching millions with simple, powerful teachings.
@@ -191,47 +312,59 @@ export default function AboutUsPage() {
           </div>
 
           <div className={styles.legacyBody}>
-            <div className={styles.legacyCard}>
-              <h3 className={styles.legacyName}>Shri Yogendra ji</h3>
-              <p className={styles.legacyRole}>FOUNDER AND OUR INSPIRATION</p>
-              <div className={styles.legacyImageArea}>
-                <div className={styles.legacyImageWrapper}>
-                  <Image
-                    src="/about-us/yogendra_ji.svg"
-                    alt="Shri Yogendra ji"
-                    fill
-                    unoptimized
-                    className={styles.legacyImage}
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                  />
+            <div className={styles.legacyCardWrapper} ref={legacyCardWrapperRef}>
+              {LEGACY_DATA.map((legacy, index) => (
+                <div
+                  key={index}
+                  ref={(el) => { legacyCardRefs.current[index] = el; }}
+                  className={`${styles.legacyCard} ${index === activeLegacyIndex ? styles.active : ''}`}
+                >
+                  <h3 className={styles.legacyName}>{legacy.name}</h3>
+                  <p className={styles.legacyRole}>{legacy.role}</p>
+                  <div className={styles.legacyImageArea}>
+                    <div className={styles.legacyImageWrapper}>
+                      <Image
+                        src={legacy.image}
+                        alt={legacy.name}
+                        fill
+                        unoptimized
+                        className={styles.legacyImage}
+                        sizes="(max-width: 768px) 100vw, 40vw"
+                      />
+                    </div>
+                  </div>
+                  <div className={styles.legacyContentArea}>
+                    {legacy.description.map((paragraph, pIndex) => (
+                      <p key={pIndex} className={styles.legacyParagraph}>
+                        {paragraph}
+                      </p>
+                    ))}
+                    <Link href={legacy.link} className={styles.readMoreLink}>
+                      Read More
+                      <Image
+                        src="/icons/arrow_tilt.svg"
+                        alt=""
+                        width={20}
+                        height={20}
+                        className={styles.arrowIcon}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-              <div className={styles.legacyContentArea}>
-                <p className={styles.legacyParagraph}>
-                  In 1918, Shri Yogendra ji, the Father of Modern Yoga Renaissance, founded The Yoga Institute in Mumbai to bring powerful Yogic techniques to householders. His teachings that help establish a connection with one&apos;s true nature, and his well-researched techniques have inspired inception of the Nispand App.
-                </p>
-                <p className={styles.legacyParagraph}>
-                  Yogendra Ji&apos;s work drew the attention of researchers and scientists from all over the world. Experts and scholars from various universities began visiting the institute for further studies. He took a scientific approach to the study of Yoga, which was never done before. Yogendra ji firmly believed that people must be educated about Yoga before they start practicing it. Some of his greatest works are Hatha Yoga Simplified, Asana Simplified, Hygiene Simplified, and so on
-                </p>
-                <Link href="/our-legacy?founder=yogendraji" className={styles.readMoreLink}>
-                  Read More
-                  <Image
-                    src="/icons/arrow_tilt.svg"
-                    alt=""
-                    width={20}
-                    height={20}
-                    className={styles.arrowIcon}
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
+              ))}
             </div>
 
             <div className={styles.legacyPagination}>
-              <button className={styles.paginationDot} aria-label="Page 1" aria-pressed="true" />
-              <button className={styles.paginationDot} aria-label="Page 2" aria-pressed="false" />
-              <button className={styles.paginationDot} aria-label="Page 3" aria-pressed="false" />
-              <button className={styles.paginationDot} aria-label="Page 4" aria-pressed="false" />
+              {LEGACY_DATA.map((_, index) => (
+                <button
+                  key={index}
+                  className={styles.paginationDot}
+                  aria-label={`Page ${index + 1}`}
+                  aria-pressed={index === activeLegacyIndex}
+                  onClick={() => setActiveLegacyIndex(index)}
+                />
+              ))}
             </div>
           </div>
         </section>
@@ -270,7 +403,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        {/* Facts Section */}
+        {/*Facts Section*/}
         <section className={styles.factsSection}>
           <div className={styles.factsHeader}>
             <h2 className={styles.factsTitle}>The Yoga Institute Facts</h2>
@@ -282,20 +415,28 @@ export default function AboutUsPage() {
 
           <div className={styles.timelineContainer} ref={timelineRef}>
             <div className={styles.timelineTrack}>
-              {/* Continuous Line Segments */}
-              <div className={styles.timelineLineContainer}>
-                {FACTS_DATA.slice(0, -1).map((_, index) => (
-                  <div
-                    key={index}
-                    className={`${styles.timelineLineSegment} ${index < activeFactIndex ? styles.active : ''}`}
-                  ></div>
-                ))}
-              </div>
+              {/* Background Line */}
+              <div className={styles.timelineBaseLine}></div>
+
+              {/* Active Progress Line */}
+              <div
+                className={styles.timelineProgressBar}
+                style={isMobile ? {
+                  height: activeFactIndex === 0 
+                    ? '0px' 
+                    : `calc((100% - 56px) * ${activeFactIndex / (FACTS_DATA.length - 1)})`,
+                  width: '3px'
+                } : {
+                  width: activeFactIndex === 0 
+                    ? '0px' 
+                    : `calc((100% - 200px) * ${activeFactIndex / (FACTS_DATA.length - 1)})`
+                }}
+              ></div>
 
               {/* Dots */}
               <div className={styles.timelineDotsContainer}>
                 {FACTS_DATA.map((fact, index) => (
-                  <div key={index} className={styles.timelineDotWrapper}>
+                  <div key={index} className={`${styles.timelineDotWrapper} ${index === activeFactIndex ? styles.active : ''}`}>
                     <div
                       className={`${styles.timelineDot} ${index === activeFactIndex ? styles.active : ''} ${index <= activeFactIndex ? styles.filled : ''}`}
                       onClick={() => handleTimelineClick(index)}
@@ -311,12 +452,9 @@ export default function AboutUsPage() {
                         />
                       )}
                     </div>
-                    {fact.yearRange && (
-                      <div className={`${styles.yearRangeLabel} ${index === activeFactIndex ? styles.active : ''}`}>
+                    {fact.yearRange && index === activeFactIndex && (
+                      <div className={`${styles.yearRangeLabel} ${styles.active}`}>
                         {fact.yearRange}
-                        {index === activeFactIndex && (
-                          <div className={styles.activeArrow}></div>
-                        )}
                       </div>
                     )}
                   </div>
@@ -327,7 +465,11 @@ export default function AboutUsPage() {
 
           <div className={styles.factsContentContainer}>
             {FACTS_DATA.map((fact: any, index) => {
-              if (!fact.title) return null; // Skip rendering content for nodes without titles
+              // Only render fact blocks that have content (title, description, or image)
+              // Skip items that only have yearRange (they're only for timeline)
+              if (!fact.title && !fact.description && !fact.image && !fact.type) {
+                return null;
+              }
 
               return fact.type === 'gallery' ? (
                 // Gallery Layout
@@ -345,16 +487,66 @@ export default function AboutUsPage() {
                     </p>
                   </div>
                   <div className={styles.galleryGrid}>
-                    <div className={styles.gridColumn}>
-                      <div className={styles.gridImageWrapper}><Image src={fact.galleryImages[0]} alt="Gallery 1" fill unoptimized className={styles.gridImage} /></div>
-                      <div className={styles.gridImageWrapper}><Image src={fact.galleryImages[1]} alt="Gallery 2" fill unoptimized className={styles.gridImage} /></div>
+                    {/* Image 1 - Top Left */}
+                    <div className={styles.gridImageWrapper}>
+                      <Image 
+                        src={fact.galleryImages[0]} 
+                        alt="Gallery 1" 
+                        fill 
+                        unoptimized 
+                        className={styles.gridImage} 
+                      />
                     </div>
-                    <div className={styles.gridColumn}>
-                      <div className={`${styles.gridImageWrapper} ${styles.tall}`}><Image src={fact.galleryImages[2]} alt="Gallery 3" fill unoptimized className={styles.gridImage} /></div>
+                    {/* Image 2 - Middle, Tall (spans 2 rows) */}
+                    <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
+                      <Image 
+                        src={fact.galleryImages[1]} 
+                        alt="Gallery 2" 
+                        fill 
+                        unoptimized 
+                        className={styles.gridImage} 
+                      />
                     </div>
-                    <div className={styles.gridColumn}>
-                      <div className={styles.gridImageWrapper}><Image src={fact.galleryImages[3]} alt="Gallery 4" fill unoptimized className={styles.gridImage} /></div>
-                      <div className={styles.gridImageWrapper}><Image src={fact.galleryImages[4]} alt="Gallery 5" fill unoptimized className={styles.gridImage} /></div>
+                    {/* Image 3 - Top Right */}
+                    <div className={styles.gridImageWrapper}>
+                      <Image 
+                        src={fact.galleryImages[2]} 
+                        alt="Gallery 3" 
+                        fill 
+                        unoptimized 
+                        className={styles.gridImage} 
+                      />
+                    </div>
+                    {/* Image 4 - Bottom Left */}
+                    <div className={styles.gridImageWrapper}>
+                      <Image 
+                        src={fact.galleryImages[3]} 
+                        alt="Gallery 4" 
+                        fill 
+                        unoptimized 
+                        className={styles.gridImage} 
+                      />
+                    </div>
+                    {/* Images 5 & 6 - Bottom Right Pair */}
+                    <div className={styles.galleryPair}>
+                      <div className={styles.gridImageWrapper}>
+                        <Image 
+                          src={fact.galleryImages[4]} 
+                          alt="Gallery 5" 
+                          fill 
+                          unoptimized 
+                          className={styles.gridImage} 
+                        />
+                      </div>
+                      <div className={styles.gridImageWrapper}>
+                        <Image 
+                          src={fact.galleryImages[5]} 
+                          alt="Gallery 6" 
+                          fill 
+                          unoptimized 
+                          className={styles.gridImage} 
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -363,28 +555,33 @@ export default function AboutUsPage() {
                 <div
                   key={index}
                   className={`${styles.factBlock} ${index % 2 !== 0 ? styles.reversed : ''} ${index === activeFactIndex ? styles.active : ''}`}
+                  data-year-range={fact.yearRange || ''}
                   ref={(el) => { if (el) contentRefs.current[index] = el; }}
                 >
                   <div className={styles.factImageWrapper}>
                     <Image
                       src={fact.image}
                       alt={fact.alt}
-                      width={400}
-                      height={300}
+                      fill
+                      unoptimized
                       className={styles.factImage}
+                      sizes="(max-width: 1024px) 100vw, 398px"
                     />
                   </div>
-                  <div className={styles.factTextContent}>
+                  <div className={styles.factTextWrapper}>
                     <h3 className={styles.factHeading}>
                       {fact.title} {fact.yearRange && <span>({fact.yearRange})</span>}
                     </h3>
-                    <p className={styles.factDescription}>
-                      {fact.description}
-                    </p>
+                    <div className={styles.factTextContent}>
+                      <p className={styles.factDescription}>
+                        {fact.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
               );
             })}
+
           </div>
         </section>
       </main>
