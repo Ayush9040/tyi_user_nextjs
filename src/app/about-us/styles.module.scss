@@ -1525,6 +1525,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     padding-bottom: 20px;
   }
 
+  // Visual indicator for dots that match current filter
+  &.filtered {
+    .timelineDot:not(.active) {
+      background-color: #FF8A65; // Lighter orange for filtered but not active
+      border-color: #FF5722;
+    }
+  }
+
   @media (max-width: 767px) {
     flex-direction: row;
     align-items: center;

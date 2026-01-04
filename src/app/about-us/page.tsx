@@ -110,6 +110,8 @@ export default function AboutUsPage() {
   const [activeLegacyIndex, setActiveLegacyIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const [timelineHeight, setTimelineHeight] = useState(0);
+  const [selectedYearRange, setSelectedYearRange] = useState<string | null>(null);
+  const [clickedDotIndex, setClickedDotIndex] = useState<number | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const legacyCardWrapperRef = useRef<HTMLDivElement>(null);
@@ -188,19 +190,45 @@ export default function AboutUsPage() {
   }, [activeLegacyIndex]);
 
   const handleTimelineClick = (index: number) => {
-    setActiveFactIndex(index);
-    const targetRef = contentRefs.current[index];
-    if (targetRef) {
-      const headerOffset = 100; // Adjust for sticky header height if any
-      const elementPosition = targetRef.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    const clickedFact = FACTS_DATA[index];
+    const clickedYearRange = clickedFact?.yearRange;
+    
+    // If clicking the same dot and it's already filtered, reset filter (show all)
+    if (clickedDotIndex === index && selectedYearRange === clickedYearRange) {
+      setSelectedYearRange(null);
+      setClickedDotIndex(null);
+      setActiveFactIndex(0);
+      timelineRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    
+    // Filter by the clicked dot's specific index (not year range)
+    if (clickedYearRange) {
+      setSelectedYearRange(clickedYearRange);
+      setClickedDotIndex(index); // Track which specific dot was clicked
+      setActiveFactIndex(0); // Reset to first item in filtered list
+      timelineRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      setClickedDotIndex(index);
+      setActiveFactIndex(index);
+      const targetRef = contentRefs.current[index];
+      if (targetRef) {
+        const headerOffset = 100; // Adjust for sticky header height if any
+        const elementPosition = targetRef.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
     }
   };
+
+  // The data to display: filtered by specific clicked index, or all data (default)
+  const dataToDisplay = clickedDotIndex !== null && selectedYearRange
+    ? FACTS_DATA.filter((fact, index) => index === clickedDotIndex)
+    : FACTS_DATA;
 
   return (
     <div className={styles.pageContainer}>
@@ -424,52 +452,70 @@ export default function AboutUsPage() {
                 style={isMobile ? {
                   height: activeFactIndex === 0 
                     ? '0px' 
-                    : `calc((100% - 56px) * ${activeFactIndex / (FACTS_DATA.length - 1)})`,
+                    : `calc((100% - 56px) * ${activeFactIndex / (dataToDisplay.length - 1)})`,
                   width: '3px'
                 } : {
                   width: activeFactIndex === 0 
                     ? '0px' 
-                    : `calc((100% - 200px) * ${activeFactIndex / (FACTS_DATA.length - 1)})`
+                    : `calc((100% - 200px) * ${activeFactIndex / (dataToDisplay.length - 1)})`
                 }}
               ></div>
 
               {/* Dots */}
               <div className={styles.timelineDotsContainer}>
-                {FACTS_DATA.map((fact, index) => (
-                  <div key={index} className={`${styles.timelineDotWrapper} ${index === activeFactIndex ? styles.active : ''}`}>
-                    <div
-                      className={`${styles.timelineDot} ${index === activeFactIndex ? styles.active : ''} ${index <= activeFactIndex ? styles.filled : ''}`}
-                      onClick={() => handleTimelineClick(index)}
-                    >
-                      {index === activeFactIndex && (
-                        <Image
-                          src="/icons/timeline_icon.svg"
-                          alt="Timeline Icon"
-                          width={32}
-                          height={32}
-                          unoptimized
-                          className={styles.activeIcon}
-                        />
+                {FACTS_DATA.map((fact, index) => {
+                  // Only the specific clicked dot should be active
+                  const isClickedDot = clickedDotIndex === index;
+                  const isActiveDot = selectedYearRange 
+                    ? isClickedDot // When filtered, only the clicked dot is active
+                    : index === activeFactIndex; // When not filtered, use activeFactIndex
+                  
+                  // Check if this dot's year range matches the filter (for visual indication)
+                  const matchesFilter = selectedYearRange === fact.yearRange;
+                  
+                  return (
+                    <div key={index} className={`${styles.timelineDotWrapper} ${isActiveDot ? styles.active : ''} ${matchesFilter && !isActiveDot ? styles.filtered : ''}`}>
+                      <div
+                        className={`${styles.timelineDot} ${isActiveDot ? styles.active : ''} ${index <= activeFactIndex && !selectedYearRange ? styles.filled : ''} ${matchesFilter && selectedYearRange ? styles.filled : ''}`}
+                        onClick={() => handleTimelineClick(index)}
+                      >
+                        {isActiveDot && (
+                          <Image
+                            src="/icons/timeline_icon.svg"
+                            alt="Timeline Icon"
+                            width={32}
+                            height={32}
+                            unoptimized
+                            className={styles.activeIcon}
+                          />
+                        )}
+                      </div>
+                      {fact.yearRange && isActiveDot && (
+                        <div className={`${styles.yearRangeLabel} ${styles.active}`}>
+                          {fact.yearRange}
+                        </div>
                       )}
                     </div>
-                    {fact.yearRange && index === activeFactIndex && (
-                      <div className={`${styles.yearRangeLabel} ${styles.active}`}>
-                        {fact.yearRange}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
 
           <div className={styles.factsContentContainer}>
-            {FACTS_DATA.map((fact: any, index) => {
+            {dataToDisplay.map((fact: any, index) => {
               // Only render fact blocks that have content (title, description, or image)
               // Skip items that only have yearRange (they're only for timeline)
               if (!fact.title && !fact.description && !fact.image && !fact.type) {
                 return null;
               }
+
+              // Find original index in FACTS_DATA for proper alternating layout
+              const originalIndex = FACTS_DATA.findIndex(f => 
+                f.yearRange === fact.yearRange && 
+                f.title === fact.title &&
+                (f.type || '') === (fact.type || '')
+              );
 
               return fact.type === 'gallery' ? (
                 // Gallery Layout
@@ -554,7 +600,7 @@ export default function AboutUsPage() {
                 // Standard Layout
                 <div
                   key={index}
-                  className={`${styles.factBlock} ${index % 2 !== 0 ? styles.reversed : ''} ${index === activeFactIndex ? styles.active : ''}`}
+                  className={`${styles.factBlock} ${fact.yearRange === '1957 to 1961' || fact.yearRange === '1972 to 1976' ? styles.reversed : (originalIndex % 2 !== 0 ? styles.reversed : '')} ${index === activeFactIndex ? styles.active : ''}`}
                   data-year-range={fact.yearRange || ''}
                   ref={(el) => { if (el) contentRefs.current[index] = el; }}
                 >
