@@ -2205,8 +2205,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     grid-template-rows: repeat(2, auto); // 2 Rows
     gap: 10px;
     width: 100%;
-    max-width: 700px; // Reduced width for tablet
-    margin: 0 auto; // Center the grid
+    max-width: 700px;
+    margin: 0 auto;
   }
 
   @media (min-width: 1024px) {
@@ -2222,11 +2222,17 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 .gridImageWrapper {
   position: relative;
   width: 100%;
-  border-radius: 8px;
+  border-radius: 0; // No radius on mobile as requested
   overflow: hidden;
   background-color: #EEE;
   aspect-ratio: 4 / 3; // Default aspect ratio
-  min-height: 120px; // Smaller minimum for mobile
+  min-height: 80px; // Smaller minimum for mobile
+
+  @media (max-width: 767px) {
+    aspect-ratio: 4 / 3; // Revert to landscape to reduce row height, improving "thinness" of split columns
+    min-height: auto;
+  }
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2253,7 +2259,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     grid-column: 2; // Middle column
     aspect-ratio: auto;
     height: 100%;
-    min-height: 240px; // Taller minimum for mobile (2x regular)
+    min-height: 100%;
+
+    @media (max-width: 767px) {
+      // In 1:1 grid, spanning 2 rows means height = 2*width + gap.
+      // Width ~30vw. Height ~60vw. This is good for tall images.
+      aspect-ratio: auto;
+    }
 
     @media (min-width: 768px) {
       min-height: auto;
@@ -2269,7 +2281,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 // Container for gallery pair (images 5 & 6)
 .galleryPair {
   display: grid;
-  grid-template-columns: 1fr 1fr; // 2 columns side by side for all views
+  grid-template-columns: 1fr 1fr; // Restore side-by-side for mobile 
   gap: 8px;
   width: 100%;
   box-sizing: border-box;
@@ -2277,6 +2289,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   grid-row: 2; // Bottom row
   height: 100%;
   align-items: stretch;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+    grid-column: 3;
+    grid-row: 2;
+  }
 
   @media (min-width: 768px) and (max-width: 1023px) {
     gap: 10px;
@@ -2290,14 +2308,16 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 8px;
+    border-radius: 0; // Match mobile 0 radius
     overflow: hidden;
     background-color: #EEE;
     aspect-ratio: 4 / 3;
-    min-height: 120px; // Minimum height for mobile
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    min-height: 80px;
+
+    @media (max-width: 767px) {
+      aspect-ratio: 2 / 3; // Vertical aspect ratio for mobile pair items
+      min-height: auto;
+    }
 
     @media (min-width: 768px) and (max-width: 1023px) {
       border-radius: 10px;
@@ -2322,4 +2342,17 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   width: 100%;
   height: 100%;
   border-radius: inherit;
+
+  @media (max-width: 767px) {
+    object-position: center top;
+  }
+
+  // Specific fix for the pair images (5 & 6) on mobile
+  .galleryPair & {
+    @media (max-width: 767px) {
+      object-fit: cover;
+      object-position: center center; // Center alignment for certificate/portrait
+      border-radius: 0;
+    }
+  }
 }
