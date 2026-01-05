@@ -455,6 +455,12 @@ export default function AboutUsPage() {
                       ? index >= clickedDotIndex
                       : index === activeFactIndex;
 
+                  // Show year range label only for the current/next node being scrolled to
+                  const isCurrentNode =
+                    clickedDotIndex !== null
+                      ? index === clickedDotIndex
+                      : index === activeFactIndex;
+
                   return (
                     <div
                       key={index}
@@ -479,6 +485,11 @@ export default function AboutUsPage() {
                           />
                         )}
                       </div>
+                      {fact.yearRange && isCurrentNode && (
+                        <div className={`${styles.yearRangeLabel} ${styles.active}`}>
+                          {fact.yearRange}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
