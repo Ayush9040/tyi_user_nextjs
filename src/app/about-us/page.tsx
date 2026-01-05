@@ -479,11 +479,6 @@ export default function AboutUsPage() {
                           />
                         )}
                       </div>
-                      {fact.yearRange && isActive && (
-                        <div className={`${styles.yearRangeLabel} ${styles.active}`}>
-                          {fact.yearRange}
-                        </div>
-                      )}
                     </div>
                   );
                 })}
