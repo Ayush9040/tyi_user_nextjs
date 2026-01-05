@@ -110,6 +110,8 @@ export default function AboutUsPage() {
   const [activeLegacyIndex, setActiveLegacyIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const [timelineHeight, setTimelineHeight] = useState(0);
+  const [selectedYearRange, setSelectedYearRange] = useState<string | null>(null);
+  const [clickedDotIndex, setClickedDotIndex] = useState<number | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const legacyCardWrapperRef = useRef<HTMLDivElement>(null);
@@ -120,7 +122,7 @@ export default function AboutUsPage() {
     const checkMobile = () => {
       const mobile = window.innerWidth <= 767;
       setIsMobile(mobile);
-      
+
       // Calculate timeline height for vertical layout
       if (mobile && timelineRef.current) {
         const track = timelineRef.current.querySelector(`.${styles.timelineTrack}`) as HTMLElement;
@@ -129,13 +131,13 @@ export default function AboutUsPage() {
         }
       }
     };
-    
+
     checkMobile();
     window.addEventListener('resize', checkMobile);
-    
+
     // Also update on mount and when active index changes
     const timeoutId = setTimeout(checkMobile, 100);
-    
+
     return () => {
       clearTimeout(timeoutId);
       window.removeEventListener('resize', checkMobile);
@@ -149,12 +151,12 @@ export default function AboutUsPage() {
       if (activeCard && legacyCardWrapperRef.current) {
         // Force a reflow to ensure card is rendered
         activeCard.offsetHeight;
-        
+
         // Use requestAnimationFrame to ensure DOM has fully updated
         requestAnimationFrame(() => {
           const rect = activeCard.getBoundingClientRect();
           const height = activeCard.scrollHeight || activeCard.offsetHeight;
-          
+
           if (height > 0 && legacyCardWrapperRef.current) {
             legacyCardWrapperRef.current.style.height = `${height}px`;
           }
@@ -164,20 +166,20 @@ export default function AboutUsPage() {
 
     // Delay to ensure card transition has started
     const timeoutId = setTimeout(updateHeight, 100);
-    
+
     // Also update on window resize and image load
     const handleResize = () => {
       updateHeight();
     };
-    
+
     window.addEventListener('resize', handleResize);
-    
+
     // Update when images load
     const images = document.querySelectorAll('.legacyCard img');
     images.forEach(img => {
       img.addEventListener('load', updateHeight);
     });
-    
+
     return () => {
       clearTimeout(timeoutId);
       window.removeEventListener('resize', handleResize);
@@ -188,19 +190,30 @@ export default function AboutUsPage() {
   }, [activeLegacyIndex]);
 
   const handleTimelineClick = (index: number) => {
-    setActiveFactIndex(index);
-    const targetRef = contentRefs.current[index];
-    if (targetRef) {
-      const headerOffset = 100; // Adjust for sticky header height if any
-      const elementPosition = targetRef.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+    // Toggle off if clicking same dot
+    if (clickedDotIndex === index) {
+      setClickedDotIndex(null);
+      setActiveFactIndex(0);
+      setSelectedYearRange(null);
+      return;
     }
+
+    // Cumulative filtering - show all items from clicked index onward
+    setClickedDotIndex(index);
+    setActiveFactIndex(0);
+    setSelectedYearRange(null);
+
+    timelineRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
   };
+
+  // The data to display: cumulative filtering from clicked index onward, or all data (default)
+  const dataToDisplay =
+    clickedDotIndex !== null
+      ? FACTS_DATA.slice(clickedDotIndex)
+      : FACTS_DATA;
 
   return (
     <div className={styles.pageContainer}>
@@ -422,54 +435,80 @@ export default function AboutUsPage() {
               <div
                 className={styles.timelineProgressBar}
                 style={isMobile ? {
-                  height: activeFactIndex === 0 
-                    ? '0px' 
-                    : `calc((100% - 56px) * ${activeFactIndex / (FACTS_DATA.length - 1)})`,
+                  height: clickedDotIndex === null
+                    ? '0px'
+                    : `calc((100% - 56px) * ${clickedDotIndex / (FACTS_DATA.length - 1)})`,
                   width: '3px'
                 } : {
-                  width: activeFactIndex === 0 
-                    ? '0px' 
-                    : `calc((100% - 200px) * ${activeFactIndex / (FACTS_DATA.length - 1)})`
+                  width: clickedDotIndex === null
+                    ? '0px'
+                    : `calc((100% - 200px) * ${clickedDotIndex / (FACTS_DATA.length - 1)})`
                 }}
               ></div>
 
               {/* Dots */}
               <div className={styles.timelineDotsContainer}>
-                {FACTS_DATA.map((fact, index) => (
-                  <div key={index} className={`${styles.timelineDotWrapper} ${index === activeFactIndex ? styles.active : ''}`}>
+                {FACTS_DATA.map((fact, index) => {
+                  // Cumulative filtering: show all dots from clickedDotIndex onward as active
+                  const isActive =
+                    clickedDotIndex !== null
+                      ? index >= clickedDotIndex
+                      : index === activeFactIndex;
+
+                  // Show year range label only for the current/next node being scrolled to
+                  const isCurrentNode =
+                    clickedDotIndex !== null
+                      ? index === clickedDotIndex
+                      : index === activeFactIndex;
+
+                  return (
                     <div
-                      className={`${styles.timelineDot} ${index === activeFactIndex ? styles.active : ''} ${index <= activeFactIndex ? styles.filled : ''}`}
-                      onClick={() => handleTimelineClick(index)}
+                      key={index}
+                      className={`${styles.timelineDotWrapper} ${isActive ? styles.active : ''
+                        }`}
                     >
-                      {index === activeFactIndex && (
-                        <Image
-                          src="/icons/timeline_icon.svg"
-                          alt="Timeline Icon"
-                          width={32}
-                          height={32}
-                          unoptimized
-                          className={styles.activeIcon}
-                        />
+                      <div
+                        className={`${styles.timelineDot} ${isActive ? styles.filled : ''
+                          } ${isCurrentNode ? styles.active : ''}`}
+                        onClick={() => handleTimelineClick(index)}
+                      >
+                        {isCurrentNode && (
+                          <Image
+                            src="/icons/timeline_icon.svg"
+                            alt="Timeline Icon"
+                            width={32}
+                            height={32}
+                            unoptimized
+                            className={styles.activeIcon}
+                          />
+                        )}
+                      </div>
+                      {fact.yearRange && isCurrentNode && (
+                        <div className={`${styles.yearRangeLabel} ${styles.active}`}>
+                          {fact.yearRange}
+                        </div>
                       )}
                     </div>
-                    {fact.yearRange && index === activeFactIndex && (
-                      <div className={`${styles.yearRangeLabel} ${styles.active}`}>
-                        {fact.yearRange}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
 
           <div className={styles.factsContentContainer}>
-            {FACTS_DATA.map((fact: any, index) => {
+            {dataToDisplay.map((fact: any, index) => {
               // Only render fact blocks that have content (title, description, or image)
               // Skip items that only have yearRange (they're only for timeline)
               if (!fact.title && !fact.description && !fact.image && !fact.type) {
                 return null;
               }
+
+              // Find original index in FACTS_DATA for proper alternating layout
+              const originalIndex = FACTS_DATA.findIndex(f =>
+                f.yearRange === fact.yearRange &&
+                f.title === fact.title &&
+                (f.type || '') === (fact.type || '')
+              );
 
               return fact.type === 'gallery' ? (
                 // Gallery Layout
@@ -489,62 +528,62 @@ export default function AboutUsPage() {
                   <div className={styles.galleryGrid}>
                     {/* Image 1 - Top Left */}
                     <div className={styles.gridImageWrapper}>
-                      <Image 
-                        src={fact.galleryImages[0]} 
-                        alt="Gallery 1" 
-                        fill 
-                        unoptimized 
-                        className={styles.gridImage} 
+                      <Image
+                        src={fact.galleryImages[0]}
+                        alt="Gallery 1"
+                        fill
+                        unoptimized
+                        className={styles.gridImage}
                       />
                     </div>
                     {/* Image 2 - Middle, Tall (spans 2 rows) */}
                     <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
-                      <Image 
-                        src={fact.galleryImages[1]} 
-                        alt="Gallery 2" 
-                        fill 
-                        unoptimized 
-                        className={styles.gridImage} 
+                      <Image
+                        src={fact.galleryImages[1]}
+                        alt="Gallery 2"
+                        fill
+                        unoptimized
+                        className={styles.gridImage}
                       />
                     </div>
                     {/* Image 3 - Top Right */}
                     <div className={styles.gridImageWrapper}>
-                      <Image 
-                        src={fact.galleryImages[2]} 
-                        alt="Gallery 3" 
-                        fill 
-                        unoptimized 
-                        className={styles.gridImage} 
+                      <Image
+                        src={fact.galleryImages[2]}
+                        alt="Gallery 3"
+                        fill
+                        unoptimized
+                        className={styles.gridImage}
                       />
                     </div>
                     {/* Image 4 - Bottom Left */}
                     <div className={styles.gridImageWrapper}>
-                      <Image 
-                        src={fact.galleryImages[3]} 
-                        alt="Gallery 4" 
-                        fill 
-                        unoptimized 
-                        className={styles.gridImage} 
+                      <Image
+                        src={fact.galleryImages[3]}
+                        alt="Gallery 4"
+                        fill
+                        unoptimized
+                        className={styles.gridImage}
                       />
                     </div>
                     {/* Images 5 & 6 - Bottom Right Pair */}
                     <div className={styles.galleryPair}>
                       <div className={styles.gridImageWrapper}>
-                        <Image 
-                          src={fact.galleryImages[4]} 
-                          alt="Gallery 5" 
-                          fill 
-                          unoptimized 
-                          className={styles.gridImage} 
+                        <Image
+                          src={fact.galleryImages[4]}
+                          alt="Gallery 5"
+                          fill
+                          unoptimized
+                          className={styles.gridImage}
                         />
                       </div>
                       <div className={styles.gridImageWrapper}>
-                        <Image 
-                          src={fact.galleryImages[5]} 
-                          alt="Gallery 6" 
-                          fill 
-                          unoptimized 
-                          className={styles.gridImage} 
+                        <Image
+                          src={fact.galleryImages[5]}
+                          alt="Gallery 6"
+                          fill
+                          unoptimized
+                          className={styles.gridImage}
                         />
                       </div>
                     </div>
@@ -554,7 +593,7 @@ export default function AboutUsPage() {
                 // Standard Layout
                 <div
                   key={index}
-                  className={`${styles.factBlock} ${index % 2 !== 0 ? styles.reversed : ''} ${index === activeFactIndex ? styles.active : ''}`}
+                  className={`${styles.factBlock} ${fact.yearRange === '1957 to 1961' || fact.yearRange === '1972 to 1976' ? styles.reversed : (originalIndex % 2 !== 0 ? styles.reversed : '')} ${index === activeFactIndex ? styles.active : ''}`}
                   data-year-range={fact.yearRange || ''}
                   ref={(el) => { if (el) contentRefs.current[index] = el; }}
                 >
