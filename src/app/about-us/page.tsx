@@ -122,7 +122,7 @@ export default function AboutUsPage() {
     const checkMobile = () => {
       const mobile = window.innerWidth <= 767;
       setIsMobile(mobile);
-      
+
       // Calculate timeline height for vertical layout
       if (mobile && timelineRef.current) {
         const track = timelineRef.current.querySelector(`.${styles.timelineTrack}`) as HTMLElement;
@@ -131,13 +131,13 @@ export default function AboutUsPage() {
         }
       }
     };
-    
+
     checkMobile();
     window.addEventListener('resize', checkMobile);
-    
+
     // Also update on mount and when active index changes
     const timeoutId = setTimeout(checkMobile, 100);
-    
+
     return () => {
       clearTimeout(timeoutId);
       window.removeEventListener('resize', checkMobile);
@@ -151,12 +151,12 @@ export default function AboutUsPage() {
       if (activeCard && legacyCardWrapperRef.current) {
         // Force a reflow to ensure card is rendered
         activeCard.offsetHeight;
-        
+
         // Use requestAnimationFrame to ensure DOM has fully updated
         requestAnimationFrame(() => {
           const rect = activeCard.getBoundingClientRect();
           const height = activeCard.scrollHeight || activeCard.offsetHeight;
-          
+
           if (height > 0 && legacyCardWrapperRef.current) {
             legacyCardWrapperRef.current.style.height = `${height}px`;
           }
@@ -166,20 +166,20 @@ export default function AboutUsPage() {
 
     // Delay to ensure card transition has started
     const timeoutId = setTimeout(updateHeight, 100);
-    
+
     // Also update on window resize and image load
     const handleResize = () => {
       updateHeight();
     };
-    
+
     window.addEventListener('resize', handleResize);
-    
+
     // Update when images load
     const images = document.querySelectorAll('.legacyCard img');
     images.forEach(img => {
       img.addEventListener('load', updateHeight);
     });
-    
+
     return () => {
       clearTimeout(timeoutId);
       window.removeEventListener('resize', handleResize);
@@ -464,17 +464,15 @@ export default function AboutUsPage() {
                   return (
                     <div
                       key={index}
-                      className={`${styles.timelineDotWrapper} ${
-                        isActive ? styles.active : ''
-                      }`}
+                      className={`${styles.timelineDotWrapper} ${isActive ? styles.active : ''
+                        }`}
                     >
                       <div
-                        className={`${styles.timelineDot} ${
-                          isActive ? styles.filled : ''
-                        }`}
+                        className={`${styles.timelineDot} ${isActive ? styles.filled : ''
+                          } ${isCurrentNode ? styles.active : ''}`}
                         onClick={() => handleTimelineClick(index)}
                       >
-                        {isActive && (
+                        {isCurrentNode && (
                           <Image
                             src="/icons/timeline_icon.svg"
                             alt="Timeline Icon"
@@ -506,8 +504,8 @@ export default function AboutUsPage() {
               }
 
               // Find original index in FACTS_DATA for proper alternating layout
-              const originalIndex = FACTS_DATA.findIndex(f => 
-                f.yearRange === fact.yearRange && 
+              const originalIndex = FACTS_DATA.findIndex(f =>
+                f.yearRange === fact.yearRange &&
                 f.title === fact.title &&
                 (f.type || '') === (fact.type || '')
               );
@@ -530,62 +528,62 @@ export default function AboutUsPage() {
                   <div className={styles.galleryGrid}>
                     {/* Image 1 - Top Left */}
                     <div className={styles.gridImageWrapper}>
-                      <Image 
-                        src={fact.galleryImages[0]} 
-                        alt="Gallery 1" 
-                        fill 
-                        unoptimized 
-                        className={styles.gridImage} 
+                      <Image
+                        src={fact.galleryImages[0]}
+                        alt="Gallery 1"
+                        fill
+                        unoptimized
+                        className={styles.gridImage}
                       />
                     </div>
                     {/* Image 2 - Middle, Tall (spans 2 rows) */}
                     <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
-                      <Image 
-                        src={fact.galleryImages[1]} 
-                        alt="Gallery 2" 
-                        fill 
-                        unoptimized 
-                        className={styles.gridImage} 
+                      <Image
+                        src={fact.galleryImages[1]}
+                        alt="Gallery 2"
+                        fill
+                        unoptimized
+                        className={styles.gridImage}
                       />
                     </div>
                     {/* Image 3 - Top Right */}
                     <div className={styles.gridImageWrapper}>
-                      <Image 
-                        src={fact.galleryImages[2]} 
-                        alt="Gallery 3" 
-                        fill 
-                        unoptimized 
-                        className={styles.gridImage} 
+                      <Image
+                        src={fact.galleryImages[2]}
+                        alt="Gallery 3"
+                        fill
+                        unoptimized
+                        className={styles.gridImage}
                       />
                     </div>
                     {/* Image 4 - Bottom Left */}
                     <div className={styles.gridImageWrapper}>
-                      <Image 
-                        src={fact.galleryImages[3]} 
-                        alt="Gallery 4" 
-                        fill 
-                        unoptimized 
-                        className={styles.gridImage} 
+                      <Image
+                        src={fact.galleryImages[3]}
+                        alt="Gallery 4"
+                        fill
+                        unoptimized
+                        className={styles.gridImage}
                       />
                     </div>
                     {/* Images 5 & 6 - Bottom Right Pair */}
                     <div className={styles.galleryPair}>
                       <div className={styles.gridImageWrapper}>
-                        <Image 
-                          src={fact.galleryImages[4]} 
-                          alt="Gallery 5" 
-                          fill 
-                          unoptimized 
-                          className={styles.gridImage} 
+                        <Image
+                          src={fact.galleryImages[4]}
+                          alt="Gallery 5"
+                          fill
+                          unoptimized
+                          className={styles.gridImage}
                         />
                       </div>
                       <div className={styles.gridImageWrapper}>
-                        <Image 
-                          src={fact.galleryImages[5]} 
-                          alt="Gallery 6" 
-                          fill 
-                          unoptimized 
-                          className={styles.gridImage} 
+                        <Image
+                          src={fact.galleryImages[5]}
+                          alt="Gallery 6"
+                          fill
+                          unoptimized
+                          className={styles.gridImage}
                         />
                       </div>
                     </div>
