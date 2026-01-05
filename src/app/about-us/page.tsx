@@ -190,45 +190,30 @@ export default function AboutUsPage() {
   }, [activeLegacyIndex]);
 
   const handleTimelineClick = (index: number) => {
-    const clickedFact = FACTS_DATA[index];
-    const clickedYearRange = clickedFact?.yearRange;
-    
-    // If clicking the same dot and it's already filtered, reset filter (show all)
-    if (clickedDotIndex === index && selectedYearRange === clickedYearRange) {
-      setSelectedYearRange(null);
+    // Toggle off if clicking same dot
+    if (clickedDotIndex === index) {
       setClickedDotIndex(null);
       setActiveFactIndex(0);
-      timelineRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setSelectedYearRange(null);
       return;
     }
-    
-    // Filter by the clicked dot's specific index (not year range)
-    if (clickedYearRange) {
-      setSelectedYearRange(clickedYearRange);
-      setClickedDotIndex(index); // Track which specific dot was clicked
-      setActiveFactIndex(0); // Reset to first item in filtered list
-      timelineRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      setClickedDotIndex(index);
-      setActiveFactIndex(index);
-      const targetRef = contentRefs.current[index];
-      if (targetRef) {
-        const headerOffset = 100; // Adjust for sticky header height if any
-        const elementPosition = targetRef.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
-    }
+    // Cumulative filtering - show all items from clicked index onward
+    setClickedDotIndex(index);
+    setActiveFactIndex(0);
+    setSelectedYearRange(null);
+
+    timelineRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
   };
 
-  // The data to display: filtered by specific clicked index, or all data (default)
-  const dataToDisplay = clickedDotIndex !== null && selectedYearRange
-    ? FACTS_DATA.filter((fact, index) => index === clickedDotIndex)
-    : FACTS_DATA;
+  // The data to display: cumulative filtering from clicked index onward, or all data (default)
+  const dataToDisplay =
+    clickedDotIndex !== null
+      ? FACTS_DATA.slice(clickedDotIndex)
+      : FACTS_DATA;
 
   return (
     <div className={styles.pageContainer}>
@@ -450,36 +435,40 @@ export default function AboutUsPage() {
               <div
                 className={styles.timelineProgressBar}
                 style={isMobile ? {
-                  height: activeFactIndex === 0 
-                    ? '0px' 
-                    : `calc((100% - 56px) * ${activeFactIndex / (dataToDisplay.length - 1)})`,
+                  height: clickedDotIndex === null
+                    ? '0px'
+                    : `calc((100% - 56px) * ${clickedDotIndex / (FACTS_DATA.length - 1)})`,
                   width: '3px'
                 } : {
-                  width: activeFactIndex === 0 
-                    ? '0px' 
-                    : `calc((100% - 200px) * ${activeFactIndex / (dataToDisplay.length - 1)})`
+                  width: clickedDotIndex === null
+                    ? '0px'
+                    : `calc((100% - 200px) * ${clickedDotIndex / (FACTS_DATA.length - 1)})`
                 }}
               ></div>
 
               {/* Dots */}
               <div className={styles.timelineDotsContainer}>
                 {FACTS_DATA.map((fact, index) => {
-                  // Only the specific clicked dot should be active
-                  const isClickedDot = clickedDotIndex === index;
-                  const isActiveDot = selectedYearRange 
-                    ? isClickedDot // When filtered, only the clicked dot is active
-                    : index === activeFactIndex; // When not filtered, use activeFactIndex
-                  
-                  // Check if this dot's year range matches the filter (for visual indication)
-                  const matchesFilter = selectedYearRange === fact.yearRange;
-                  
+                  // Cumulative filtering: show all dots from clickedDotIndex onward as active
+                  const isActive =
+                    clickedDotIndex !== null
+                      ? index >= clickedDotIndex
+                      : index === activeFactIndex;
+
                   return (
-                    <div key={index} className={`${styles.timelineDotWrapper} ${isActiveDot ? styles.active : ''} ${matchesFilter && !isActiveDot ? styles.filtered : ''}`}>
+                    <div
+                      key={index}
+                      className={`${styles.timelineDotWrapper} ${
+                        isActive ? styles.active : ''
+                      }`}
+                    >
                       <div
-                        className={`${styles.timelineDot} ${isActiveDot ? styles.active : ''} ${index <= activeFactIndex && !selectedYearRange ? styles.filled : ''} ${matchesFilter && selectedYearRange ? styles.filled : ''}`}
+                        className={`${styles.timelineDot} ${
+                          isActive ? styles.filled : ''
+                        }`}
                         onClick={() => handleTimelineClick(index)}
                       >
-                        {isActiveDot && (
+                        {isActive && (
                           <Image
                             src="/icons/timeline_icon.svg"
                             alt="Timeline Icon"
@@ -490,7 +479,7 @@ export default function AboutUsPage() {
                           />
                         )}
                       </div>
-                      {fact.yearRange && isActiveDot && (
+                      {fact.yearRange && isActive && (
                         <div className={`${styles.yearRangeLabel} ${styles.active}`}>
                           {fact.yearRange}
                         </div>
