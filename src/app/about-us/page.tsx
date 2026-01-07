@@ -84,7 +84,7 @@ const FACTS_DATA = [
   {
     yearRange: '1972 to 1976',
     title: 'National Conferences, Policy Contributions & Published Findings',
-    description: 'The Yoga Institute organized the first All India Yoga Conference in which 88 Yoga centers participated from across the globe. Drafted Memorandum of Basic Guidelines for All India Seminar of Yoga, Science and Man, sponsored by the Ministry of Health, Government of India The results of the research (a long-term project) were published in book "Yoga and Therapy."',
+    description: 'The Yoga Institute organized the first All India Yoga Conference in which 88 Yoga centers participated from across the globe. Drafted Memorandum of Basic Guidelines for All India Seminar of Yoga, Science and Man, sponsored by the Ministry of Health, Government of India The results of the research (a long-term project) were published in book "&quot;Yoga and Therapy."',
     image: '/about-us/national_conference.svg',
     alt: 'National Conferences',
   },
@@ -639,7 +639,7 @@ export default function AboutUsPage() {
             </div>
             <div className={styles.instituteContentArea}>
               <p className={styles.instituteDescription}>
-                The Yoga Institute, established by Shri Yogendra Ji in 1918 is the world's oldest Yoga Center. Being the world's first established yoga center, the institute has served as a foundation for the evolution of yoga throughout the world. Its 100 year old legacy is suffused with the ideals, wisdom and practice of Yoga and the yogic way of life. This legacy is also the source of a deep, unwavering, global commitment to self-transformation through Yoga. As part of its commitment to this legacy, the Institute has trained more more than 100000 yoga teachers across the globe and has transformed the lives of millions who sought inner transformation, mental peace, and healthy living. The Institute's significant contribution to Yoga education, standardization of yoga practices, research, and experiential learning has been widely recognized.
+                The Yoga Institute, established by Shri Yogendra Ji in 1918 is the world&apos;s oldest Yoga Center. Being the world&apos;s first established yoga center, the institute has served as a foundation for the evolution of yoga throughout the world. Its 100 year old legacy is suffused with the ideals, wisdom and practice of Yoga and the yogic way of life. This legacy is also the source of a deep, unwavering, global commitment to self-transformation through Yoga. As part of its commitment to this legacy, the Institute has trained more more than 100000 yoga teachers across the globe and has transformed the lives of millions who sought inner transformation, mental peace, and healthy living. The Institute&apos;s significant contribution to Yoga education, standardization of yoga practices, research, and experiential learning has been widely recognized.
               </p>
             </div>
             {/* Mobile Image - Only visible on responsive breakpoints (s, m, l) - Placed after 1st paragraph */}
