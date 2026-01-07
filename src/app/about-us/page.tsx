@@ -140,6 +140,7 @@ export default function AboutUsPage() {
   const [isAutoScrolling, setIsAutoScrolling] = useState(false);
   const timelineRef = useRef<HTMLDivElement>(null);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
   const legacyCardWrapperRef = useRef<HTMLDivElement>(null);
   const legacyCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const factsContentRef = useRef<HTMLDivElement>(null);
@@ -240,13 +241,32 @@ export default function AboutUsPage() {
     };
   }, [activeLegacyIndex]);
 
-  // Store original timeline position
+  // Store original timeline position and recalculate on mount/resize
   useEffect(() => {
-    if (timelineRef.current && timelineOriginalTop.current === null) {
-      const rect = timelineRef.current.getBoundingClientRect();
-      timelineOriginalTop.current = rect.top + window.scrollY;
-    }
-  }, []);
+    const calculateOriginalTop = () => {
+      if (timelineRef.current) {
+        const rect = timelineRef.current.getBoundingClientRect();
+        timelineOriginalTop.current = rect.top + window.scrollY;
+      }
+    };
+
+    // Calculate on mount
+    calculateOriginalTop();
+
+    // Recalculate on resize
+    const handleResize = () => {
+      // Only recalculate if not currently sticky to avoid jumping
+      if (!isTimelineSticky) {
+        calculateOriginalTop();
+      }
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [isTimelineSticky]);
 
   // Sticky timeline on scroll
   useEffect(() => {
@@ -262,21 +282,10 @@ export default function AboutUsPage() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll(); // Check initial state
 
-    // Recalculate original position on resize
-    const handleResize = () => {
-      if (timelineRef.current && !isTimelineSticky) {
-        const rect = timelineRef.current.getBoundingClientRect();
-        timelineOriginalTop.current = rect.top + window.scrollY;
-      }
-    };
-
-    window.addEventListener('resize', handleResize, { passive: true });
-
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
     };
-  }, [isTimelineSticky]);
+  }, []);
 
   // Update active fact based on scroll position (fallback to IntersectionObserver)
   useEffect(() => {
@@ -356,14 +365,17 @@ export default function AboutUsPage() {
     };
   }, [isAutoScrolling, clickedDotIndex]);
 
-  // Reset contentRefs when clickedDotIndex changes (which changes dataToDisplay)
+  // Reset contentRefs and titleRefs when clickedDotIndex changes (which changes dataToDisplay)
   useEffect(() => {
+    // Clear refs when filtering changes to allow re-population
     contentRefs.current = [];
+    titleRefs.current = [];
   }, [clickedDotIndex]);
 
-  // IntersectionObserver to track which fact block is in view and update activeFactIndex
+  // IntersectionObserver to track which fact title is in view and update activeFactIndex
   useEffect(() => {
-    if (isAutoScrolling || clickedDotIndex !== null) return; // Don't update during auto-scroll or when filtering
+    // Don't update during auto-scroll, but allow updates when filtering (clickedDotIndex !== null)
+    if (isAutoScrolling) return;
 
     // Compute dataToDisplay inside the effect
     const currentDataToDisplay = getFactsData(clickedDotIndex);
@@ -371,7 +383,7 @@ export default function AboutUsPage() {
     const observers: IntersectionObserver[] = [];
     const options = {
       root: null,
-      rootMargin: '-25% 0px -55% 0px', // Trigger when element is in upper-middle portion of viewport
+      rootMargin: '-10% 0px -80% 0px', // Trigger when title reaches near the top of viewport
       threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
     };
 
@@ -384,7 +396,7 @@ export default function AboutUsPage() {
     const maxAttempts = 10;
     
     const setupObservers = () => {
-      const validRefs = contentRefs.current.filter(ref => ref !== null);
+      const validRefs = titleRefs.current.filter(ref => ref !== null);
       
       if (validRefs.length === 0 && attempts < maxAttempts) {
         attempts++;
@@ -392,7 +404,7 @@ export default function AboutUsPage() {
         return;
       }
 
-      contentRefs.current.forEach((ref, displayIndex) => {
+      titleRefs.current.forEach((ref, displayIndex) => {
         if (!ref) return;
 
         // Find the fact in currentDataToDisplay
@@ -429,7 +441,7 @@ export default function AboutUsPage() {
           });
 
           // Update activeFactIndex if we found a visible fact with significant visibility
-          if (mostVisibleIndex !== -1 && maxRatio > 0.15) {
+          if (mostVisibleIndex !== -1 && maxRatio > 0.1) {
             setActiveFactIndex((prev) => {
               if (prev !== mostVisibleIndex) {
                 return mostVisibleIndex;
@@ -893,7 +905,14 @@ export default function AboutUsPage() {
                   }}
                 >
                   <div className={styles.galleryTextContent}>
-                    <h3 className={styles.factHeading}>
+                    <h3 
+                      className={styles.factHeading}
+                      ref={(el) => { 
+                        if (el) {
+                          titleRefs.current[index] = el;
+                        }
+                      }}
+                    >
                       {fact.title} {fact.yearRange && <span>({fact.yearRange})</span>}
                     </h3>
                     <p className={styles.factDescription}>
@@ -1080,7 +1099,14 @@ export default function AboutUsPage() {
                     />
                   </div>
                   <div className={styles.factTextWrapper}>
-                    <h3 className={styles.factHeading}>
+                    <h3 
+                      className={styles.factHeading}
+                      ref={(el) => { 
+                        if (el) {
+                          titleRefs.current[index] = el;
+                        }
+                      }}
+                    >
                       {fact.title} {fact.yearRange && <span>({fact.yearRange})</span>}
                     </h3>
                     <div className={styles.factTextContent}>
