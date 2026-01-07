@@ -1,5 +1,4 @@
 ﻿@use 'sass:color';
-
 // Design Tokens
 $about-text-primary: #1a1a1a;
 $about-text-secondary: #4d4d4d;
@@ -99,6 +98,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   padding: 0;
   box-sizing: border-box;
 
+  // Mobile/Tablet: center align text block
+  @media (max-width: 1023px) {
+    align-items: center;
+    text-align: center;
+  }
+
   @media (min-width: 1024px) {
     flex: 1;
     height: auto;
@@ -119,6 +124,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   border-top: 0.67px solid #FFD6A7;
   border-width: 0.67px;
   box-shadow: 0px 1px 2px -1px rgba(0, 0, 0, 0.1), 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+
+  // Center on mobile/tablet
+  @media (max-width: 1023px) {
+    align-self: center;
+  }
 }
 
 .taglineText {
@@ -151,20 +161,75 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   display: block;
   box-sizing: border-box;
 
+  // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
+  @media (max-width: 1023px) {
+    font-family: 'Inter', $font-family;
+    font-weight: 700;
+    font-style: normal; // Bold is achieved through font-weight: 700
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    font-variant-numeric: lining-nums proportional-nums;
+    width: 343px;
+    height: 117px;
+    opacity: 1;
+  }
+
   @media (max-width: 767px) {
     font-size: 32px;
-    line-height: 40px;
+    line-height: 100%;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    font-size: 40px;
-    line-height: 50px;
+    font-size: 32px;
+    line-height: 100%;
   }
 
   @media (min-width: 1024px) {
     flex: 1;
     font-size: 48px;
     line-height: 60px;
+  }
+}
+
+// Heading lines: Two lines on web view, three lines on mobile/tablet
+.headingLine1 {
+  display: block; // First line: "India's Oldest Yoga" (both mobile and web)
+}
+
+.headingLine2Web {
+  // Hidden on mobile/tablet (max-width: 1023px)
+  display: none;
+
+  // Show on web view (1024px and above) - Two line layout
+  @media (min-width: 1024px) {
+    display: block; // Second line on web view: "Institute � Our Journey"
+  }
+}
+
+.headingLine2Mobile {
+  // Show on mobile/tablet (max-width: 1023px) - Three line layout
+  @media (max-width: 1023px) {
+    display: block; // Second line on mobile: "Institute � Our"
+  }
+
+  // Hidden on web view (1024px and above)
+  @media (min-width: 1024px) {
+    display: none; // Hidden on web view
+  }
+}
+
+.headingLine3 {
+  // Show on mobile/tablet (max-width: 1023px) - Three line layout
+  @media (max-width: 1023px) {
+    display: block; // Third line on mobile: "Journey"
+  }
+
+  // Hidden on web view (1024px and above)
+  @media (min-width: 1024px) {
+    display: none; // Hidden on web view (part of line 2)
   }
 }
 
@@ -187,14 +252,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 767px) {
     font-size: 16px;
     line-height: 24px;
-    text-align: justify;
+    text-align: center;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
     max-width: 635px;
     font-size: 18px;
     line-height: 28px;
-    text-align: justify;
+    text-align: center;
   }
 
   @media (min-width: 1024px) {
@@ -235,8 +300,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   gap: 8px;
   border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(251, 229, 208, 0.1) 0%, rgba(251, 229, 208, 0) 100%);
-  box-shadow: 0px 2.77px 2.77px 0px rgba(0, 0, 0, 0.25);
+  // background: linear-gradient(180deg, rgba(251, 229, 208, 0.1) 0%, rgba(251, 229, 208, 0) 100%);
+  // box-shadow: 0px 2.77px 2.77px 0px rgba(0, 0, 0, 0.25);
   flex-shrink: 0;
 
   @media (max-width: 767px) {
@@ -360,7 +425,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   align-items: flex-start;
   justify-content: flex-start;
 
+  // Hide on mobile/tablet (responsive, s, m, l)
+  @media (max-width: 1023px) {
+    display: none;
+  }
+
   @media (min-width: 1024px) {
+    display: flex;
     grid-area: image;
     width: 100%; // Grid item takes full width of its area
     flex-shrink: 0;
@@ -419,6 +490,64 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .instituteImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+// Mobile Image Area - Only visible on responsive breakpoints (s, m, l)
+// Placed after 1st paragraph
+.instituteMobileImageArea {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  margin-bottom: 0;
+
+  // Hide on desktop (1024px+)
+  @media (min-width: 1024px) {
+    display: none;
+  }
+
+  // Small breakpoint (mobile)
+  @media (max-width: 767px) {
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+
+  // Medium breakpoint (tablet)
+  @media (min-width: 768px) and (max-width: 1023px) {
+    margin-top: 30px;
+    margin-bottom: 0;
+  }
+}
+
+.instituteMobileImageWrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+
+  // Small breakpoint (mobile)
+  @media (max-width: 767px) {
+    height: 250px;
+    min-height: 250px;
+    max-width: 100%;
+  }
+
+  // Medium breakpoint (tablet)
+  @media (min-width: 768px) and (max-width: 1023px) {
+    height: 400px;
+    min-height: 400px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+.instituteMobileImage {
   object-fit: cover;
   object-position: center;
   width: 100%;
@@ -835,13 +964,20 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   opacity: 1;
   transform: rotate(0deg);
   border-radius: 20px;
-  aspect-ratio: 3 / 4; // Ensure visibility on mobile
+  
+  // Responsive breakpoints (s, m, l) - Handle image sizing
+  @media (max-width: 767px) {
+    aspect-ratio: 3 / 4;
+    height: auto;
+    max-width: 100%;
+  }
 
   @media (min-width: 768px) and (max-width: 1023px) {
     height: 500px;
     min-height: 500px;
     max-width: 350px; // Reduced width for tablet
     margin: 0 auto; // Center the image
+    aspect-ratio: 3 / 4;
   }
 
   @media (min-width: 1024px) {
@@ -849,6 +985,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     height: 437px;
     min-height: 437px;
     max-width: 303px;
+    aspect-ratio: auto;
   }
 }
 
@@ -865,6 +1002,22 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   object-position: center;
   width: 100%;
   height: 100%;
+}
+
+// Desktop Image - Hidden on responsive breakpoints
+.legacyImageDesktop {
+  @media (max-width: 1023px) {
+    display: none;
+  }
+}
+
+// Mobile Image - Hidden on desktop, visible on responsive breakpoints
+.legacyImageMobile {
+  display: none;
+
+  @media (max-width: 1023px) {
+    display: block;
+  }
 }
 
 .legacyContentArea {
@@ -931,6 +1084,79 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 }
 
+// Desktop Name/Role - Hidden on responsive breakpoints
+.legacyNameDesktop,
+.legacyRoleDesktop {
+  @media (max-width: 1023px) {
+    display: none;
+  }
+}
+
+// Mobile Name/Role Container - Only visible on responsive breakpoints
+.legacyNameRoleMobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-top: 16px;
+  width: 100%;
+  min-width: 0; // Allow container to shrink
+  padding: 0 8px; // Small padding to prevent edge touching
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+// Mobile Name - Only visible on responsive breakpoints
+.legacyNameMobile {
+  font-family: $font-family;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $about-text-primary;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap !important; // Force single line - higher specificity
+  display: inline-block;
+  width: auto;
+  min-width: 0;
+  max-width: calc(100% - 16px); // Account for container padding
+  overflow: visible;
+  font-size: 20px; // Smaller base font for small mobile
+
+  // Small mobile (max-width: 767px)
+  @media (max-width: 480px) {
+    font-size: 18px; // Very small screens
+  }
+
+  @media (min-width: 481px) and (max-width: 767px) {
+    font-size: 22px; // Small mobile
+  }
+
+  // Medium breakpoint (tablet)
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 36px;
+    max-width: 100%;
+  }
+}
+
+// Mobile Role - Only visible on responsive breakpoints
+.legacyRoleMobile {
+  font-family: $font-family;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FF6347;
+  margin: 0;
+  text-align: center;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 13px;
+  }
+}
+
 .legacyParagraph {
   font-family: 'Inter', $font-family;
   font-size: 16px;
@@ -978,6 +1204,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   transition: opacity 0.2s;
   width: fit-content;
 
+  @media (max-width: 1023px) {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   &:hover {
     opacity: 0.8;
   }
@@ -997,10 +1228,16 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   gap: 12px;
   padding-top: 20px;
 
-  @media (min-width: 768px) {
-    margin-top: 40px;
-    padding-top: 30px;
+  // Reduce gap between "Read More" and dots on tablet
+  @media (min-width: 768px) and (max-width: 1023px) {
+    margin-top: 16px;
+    padding-top: 12px;
   }
+
+  // @media (min-width: 768px) {
+  //   margin-top: 40px;
+  //   padding-top: 30px;
+  // }
 }
 
 .paginationDot {
@@ -1101,6 +1338,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0; // Allow content to shrink and prevent overflow
+  overflow: visible; // Prevent cropping
+
+  @media (max-width: 1023px) {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 
   @media (min-width: 1024px) {
     width: 58%; // Fluid width
@@ -1119,6 +1364,35 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   line-height: 1.2;
   color: #000000;
   margin: 0;
+
+  // Responsive breakpoints (s, m, l mobiles) - max-width: 1023px
+  @media (max-width: 1023px) {
+    font-family: 'Inter', $font-family;
+    font-weight: 700;
+    font-style: normal; // Bold is achieved through font-weight: 700
+    font-size: 28px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    font-variant-numeric: lining-nums proportional-nums;
+    width: 100%; // Full width to prevent cropping
+    max-width: 100%; // Ensure it doesn't exceed container
+    min-width: 0; // Allow shrinking
+    height: auto; // Auto height to prevent cropping
+    overflow: visible; // Prevent text clipping
+    white-space: nowrap; // Keep title on a single line
+    box-sizing: border-box; // Include padding in width calculation
+  }
+
+  // Small mobile devices - reduce font size if needed to fit on one line
+  @media (max-width: 480px) {
+    font-size: 24px; // Smaller font for very small screens
+  }
+
+  @media (min-width: 481px) and (max-width: 767px) {
+    font-size: 26px; // Slightly smaller for small mobile
+  }
 
   @media (min-width: 1024px) {
     font-size: 40px;
@@ -1288,10 +1562,46 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   font-weight: 700;
   color: #000000;
   margin: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+
+  // Responsive breakpoints (s, m, l mobile) - Split into two lines
+  @media (max-width: 1023px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    line-height: 1.2;
+    font-family: Inter;
+font-weight: 700;
+// font-style: Bold;
+font-size: 32px;
+leading-trim: NONE;
+line-height: 100%;
+letter-spacing: 0%;
+text-align: center;
+vertical-align: middle;
+width: 343px;
+height: 78px;
+
+opacity: 1;
+
+
+  }
 
   @media (min-width: 1024px) {
     font-size: 40px;
+    flex-direction: row;
   }
+}
+
+.factsTitleLine1 {
+  display: inline-block;
+}
+
+.factsTitleLine2 {
+  display: inline-block;
 }
 
 .factsSubtitle {
@@ -1339,9 +1649,15 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 // Timeline
 .timelineContainer {
   width: 100%;
-  // overflow-x: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 1440px;
+  height: 300px;
+  margin: 0 auto;
   // margin-bottom: 60px;
   // padding-bottom: 20px;
+  // background-color: #FFFFFF;
+  z-index: 10;
 
   /* Hide scrollbar for Chrome, Safari and Opera */
   &::-webkit-scrollbar {
@@ -1353,6 +1669,38 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   /* IE and Edge */
   scrollbar-width: none;
   /* Firefox */
+
+  &.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 25%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 15; // Below header (z-index: 20) but above content
+    box-sizing: border-box;
+
+    // Ensure timeline respects page container max-width
+    @media (min-width: 1440px) {
+      max-width: 1440px;
+      left: 50%;
+      height: 200px;
+      transform: translateX(-50%);
+    }
+  }
+  @media (min-width: 1026px) {
+
+    height: 200px;
+  }
+  @media (min-width: 1023px) and (max-width: 1024px) {
+
+    height: 195px;
+  }
 }
 
 .timelineTrack {
@@ -1364,12 +1712,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   align-items: flex-start;
 
   @media (max-width: 767px) {
-    flex-direction: column;
-    min-width: auto;
+    flex-direction: row;
+    min-width: 800px;
     width: 100%;
-    padding: 20px 24px;
-    min-height: auto;
+    padding: 20px 16px;
+    min-height: 180px;
     align-items: flex-start;
+    overflow-x: auto;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -1402,15 +1751,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   transition: all 0.3s ease;
 
   @media (max-width: 767px) {
-    // Vertical line on mobile - aligned with center of dots
-    // Start from center of first dot: track padding (20px) + half inactive dot (8px) = 28px
-    top: 28px;
-    // End at center of last dot: use bottom with padding instead of extending to edge
-    bottom: 28px;
-    left: 40px; // Positioned at center: 24px track padding + 16px (to center both 16px and 64px dots)
-    right: auto;
-    width: 2px;
-    height: auto;
+    // Horizontal line on mobile - keep it horizontal
+    top: 72px;
+    left: 60px; // Start from center of first dot
+    right: 60px; // End at center of last dot
+    height: 2px;
+    width: auto;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -1422,6 +1768,19 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     left: 6.25%; // Responsive positioning
     right: 6.25%;
   }
+  // Small mobile (s)
+  @media (max-width: 480px) {
+    left: 2%;
+    right: 2%;
+  }
+
+  // Medium mobile (m)
+  @media (min-width: 481px) and (max-width: 767px) {
+    left: 15%;
+  }
+
+
+
 }
 
 // Timeline Progress Bar (active portion)
@@ -1435,18 +1794,24 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
 
-  @media (max-width: 767px) {
-    // Vertical progress bar on mobile - aligned with baseline
-    // Start from center of first dot: track padding (20px) + half inactive dot (8px) = 28px
-    top: 28px;
-    left: 39px; // Positioned at center: 40px (line center) - 0.5px (to center 3px bar on 2px line)
-    width: 3px;
-    height: 0; // Will be set dynamically via inline style
-    transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  // Small mobile (s)
+  @media (max-width: 480px) {
+    left: 2%;
+    right: 2%;
   }
 
-  @media (min-width: 768px) and (max-width: 1023px) {
-    left: calc(24px + 6.25%); // Center of first dot (12.5% / 2 = 6.25%)
+  // Medium mobile (m)
+  @media (min-width: 481px) and (max-width: 767px) {
+    left: 15%;
+  }
+
+  
+  @media (max-width: 767px) {
+    // Horizontal progress bar on mobile
+    top: 72px;
+    // height: 10px;
+    width: 0; // Will be set dynamically via inline style
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   @media (min-width: 1024px) and (max-width: 1199px) {
@@ -1465,6 +1830,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   // Account for half widths of first and last dot wrappers
   // Using fixed wrapper width (120px) means center is at 60px
   padding: 0 60px; // Center of 120px wrappers
+
+  @media (max-width: 767px) {
+    left: 16px; // Match track padding
+    right: 16px;
+    padding: 0 60px; // Center of dot wrappers
+  }
 
   @media (min-width: 768px) and (max-width: 1023px) {
     left: 24px; // Match track padding
@@ -1499,11 +1870,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   z-index: 5;
 
   @media (max-width: 767px) {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
-    justify-content: flex-start;
+    justify-content: space-between;
     gap: 0;
-    width: auto;
+    width: 100%;
   }
 }
 
@@ -1534,21 +1905,22 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 767px) {
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    width: 100%;
-    min-height: auto;
-    padding-top: 0;
-    padding-left: 0; // No padding, dots will be positioned with margins
+    width: auto;
+    min-height: 120px;
+    padding-top: 20px;
+    padding-left: 0;
     padding-right: 0;
-    gap: 16px;
-    margin-bottom: 20px;
+    gap: 0;
+    margin-bottom: 0;
     position: relative;
+    flex-shrink: 0;
 
     &.active {
-      min-height: auto;
-      padding-bottom: 0;
-      margin-bottom: 24px;
+      min-height: 280px;
+      padding-bottom: 20px;
+      margin-bottom: 0;
     }
   }
 
@@ -1608,30 +1980,68 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     z-index: 10; // Ensure it's above other elements
   }
 
-  @media (max-width: 767px) {
-    position: static;
-    transform: none;
-    top: auto;
-    left: auto;
-    text-align: left;
-    font-size: 14px;
+  // Small mobile (s) - ensure yearRange is fully visible
+  @media (max-width: 480px) {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 100px;
+    left: 50%;
+    text-align: center;
+    font-size: 11px;
     margin-left: 0;
-    white-space: normal;
+    white-space: nowrap;
     flex-shrink: 0;
+    max-width: calc(100vw - 32px); // Ensure it doesn't overflow viewport
+    padding: 0 8px; // Add padding to prevent edge cutoff
 
     &.active {
-      position: static;
-      transform: none;
-      top: auto;
-      left: auto;
-      font-size: 28px;
+      position: absolute;
+      transform: translateX(-50%);
+      top: 120px;
+      left: 50%;
+      font-size: 16px; // Smaller font for small screens
       font-weight: 700;
       color: #CA4625;
       width: auto;
+      max-width: calc(100vw - 32px); // Prevent overflow
+      min-width: 120px;
       height: auto;
       line-height: 1.2;
-      text-align: left;
+      text-align: center;
       margin-left: 0;
+      padding: 0 8px; // Add padding to prevent edge cutoff
+      box-sizing: border-box;
+    }
+  }
+
+  // Medium mobile (m) - 481px to 767px
+  @media (min-width: 481px) and (max-width: 767px) {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 100px;
+    left: 50%;
+    text-align: center;
+    font-size: 12px;
+    margin-left: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &.active {
+      position: absolute;
+      transform: translateX(-50%);
+      top: 120px;
+      left: 50%;
+      font-size: 20px;
+      font-weight: 700;
+      color: #CA4625;
+      width: auto;
+      max-width: calc(100vw - 40px); // Prevent overflow on mobile
+      height: auto;
+      line-height: 1.2;
+      text-align: center;
+      margin-left: 0;
+      padding: 0 8px; // Add padding to prevent edge cutoff
+      box-sizing: border-box;
     }
   }
 
@@ -1731,19 +2141,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 767px) {
-    margin-top: 0;
+    margin-top: 24px; // Center dot on horizontal line at 72px (20px track + 20px wrapper + 24px margin + 8px half = 72px)
     margin-right: 0;
+    margin-left: 0;
     flex-shrink: 0;
-    // Line is at 40px (24px track padding + 16px offset)
-    // Inactive dot (16px): center at 40px, so left edge at 40px - 8px = 32px
-    // Wrapper starts at track padding (24px), so margin-left: 32px - 24px = 8px
-    margin-left: 8px;
 
     &.active {
-      margin-top: 0;
-      // Active dot (64px): center at 40px, so left edge at 40px - 32px = 8px
-      // Wrapper starts at track padding (24px), so margin-left: 8px - 24px = -16px
-      margin-left: -16px;
+      margin-top: 0; // Active dot centers perfectly on line (no margin needed)
+      margin-left: 0;
       margin-right: 0;
     }
   }
@@ -1835,9 +2240,27 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   gap: 40px;
   width: 100%;
   max-width: 100%; // Full width on mobile/tablet
-  margin: -50px auto 0; // Negative top margin to move container up
+  margin: 0 auto;
+  // margin: -50px auto 0; // Negative top margin to move container up
   padding: 0; // Remove any default padding
   box-sizing: border-box;
+  transition: padding-top 0.3s ease;
+
+  &.stickyContent {
+    padding-top: 200px; // Add padding when timeline is sticky
+
+    @media (max-width: 767px) {
+      padding-top: 250px; // More padding on mobile for vertical timeline
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      padding-top: 200px; // Consistent padding for tablet
+    }
+
+    @media (min-width: 1024px) {
+      padding-top: 200px; // Consistent padding for desktop
+    }
+  }
 
   @media (max-width: 767px) {
     margin-top: 20px; // Move down on mobile (positive margin instead of negative)
@@ -1846,7 +2269,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 768px) and (max-width: 1023px) {
     gap: 40px;
-    margin-top: -50px;
+    // margin-top: -50px;
     width: 100%;
     max-width: 100%;
     padding: 0;
@@ -1856,9 +2279,41 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     width: 100%;
     max-width: 1280px;
     gap: 60px;
-    margin-top: -80px; // Move up on desktop as well
+    // margin-top: -80px; // Move up on desktop as well
   }
 }
+
+// .factBlock {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 30px;
+//   align-items: flex-start; // Align top
+//   position: relative;
+//   width: 100%;
+//   max-width: 100%;
+//   box-sizing: border-box;
+
+//   @media (min-width: 768px) and (max-width: 1023px) {
+//     gap: 30px;
+//     width: 100%;
+//     max-width: 100%;
+//   }
+
+//   @media (min-width: 1024px) {
+//     flex-direction: row;
+//     align-items: flex-start; // Align top for desktop
+//     gap: 60px;
+//     scroll-margin-top: 150px; // Add scroll margin for better alignment
+//     width: 100%;
+//     max-width: 1280px;
+
+//     &.reversed {
+//       flex-direction: row-reverse;
+//     }
+//   }
+// }
+
+
 
 .factBlock {
   display: flex;
@@ -1878,8 +2333,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1024px) {
     flex-direction: row;
-    align-items: flex-start; // Align top for desktop
-    gap: 60px;
+    align-items: center; // Center align items vertically
+    gap: 42px; // Set gap to 42px
     scroll-margin-top: 150px; // Add scroll margin for better alignment
     width: 100%;
     max-width: 1280px;
@@ -2175,15 +2630,6 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   box-sizing: border-box;
   padding: 0;
 
-  @media (min-width: 768px) and (max-width: 1023px) {
-    gap: 30px;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  @media (min-width: 1024px) {
-    gap: 40px;
-  }
 }
 
 .galleryTextContent {
@@ -2209,148 +2655,63 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
 .galleryGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); // 3 Columns for all views
+  grid-template-columns: repeat(3, 1fr); // 3 Columns for desktop
   grid-template-rows: repeat(2, auto); // 2 Rows
-  gap: 8px;
+  gap: 10px;
   width: 100%;
-  max-width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
   box-sizing: border-box;
   align-items: stretch;
-
-  @media (min-width: 768px) and (max-width: 1023px) {
-    grid-template-columns: repeat(3, 1fr); // 3 Columns
-    grid-template-rows: repeat(2, auto); // 2 Rows
-    gap: 10px;
-    width: 100%;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr); // 3 Columns
-    grid-template-rows: repeat(2, auto); // 2 Rows
-    gap: 10px;
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
 }
 
 .gridImageWrapper {
   position: relative;
   width: 100%;
-  border-radius: 0; // No radius on mobile as requested
+  border-radius: 12px;
   overflow: hidden;
   background-color: #EEE;
-  aspect-ratio: 4 / 3; // Default aspect ratio
-  min-height: 80px; // Smaller minimum for mobile
-
-  @media (max-width: 767px) {
-    aspect-ratio: 4 / 3; // Revert to landscape to reduce row height, improving "thinness" of split columns
-    min-height: auto;
-  }
-
+  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: auto;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  @media (min-width: 768px) and (max-width: 1023px) {
-    border-radius: 10px;
-    aspect-ratio: 4 / 3;
-    width: 100%;
-    height: 100%;
-    min-height: auto;
-  }
-
-  @media (min-width: 1024px) {
-    border-radius: 12px;
-    aspect-ratio: 4 / 3;
-    width: 100%;
-    height: 100%;
-    min-height: auto;
-  }
-
-  // Tall image (image 2) - spans 2 rows
+  // Tall image (image 2) - spans 2 rows on desktop
   &.tallImage {
     grid-row: 1 / 3; // Span from row 1 to row 3 (spans 2 rows)
     grid-column: 2; // Middle column
     aspect-ratio: auto;
     height: 100%;
     min-height: 100%;
-
-    @media (max-width: 767px) {
-      // In 1:1 grid, spanning 2 rows means height = 2*width + gap.
-      // Width ~30vw. Height ~60vw. This is good for tall images.
-      aspect-ratio: auto;
-    }
-
-    @media (min-width: 768px) {
-      min-height: auto;
-      border-radius: 10px;
-    }
-
-    @media (min-width: 1024px) {
-      border-radius: 12px;
-    }
+    border-radius: 12px;
   }
 }
 
 // Container for gallery pair (images 5 & 6)
 .galleryPair {
   display: grid;
-  grid-template-columns: 1fr 1fr; // Restore side-by-side for mobile 
-  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   width: 100%;
   box-sizing: border-box;
-  grid-column: 3; // Right column
-  grid-row: 2; // Bottom row
+  grid-column: 3;
+  grid-row: 2;
   height: 100%;
   align-items: stretch;
-
-  @media (min-width: 768px) {
-    grid-template-columns: 1fr 1fr;
-    grid-column: 3;
-    grid-row: 2;
-  }
-
-  @media (min-width: 768px) and (max-width: 1023px) {
-    gap: 10px;
-  }
-
-  @media (min-width: 1024px) {
-    gap: 10px;
-  }
 
   .gridImageWrapper {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 0; // Match mobile 0 radius
+    border-radius: 12px;
     overflow: hidden;
     background-color: #EEE;
     aspect-ratio: 4 / 3;
-    min-height: 80px;
-
-    @media (max-width: 767px) {
-      aspect-ratio: 2 / 3; // Vertical aspect ratio for mobile pair items
-      min-height: auto;
-    }
-
-    @media (min-width: 768px) and (max-width: 1023px) {
-      border-radius: 10px;
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      height: 100%;
-      min-height: auto;
-    }
-
-    @media (min-width: 1024px) {
-      border-radius: 12px;
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      height: 100%;
-      min-height: auto;
-    }
+    min-height: auto;
+    box-shadow: none;
   }
 }
 
@@ -2360,16 +2721,1660 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   height: 100%;
   border-radius: inherit;
 
+}
+
+// Desktop Image
+.gridImageDesktop {
+  display: block;
+}
+
+// Mobile Image
+.gridImageMobile {
+  display: none;
+}
+
+// Gallery Swiper Container
+.gallerySwiperContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+// Desktop Grid Layout - Shows all 6 images
+.galleryGridDesktop {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 10px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  align-items: stretch;
+
+  // Hide on mobile (below 768px)
   @media (max-width: 767px) {
-    object-position: center top;
+    display: none;
   }
 
-  // Specific fix for the pair images (5 & 6) on mobile
-  .galleryPair & {
-    @media (max-width: 767px) {
-      object-fit: cover;
-      object-position: center center; // Center alignment for certificate/portrait
-      border-radius: 0;
+  // Show on tablet (768px and above)
+  @media (min-width: 768px) {
+    display: grid;
+  }
+}
+
+// Mobile Swiper Wrapper - Hidden on desktop/tablet, shown on mobile only
+.gallerySwiperWrapper {
+  display: none;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  margin: 0;
+
+  // Show only on mobile (below 768px)
+  @media (max-width: 767px) {
+    display: block;
+  }
+
+  // Hide on tablet and desktop (768px and above)
+  @media (min-width: 768px) {
+    display: none !important;
+  }
+}
+
+// Mobile Swiper - Only visible on mobile (below 768px)
+.gallerySwiper {
+  width: 100%;
+  padding-bottom: 40px;
+  overflow: hidden;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+
+  // Show only on mobile (below 768px)
+  @media (max-width: 767px) {
+    display: block;
+  }
+
+  // Hide on tablet and desktop (768px and above)
+  @media (min-width: 768px) {
+    display: none;
+  }
+
+  // Ensure Swiper slides are properly sized
+  :global(.swiper-slide) {
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin: 0;
+  }
+
+  // Swiper navigation buttons styling
+  :global(.swiper-button-next),
+  :global(.swiper-button-prev) {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    color: #333;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transform: scale(1.05);
+    }
+
+    &::after {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    // Smaller buttons on small screens
+    @media (max-width: 639px) {
+      width: 30px;
+      height: 30px;
+
+      &::after {
+        font-size: 14px;
+      }
+    }
+  }
+
+  :global(.swiper-button-next) {
+    right: 8px;
+
+    @media (max-width: 639px) {
+      right: 4px;
+    }
+  }
+
+  :global(.swiper-button-prev) {
+    left: 8px;
+
+    @media (max-width: 639px) {
+      left: 4px;
+    }
+  }
+
+  // Swiper pagination styling
+  :global(.swiper-pagination) {
+    bottom: 0;
+    position: absolute;
+  }
+
+  :global(.swiper-pagination-bullet) {
+    width: 8px;
+    height: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.4);
+      transform: scale(1.2);
+    }
+  }
+
+  :global(.swiper-pagination-bullet-active) {
+    background-color: rgba(0, 0, 0, 0.7);
+    width: 28px;
+    border-radius: 4px;
+  }
+}
+
+// Swiper slide container
+.gallerySwiperSlide {
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: stretch;
+}
+
+// Grid for 3 images per slide in Swiper - CSS Grid layout
+.gallerySwiperGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  aspect-ratio: 1;
+
+  .gridImageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 0;
+    overflow: hidden;
+    background-color: #EEE;
+
+    // First child (gallery_1 or gallery_4) - top left
+    &:nth-child(1) {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    // Second child (gallery_2 or gallery_5) - tall right, spans both rows
+    &.tallImage {
+      grid-column: 2;
+      grid-row: 1 / 3; // Spans from row 1 to row 3 (both rows)
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    // Third child (gallery_3 or gallery_6) - bottom left
+    &:nth-child(3) {
+      grid-column: 1;
+      grid-row: 2;
     }
   }
 }
+
+// Duplicate design token block removed (use statement must remain at top)
+.pageContainer {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  max-width: 1440px;
+  margin: 0 auto;
+
+  // Remove border-bottom from header
+  :global(.tyi-header) {
+    border-bottom: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: visible;
+  min-height: auto;
+}
+
+// Hero Section with Gradient Background
+.heroSection {
+  width: 100%;
+  background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 50%);
+  padding-top: 40px;
+  padding-bottom: 50px;
+  padding-left: 24px;
+  padding-right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    padding-top: 60px;
+    padding-bottom: 60px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 80px;
+    padding-bottom: 120px;
+    padding-left: 40px; // Middle Desktop Range (1024-1365)
+    padding-right: 40px;
+  }
+
+  @media (min-width: 1366px) {
+    padding-left: 80px; // Standard Desktop (1366+)
+    padding-right: 80px;
+  }
+
+  @media (min-width: 1440px) {
+    padding-left: 120px;
+    padding-right: 120px;
+  }
+}
+
+.contentWrapper {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: relative;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px; // Reduced gap for fluid range
+  }
+
+  @media (min-width: 1366px) {
+    gap: 60px; // Restore original gap
+  }
+}
+
+// Content Area (Left Column - 60-70% width)
+.contentArea {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  box-sizing: border-box;
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    height: auto;
+    gap: 12px;
+  }
+}
+
+// Tagline Pill
+.taglinePill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 133px;
+  height: 42px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 21px;
+  border-top: 0.67px solid #FFD6A7;
+  border-width: 0.67px;
+  box-shadow: 0px 1px 2px -1px rgba(0, 0, 0, 0.1), 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+}
+
+.taglineText {
+  font-family: $font-family;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  color: $about-text-primary;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 15px;
+  }
+}
+
+.heading {
+  font-family: 'Inter', $font-family;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 48px;
+  line-height: 60px;
+  letter-spacing: 0%;
+  width: 100%;
+  height: auto;
+  min-height: auto;
+  color: #141414;
+  margin: 0;
+  font-variant-numeric: lining-nums proportional-nums;
+  display: block;
+  box-sizing: border-box;
+
+  // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
+  @media (max-width: 1023px) {
+    font-family: 'Inter', $font-family;
+    font-weight: 700;
+    font-style: normal; // Bold is achieved through font-weight: 700
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    font-variant-numeric: lining-nums proportional-nums;
+    width: 343px;
+    height: 117px;
+    opacity: 1;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 32px;
+    line-height: 100%;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 32px;
+    line-height: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    font-size: 48px;
+    line-height: 60px;
+  }
+}
+
+.description {
+  font-family: 'Inter', $font-family;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 30px;
+  letter-spacing: 0px;
+  width: 100%;
+  height: auto;
+  color: #404040;
+  margin: 0;
+  font-variant-numeric: lining-nums proportional-nums;
+  display: block;
+  box-sizing: border-box;
+  text-align: justify;
+
+  @media (max-width: 767px) {
+    font-size: 16px;
+    line-height: 24px;
+    text-align: justify;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    max-width: 635px;
+    font-size: 18px;
+    line-height: 28px;
+    text-align: justify;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 1;
+    font-size: 18px;
+    line-height: 30px;
+  }
+}
+
+// Image Area (Right Column - 30-40% width)
+.imageArea {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  @media (min-width: 1024px) {
+    width: 42%; // Fluid percentage to prevent text overlap
+    padding-top: 70px; // Shift image down slightly at 1024
+  }
+
+  @media (min-width: 1366px) {
+    width: 40%; // Locked percentage (effectively fixed in 1440 max-width)
+    padding-top: 0; // Reset for larger screens
+  }
+}
+
+.imageCollage {
+  position: relative;
+  width: 100%;
+  max-width: 615px;
+  height: auto;
+  aspect-ratio: 615 / 416;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  // background: linear-gradient(180deg, rgba(251, 229, 208, 0.1) 0%, rgba(251, 229, 208, 0) 100%);
+  // box-shadow: 0px 2.77px 2.77px 0px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    max-width: 615px;
+    min-width: auto;
+    height: auto;
+    aspect-ratio: 615 / 416;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    width: 100%;
+    max-width: 500px; // Reduced width for tablet
+    min-width: auto;
+    height: auto;
+    min-height: auto;
+    aspect-ratio: 615 / 416;
+    margin: 0 auto; // Center the image
+  }
+}
+
+.imageLeftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  height: 100%;
+}
+
+.imageTopLeft {
+  position: relative;
+  width: 100%;
+  height: 50%;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.imageBottomLeft {
+  position: relative;
+  width: 100%;
+  height: 50%;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.imageRight {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.collageImage {
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+// The Yoga Institute Section
+.instituteSection {
+  width: 100%;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px 60px 24px;
+  gap: 30px; // Gap 30px as requested
+  opacity: 1;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    padding: 0 24px 70px 24px;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 60px 40px; // Middle Desktop
+    min-height: 867px;
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
+  }
+}
+
+.instituteWrapper {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: stretch;
+
+  @media (min-width: 1024px) {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    grid-template-areas:
+      "image heading"
+      "image content";
+    gap: 20px 29.25px; // Row gap 20px, Column gap 29.25px
+    align-items: flex-start;
+    height: auto;
+    min-height: 490px;
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  @media (min-width: 1366px) {
+    height: 490px;
+    gap: 29.25px 29.25px;
+  }
+}
+
+.instituteImageArea {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  // Hide on mobile/tablet (responsive, s, m, l)
+  @media (max-width: 1023px) {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    display: flex;
+    grid-area: image;
+    width: 100%; // Grid item takes full width of its area
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1366px) {
+    width: auto;
+  }
+}
+
+.instituteImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  min-height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  display: block;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    height: 400px;
+    min-height: 400px;
+    max-width: 450px; // Reduced width for tablet
+    margin: 0 auto; // Center the image
+  }
+
+  @media (min-width: 1024px) {
+    height: 500px;
+    min-height: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%; // Fill its 42% column
+    height: auto;
+    aspect-ratio: 534 / 490;
+    opacity: 1;
+    transform: rotate(0deg);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 93.47%, rgba(0, 0, 0, 0.4) 100%);
+      pointer-events: none;
+    }
+  }
+
+  @media (min-width: 1366px) {
+    width: 534px; // Restore fixed width
+    height: 490px;
+  }
+}
+
+.instituteImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+// Mobile Image Area - Only visible on responsive breakpoints (s, m, l)
+// Placed after 1st paragraph
+.instituteMobileImageArea {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  margin-bottom: 0;
+
+  // Hide on desktop (1024px+)
+  @media (min-width: 1024px) {
+    display: none;
+  }
+
+  // Small breakpoint (mobile)
+  @media (max-width: 767px) {
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+
+  // Medium breakpoint (tablet)
+  @media (min-width: 768px) and (max-width: 1023px) {
+    margin-top: 30px;
+    margin-bottom: 0;
+  }
+}
+
+.instituteMobileImageWrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+
+  // Small breakpoint (mobile)
+  @media (max-width: 767px) {
+    height: 250px;
+    min-height: 250px;
+    max-width: 100%;
+  }
+
+  // Medium breakpoint (tablet)
+  @media (min-width: 768px) and (max-width: 1023px) {
+    height: 400px;
+    min-height: 400px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+.instituteMobileImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+.instituteContentArea {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: flex-start;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 1024px) {
+    grid-area: content;
+    width: 100%;
+    height: auto;
+    gap: 30px;
+  }
+
+  @media (min-width: 1366px) {
+    width: auto;
+  }
+}
+
+.instituteHeading {
+  font-family: 'Inter', $font-family;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 45.75px;
+  line-height: 125%;
+  letter-spacing: 3%;
+  width: 100%;
+  max-width: 489px;
+  height: auto;
+  color: #000000;
+  margin: 0;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    height: auto;
+    font-size: 28px; // Reduced to fit on one line
+    line-height: 125%;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    width: 100%;
+    max-width: 489px;
+    height: auto;
+    font-size: 38px;
+    line-height: 125%;
+  }
+
+  @media (min-width: 1024px) {
+    grid-area: heading;
+    width: 100%;
+    font-size: 45.75px;
+    line-height: 125%;
+  }
+}
+
+.instituteDescription {
+  font-family: 'Inter', $font-family;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  text-align: justify;
+  width: 100%;
+  max-width: 717px;
+  height: auto;
+  color: #4A5565;
+  margin: 0;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    height: auto;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: justify;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    width: 100%;
+    max-width: 717px;
+    height: auto;
+    font-size: 18px;
+    line-height: 26px;
+    text-align: justify;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: none; // Fluid width in middle range
+    font-size: 20px;
+    line-height: 28px;
+    text-align: justify;
+  }
+
+  @media (min-width: 1366px) {
+    max-width: 717px; // Restore fixed max-width
+  }
+}
+
+.instituteBottomContent {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 1280px;
+    height: auto;
+    gap: 30px;
+    margin-top: 0;
+    text-align: justify;
+  }
+}
+
+.instituteParagraph {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #4A5565;
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0%;
+  text-align: justify;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 18px;
+    line-height: 28px;
+    text-align: justify;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 28px;
+    text-align: justify;
+  }
+}
+
+// Legacy of Our Foundation Section
+.legacySection {
+  width: 100%;
+  background: linear-gradient(180deg, #FFF4E9 0%, #FFF4E9 100%);
+  padding: 40px 24px 60px 24px;
+  min-height: 728px;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  opacity: 1;
+  transform: rotate(0deg);
+  overflow: hidden;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    padding: 50px 24px 70px 24px;
+    gap: 35px;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 60px 40px; // Middle Desktop
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
+  }
+}
+
+.legacyHeader {
+  width: 100%;
+  max-width: 1280px; // Width 1280 as requested
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    gap: 22px;
+  }
+
+  @media (min-width: 1024px) {
+    gap: 32px;
+  }
+}
+
+.legacyTitle {
+  font-family: 'Inter', $font-family;
+  font-size: 32px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 100%;
+  color: #1A1A1A;
+  margin: 0;
+  text-align: center;
+  vertical-align: middle;
+  font-variant-numeric: lining-nums proportional-nums;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 48px;
+    width: auto;
+    max-width: 726px;
+    height: auto;
+  }
+
+  @media (min-width: 1366px) {
+    width: 726px; // Restore fixed width
+    height: 58px;
+  }
+}
+
+.legacySubtitle {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #262626;
+  margin: 0;
+  max-width: 800px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 18px;
+    line-height: 28px;
+    width: 717px;
+    height: 56px;
+  }
+}
+
+.exploreMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FF6347;
+  text-decoration: none;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+}
+
+.arrowIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.legacyBody {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: rotate(0deg);
+  margin: 0 auto;
+  gap: 0;
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: auto;
+    gap: 0;
+  }
+
+  @media (min-width: 1366px) {
+    width: 1280px; // Restore absolute width
+  }
+}
+
+.legacyCardWrapper {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  overflow: hidden;
+  transition: height 0.5s ease-in-out;
+  margin-bottom: 0;
+
+  @media (min-width: 1024px) {
+    min-height: 437px;
+  }
+}
+
+.legacyCard {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0;
+  border-radius: 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(30px);
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out, visibility 0.5s ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+  will-change: opacity, transform;
+  height: auto;
+
+  @media (min-width: 768px) {
+    padding: 50px;
+    gap: 50px;
+  }
+
+  @media (min-width: 1024px) {
+    display: grid;
+    grid-template-columns: 303px 1fr;
+    grid-template-areas:
+      "image name"
+      "image role"
+      "image content";
+    grid-template-rows: auto auto 1fr;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 20px 26px;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 437px;
+    height: auto;
+    margin: 0 auto;
+    align-content: flex-start; // Ensure content aligns neatly at top
+  }
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    position: absolute;
+    pointer-events: auto;
+    z-index: 2;
+    will-change: auto;
+    height: auto;
+  }
+}
+
+.legacyImageArea {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (min-width: 1024px) {
+    grid-area: image;
+    width: 303px;
+    flex-shrink: 0;
+    padding-top: 0; // Align with top for neat layout at 1024
+    align-items: flex-start;
+  }
+
+  @media (min-width: 1366px) {
+    padding-top: 0;
+  }
+}
+
+// Target only the first legacy card (Shri Yogendra ji) at 1024px
+.legacyCard:first-child .legacyImageArea {
+  @media (min-width: 1024px) and (max-width: 1365px) {
+    padding-top: 20px; // Move image down a little
+  }
+}
+
+.legacyImageWrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 100%);
+  display: block;
+  opacity: 1;
+  transform: rotate(0deg);
+  border-radius: 20px;
+  
+  // Responsive breakpoints (s, m, l) - Handle image sizing
+  @media (max-width: 767px) {
+    aspect-ratio: 3 / 4;
+    height: auto;
+    max-width: 100%;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    height: 500px;
+    min-height: 500px;
+    max-width: 350px; // Reduced width for tablet
+    margin: 0 auto; // Center the image
+    aspect-ratio: 3 / 4;
+  }
+
+  @media (min-width: 1024px) {
+    width: 303px;
+    height: 437px;
+    min-height: 437px;
+    max-width: 303px;
+    aspect-ratio: auto;
+  }
+}
+
+// Target only the first legacy card (Shri Yogendra ji) at 1024px - increase image height
+.legacyCard:first-child .legacyImageWrapper {
+  @media (min-width: 1024px) and (max-width: 1365px) {
+    height: 480px; // Increased height
+    min-height: 480px;
+  }
+}
+
+.legacyImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+// Desktop Image - Hidden on responsive breakpoints
+.legacyImageDesktop {
+  @media (max-width: 1023px) {
+    display: none;
+  }
+}
+
+// Mobile Image - Hidden on desktop, visible on responsive breakpoints
+.legacyImageMobile {
+  display: none;
+
+  @media (max-width: 1023px) {
+    display: block;
+  }
+}
+
+.legacyContentArea {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 1024px) {
+    grid-area: content;
+    flex: 1;
+    height: auto;
+    gap: 24px;
+    max-width: 926px;
+    align-self: flex-start; // Align content to top for neat layout
+  }
+
+  @media (min-width: 1366px) {
+    width: 951px;
+    max-width: 926px;
+  }
+
+  &.reducedParagraphGap {
+    @media (min-width: 1024px) {
+      gap: 8px;
+    }
+  }
+}
+
+.legacyName {
+  font-family: $font-family;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $about-text-primary;
+  margin: 0;
+
+  @media (min-width: 1024px) {
+    grid-area: name;
+    font-size: 40px;
+    align-self: flex-start; // Ensure name aligns to top
+  }
+}
+
+.legacyRole {
+  font-family: $font-family;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FF6347;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 13px;
+  }
+
+  @media (min-width: 1024px) {
+    grid-area: role;
+    font-size: 14px;
+    align-self: flex-start; // Ensure role aligns to top
+  }
+}
+
+// Desktop Name/Role - Hidden on responsive breakpoints
+.legacyNameDesktop,
+.legacyRoleDesktop {
+  @media (max-width: 1023px) {
+    display: none;
+  }
+}
+
+// Mobile Name/Role Container - Only visible on responsive breakpoints
+.legacyNameRoleMobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-top: 16px;
+  width: 100%;
+  min-width: 0; // Allow container to shrink
+  padding: 0 8px; // Small padding to prevent edge touching
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+// Mobile Name - Only visible on responsive breakpoints
+.legacyNameMobile {
+  font-family: $font-family;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $about-text-primary;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap !important; // Force single line - higher specificity
+  display: inline-block;
+  width: auto;
+  min-width: 0;
+  max-width: calc(100% - 16px); // Account for container padding
+  overflow: visible;
+  font-size: 20px; // Smaller base font for small mobile
+
+  // Small mobile (max-width: 767px)
+  @media (max-width: 480px) {
+    font-size: 18px; // Very small screens
+  }
+
+  @media (min-width: 481px) and (max-width: 767px) {
+    font-size: 22px; // Small mobile
+  }
+
+  // Medium breakpoint (tablet)
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 36px;
+    max-width: 100%;
+  }
+}
+
+// Mobile Role - Only visible on responsive breakpoints
+.legacyRoleMobile {
+  font-family: $font-family;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FF6347;
+  margin: 0;
+  text-align: center;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 13px;
+  }
+}
+
+.legacyParagraph {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #0D0D0D;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0%;
+  opacity: 1;
+  transform: rotate(0deg);
+  width: 100%;
+  text-align: justify;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 18px;
+    text-align: justify;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 20px;
+    line-height: 30px;
+    text-align: justify;
+    max-width: 100%;
+    width: 100%;
+    // min-height: 120px;
+    // Ensure consistent line length by controlling first line
+    text-align-last: left;
+    // Prevent excessive word spacing in justify
+    word-spacing: normal;
+    // Ensure both paragraphs have same effective width
+    box-sizing: border-box;
+  }
+}
+
+.readMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1A1A;
+  text-decoration: none;
+  margin-top: 8px;
+  transition: opacity 0.2s;
+  width: fit-content;
+
+  @media (max-width: 1023px) {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+}
+
+.legacyPagination {
+  width: 100%;
+  max-width: 1440px;
+  margin: 30px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+
+  // Reduce gap between "Read More" and dots on tablet
+  @media (min-width: 768px) and (max-width: 1023px) {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+
+  // @media (min-width: 768px) {
+  //   margin-top: 40px;
+  //   padding-top: 30px;
+  // }
+}
+
+.paginationDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s;
+
+  &[aria-pressed="true"] {
+    background-color: #FF6347;
+    border-color: #FF6347;
+    width: 12px;
+    height: 12px;
+  }
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  @media (min-width: 768px) {
+    width: 14px;
+    height: 14px;
+
+    &[aria-pressed="true"] {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+// Blessings Section
+.blessingsSection {
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 40px 24px 60px 24px;
+  overflow: hidden;
+  min-height: 693px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  opacity: 1;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    padding: 50px 24px 70px 24px;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 60px 40px; // Middle Desktop
+  }
+
+  @media (min-width: 1366px) {
+    padding: 60px 80px; // Restore original desktop padding
+  }
+}
+
+.blessingsContainer {
+  width: 100%;
+  max-width: 1280px; // Width 1280 as requested
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    gap: 24px;
+  }
+
+  @media (min-width: 1024px) {
+    gap: 30px;
+  }
+}
+
+.blessingsTopRow {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    gap: 24px;
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 29.25px; // Precise gap as requested
+  }
+}
+
+.blessingsContent {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0; // Allow content to shrink and prevent overflow
+  overflow: visible; // Prevent cropping
+
+  @media (max-width: 1023px) {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 1024px) {
+    width: 58%; // Fluid width
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1366px) {
+    width: 717px; // Restore fixed width
+  }
+}
+
+.blessingsTitle {
+  font-family: 'Inter', $font-family;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000000;
+  margin: 0;
+
+  // Responsive breakpoints (s, m, l mobiles) - max-width: 1023px
+  @media (max-width: 1023px) {
+    font-family: 'Inter', $font-family;
+    font-weight: 700;
+    font-style: normal; // Bold is achieved through font-weight: 700
+    font-size: 28px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    font-variant-numeric: lining-nums proportional-nums;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 40px;
+  }
+}
+
+.blessingsTextWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.blessingsParagraph {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4A5565;
+  margin: 0;
+  font-weight: 500;
+  text-align: justify;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 18px;
+    text-align: justify;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    height: auto; // Fluid height in middle range
+    font-size: 20px;
+    letter-spacing: 0%;
+    font-weight: 500;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1365px) {
+    line-height: 28px;
+    text-align: justify;
+  }
+
+  @media (min-width: 1366px) {
+    width: 717px;
+    height: 392px; // Restore fixed dimensions
+    text-align: left;
+  }
+}
+
+.blessingsBottomParagraph {
+  font-family: 'Inter', $font-family;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4A5565;
+  margin: 0;
+  font-weight: 500;
+  text-align: justify;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 18px;
+    text-align: justify;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 1280px;
+    min-height: auto;
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: 0%;
+    text-align: justify;
+  }
+}
+
+.blessingsImageWrapper {
+  position: relative;
+  width: 534px;
+  height: 523px;
+  border-radius: 9.75px;
+  overflow: hidden;
+  flex-shrink: 0;
+  opacity: 1;
+  transform: rotate(0deg);
+
+  @media (max-width: 767px) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 534 / 523;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    width: 100%;
+    max-width: 450px; // Reduced width for tablet
+    height: auto;
+    aspect-ratio: 534 / 523;
+    margin: 0 auto; // Center the image
+  }
+
+  @media (min-width: 1024px) {
+    width: 40%; // Fluid width (increased from 38% for better balance)
+    margin-top: 50px; // Shift image down at 1024
+    aspect-ratio: 534 / 523;
+  }
+
+  @media (min-width: 1366px) {
+    width: 534px; // Restore fixed width
+    height: 523px;
+    margin-top: 0; // Reset for larger screens
+  }
+}
+
+.blessingsImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
