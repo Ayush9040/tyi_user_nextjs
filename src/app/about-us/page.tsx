@@ -807,15 +807,10 @@ export default function AboutUsPage() {
               {/* Active Progress Line */}
               <div
                 className={styles.timelineProgressBar}
-                style={isMobile ? {
-                  height: clickedDotIndex === null
-                    ? `calc((100% - 56px) * ${activeFactIndex / (FACTS_DATA.length - 1)})`
-                    : `calc((100% - 56px) * ${clickedDotIndex / (FACTS_DATA.length - 1)})`,
-                  width: '3px'
-                } : {
+                style={{
                   width: clickedDotIndex === null
-                    ? `calc((100% - 200px) * ${activeFactIndex / (FACTS_DATA.length - 1)})`
-                    : `calc((100% - 200px) * ${clickedDotIndex / (FACTS_DATA.length - 1)})`
+                    ? `calc((100% - 120px) * ${activeFactIndex / (FACTS_DATA.length - 1)})`
+                    : `calc((100% - 120px) * ${clickedDotIndex / (FACTS_DATA.length - 1)})`
                 }}
               ></div>
 

@@ -1684,12 +1684,13 @@ opacity: 1;
   align-items: flex-start;
 
   @media (max-width: 767px) {
-    flex-direction: column;
-    min-width: auto;
+    flex-direction: row;
+    min-width: 800px;
     width: 100%;
-    padding: 20px 24px;
-    min-height: auto;
+    padding: 20px 16px;
+    min-height: 180px;
     align-items: flex-start;
+    overflow-x: auto;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -1722,15 +1723,12 @@ opacity: 1;
   transition: all 0.3s ease;
 
   @media (max-width: 767px) {
-    // Vertical line on mobile - aligned with center of dots
-    // Start from center of first dot: track padding (20px) + half inactive dot (8px) = 28px
-    top: 28px;
-    // End at center of last dot: use bottom with padding instead of extending to edge
-    bottom: 28px;
-    left: 40px; // Positioned at center: 24px track padding + 16px (to center both 16px and 64px dots)
-    right: auto;
-    width: 2px;
-    height: auto;
+    // Horizontal line on mobile - keep it horizontal
+    top: 72px;
+    left: 60px; // Start from center of first dot
+    right: 60px; // End at center of last dot
+    height: 2px;
+    width: auto;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -1756,13 +1754,12 @@ opacity: 1;
   box-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
 
   @media (max-width: 767px) {
-    // Vertical progress bar on mobile - aligned with baseline
-    // Start from center of first dot: track padding (20px) + half inactive dot (8px) = 28px
-    top: 28px;
-    left: 39px; // Positioned at center: 40px (line center) - 0.5px (to center 3px bar on 2px line)
-    width: 3px;
-    height: 0; // Will be set dynamically via inline style
-    transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    // Horizontal progress bar on mobile
+    top: 72px;
+    left: 60px; // Start from center of first dot
+    height: 3px;
+    width: 0; // Will be set dynamically via inline style
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -1785,6 +1782,12 @@ opacity: 1;
   // Account for half widths of first and last dot wrappers
   // Using fixed wrapper width (120px) means center is at 60px
   padding: 0 60px; // Center of 120px wrappers
+
+  @media (max-width: 767px) {
+    left: 16px; // Match track padding
+    right: 16px;
+    padding: 0 60px; // Center of dot wrappers
+  }
 
   @media (min-width: 768px) and (max-width: 1023px) {
     left: 24px; // Match track padding
@@ -1819,11 +1822,11 @@ opacity: 1;
   z-index: 5;
 
   @media (max-width: 767px) {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
-    justify-content: flex-start;
+    justify-content: space-between;
     gap: 0;
-    width: auto;
+    width: 100%;
   }
 }
 
@@ -1854,21 +1857,22 @@ opacity: 1;
   }
 
   @media (max-width: 767px) {
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    width: 100%;
-    min-height: auto;
-    padding-top: 0;
-    padding-left: 0; // No padding, dots will be positioned with margins
+    width: auto;
+    min-height: 120px;
+    padding-top: 20px;
+    padding-left: 0;
     padding-right: 0;
-    gap: 16px;
-    margin-bottom: 20px;
+    gap: 0;
+    margin-bottom: 0;
     position: relative;
+    flex-shrink: 0;
 
     &.active {
-      min-height: auto;
-      padding-bottom: 0;
-      margin-bottom: 24px;
+      min-height: 280px;
+      padding-bottom: 20px;
+      margin-bottom: 0;
     }
   }
 
@@ -1929,28 +1933,28 @@ opacity: 1;
   }
 
   @media (max-width: 767px) {
-    position: static;
-    transform: none;
-    top: auto;
-    left: auto;
-    text-align: left;
-    font-size: 14px;
+    position: absolute;
+    transform: translateX(-50%);
+    top: 100px;
+    left: 50%;
+    text-align: center;
+    font-size: 12px;
     margin-left: 0;
-    white-space: normal;
+    white-space: nowrap;
     flex-shrink: 0;
 
     &.active {
-      position: static;
-      transform: none;
-      top: auto;
-      left: auto;
-      font-size: 28px;
+      position: absolute;
+      transform: translateX(-50%);
+      top: 120px;
+      left: 50%;
+      font-size: 20px;
       font-weight: 700;
       color: #CA4625;
       width: auto;
       height: auto;
       line-height: 1.2;
-      text-align: left;
+      text-align: center;
       margin-left: 0;
     }
   }
@@ -2051,19 +2055,14 @@ opacity: 1;
   }
 
   @media (max-width: 767px) {
-    margin-top: 0;
+    margin-top: 24px; // Center dot on horizontal line at 72px (20px track + 20px wrapper + 24px margin + 8px half = 72px)
     margin-right: 0;
+    margin-left: 0;
     flex-shrink: 0;
-    // Line is at 40px (24px track padding + 16px offset)
-    // Inactive dot (16px): center at 40px, so left edge at 40px - 8px = 32px
-    // Wrapper starts at track padding (24px), so margin-left: 32px - 24px = 8px
-    margin-left: 8px;
 
     &.active {
-      margin-top: 0;
-      // Active dot (64px): center at 40px, so left edge at 40px - 32px = 8px
-      // Wrapper starts at track padding (24px), so margin-left: 8px - 24px = -16px
-      margin-left: -16px;
+      margin-top: 0; // Active dot centers perfectly on line (no margin needed)
+      margin-left: 0;
       margin-right: 0;
     }
   }
@@ -4423,12 +4422,13 @@ opacity: 1;
   align-items: flex-start;
 
   @media (max-width: 767px) {
-    flex-direction: column;
-    min-width: auto;
+    flex-direction: row;
+    min-width: 800px;
     width: 100%;
-    padding: 20px 24px;
-    min-height: auto;
+    padding: 20px 16px;
+    min-height: 180px;
     align-items: flex-start;
+    overflow-x: auto;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -4461,15 +4461,12 @@ opacity: 1;
   transition: all 0.3s ease;
 
   @media (max-width: 767px) {
-    // Vertical line on mobile - aligned with center of dots
-    // Start from center of first dot: track padding (20px) + half inactive dot (8px) = 28px
-    top: 28px;
-    // End at center of last dot: use bottom with padding instead of extending to edge
-    bottom: 28px;
-    left: 40px; // Positioned at center: 24px track padding + 16px (to center both 16px and 64px dots)
-    right: auto;
-    width: 2px;
-    height: auto;
+    // Horizontal line on mobile - keep it horizontal
+    top: 72px;
+    left: 60px; // Start from center of first dot
+    right: 60px; // End at center of last dot
+    height: 2px;
+    width: auto;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -4495,13 +4492,12 @@ opacity: 1;
   box-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
 
   @media (max-width: 767px) {
-    // Vertical progress bar on mobile - aligned with baseline
-    // Start from center of first dot: track padding (20px) + half inactive dot (8px) = 28px
-    top: 28px;
-    left: 39px; // Positioned at center: 40px (line center) - 0.5px (to center 3px bar on 2px line)
-    width: 3px;
-    height: 0; // Will be set dynamically via inline style
-    transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    // Horizontal progress bar on mobile
+    top: 72px;
+    left: 60px; // Start from center of first dot
+    height: 3px;
+    width: 0; // Will be set dynamically via inline style
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -4524,6 +4520,12 @@ opacity: 1;
   // Account for half widths of first and last dot wrappers
   // Using fixed wrapper width (120px) means center is at 60px
   padding: 0 60px; // Center of 120px wrappers
+
+  @media (max-width: 767px) {
+    left: 16px; // Match track padding
+    right: 16px;
+    padding: 0 60px; // Center of dot wrappers
+  }
 
   @media (min-width: 768px) and (max-width: 1023px) {
     left: 24px; // Match track padding
@@ -4558,11 +4560,11 @@ opacity: 1;
   z-index: 5;
 
   @media (max-width: 767px) {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
-    justify-content: flex-start;
+    justify-content: space-between;
     gap: 0;
-    width: auto;
+    width: 100%;
   }
 }
 
@@ -4593,21 +4595,22 @@ opacity: 1;
   }
 
   @media (max-width: 767px) {
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    width: 100%;
-    min-height: auto;
-    padding-top: 0;
-    padding-left: 0; // No padding, dots will be positioned with margins
+    width: auto;
+    min-height: 120px;
+    padding-top: 20px;
+    padding-left: 0;
     padding-right: 0;
-    gap: 16px;
-    margin-bottom: 20px;
+    gap: 0;
+    margin-bottom: 0;
     position: relative;
+    flex-shrink: 0;
 
     &.active {
-      min-height: auto;
-      padding-bottom: 0;
-      margin-bottom: 24px;
+      min-height: 280px;
+      padding-bottom: 20px;
+      margin-bottom: 0;
     }
   }
 
@@ -4668,28 +4671,28 @@ opacity: 1;
   }
 
   @media (max-width: 767px) {
-    position: static;
-    transform: none;
-    top: auto;
-    left: auto;
-    text-align: left;
-    font-size: 14px;
+    position: absolute;
+    transform: translateX(-50%);
+    top: 100px;
+    left: 50%;
+    text-align: center;
+    font-size: 12px;
     margin-left: 0;
-    white-space: normal;
+    white-space: nowrap;
     flex-shrink: 0;
 
     &.active {
-      position: static;
-      transform: none;
-      top: auto;
-      left: auto;
-      font-size: 28px;
+      position: absolute;
+      transform: translateX(-50%);
+      top: 120px;
+      left: 50%;
+      font-size: 20px;
       font-weight: 700;
       color: #CA4625;
       width: auto;
       height: auto;
       line-height: 1.2;
-      text-align: left;
+      text-align: center;
       margin-left: 0;
     }
   }
@@ -4790,19 +4793,14 @@ opacity: 1;
   }
 
   @media (max-width: 767px) {
-    margin-top: 0;
+    margin-top: 24px; // Center dot on horizontal line at 72px (20px track + 20px wrapper + 24px margin + 8px half = 72px)
     margin-right: 0;
+    margin-left: 0;
     flex-shrink: 0;
-    // Line is at 40px (24px track padding + 16px offset)
-    // Inactive dot (16px): center at 40px, so left edge at 40px - 8px = 32px
-    // Wrapper starts at track padding (24px), so margin-left: 32px - 24px = 8px
-    margin-left: 8px;
 
     &.active {
-      margin-top: 0;
-      // Active dot (64px): center at 40px, so left edge at 40px - 32px = 8px
-      // Wrapper starts at track padding (24px), so margin-left: 8px - 24px = -16px
-      margin-left: -16px;
+      margin-top: 0; // Active dot centers perfectly on line (no margin needed)
+      margin-left: 0;
       margin-right: 0;
     }
   }
