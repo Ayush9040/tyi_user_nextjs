@@ -2660,13 +2660,18 @@ opacity: 1;
   box-sizing: border-box;
   align-items: stretch;
 
-  // Hide on mobile (s, m, l - max-width: 1023px)
-  @media (max-width: 1023px) {
+  // Hide on mobile (below 768px)
+  @media (max-width: 767px) {
     display: none;
+  }
+
+  // Show on tablet (768px and above)
+  @media (min-width: 768px) {
+    display: grid;
   }
 }
 
-// Mobile Swiper Wrapper - Hidden on desktop, shown on mobile
+// Mobile Swiper Wrapper - Hidden on desktop/tablet, shown on mobile only
 .gallerySwiperWrapper {
   display: none;
   width: 100%;
@@ -2674,18 +2679,18 @@ opacity: 1;
   padding: 0;
   margin: 0;
 
-  // Show on mobile (s, m, l - max-width: 1023px)
-  @media (max-width: 1023px) {
+  // Show only on mobile (below 768px)
+  @media (max-width: 767px) {
     display: block;
   }
 
-  // Ensure it's hidden on desktop to prevent hydration issues
-  @media (min-width: 1024px) {
+  // Hide on tablet and desktop (768px and above)
+  @media (min-width: 768px) {
     display: none !important;
   }
 }
 
-// Mobile Swiper - Only visible on mobile (s, m, l)
+// Mobile Swiper - Only visible on mobile (below 768px)
 .gallerySwiper {
   width: 100%;
   padding-bottom: 40px;
@@ -2694,9 +2699,14 @@ opacity: 1;
   padding-left: 0;
   padding-right: 0;
 
-  // Show on mobile (s, m, l - max-width: 1023px)
-  @media (max-width: 1023px) {
+  // Show only on mobile (below 768px)
+  @media (max-width: 767px) {
     display: block;
+  }
+
+  // Hide on tablet and desktop (768px and above)
+  @media (min-width: 768px) {
+    display: none;
   }
 
   // Ensure Swiper slides are properly sized

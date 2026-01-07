@@ -178,12 +178,12 @@ export default function AboutUsPage() {
     setIsMounted(true);
   }, []);
 
-  // Detect mobile for gallery section (max-width: 1023px)
+  // Detect mobile for gallery section (below 768px - tablet and above show desktop view)
   useEffect(() => {
     if (!isMounted) return;
 
     const checkGalleryMobile = () => {
-      const galleryMobile = window.innerWidth <= 1023;
+      const galleryMobile = window.innerWidth < 768; // Only show Swiper below 768px
       setIsGalleryMobile(galleryMobile);
     };
 
