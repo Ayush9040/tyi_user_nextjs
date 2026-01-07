@@ -2537,20 +2537,6 @@ opacity: 1;
   box-sizing: border-box;
   padding: 0;
 
-  @media (min-width: 768px) and (max-width: 1023px) {
-    gap: 30px;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  @media (min-width: 1024px) {
-    gap: 40px;
-  }
-
-  @media (max-width: 1023px) {
-    // Ensure proper spacing on mobile
-    gap: 20px;
-  }
 }
 
 .galleryTextContent {
@@ -2578,109 +2564,36 @@ opacity: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr); // 3 Columns for desktop
   grid-template-rows: repeat(2, auto); // 2 Rows
-  gap: 8px;
+  gap: 10px;
   width: 100%;
-  max-width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
   box-sizing: border-box;
   align-items: stretch;
-
-  // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
-  // Same pattern as our-legacy gallery
-  @media (max-width: 1023px) {
-    grid-template-columns: 167px 1fr; // Fixed width for left column (167px), flexible for right
-    grid-template-rows: auto auto; // 2 rows for slide 1 (images 1, 2, 3)
-    column-gap: 7px; // Same gap as our-legacy
-    row-gap: 7px;
-  }
-
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr); // 3 Columns
-    grid-template-rows: repeat(2, auto); // 2 Rows
-    gap: 10px;
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
 }
 
 .gridImageWrapper {
   position: relative;
   width: 100%;
-  border-radius: 0;
+  border-radius: 12px;
   overflow: hidden;
   background-color: #EEE;
-  aspect-ratio: 4 / 3; // Default aspect ratio
-  min-height: 80px;
+  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: auto;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
-  // Same styling as our-legacy gallery
-  @media (max-width: 1023px) {
-    border-radius: 8px; // Same as our-legacy
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); // Same as our-legacy
-    
-    // Image 1 - Top Left (gallery_1) - 167x167px
-    &:nth-child(1) {
-      grid-column: 1;
-      grid-row: 1;
-      width: 167px;
-      height: 167px;
-      aspect-ratio: 1;
-      opacity: 1;
-      flex-shrink: 0;
-    }
-
-    // Image 2 - Right side tall image (gallery_2)
-    &:nth-child(2) {
-      grid-column: 2;
-      grid-row: 1 / 3; // Spans 2 rows on right side
-      aspect-ratio: auto;
-      height: 342px; // Match the original height (167px + 7px gap + 167px + 1px)
-      opacity: 1;
-      width: 100%;
-    }
-
-    // Image 3 - Bottom Left (gallery_3) - 167x167px
-    &:nth-child(3) {
-      grid-column: 1;
-      grid-row: 2;
-      width: 167px;
-      height: 167px;
-      aspect-ratio: 1;
-      opacity: 1;
-      flex-shrink: 0;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    border-radius: 12px;
-    aspect-ratio: 4 / 3;
-    width: 100%;
-    height: 100%;
-    min-height: auto;
-    box-shadow: none;
-  }
-
-  // Tall image (image 2) - spans 2 rows on desktop, right side on mobile
+  // Tall image (image 2) - spans 2 rows on desktop
   &.tallImage {
-    @media (min-width: 1024px) {
-      grid-row: 1 / 3; // Span from row 1 to row 3 (spans 2 rows)
-      grid-column: 2; // Middle column
-      aspect-ratio: auto;
-      height: 100%;
-      min-height: 100%;
-      border-radius: 12px;
-    }
-    @media (max-width: 1023px) {
-      grid-column: 2; // Right column
-      grid-row: 1 / 3; // Spans 2 rows
-      aspect-ratio: auto;
-      height: 342px; // Match the original height
-      opacity: 1;
-      border-radius: 8px;
-    }
+    grid-row: 1 / 3; // Span from row 1 to row 3 (spans 2 rows)
+    grid-column: 2; // Middle column
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 100%;
+    border-radius: 12px;
   }
 }
 
@@ -2688,52 +2601,24 @@ opacity: 1;
 .galleryPair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   box-sizing: border-box;
-  grid-column: 3; // Right column on desktop
-  grid-row: 2; // Bottom row on desktop
+  grid-column: 3;
+  grid-row: 2;
   height: 100%;
   align-items: stretch;
-
-  // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
-  @media (max-width: 1023px) {
-    grid-column: 1 / 3; // Span full width on mobile
-    grid-row: 4; // Fourth row on mobile
-    gap: 7px; // Match gallery grid gap
-  }
-
-  @media (min-width: 1024px) {
-    grid-column: 3;
-    grid-row: 2;
-    gap: 10px;
-  }
 
   .gridImageWrapper {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 0;
+    border-radius: 12px;
     overflow: hidden;
     background-color: #EEE;
     aspect-ratio: 4 / 3;
-    min-height: 80px;
-
-    // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
-    @media (max-width: 1023px) {
-      border-radius: 8px; // Same as our-legacy
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); // Same as our-legacy
-      aspect-ratio: 1; // Square aspect ratio for mobile
-    }
-
-    @media (min-width: 1024px) {
-      border-radius: 12px;
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      height: 100%;
-      min-height: auto;
-      box-shadow: none;
-    }
+    min-height: auto;
+    box-shadow: none;
   }
 }
 
@@ -2743,34 +2628,16 @@ opacity: 1;
   height: 100%;
   border-radius: inherit;
 
-  @media (max-width: 767px) {
-    object-position: center top;
-  }
-
-  // Specific fix for the pair images (5 & 6) on mobile
-  .galleryPair & {
-    @media (max-width: 767px) {
-      object-fit: cover;
-      object-position: center center; // Center alignment for certificate/portrait
-      border-radius: 0;
-    }
-  }
 }
 
-// Desktop Image - Hidden on responsive breakpoints
+// Desktop Image
 .gridImageDesktop {
-  @media (max-width: 1023px) {
-    display: none;
-  }
+  display: block;
 }
 
-// Mobile Image - Hidden on desktop, visible on responsive breakpoints
+// Mobile Image
 .gridImageMobile {
   display: none;
-
-  @media (max-width: 1023px) {
-    display: block;
-  }
 }
 
 // Gallery Swiper Container
@@ -2779,228 +2646,191 @@ opacity: 1;
   width: 100%;
   overflow: hidden;
   margin-top: 0;
+}
 
+// Desktop Grid Layout - Shows all 6 images
+.galleryGridDesktop {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 10px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  align-items: stretch;
+
+  // Hide on mobile (s, m, l - max-width: 1023px)
+  @media (max-width: 1023px) {
+    display: none;
+  }
+}
+
+// Mobile Swiper Wrapper - Hidden on desktop, shown on mobile
+.gallerySwiperWrapper {
+  display: none;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  margin: 0;
+
+  // Show on mobile (s, m, l - max-width: 1023px)
+  @media (max-width: 1023px) {
+    display: block;
+  }
+
+  // Ensure it's hidden on desktop to prevent hydration issues
   @media (min-width: 1024px) {
-    // On desktop, hide navigation buttons and pagination
-    .galleryNavButton,
-    .galleryPagination {
-      display: none;
+    display: none !important;
+  }
+}
+
+// Mobile Swiper - Only visible on mobile (s, m, l)
+.gallerySwiper {
+  width: 100%;
+  padding-bottom: 40px;
+  overflow: hidden;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+
+  // Show on mobile (s, m, l - max-width: 1023px)
+  @media (max-width: 1023px) {
+    display: block;
+  }
+
+  // Ensure Swiper slides are properly sized
+  :global(.swiper-slide) {
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin: 0;
+  }
+
+  // Swiper navigation buttons styling
+  :global(.swiper-button-next),
+  :global(.swiper-button-prev) {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    color: #333;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transform: scale(1.05);
+    }
+
+    &::after {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    // Smaller buttons on small screens
+    @media (max-width: 639px) {
+      width: 30px;
+      height: 30px;
+
+      &::after {
+        font-size: 14px;
+      }
     }
   }
 
-  @media (max-width: 1023px) {
-    margin-top: 0;
-    padding: 0;
-  }
-}
+  :global(.swiper-button-next) {
+    right: 8px;
 
-.gallerySwiperWrapper {
-  overflow: hidden;
-  width: 100%;
-  position: relative;
-
-  @media (max-width: 1023px) {
-    // Ensure proper spacing on mobile
-    margin: 0;
-    padding: 0;
-  }
-}
-
-.gallerySwiperTrack {
-  display: flex;
-  transition: transform 0.5s ease;
-  width: 100%;
-
-  @media (min-width: 1024px) {
-    // On desktop, show all slides in a row (no transform)
-    transform: none !important;
-  }
-}
-
-.gallerySlide {
-  min-width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-
-  @media (min-width: 1024px) {
-    // On desktop, slides are side by side
-    min-width: auto;
-    width: 100%;
+    @media (max-width: 639px) {
+      right: 4px;
+    }
   }
 
-  @media (max-width: 1023px) {
-    // Ensure slides don't shrink on mobile
-    flex-shrink: 0;
-    width: 100%;
-  }
-}
+  :global(.swiper-button-prev) {
+    left: 8px;
 
-// Hide slide 1 images (gallery_4, gallery_5, gallery_6) on mobile
-.gallerySlide1Image {
-  @media (max-width: 1023px) {
-    display: none;
-  }
-}
-
-// Gallery Navigation Buttons
-.galleryNavButton {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 10;
-  font-size: 16px;
-  color: #333;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(4px);
-
-  &:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 1);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transform: translateY(-50%) scale(1.05);
+    @media (max-width: 639px) {
+      left: 4px;
+    }
   }
 
-  &:disabled {
-    opacity: 0.25;
-    cursor: not-allowed;
-    pointer-events: none;
+  // Swiper pagination styling
+  :global(.swiper-pagination) {
+    bottom: 0;
+    position: absolute;
   }
 
-  @media (max-width: 767px) {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
-  }
-}
+  :global(.swiper-pagination-bullet) {
+    width: 8px;
+    height: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    transition: all 0.3s ease;
 
-.galleryNavLeft {
-  left: 8px;
-
-  @media (max-width: 767px) {
-    left: 4px;
-  }
-}
-
-.galleryNavRight {
-  right: 8px;
-
-  @media (max-width: 767px) {
-    right: 4px;
-  }
-}
-
-// Gallery Pagination Dots
-.galleryPagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  padding: 0;
-  width: 100%;
-
-  @media (min-width: 1024px) {
-    display: none;
-  }
-}
-
-.galleryPaginationDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: none;
-  background-color: rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
-  flex-shrink: 0;
-
-  &:hover {
-    background-color: rgba(0, 0, 0, 0.4);
-    transform: scale(1.2);
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.4);
+      transform: scale(1.2);
+    }
   }
 
-  &.active {
+  :global(.swiper-pagination-bullet-active) {
     background-color: rgba(0, 0, 0, 0.7);
     width: 28px;
     border-radius: 4px;
   }
 }
 
-// Slide 2 Gallery Grid - Only visible on mobile/responsive
-.galleryGridSlide2 {
-  display: none; // Hidden by default (desktop)
+// Swiper slide container
+.gallerySwiperSlide {
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: stretch;
+}
 
-  @media (max-width: 1023px) {
-    display: grid;
-    grid-template-columns: 167px 1fr; // Same as slide 1
-    grid-template-rows: auto auto; // 2 rows for gallery_4 and pair
-    column-gap: 7px;
-    row-gap: 7px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    align-items: stretch;
-  }
+// Grid for 3 images per slide in Swiper - CSS Grid layout
+.gallerySwiperGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  aspect-ratio: 1;
 
   .gridImageWrapper {
     position: relative;
     width: 100%;
-    border-radius: 8px;
+    aspect-ratio: 1;
+    border-radius: 0;
     overflow: hidden;
     background-color: #EEE;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    aspect-ratio: 1; // Square
-    min-height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 
-    // Image 4 - First row, left
+    // First child (gallery_1 or gallery_4) - top left
     &:nth-child(1) {
       grid-column: 1;
       grid-row: 1;
-      width: 167px;
-      height: 167px;
-      aspect-ratio: 1;
-      opacity: 1;
     }
-  }
 
-  .galleryPair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    width: 100%;
-    box-sizing: border-box;
-    grid-column: 1 / 3; // Span full width
-    grid-row: 2; // Second row
-    align-items: stretch;
-
-    .gridImageWrapper {
-      position: relative;
-      width: 100%;
+    // Second child (gallery_2 or gallery_5) - tall right, spans both rows
+    &.tallImage {
+      grid-column: 2;
+      grid-row: 1 / 3; // Spans from row 1 to row 3 (both rows)
+      aspect-ratio: auto;
       height: 100%;
-      border-radius: 8px;
-      overflow: hidden;
-      background-color: #EEE;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      aspect-ratio: 1; // Square aspect ratio
-      min-height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    }
+
+    // Third child (gallery_3 or gallery_6) - bottom left
+    &:nth-child(3) {
+      grid-column: 1;
+      grid-row: 2;
     }
   }
 }
@@ -5427,20 +5257,6 @@ opacity: 1;
   box-sizing: border-box;
   padding: 0;
 
-  @media (min-width: 768px) and (max-width: 1023px) {
-    gap: 30px;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  @media (min-width: 1024px) {
-    gap: 40px;
-  }
-
-  @media (max-width: 1023px) {
-    // Ensure proper spacing on mobile
-    gap: 20px;
-  }
 }
 
 .galleryTextContent {
@@ -5468,162 +5284,67 @@ opacity: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr); // 3 Columns for desktop
   grid-template-rows: repeat(2, auto); // 2 Rows
-  gap: 8px;
+  gap: 10px;
   width: 100%;
-  max-width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
   box-sizing: border-box;
   align-items: stretch;
-
-  // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
-  // Same pattern as our-legacy gallery
-  @media (max-width: 1023px) {
-    grid-template-columns: 167px 1fr; // Fixed width for left column (167px), flexible for right
-    grid-template-rows: auto auto; // 2 rows for slide 1 (images 1, 2, 3)
-    column-gap: 7px; // Same gap as our-legacy
-    row-gap: 7px;
-  }
-
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr); // 3 Columns
-    grid-template-rows: repeat(2, auto); // 2 Rows
-    gap: 10px;
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
+  
 }
 
 .gridImageWrapper {
   position: relative;
   width: 100%;
-  border-radius: 0;
+  border-radius: 12px;
   overflow: hidden;
   background-color: #EEE;
-  aspect-ratio: 4 / 3; // Default aspect ratio
-  min-height: 80px;
+  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: auto;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
-  // Same styling as our-legacy gallery
-  @media (max-width: 1023px) {
-    border-radius: 8px; // Same as our-legacy
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); // Same as our-legacy
-    
-    // Image 1 - Top Left (gallery_1) - 167x167px
-    &:nth-child(1) {
-      grid-column: 1;
-      grid-row: 1;
-      width: 167px;
-      height: 167px;
-      aspect-ratio: 1;
-      opacity: 1;
-    }
-
-    // Image 2 - Right side tall image (gallery_2)
-    &:nth-child(2) {
-      grid-column: 2;
-      grid-row: 1 / 3; // Spans 2 rows on right side
-      aspect-ratio: auto;
-      width: 168px;
-      height: 342px; // Match the original height
-      opacity: 1;
-    }
-
-    // Image 3 - Bottom Left (gallery_3) - 167x167px
-    &:nth-child(3) {
-      grid-column: 1;
-      grid-row: 2;
-      width: 167px;
-      height: 167px;
-      aspect-ratio: 1;
-      opacity: 1;
-      flex-shrink: 0;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    border-radius: 12px;
-    aspect-ratio: 4 / 3;
-    width: 100%;
-    height: 100%;
-    min-height: auto;
-    box-shadow: none;
-  }
-
-  // Tall image (image 2) - spans 2 rows on desktop, right side on mobile
+  // Tall image (image 2) - spans 2 rows on desktop
   &.tallImage {
-    @media (min-width: 1024px) {
-      grid-row: 1 / 3; // Span from row 1 to row 3 (spans 2 rows)
-      grid-column: 2; // Middle column
-      aspect-ratio: auto;
-      height: 100%;
-      min-height: 100%;
-      border-radius: 12px;
-    }
-    @media (max-width: 1023px) {
-      grid-column: 2; // Right column
-      grid-row: 1 / 3; // Spans 2 rows
-      aspect-ratio: auto;
-      height: 342px; // Match the original height
-      opacity: 1;
-      border-radius: 8px;
-    }
+    grid-row: 1 / 3; // Span from row 1 to row 3 (spans 2 rows)
+    grid-column: 2; // Middle column
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 100%;
+    border-radius: 12px;
   }
+
+  
 }
 
 // Container for gallery pair (images 5 & 6)
 .galleryPair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   box-sizing: border-box;
-  grid-column: 3; // Right column on desktop
-  grid-row: 2; // Bottom row on desktop
+  grid-column: 3;
+  grid-row: 2;
   height: 100%;
   align-items: stretch;
-
-  // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
-  @media (max-width: 1023px) {
-    grid-column: 1 / 3; // Span full width on mobile
-    grid-row: 4; // Fourth row on mobile
-    gap: 7px; // Match gallery grid gap
-  }
-
-  @media (min-width: 1024px) {
-    grid-column: 3;
-    grid-row: 2;
-    gap: 10px;
-  }
 
   .gridImageWrapper {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 0;
+    border-radius: 12px;
     overflow: hidden;
     background-color: #EEE;
     aspect-ratio: 4 / 3;
-    min-height: 80px;
-
-    // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
-    @media (max-width: 1023px) {
-      border-radius: 8px; // Same as our-legacy
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); // Same as our-legacy
-      aspect-ratio: 1; // Square aspect ratio for mobile
-    }
-
-    @media (min-width: 1024px) {
-      border-radius: 12px;
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      height: 100%;
-      min-height: auto;
-      box-shadow: none;
-    }
+    min-height: auto;
+    box-shadow: none;
   }
+
+  
 }
 
 .gridImage {
@@ -5632,32 +5353,17 @@ opacity: 1;
   height: 100%;
   border-radius: inherit;
 
-  @media (max-width: 767px) {
-    object-position: center top;
-  }
-
-  // Specific fix for the pair images (5 & 6) on mobile
-  .galleryPair & {
-    @media (max-width: 767px) {
-      object-fit: cover;
-      object-position: center center; // Center alignment for certificate/portrait
-      border-radius: 0;
-    }
-  }
 }
 
-// Desktop Image - Hidden on responsive breakpoints
+// Desktop Image
 .gridImageDesktop {
-  @media (max-width: 1023px) {
-    display: none;
-  }
+  display: block;
 }
 
-// Mobile Image - Hidden on desktop, visible on responsive breakpoints
+// Mobile Image
 .gridImageMobile {
   display: none;
-
-  @media (max-width: 1023px) {
-    display: block;
-  }
 }
+
+
+

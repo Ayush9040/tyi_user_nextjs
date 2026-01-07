@@ -6,6 +6,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from './styles.module.scss'
 import React, { useState, useRef, useEffect } from 'react'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Navigation, Pagination } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
 
 const LEGACY_DATA = [
   {
@@ -127,7 +132,7 @@ export default function AboutUsPage() {
   const [activeLegacyIndex, setActiveLegacyIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const [isGalleryMobile, setIsGalleryMobile] = useState(false);
-  const [gallerySlide, setGallerySlide] = useState(0);
+  const [isMounted, setIsMounted] = useState(false);
   const [timelineHeight, setTimelineHeight] = useState(0);
   const [selectedYearRange, setSelectedYearRange] = useState<string | null>(null);
   const [clickedDotIndex, setClickedDotIndex] = useState<number | null>(null);
@@ -168,15 +173,18 @@ export default function AboutUsPage() {
     };
   }, [activeFactIndex]);
 
+  // Set mounted state to prevent hydration errors
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   // Detect mobile for gallery section (max-width: 1023px)
   useEffect(() => {
+    if (!isMounted) return;
+
     const checkGalleryMobile = () => {
       const galleryMobile = window.innerWidth <= 1023;
       setIsGalleryMobile(galleryMobile);
-      // Reset slide when switching between mobile/desktop
-      if (!galleryMobile) {
-        setGallerySlide(0);
-      }
     };
 
     checkGalleryMobile();
@@ -185,7 +193,7 @@ export default function AboutUsPage() {
     return () => {
       window.removeEventListener('resize', checkGalleryMobile);
     };
-  }, []);
+  }, [isMounted]);
 
   // Update wrapper height when active card changes
   useEffect(() => {
@@ -898,189 +906,156 @@ export default function AboutUsPage() {
                     </p>
                   </div>
                   <div className={styles.gallerySwiperContainer}>
-                    <button
-                      onClick={() => setGallerySlide((prev) => Math.max(0, prev - 1))}
-                      className={`${styles.galleryNavButton} ${styles.galleryNavLeft}`}
-                      aria-label="Previous Slide"
-                      disabled={!isGalleryMobile || gallerySlide === 0}
-                    >
-                      ❮
-                    </button>
-                    <div className={styles.gallerySwiperWrapper}>
-                      <div
-                        className={styles.gallerySwiperTrack}
-                        style={{ transform: `translateX(-${isGalleryMobile ? gallerySlide * 100 : 0}%)` }}
-                      >
-                        {/* Slide 1 - Images 1, 2, 3 */}
-                        <div className={styles.gallerySlide}>
-                          <div className={styles.galleryGrid}>
-                    {/* Image 1 - Top Left */}
-                    <div className={styles.gridImageWrapper}>
-                      {/* Desktop Image */}
-                      <Image
-                        src={fact.galleryImages[0]}
-                        alt="Gallery 1"
-                        fill
-                        unoptimized
-                        className={`${styles.gridImage} ${styles.gridImageDesktop}`}
-                      />
-                      {/* Mobile Image */}
-                      {fact.galleryImagesMobile && (
+                    {/* Desktop Grid Layout - Shows all 6 images */}
+                    <div className={styles.galleryGridDesktop}>
+                      {/* Image 1 */}
+                      <div className={styles.gridImageWrapper}>
                         <Image
-                          src={fact.galleryImagesMobile[0]}
+                          src={fact.galleryImages[0]}
                           alt="Gallery 1"
                           fill
                           unoptimized
-                          className={`${styles.gridImage} ${styles.gridImageMobile}`}
+                          className={`${styles.gridImage} ${styles.gridImageDesktop}`}
                         />
-                      )}
-                    </div>
-                    {/* Image 2 - Middle, Tall (spans 2 rows) */}
-                    <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
-                      {/* Desktop Image */}
-                      <Image
-                        src={fact.galleryImages[1]}
-                        alt="Gallery 2"
-                        fill
-                        unoptimized
-                        className={`${styles.gridImage} ${styles.gridImageDesktop}`}
-                      />
-                      {/* Mobile Image */}
-                      {fact.galleryImagesMobile && (
+                      </div>
+                      {/* Image 2 - Tall (spans 2 rows) */}
+                      <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
                         <Image
-                          src={fact.galleryImagesMobile[1]}
+                          src={fact.galleryImages[1]}
                           alt="Gallery 2"
                           fill
                           unoptimized
-                          className={`${styles.gridImage} ${styles.gridImageMobile}`}
+                          className={`${styles.gridImage} ${styles.gridImageDesktop}`}
                         />
-                      )}
-                    </div>
-                    {/* Image 3 - Top Right */}
-                    <div className={styles.gridImageWrapper}>
-                      {/* Desktop Image */}
-                      <Image
-                        src={fact.galleryImages[2]}
-                        alt="Gallery 3"
-                        fill
-                        unoptimized
-                        className={`${styles.gridImage} ${styles.gridImageDesktop}`}
-                      />
-                      {/* Mobile Image */}
-                      {fact.galleryImagesMobile && (
+                      </div>
+                      {/* Image 3 */}
+                      <div className={styles.gridImageWrapper}>
                         <Image
-                          src={fact.galleryImagesMobile[2]}
+                          src={fact.galleryImages[2]}
                           alt="Gallery 3"
                           fill
                           unoptimized
-                          className={`${styles.gridImage} ${styles.gridImageMobile}`}
+                          className={`${styles.gridImage} ${styles.gridImageDesktop}`}
                         />
-                      )}
-                    </div>
-                            {/* Image 4 - Bottom Left - Hidden on mobile (shown in slide 2) */}
-                            <div className={`${styles.gridImageWrapper} ${styles.gallerySlide1Image}`}>
-                              {/* Desktop Image */}
-                              <Image
-                                src={fact.galleryImages[3]}
-                                alt="Gallery 4"
-                                fill
-                                unoptimized
-                                className={`${styles.gridImage} ${styles.gridImageDesktop}`}
-                              />
-                              {/* Mobile Image - Hidden, shown in slide 2 */}
-                            </div>
-                            {/* Images 5 & 6 - Bottom Right Pair - Hidden on mobile (shown in slide 2) */}
-                            <div className={`${styles.galleryPair} ${styles.gallerySlide1Image}`}>
-                              <div className={styles.gridImageWrapper}>
-                                {/* Desktop Image */}
-                                <Image
-                                  src={fact.galleryImages[4]}
-                                  alt="Gallery 5"
-                                  fill
-                                  unoptimized
-                                  className={`${styles.gridImage} ${styles.gridImageDesktop}`}
-                                />
-                                {/* Mobile Image - Hidden, shown in slide 2 */}
-                              </div>
-                              <div className={styles.gridImageWrapper}>
-                                {/* Desktop Image */}
-                                <Image
-                                  src={fact.galleryImages[5]}
-                                  alt="Gallery 6"
-                                  fill
-                                  unoptimized
-                                  className={`${styles.gridImage} ${styles.gridImageDesktop}`}
-                                />
-                                {/* Mobile Image - Hidden, shown in slide 2 */}
-                              </div>
-                            </div>
-                          </div>
+                      </div>
+                      {/* Image 4 */}
+                      <div className={styles.gridImageWrapper}>
+                        <Image
+                          src={fact.galleryImages[3]}
+                          alt="Gallery 4"
+                          fill
+                          unoptimized
+                          className={`${styles.gridImage} ${styles.gridImageDesktop}`}
+                        />
+                      </div>
+                      {/* Images 5 & 6 Pair */}
+                      <div className={styles.galleryPair}>
+                        <div className={styles.gridImageWrapper}>
+                          <Image
+                            src={fact.galleryImages[4]}
+                            alt="Gallery 5"
+                            fill
+                            unoptimized
+                            className={`${styles.gridImage} ${styles.gridImageDesktop}`}
+                          />
                         </div>
-                        {/* Slide 2 - Gallery 4, 5, 6 - Only visible on mobile/responsive */}
-                        <div className={styles.gallerySlide}>
-                          <div className={styles.galleryGridSlide2}>
-                            {/* Image 4 */}
-                            <div className={styles.gridImageWrapper}>
-                              {fact.galleryImagesMobile && (
-                                <Image
-                                  src={fact.galleryImagesMobile[3]}
-                                  alt="Gallery 4"
-                                  fill
-                                  unoptimized
-                                  className={styles.gridImage}
-                                />
-                              )}
-                            </div>
-                            {/* Images 5 & 6 Pair */}
-                            <div className={styles.galleryPair}>
-                              <div className={styles.gridImageWrapper}>
-                                {fact.galleryImagesMobile && (
-                                  <Image
-                                    src={fact.galleryImagesMobile[4]}
-                                    alt="Gallery 5"
-                                    fill
-                                    unoptimized
-                                    className={styles.gridImage}
-                                  />
-                                )}
-                              </div>
-                              <div className={styles.gridImageWrapper}>
-                                {fact.galleryImagesMobile && (
-                                  <Image
-                                    src={fact.galleryImagesMobile[5]}
-                                    alt="Gallery 6"
-                                    fill
-                                    unoptimized
-                                    className={styles.gridImage}
-                                  />
-                                )}
-                              </div>
-                            </div>
-                          </div>
+                        <div className={styles.gridImageWrapper}>
+                          <Image
+                            src={fact.galleryImages[5]}
+                            alt="Gallery 6"
+                            fill
+                            unoptimized
+                            className={`${styles.gridImage} ${styles.gridImageDesktop}`}
+                          />
                         </div>
                       </div>
                     </div>
-                    <button
-                      onClick={() => setGallerySlide((prev) => Math.min(1, prev + 1))}
-                      className={`${styles.galleryNavButton} ${styles.galleryNavRight}`}
-                      aria-label="Next Slide"
-                      disabled={!isGalleryMobile || gallerySlide === 1}
-                    >
-                      ❯
-                    </button>
-                    {/* Pagination Dots - Only visible on mobile */}
-                    {isGalleryMobile && (
-                      <div className={styles.galleryPagination}>
-                        <button
-                          className={`${styles.galleryPaginationDot} ${gallerySlide === 0 ? styles.active : ''}`}
-                          onClick={() => setGallerySlide(0)}
-                          aria-label="Slide 1"
-                        />
-                        <button
-                          className={`${styles.galleryPaginationDot} ${gallerySlide === 1 ? styles.active : ''}`}
-                          onClick={() => setGallerySlide(1)}
-                          aria-label="Slide 2"
-                        />
+
+                    {/* Mobile Swiper - Shows 3 images per slide - Only render after mount to avoid hydration errors */}
+                    {isMounted && fact.galleryImagesMobile && (
+                      <div className={styles.gallerySwiperWrapper}>
+                        <Swiper
+                          modules={[Navigation, Pagination]}
+                          spaceBetween={0}
+                          slidesPerView={1}
+                          navigation={true}
+                          pagination={{
+                            clickable: true,
+                            dynamicBullets: false,
+                          }}
+                          className={styles.gallerySwiper}
+                        >
+                        {/* Slide 1 - Gallery 1 top left, Gallery 2 tall right, Gallery 3 bottom left */}
+                        <SwiperSlide className={styles.gallerySwiperSlide}>
+                          <div className={styles.gallerySwiperGrid}>
+                            {/* Gallery 1 - Top left */}
+                            <div className={styles.gridImageWrapper}>
+                              <Image
+                                src={fact.galleryImagesMobile[0]}
+                                alt="Gallery 1"
+                                fill
+                                unoptimized
+                                className={styles.gridImage}
+                              />
+                            </div>
+                            {/* Gallery 2 - Tall right, spans both rows */}
+                            <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
+                              <Image
+                                src={fact.galleryImagesMobile[1]}
+                                alt="Gallery 2"
+                                fill
+                                unoptimized
+                                className={styles.gridImage}
+                              />
+                            </div>
+                            {/* Gallery 3 - Bottom left */}
+                            <div className={styles.gridImageWrapper}>
+                              <Image
+                                src={fact.galleryImagesMobile[2]}
+                                alt="Gallery 3"
+                                fill
+                                unoptimized
+                                className={styles.gridImage}
+                              />
+                            </div>
+                          </div>
+                        </SwiperSlide>
+                        {/* Slide 2 - Gallery 4 top left, Gallery 5 tall right, Gallery 6 bottom left */}
+                        <SwiperSlide className={styles.gallerySwiperSlide}>
+                          <div className={styles.gallerySwiperGrid}>
+                            {/* Gallery 4 - Top left */}
+                            <div className={styles.gridImageWrapper}>
+                              <Image
+                                src={fact.galleryImagesMobile[3]}
+                                alt="Gallery 4"
+                                fill
+                                unoptimized
+                                className={styles.gridImage}
+                              />
+                            </div>
+                            {/* Gallery 5 - Tall right, spans both rows */}
+                            <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
+                              <Image
+                                src={fact.galleryImagesMobile[4]}
+                                alt="Gallery 5"
+                                fill
+                                unoptimized
+                                className={styles.gridImage}
+                              />
+                            </div>
+                            {/* Gallery 6 - Bottom left */}
+                            <div className={styles.gridImageWrapper}>
+                              <Image
+                                src={fact.galleryImagesMobile[5]}
+                                alt="Gallery 6"
+                                fill
+                                unoptimized
+                                className={styles.gridImage}
+                              />
+                            </div>
+                          </div>
+                        </SwiperSlide>
+                        </Swiper>
                       </div>
                     )}
                   </div>
