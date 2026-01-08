@@ -45,7 +45,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   position: relative;
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    padding-top: 60px;
+    padding-top: 40px;
     padding-bottom: 60px;
     padding-left: 40px;
     padding-right: 40px;
@@ -53,7 +53,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1024px) {
     padding-top: 80px;
-    padding-bottom: 120px;
+    padding-bottom: 70px; // Reduce space below hero on 1024px+
     padding-left: 40px; // Middle Desktop Range (1024-1365)
     padding-right: 40px;
   }
@@ -381,7 +381,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (min-width: 1024px) {
-    padding: 60px 40px; // Middle Desktop
+    padding: 0px 40px; // Middle Desktop
     min-height: 867px;
   }
 
@@ -405,7 +405,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     grid-template-areas:
       "image heading"
       "image content";
-    gap: 20px 29.25px; // Row gap 20px, Column gap 29.25px
+    gap: 0 29.25px; // Row gap 0 (no gap between heading and description), Column gap 29.25px
     align-items: flex-start;
     height: auto;
     min-height: 490px;
@@ -415,7 +415,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1366px) {
     height: 490px;
-    gap: 29.25px 29.25px;
+    gap: 0 29.25px; // Row gap 0 (no gap between heading and description), Column gap 29.25px
   }
 }
 
@@ -520,7 +520,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   // Medium breakpoint (tablet)
   @media (min-width: 768px) and (max-width: 1023px) {
     margin-top: 30px;
-    margin-bottom: 0;
+    margin-bottom: 40px;
   }
 }
 
@@ -595,6 +595,10 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     font-size: 28px; // Reduced to fit on one line
     line-height: 125%;
     white-space: nowrap;
+    text-align: center;
+        vertical-align: middle;
+        position: relative;
+        // left: 3%;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -603,6 +607,10 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     height: auto;
     font-size: 38px;
     line-height: 125%;
+    text-align: center;
+        vertical-align: middle;
+        position: relative;
+      left: 20%;
   }
 
   @media (min-width: 1024px) {
@@ -610,6 +618,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     width: 100%;
     font-size: 45.75px;
     line-height: 125%;
+    margin-top: 20px; // Move heading down a little
   }
 }
 
@@ -671,7 +680,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 768px) and (max-width: 1023px) {
     gap: 24px;
-    margin-top: 60px;
+    // margin-top: 60px;
   }
 
   @media (min-width: 1024px) {
@@ -1308,6 +1317,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 768px) and (max-width: 1023px) {
     gap: 24px;
+    margin-bottom: 40px;
   }
 
   @media (min-width: 1024px) {
@@ -1324,6 +1334,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 768px) and (max-width: 1023px) {
     gap: 24px;
+    // margin-bottom: 40px;
   }
 
   @media (min-width: 1024px) {
@@ -1517,21 +1528,18 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   padding: 0 24px 60px 24px;
   display: flex;
   flex-direction: column;
-  // gap: 30px;
-  overflow: visible; // Changed from hidden to visible for mobile/tablet
-  opacity: 1;
+  overflow: visible;
+
+  @media (max-width: 767px) {
+    padding: 60px 24px 60px 24px; // Add top padding
+  }
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    padding: 0 24px 70px 24px;
-    overflow: visible;
+    padding: 50px 24px 70px 24px;
   }
 
-  @media (min-width: 1024px) {
-    // padding: 60px 40px; // Middle Desktop
-  }
-
-  @media (min-width: 1366px) {
-    // padding: 60px 80px; // Restore original desktop padding
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    padding: 0 32px 60px 32px;
   }
 }
 
@@ -1654,10 +1662,15 @@ opacity: 1;
   max-width: 1440px;
   height: 300px;
   margin: 0 auto;
-  // margin-bottom: 60px;
-  // padding-bottom: 20px;
-  // background-color: #FFFFFF;
-  z-index: 10;
+  margin-bottom: 0;
+  
+  @media (max-width: 767px) {
+    // margin-bottom: 40px; // Space after timeline
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    margin-bottom: 30px;
+  }
 
   /* Hide scrollbar for Chrome, Safari and Opera */
   &::-webkit-scrollbar {
@@ -1745,7 +1758,7 @@ opacity: 1;
   top: 72px; // Aligned with center of dots (20px track padding + 20px wrapper padding + 24px dot margin + 8px half dot = 72px)
   left: 100px; // Start from center of first dot (40px padding + 60px half wrapper width)
   right: 100px; // End at center of last dot (40px padding + 60px half wrapper width)
-  height: 2px;
+  height: 3px;
   background-color: #FFAB91; // Light orange/peach color for inactive
   z-index: 1;
   transition: all 0.3s ease;
@@ -1786,36 +1799,26 @@ opacity: 1;
 // Timeline Progress Bar (active portion)
 .timelineProgressBar {
   position: absolute;
-  top: 72px; // Aligned with center of dots
-  left: 100px; // Start from center of first dot
+  top: 72px;
+  left: 60px; // Start from center of first dot
   height: 3px;
-  background-color: #FF5722; // Bright orange for active state
+  background-color: #FF5722;
   z-index: 2;
-  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 0.4s ease-out; // Smoother transition
   box-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
+  will-change: width;
 
-  // Small mobile (s)
   @media (max-width: 480px) {
     left: 2%;
-    right: 2%;
   }
 
-  // Medium mobile (m)
   @media (min-width: 481px) and (max-width: 767px) {
     left: 15%;
   }
 
-  
   @media (max-width: 767px) {
-    // Horizontal progress bar on mobile
     top: 72px;
-    // height: 10px;
-    width: 0; // Will be set dynamically via inline style
-    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  @media (min-width: 1024px) and (max-width: 1199px) {
-    left: 6.25%;
+    height: 2px;
   }
 }
 
@@ -1894,6 +1897,16 @@ opacity: 1;
   &.active {
     min-height: 320px;
     padding-bottom: 20px;
+    
+    // Background color when selected in web view
+    @media (min-width: 768px) {
+      
+      border-radius: 20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      padding-bottom: 20px;
+      // padding-top already set to 20px, so we keep it
+    }
   }
 
   // Visual indicator for dots that match current filter
@@ -2046,16 +2059,26 @@ opacity: 1;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    font-size: 14px; // Keep smaller on tablet
-    top: 100px;
+    font-size: 11px; // Smaller font
+    top: 95px;
+    max-width: 100px; // Limit width
+    padding: 0 6px;
 
     &.active {
-      font-size: 20px; // Slightly smaller on tablet
-      top: 130px;
-      width: auto;
-      max-width: 90%; // Prevent overflow
-      min-width: 150px;
-      line-height: 28px;
+      font-size: 16px; // Smaller active font
+      top: 125px;
+      max-width: 150px;
+      padding: 4px 12px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 480px) {
+    font-size: 10px;
+    
+    &.active {
+      font-size: 14px;
     }
   }
 
@@ -2063,7 +2086,7 @@ opacity: 1;
     font-size: 16px;
 
     &.active {
-      font-size: 30px;
+      font-size: 28px;
       top: 140px; // Positioned closer to the timeline dots
       width: 185px;
       height: 32px;
@@ -2150,6 +2173,7 @@ opacity: 1;
       margin-top: 0; // Active dot centers perfectly on line (no margin needed)
       margin-left: 0;
       margin-right: 0;
+      
     }
   }
 }
@@ -2239,47 +2263,32 @@ opacity: 1;
   flex-direction: column;
   gap: 40px;
   width: 100%;
-  max-width: 100%; // Full width on mobile/tablet
+  max-width: 100%;
   margin: 0 auto;
-  // margin: -50px auto 0; // Negative top margin to move container up
-  padding: 0; // Remove any default padding
+  padding: 0;
   box-sizing: border-box;
   transition: padding-top 0.3s ease;
-
-  &.stickyContent {
-    padding-top: 200px; // Add padding when timeline is sticky
-
-    @media (max-width: 767px) {
-      padding-top: 250px; // More padding on mobile for vertical timeline
-    }
-
-    @media (min-width: 768px) and (max-width: 1023px) {
-      padding-top: 200px; // Consistent padding for tablet
-    }
-
-    @media (min-width: 1024px) {
-      padding-top: 200px; // Consistent padding for desktop
-    }
-  }
-
+  margin-top: 0;
+  
   @media (max-width: 767px) {
-    margin-top: 20px; // Move down on mobile (positive margin instead of negative)
-    gap: 40px;
+    // margin-top: 20px; // Space before facts
+    gap: 50px; // Space between facts
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    gap: 40px;
-    // margin-top: -50px;
-    width: 100%;
+    // margin-top: 40px;
+    gap: 45px;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1199px) {
     max-width: 100%;
     padding: 0;
   }
 
-  @media (min-width: 1024px) {
-    width: 100%;
-    max-width: 1280px;
-    gap: 60px;
-    // margin-top: -80px; // Move up on desktop as well
+  &.stickyContent {
+    @media (max-width: 767px) {
+      padding-top: 350px; // More space when sticky
+    }
   }
 }
 
@@ -2314,6 +2323,936 @@ opacity: 1;
 // }
 
 
+
+// .factBlock {
+//   display: flex;
+//   flex-direction: column; // Stack vertically on mobile
+//   gap: 24px;
+//   align-items: flex-start;
+//   position: relative;
+//   width: 100%;
+//   max-width: 100%;
+//   box-sizing: border-box;
+
+//   // When active, allow overflow to show background
+//   &.active {
+//     overflow: visible;
+//   }
+
+//   // Small mobile (s) - 320px to 479px
+//   @media (max-width: 479px) {
+//     gap: 20px;
+//     flex-direction: column;
+//     padding: 0 16px;
+//   }
+
+//   // Medium mobile (m) - 480px to 767px
+//   @media (min-width: 480px) and (max-width: 767px) {
+//     gap: 24px;
+//     flex-direction: column;
+//     padding: 0 20px;
+//   }
+
+//   // Tablet (tab) - 768px to 1023px
+//   @media (min-width: 768px) and (max-width: 1023px) {
+//     gap: 24px;
+//     flex-direction: column;
+//     padding: 0 24px;
+//   }
+
+//   // Large (l) - Desktop - side by side (horizontal)
+//   @media (min-width: 1024px) {
+//     flex-direction: row; // SIDE BY SIDE
+//     align-items: flex-start;
+//     gap: 42px;
+//     scroll-margin-top: 150px;
+//     max-width: 1280px;
+//     margin: 0 auto;
+//     padding: 0;
+
+//     // Reversed blocks - image on left, text on right
+//     &.reversed {
+//       flex-direction: row-reverse;
+//     }
+//   }
+
+//   // Specific adjustments for 1024px-1199px to ensure proper spacing
+//   @media (min-width: 1024px) and (max-width: 1199px) {
+//     gap: 32px;
+//     max-width: 100%;
+//   }
+
+//   // Growth Period specific layout - vertical stack on mobile/tablet, horizontal on desktop
+//   &[data-year-range="1956 - 1976"] {
+//     flex-direction: column;
+//     align-items: center;
+//     gap: 24px;
+
+//     // Small mobile (s) - 320px to 479px
+//     @media (max-width: 479px) {
+//       gap: 20px;
+//       padding: 0 16px;
+//     }
+
+//     // Medium mobile (m) - 480px to 767px
+//     @media (min-width: 480px) and (max-width: 767px) {
+//       gap: 24px;
+//       padding: 0 20px;
+//     }
+
+//     // Tablet (tab) - 768px to 1023px
+//     @media (min-width: 768px) and (max-width: 1023px) {
+//       gap: 24px;
+//       padding: 0 24px;
+//     }
+
+//     // Large (l) - Desktop - horizontal layout (image left, text right)
+//     @media (min-width: 1024px) {
+//       flex-direction: row;
+//       align-items: flex-start;
+//       gap: 42px;
+//       max-width: 1280px;
+//       padding: 0;
+//       margin: 0 auto;
+//     }
+//   }
+// }
+
+.factBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: flex-start; // Align top
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    gap: 30px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: center; // Center align items vertically
+    gap: 42px; // Set gap to 42px
+    scroll-margin-top: 150px; // Add scroll margin for better alignment
+    width: 100%;
+    max-width: 1280px;
+
+    &.reversed {
+      flex-direction: row-reverse;
+    }
+  }
+}
+
+
+// // Image wrapper - takes up 40% on desktop
+// .factImageWrapper {
+//   width: 100%;
+//   max-width: 100%;
+//   border-radius: 20px;
+//   overflow: hidden;
+//   flex-shrink: 0;
+//   position: relative;
+//   order: 2; // Second on mobile (below text)
+//   height: auto;
+//   min-height: 200px;
+//   aspect-ratio: 16 / 9;
+
+//   // When active, allow overflow to show background
+//   .factBlock.active & {
+//     overflow: visible;
+//     // Ensure parent doesn't clip
+//     .factBlock.active {
+//       overflow: visible;
+//     }
+//   }
+
+//   // Small mobile (s) - 320px to 479px
+//   @media (max-width: 479px) {
+//     order: 2;
+//     min-height: 180px;
+//     max-width: 100%;
+//     border-radius: 16px;
+//   }
+
+//   // Medium mobile (m) - 480px to 767px
+//   @media (min-width: 480px) and (max-width: 767px) {
+//     order: 2;
+//     min-height: 220px;
+//     max-width: 100%;
+//     border-radius: 18px;
+//   }
+
+//   // Tablet (tab) - 768px to 1023px
+//   @media (min-width: 768px) and (max-width: 1023px) {
+//     order: 2;
+//     min-height: 300px;
+//     max-width: 600px;
+//     margin: 0 auto;
+//     border-radius: 20px;
+//   }
+
+//   // Growth Period - Image first on all breakpoints
+//   .factBlock[data-year-range="1956 - 1976"] & {
+//     order: 1; // Image first
+
+//     // Small mobile (s)
+//     @media (max-width: 479px) {
+//       order: 1;
+//       width: 100%;
+//       max-width: 100%;
+//       min-height: 180px;
+//       border-radius: 16px;
+//     }
+
+//     // Medium mobile (m)
+//     @media (min-width: 480px) and (max-width: 767px) {
+//       order: 1;
+//       width: 100%;
+//       max-width: 100%;
+//       min-height: 220px;
+//       border-radius: 18px;
+//     }
+
+//     // Tablet (tab)
+//     @media (min-width: 768px) and (max-width: 1023px) {
+//       order: 1;
+//       width: 100%;
+//       max-width: 600px;
+//       min-height: 300px;
+//       border-radius: 20px;
+//       margin: 0 auto;
+//     }
+
+//     // Large (l) - Desktop - fixed width on left side
+//     @media (min-width: 1024px) {
+//       order: 1;
+//       width: 382px;
+//       height: 259px;
+//       min-height: 259px;
+//       max-width: 382px;
+//       aspect-ratio: auto;
+//       border-radius: 20px;
+//       margin: 0;
+//       flex-shrink: 0;
+//     }
+//   }
+
+//   // Large (l) - Desktop
+//   @media (min-width: 1024px) {
+//     order: unset; // Reset order for side-by-side
+//     width: 382px; // Fixed width on desktop
+//     height: 259px;
+//     min-height: 259px;
+//     flex-shrink: 0;
+//     max-width: 382px;
+//     aspect-ratio: auto;
+//     border-radius: 20px;
+//   }
+
+//   // Move image down slightly at 1024px only (except Growth Period)
+//   @media (min-width: 1024px) and (max-width: 1199px) {
+//     margin-top: 20px;
+    
+//     // Growth Period - no margin-top
+//     .factBlock[data-year-range="1956 - 1976"] & {
+//       margin-top: 0;
+//     }
+//   }
+
+//   // Specific dimensions for different fact blocks based on yearRange
+//   .factBlock[data-year-range="1956 - 1976"] & {
+//     // Growth Period uses fixed width on desktop (like other fact blocks)
+//     @media (min-width: 1024px) {
+//       width: 382px;
+//       height: 259px;
+//       min-height: 259px;
+//       max-width: 382px;
+//       aspect-ratio: auto;
+//       border-radius: 20px;
+//     }
+//   }
+
+//   .factBlock[data-year-range="1963 to 1970"] & {
+//     @media (min-width: 1024px) {
+//       width: 382px;
+//       height: 358px;
+//     }
+//   }
+
+//   .factBlock[data-year-range="1957 to 1961"] & {
+//     @media (min-width: 1024px) {
+//       width: 382px;
+//       height: 302px;
+//     }
+//   }
+
+//   .factBlock[data-year-range="1972 to 1976"] & {
+//     @media (min-width: 1024px) {
+//       width: 382px;
+//       height: 295px;
+//     }
+//   }
+
+//   // Active callout frame
+//   &::before {
+//     content: '';
+//     position: absolute;
+//     top: -12px;
+//     left: 20px;
+//     width: 44px;
+//     height: 44px;
+//     background: #FBD9BA;
+//     transform: rotate(45deg);
+//     border-radius: 4px 0 0 0;
+//     z-index: 1;
+//     opacity: 0;
+//     transition: opacity 0.3s ease;
+
+//     // Growth Period - Always show speech bubble
+//     .factBlock[data-year-range="1956 - 1976"] & {
+//       opacity: 1;
+//       z-index: 3;
+
+//       // Small mobile (s)
+//       @media (max-width: 479px) {
+//         top: -10px;
+//         left: 16px;
+//         width: 36px;
+//         height: 36px;
+//       }
+
+//       // Medium mobile (m)
+//       @media (min-width: 480px) and (max-width: 767px) {
+//         top: -10px;
+//         left: 18px;
+//         width: 40px;
+//         height: 40px;
+//       }
+
+//       // Tablet (tab)
+//       @media (min-width: 768px) and (max-width: 1023px) {
+//         top: -12px;
+//         left: 20px;
+//         width: 44px;
+//         height: 44px;
+//       }
+
+//       // Large (l) - Desktop
+//       @media (min-width: 1024px) {
+//         top: -12px;
+//         left: 20px;
+//         width: 44px;
+//         height: 44px;
+//       }
+//     }
+//   }
+
+//   &::after {
+//     content: '';
+//     position: absolute;
+//     top: -8px;
+//     left: -8px;
+//     right: -8px;
+//     bottom: -8px;
+//     background: #FBD9BA;
+//     border-radius: 28px;
+//     z-index: -1;
+//     opacity: 0;
+//     transition: opacity 0.3s ease;
+
+//     // Growth Period - Show border frame
+//     .factBlock[data-year-range="1956 - 1976"] & {
+//       opacity: 1;
+//       z-index: 0;
+//       background: transparent;
+//       border: 2px solid #FBD9BA;
+//       border-radius: 20px;
+
+//       // Small mobile (s)
+//       @media (max-width: 479px) {
+//         border-radius: 16px;
+//         border-width: 2px;
+//       }
+
+//       // Medium mobile (m)
+//       @media (min-width: 480px) and (max-width: 767px) {
+//         border-radius: 18px;
+//         border-width: 2px;
+//       }
+
+//       // Tablet (tab)
+//       @media (min-width: 768px) and (max-width: 1023px) {
+//         border-radius: 20px;
+//         border-width: 2px;
+//       }
+
+//       // Large (l) - Desktop
+//       @media (min-width: 1024px) {
+//         border-radius: 20px;
+//         border-width: 2px;
+//       }
+//     }
+//   }
+
+//   // Active state
+//   .factBlock.active & {
+//     background: #FBD9BA;
+//     opacity: 1;
+//     border-radius: 20px;
+//     box-sizing: border-box;
+//     position: relative;
+//     padding: 8px; // Add padding to show background around image
+
+//     // Small mobile (s) - when active
+//     @media (max-width: 479px) {
+//       width: 100%;
+//       max-width: 100%;
+//       height: auto;
+//       min-height: 180px;
+//       border-radius: 16px;
+//       background: #FBD9BA;
+//       opacity: 1;
+//       padding: 8px;
+//     }
+
+//     // Medium mobile (m) - when active
+//     @media (min-width: 480px) and (max-width: 767px) {
+//       width: 100%;
+//       max-width: 100%;
+//       height: auto;
+//       min-height: 220px;
+//       border-radius: 18px;
+//       background: #FBD9BA;
+//       opacity: 1;
+//       padding: 8px;
+//     }
+
+//     // Tablet (tab) - when active
+//     @media (min-width: 768px) and (max-width: 1023px) {
+//       width: 343px;
+//       height: 223px;
+//       border-radius: 16px;
+//       background: #FBD9BA;
+//       opacity: 1;
+//       padding: 8px;
+//       margin: 0 auto;
+//     }
+
+//     // Large (l) - Desktop (when active)
+//     @media (min-width: 1024px) {
+//       width: 398px;
+//       height: 259px;
+//       border-radius: 20px;
+//       background: #FBD9BA;
+//       opacity: 1;
+//       padding: 8px;
+//     }
+
+//     // Growth Period - No background, keep border frame
+//     .factBlock[data-year-range="1956 - 1976"].active & {
+//       background: transparent;
+//       padding: 0;
+
+//       // Small mobile (s)
+//       @media (max-width: 479px) {
+//         background: transparent;
+//         padding: 0;
+//         width: 100%;
+//         max-width: 100%;
+//         min-height: 180px;
+//       }
+
+//       // Medium mobile (m)
+//       @media (min-width: 480px) and (max-width: 767px) {
+//         background: transparent;
+//         padding: 0;
+//         width: 100%;
+//         max-width: 100%;
+//         min-height: 220px;
+//       }
+
+//       // Tablet (tab)
+//       @media (min-width: 768px) and (max-width: 1023px) {
+//         background: transparent;
+//         padding: 0;
+//         width: 100%;
+//         max-width: 600px;
+//         min-height: 300px;
+//         margin: 0 auto;
+//       }
+
+//       // Large (l) - Desktop - fixed width on left side
+//       @media (min-width: 1024px) {
+//         background: transparent;
+//         padding: 0;
+//         width: 382px;
+//         height: 259px;
+//         min-height: 259px;
+//         max-width: 382px;
+//         aspect-ratio: auto;
+//       }
+//     }
+
+//     &::before {
+//       opacity: 1;
+//       z-index: 1;
+//     }
+
+//     &::after {
+//       content: '';
+//       position: absolute;
+//       background: #FBD9BA;
+//       opacity: 1;
+//       z-index: -1;
+      
+//       // Small mobile (s) - cover the wrapper area
+//       @media (max-width: 479px) {
+//         width: 100%;
+//         max-width: 100%;
+//         height: auto;
+//         min-height: 180px;
+//         top: 0;
+//         left: 0;
+//         border-radius: 16px;
+//         right: auto;
+//         bottom: auto;
+//       }
+
+//       // Medium mobile (m) - cover the wrapper area
+//       @media (min-width: 480px) and (max-width: 767px) {
+//         width: 100%;
+//         max-width: 100%;
+//         height: auto;
+//         min-height: 220px;
+//         top: 0;
+//         left: 0;
+//         border-radius: 18px;
+//         right: auto;
+//         bottom: auto;
+//       }
+
+//       // Tablet (tab) - cover the wrapper area
+//       @media (min-width: 768px) and (max-width: 1023px) {
+//         width: 343px;
+//         height: 223px;
+//         top: 0;
+//         left: 0;
+//         border-radius: 16px;
+//         right: auto;
+//         bottom: auto;
+//       }
+
+//       // Large (l) - Desktop - cover the wrapper area
+//       @media (min-width: 1024px) {
+//         width: 398px;
+//         height: 259px;
+//         top: 0;
+//         left: 0;
+//         border-radius: 20px;
+//         right: auto;
+//         bottom: auto;
+//       }
+//     }
+//   }
+
+//   // Preserve year-range-specific dimensions when active
+//   .factBlock[data-year-range="1956 - 1976"].active & {
+//     // Growth Period uses fixed width when active on desktop
+//     @media (min-width: 1024px) {
+//       width: 382px;
+//       height: 259px;
+//       min-height: 259px;
+//       max-width: 382px;
+//       aspect-ratio: auto;
+//       padding: 8px;
+//     }
+//   }
+
+//   .factBlock[data-year-range="1963 to 1970"].active & {
+//     @media (min-width: 1024px) {
+//       width: 382px;
+//       height: 358px;
+//       padding: 8px;
+//     }
+//   }
+
+//   .factBlock[data-year-range="1957 to 1961"].active & {
+//     @media (min-width: 1024px) {
+//       width: 382px;
+//       height: 302px;
+//       padding: 8px;
+//     }
+//   }
+
+//   .factBlock[data-year-range="1972 to 1976"].active & {
+//     @media (min-width: 1024px) {
+//       width: 382px;
+//       height: 295px;
+//       padding: 8px;
+//     }
+//   }
+// }
+
+// .factImage {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+//   display: block;
+//   border-radius: 20px;
+//   position: relative;
+//   z-index: 2;
+
+//   .factBlock[data-year-range="1956 - 1976"] & {
+//     border-radius: 20px;
+//   }
+
+//   // When active, adjust positioning to show background padding
+//   .factBlock.active & {
+//     // position: absolute;
+//     // top: 8px;
+//     // left: 8px;
+//     // right: 8px;
+//     // bottom: 8px;
+//     border-radius: 20px;
+//     background-color: #FBD9BA;
+//     opacity: 1;
+//     transform: rotate(0deg);
+//     position: relative; // Changed from absolute to relative for mobile/tablet
+//     top: auto;
+//     left: auto;
+//     overflow: visible; // Keep visible to show frame elements
+//     padding: 20px; // Increased padding to show more background frame
+//     box-sizing: border-box;
+
+//     // Small mobile (s) - when active
+//     @media (max-width: 479px) {
+//       width: 100%;
+//       max-width: 100%;
+//       height: auto;
+//       min-height: 180px;
+//       border-radius: 16px;
+//       padding: 12px;
+//     }
+
+//     // Medium mobile (m) - when active
+//     @media (min-width: 480px) and (max-width: 767px) {
+//       width: 100%;
+//       max-width: 100%;
+//       height: auto;
+//       min-height: 220px;
+//       border-radius: 18px;
+//       padding: 16px;
+//     }
+
+//     // Tablet (tab) - when active
+//     @media (min-width: 768px) and (max-width: 1023px) {
+//       width: 343px;
+//       height: 223px;
+//       border-radius: 16px;
+//       padding: 16px;
+//     }
+
+//     // Large (l) - Desktop - when active
+//     @media (min-width: 1024px) {
+//       width: 398px;
+//       height: 259px;
+//       border-radius: 20px;
+//       padding: 20px;
+//     }
+
+//     // Growth Period - No background padding, just the image
+//     .factBlock[data-year-range="1956 - 1976"].active & {
+//       background-color: transparent;
+//       padding: 0;
+//       border-radius: 20px;
+
+//       // Small mobile (s)
+//       @media (max-width: 479px) {
+//         width: 100%;
+//         max-width: 100%;
+//         height: auto;
+//         min-height: 180px;
+//         border-radius: 16px;
+//         padding: 0;
+//       }
+
+//       // Medium mobile (m)
+//       @media (min-width: 480px) and (max-width: 767px) {
+//         width: 100%;
+//         max-width: 100%;
+//         height: auto;
+//         min-height: 220px;
+//         border-radius: 18px;
+//         padding: 0;
+//       }
+
+//       // Tablet (tab)
+//       @media (min-width: 768px) and (max-width: 1023px) {
+//         width: 100%;
+//         height: auto;
+//         min-height: 300px;
+//         border-radius: 20px;
+//         padding: 0;
+//       }
+
+//       // Large (l) - Desktop - fixed width
+//       @media (min-width: 1024px) {
+//         width: 382px;
+//         height: 259px;
+//         min-height: 259px;
+//         max-width: 382px;
+//         aspect-ratio: auto;
+//         border-radius: 20px;
+//         padding: 0;
+//       }
+//     }
+//   }
+// }
+
+// // Text wrapper - takes up 60% on desktop
+// .factTextWrapper {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 16px;
+//   width: 100%;
+//   order: 1; // First on mobile
+
+//   // Small mobile (s) - 320px to 479px
+//   @media (max-width: 479px) {
+//     gap: 12px;
+//     width: 100%;
+//     order: 1;
+//   }
+
+//   // Medium mobile (m) - 480px to 767px
+//   @media (min-width: 480px) and (max-width: 767px) {
+//     gap: 14px;
+//     width: 100%;
+//     order: 1;
+//   }
+
+//   // Tablet (tab) - 768px to 1023px
+//   @media (min-width: 768px) and (max-width: 1023px) {
+//     gap: 16px;
+//     width: 100%;
+//     order: 1;
+//   }
+
+//   // Large (l) - Desktop
+//   @media (min-width: 1024px) {
+//     order: unset; // Reset order for side-by-side
+//     flex: 1; // Take remaining space (about 60%)
+//     max-width: none;
+//     min-width: 0; // Allow flex item to shrink if needed
+//     gap: 16px;
+//   }
+
+//   @media (min-width: 1024px) and (max-width: 1199px) {
+//     flex: 1 1 auto;
+//     min-width: 0;
+//   }
+
+//   // Growth Period - Text after image
+//   .factBlock[data-year-range="1956 - 1976"] & {
+//     order: 2; // After image
+//     width: 100%;
+//     max-width: 600px;
+//     align-items: center;
+
+//     // Small mobile (s)
+//     @media (max-width: 479px) {
+//       order: 2;
+//       width: 100%;
+//       max-width: 100%;
+//     }
+
+//     // Medium mobile (m)
+//     @media (min-width: 480px) and (max-width: 767px) {
+//       order: 2;
+//       width: 100%;
+//       max-width: 100%;
+//     }
+
+//     // Tablet (tab)
+//     @media (min-width: 768px) and (max-width: 1023px) {
+//       order: 2;
+//       width: 100%;
+//       max-width: 600px;
+//     }
+
+//     // Large (l) - Desktop - takes remaining space on right side
+//     @media (min-width: 1024px) {
+//       order: 2;
+//       flex: 1;
+//       width: auto;
+//       max-width: none;
+//       align-items: flex-start;
+//     }
+//   }
+// }
+
+// // Text content area
+// .factTextContent {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 16px;
+//   width: 100%;
+//   order: 3; // Third on mobile
+
+//   @media (min-width: 1024px) {
+//     order: unset; // Reset for side-by-side
+//     width: 100%;
+//   }
+// }
+
+// // Heading
+// .factHeading {
+//   font-family: 'Inter', sans-serif;
+//   font-size: 24px;
+//   font-weight: 700;
+//   color: #000000;
+//   margin: 0;
+//   width: 100%;
+//   order: 1; // First on mobile
+
+//   span {
+//     color: #FF5722;
+//     font-weight: 700;
+//   }
+
+//   // Small mobile (s) - 320px to 479px
+//   @media (max-width: 479px) {
+//     font-size: 20px;
+//     line-height: 1.3;
+//     order: 1;
+//   }
+
+//   // Medium mobile (m) - 480px to 767px
+//   @media (min-width: 480px) and (max-width: 767px) {
+//     font-size: 22px;
+//     line-height: 1.3;
+//     order: 1;
+//   }
+
+//   // Tablet (tab) - 768px to 1023px
+//   @media (min-width: 768px) and (max-width: 1023px) {
+//     font-size: 24px;
+//     line-height: 1.4;
+//     order: 1;
+//   }
+
+//   // Large (l) - Desktop
+//   @media (min-width: 1024px) {
+//     font-size: 28px;
+//     order: unset;
+//     margin-bottom: 0;
+//     line-height: 1.4;
+//   }
+
+//   // Growth Period - Centered title on mobile/tablet, left-aligned on desktop
+//   .factBlock[data-year-range="1956 - 1976"] & {
+//     text-align: center;
+//     order: 1; // First in text wrapper
+
+//     // Small mobile (s)
+//     @media (max-width: 479px) {
+//       text-align: center;
+//       font-size: 20px;
+//     }
+
+//     // Medium mobile (m)
+//     @media (min-width: 480px) and (max-width: 767px) {
+//       text-align: center;
+//       font-size: 22px;
+//     }
+
+//     // Tablet (tab)
+//     @media (min-width: 768px) and (max-width: 1023px) {
+//       text-align: center;
+//       font-size: 24px;
+//     }
+
+//     // Large (l) - Desktop - left-aligned
+//     @media (min-width: 1024px) {
+//       text-align: left;
+//       font-size: 28px;
+//     }
+//   }
+// }
+
+// // Description
+// .factDescription {
+//   font-family: 'Inter', sans-serif;
+//   font-size: 16px;
+//   line-height: 1.6;
+//   color: #4D4D4D;
+//   margin: 0;
+//   text-align: justify;
+//   width: 100%;
+
+//   // Small mobile (s) - 320px to 479px
+//   @media (max-width: 479px) {
+//     font-size: 14px;
+//     line-height: 1.5;
+//     text-align: justify;
+//   }
+
+//   // Medium mobile (m) - 480px to 767px
+//   @media (min-width: 480px) and (max-width: 767px) {
+//     font-size: 15px;
+//     line-height: 1.6;
+//     text-align: justify;
+//   }
+
+//   // Tablet (tab) - 768px to 1023px
+//   @media (min-width: 768px) and (max-width: 1023px) {
+//     font-size: 16px;
+//     line-height: 1.6;
+//     text-align: justify;
+//   }
+
+//   // Large (l) - Desktop
+//   @media (min-width: 1024px) {
+//     font-size: 18px;
+//     line-height: 1.7;
+//     text-align: justify;
+//   }
+
+//   // Growth Period - Justified text
+//   .factBlock[data-year-range="1956 - 1976"] & {
+//     text-align: justify;
+//     order: 2; // After title in text wrapper
+
+//     // Small mobile (s)
+//     @media (max-width: 479px) {
+//       text-align: justify;
+//       font-size: 14px;
+//     }
+
+//     // Medium mobile (m)
+//     @media (min-width: 480px) and (max-width: 767px) {
+//       text-align: justify;
+//       font-size: 15px;
+//     }
+
+//     // Tablet (tab)
+//     @media (min-width: 768px) and (max-width: 1023px) {
+//       text-align: justify;
+//       font-size: 16px;
+//     }
+
+//     // Large (l) - Desktop
+//     @media (min-width: 1024px) {
+//       text-align: justify;
+//       font-size: 18px;
+//     }
+// }
+// }
 
 .factBlock {
   display: flex;
@@ -2499,7 +3438,7 @@ opacity: 1;
     }
 
     .factImage {
-      border-radius: 4px; // Sharper edges to match wrapper
+      border-radius: 20px; // Curved edges when active
       width: calc(100% - 40px); // Account for increased padding (20px * 2)
       height: calc(100% - 40px); // Account for increased padding (20px * 2)
       object-fit: cover;
@@ -2630,9 +3569,18 @@ opacity: 1;
   box-sizing: border-box;
   padding: 0;
 
+  &.reversed {
+    .galleryTextContent {
+      order: 2;
+    }
+    .gallerySwiperContainer {
+      order: 1;
+    }
+  }
 }
 
 .galleryTextContent {
+  order: 1;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -2678,6 +3626,7 @@ opacity: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: border-radius 0.3s ease;
 
   // Tall image (image 2) - spans 2 rows on desktop
   &.tallImage {
@@ -2687,6 +3636,11 @@ opacity: 1;
     height: 100%;
     min-height: 100%;
     border-radius: 12px;
+  }
+
+  // Curved edges when gallery block is active
+  .galleryBlock.active & {
+    border-radius: 20px;
   }
 }
 
@@ -2712,6 +3666,12 @@ opacity: 1;
     aspect-ratio: 4 / 3;
     min-height: auto;
     box-shadow: none;
+    transition: border-radius 0.3s ease;
+
+    // Curved edges when gallery block is active
+    .galleryBlock.active & {
+      border-radius: 20px;
+    }
   }
 }
 
@@ -2735,6 +3695,7 @@ opacity: 1;
 
 // Gallery Swiper Container
 .gallerySwiperContainer {
+  order: 2;
   position: relative;
   width: 100%;
   overflow: hidden;
@@ -2810,61 +3771,78 @@ opacity: 1;
     margin: 0;
   }
 
-  // Swiper navigation buttons styling
+  // Navigation buttons - MOBILE ONLY
   :global(.swiper-button-next),
   :global(.swiper-button-prev) {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(4px);
-    color: #333;
-    transition: all 0.3s ease;
+    display: none; // Hidden by default
+    
+    // Show ONLY on mobile
+    @media (max-width: 767px) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; // Smaller size
+      height: 32px;
+      border-radius: 50%;
+      background-color: transparent; // Remove background color
+      border: none; // Remove border
+      box-shadow: none; // Remove shadow
+      color: #333;
+      transition: all 0.2s ease;
+      z-index: 10;
 
-    &:hover {
-      background-color: rgba(255, 255, 255, 1);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      transform: scale(1.05);
+      // Smaller arrow icon
+      &::after {
+        font-size: 10px; // Smaller icon
+        font-weight: 700;
+      }
+
+      &:hover {
+        background-color: transparent; // Keep transparent on hover
+        transform: scale(1.05);
+      }
     }
 
-    &::after {
-      font-size: 16px;
-      font-weight: bold;
-    }
-
-    // Smaller buttons on small screens
-    @media (max-width: 639px) {
-      width: 30px;
-      height: 30px;
+    // Even smaller on very small screens
+    @media (max-width: 479px) {
+      width: 28px;
+      height: 28px;
 
       &::after {
-        font-size: 14px;
+        font-size: 8px; // Even smaller icon
       }
+    }
+
+    // FORCE HIDE on tablet and desktop
+    @media (min-width: 768px) {
+      display: none !important;
     }
   }
 
   :global(.swiper-button-next) {
-    right: 8px;
-
-    @media (max-width: 639px) {
-      right: 4px;
+    @media (max-width: 767px) {
+      right: 8px;
     }
   }
 
   :global(.swiper-button-prev) {
-    left: 8px;
-
-    @media (max-width: 639px) {
-      left: 4px;
+    @media (max-width: 767px) {
+      left: 8px;
     }
   }
 
-  // Swiper pagination styling
+  // Pagination styling
   :global(.swiper-pagination) {
     bottom: 0;
     position: absolute;
+
+    @media (max-width: 767px) {
+      display: flex;
+    }
+
+    @media (min-width: 768px) {
+      display: none;
+    }
   }
 
   :global(.swiper-pagination-bullet) {
@@ -2915,6 +3893,7 @@ opacity: 1;
     border-radius: 0;
     overflow: hidden;
     background-color: #EEE;
+    transition: border-radius 0.3s ease;
 
     // First child (gallery_1 or gallery_4) - top left
     &:nth-child(1) {
@@ -2934,6 +3913,11 @@ opacity: 1;
     &:nth-child(3) {
       grid-column: 1;
       grid-row: 2;
+    }
+
+    // Curved edges when gallery block is active
+    .galleryBlock.active & {
+      border-radius: 20px;
     }
   }
 }
@@ -2979,7 +3963,7 @@ opacity: 1;
   position: relative;
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    padding-top: 60px;
+    padding-top: 40px;
     padding-bottom: 60px;
     padding-left: 40px;
     padding-right: 40px;
@@ -2987,7 +3971,7 @@ opacity: 1;
 
   @media (min-width: 1024px) {
     padding-top: 80px;
-    padding-bottom: 120px;
+    padding-bottom: 70px;
     padding-left: 40px; // Middle Desktop Range (1024-1365)
     padding-right: 40px;
   }
@@ -3289,7 +4273,7 @@ opacity: 1;
     grid-template-areas:
       "image heading"
       "image content";
-    gap: 20px 29.25px; // Row gap 20px, Column gap 29.25px
+    gap: 0 29.25px; // Row gap 0 (no gap between heading and description), Column gap 29.25px
     align-items: flex-start;
     height: auto;
     min-height: 490px;
@@ -3299,7 +4283,7 @@ opacity: 1;
 
   @media (min-width: 1366px) {
     height: 490px;
-    gap: 29.25px 29.25px;
+    gap: 0 29.25px; // Row gap 0 (no gap between heading and description), Column gap 29.25px
   }
 }
 
@@ -3404,7 +4388,7 @@ opacity: 1;
   // Medium breakpoint (tablet)
   @media (min-width: 768px) and (max-width: 1023px) {
     margin-top: 30px;
-    margin-bottom: 0;
+    margin-bottom: 40px;
   }
 }
 
@@ -3472,6 +4456,7 @@ opacity: 1;
   color: #000000;
   margin: 0;
   box-sizing: border-box;
+  margin-top: 20px;
 
   @media (max-width: 767px) {
     width: 100%;
@@ -3494,6 +4479,7 @@ opacity: 1;
     width: 100%;
     font-size: 45.75px;
     line-height: 125%;
+    margin-top: 20px; // Move heading down a little
   }
 }
 
@@ -3555,7 +4541,7 @@ opacity: 1;
 
   @media (min-width: 768px) and (max-width: 1023px) {
     gap: 24px;
-    margin-top: 60px;
+    // margin-top: 60px;
   }
 
   @media (min-width: 1024px) {
@@ -4192,6 +5178,7 @@ opacity: 1;
 
   @media (min-width: 768px) and (max-width: 1023px) {
     gap: 24px;
+    margin-bottom: 40px;
   }
 
   @media (min-width: 1024px) {
@@ -4208,6 +5195,7 @@ opacity: 1;
 
   @media (min-width: 768px) and (max-width: 1023px) {
     gap: 24px;
+    // margin-bottom: 40px;
   }
 
   @media (min-width: 1024px) {
