@@ -1,0 +1,1503 @@
+'use client'
+
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import Image from 'next/image'
+import Link from 'next/link'
+import styles from './styles.module.scss'
+import { useState } from 'react'
+
+export default function CourseDetailPage() {
+  const [activeTab, setActiveTab] = useState('Overview')
+  const [expandedModule, setExpandedModule] = useState<number | null>(0)
+  const [showDailySchedule, setShowDailySchedule] = useState(false)
+  const [facilityPage, setFacilityPage] = useState(0)
+  const [testimonialPage, setTestimonialPage] = useState(1)
+  const [touchStart, setTouchStart] = useState<number | null>(null)
+  const [touchEnd, setTouchEnd] = useState<number | null>(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const [dragStart, setDragStart] = useState<number | null>(null)
+  const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null)
+  const [showUpcomingDatesModal, setShowUpcomingDatesModal] = useState(false)
+  const [selectedDateOption, setSelectedDateOption] = useState(0)
+
+  const tabs = ['Overview', 'Unique Offerings', 'Curriculum', 'Certification', 'Refund Policy']
+
+  const upcomingDates = [
+    { id: 0, dateRange: '1st Sep to 30th Sep 2024', mode: 'Online' },
+    { id: 1, dateRange: '1st Sep to 30th Sep 2024', mode: 'Online & Oncampus' },
+    { id: 2, dateRange: '1st Sep to 30th Sep 2024', mode: 'Online & Oncampus' },
+    { id: 3, dateRange: '1st Sep to 30th Sep 2024', mode: 'Online & Oncampus' },
+    { id: 4, dateRange: '1st Sep to 30th Sep 2024', mode: 'Online & Oncampus' },
+    { id: 5, dateRange: '1st Sep to 30th Sep 2024', mode: 'Online & Oncampus' }
+  ]
+
+  const handleTabClick = (tab: string) => {
+    setActiveTab(tab)
+    
+    // Map tab names to section IDs
+    const sectionMap: { [key: string]: string } = {
+      'Overview': 'overview',
+      'Unique Offerings': 'unique-offerings',
+      'Curriculum': 'curriculum',
+      'Certification': 'certification',
+      'Refund Policy': 'refund-policy'
+    }
+
+    const sectionId = sectionMap[tab]
+    if (sectionId) {
+      const element = document.getElementById(sectionId)
+      if (element) {
+        const offset = 100 // Offset for fixed header
+        const elementPosition = element.getBoundingClientRect().top
+        const offsetPosition = elementPosition + window.pageYOffset - offset
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        })
+      }
+    } else if (tab === 'Overview') {
+      // Scroll to top for Overview
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      })
+    }
+  }
+
+  const curriculumModules = [
+    {
+      id: 0,
+      title: 'Bhavas of Buddhi - Basics of yoga education',
+      status: 'Module 1 - 2 Hours to Complete',
+      milestone: 'Congratulations on reaching this milestone. Watch the Introduction video and review the Capstone Overview before you begin.',
+      content: [
+        {
+          icon: '/icons/bhavas-of-buddhi.svg',
+          title: 'Program Orientation & Learning Framework',
+          description: 'Introduction to the 500-Hour Intermediate Yoga Teacher Training, including course objectives, daily structure, learning methodology, discipline, and expectations for self-practice and participation.'
+        },
+        {
+          icon: '/icons/bhavas-of-buddhi.svg',
+          title: 'Assessment, Examination & Certification Process',
+          description: 'Clear explanation of examination guidelines, internal assessments, assignments, presentations, attendance requirements, and the evaluation process leading to successful course completion and certification.'
+        },
+        {
+          icon: '/icons/bhavas-of-buddhi.svg',
+          title: 'Foundations of Yoga Philosophy',
+          description: 'In-depth study of core yogic principles drawn from classical texts such as Patanjali\'s Yoga Sutra and Hatha Yoga Pradipika, building clarity on the purpose, ethics, and philosophy of traditional yoga.'
+        }
+      ]
+    },
+    {
+      id: 1,
+      title: 'Bhavas of Buddhi - Basics of yoga education',
+      status: 'Module 1 - 2 Hours to Complete',
+      milestone: 'Congratulations on reaching this milestone.'
+    },
+    {
+      id: 2,
+      title: 'Bhavas of Buddhi - Basics of yoga education',
+      status: 'Module 1 - 2 Hours to Complete',
+      milestone: 'Congratulations on reaching this milestone.'
+    },
+    {
+      id: 3,
+      title: 'Bhavas of Buddhi - Basics of yoga education',
+      status: 'Module 1 - 2 Hours to Complete',
+      milestone: 'Congratulations on reaching this milestone.'
+    }
+  ]
+
+  const toggleModule = (id: number) => {
+    setExpandedModule(expandedModule === id ? null : id)
+  }
+
+  const minSwipeDistance = 50
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null)
+    setTouchStart(e.targetTouches[0].clientX)
+  }
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX)
+  }
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return
+    const distance = touchStart - touchEnd
+    const isLeftSwipe = distance > minSwipeDistance
+    const isRightSwipe = distance < -minSwipeDistance
+
+    if (isLeftSwipe && testimonialPage < 2) {
+      setTestimonialPage(testimonialPage + 1)
+    }
+    if (isRightSwipe && testimonialPage > 0) {
+      setTestimonialPage(testimonialPage - 1)
+    }
+    setTouchStart(null)
+    setTouchEnd(null)
+  }
+
+  const onMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true)
+    setDragStart(e.clientX)
+  }
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || dragStart === null) return
+    setTouchEnd(e.clientX)
+  }
+
+  const onMouseUp = () => {
+    if (!isDragging || !dragStart || touchEnd === null) {
+      setIsDragging(false)
+      return
+    }
+    const distance = dragStart - touchEnd
+    const isLeftSwipe = distance > minSwipeDistance
+    const isRightSwipe = distance < -minSwipeDistance
+
+    if (isLeftSwipe && testimonialPage < 2) {
+      setTestimonialPage(testimonialPage + 1)
+    }
+    if (isRightSwipe && testimonialPage > 0) {
+      setTestimonialPage(testimonialPage - 1)
+    }
+    setIsDragging(false)
+    setDragStart(null)
+    setTouchEnd(null)
+  }
+
+  const onMouseLeave = () => {
+    setIsDragging(false)
+    setDragStart(null)
+    setTouchEnd(null)
+  }
+
+  const onWheel = (e: React.WheelEvent) => {
+    if (Math.abs(e.deltaY) > 50) {
+      if (e.deltaY > 0 && testimonialPage < 2) {
+        setTestimonialPage(testimonialPage + 1)
+      } else if (e.deltaY < 0 && testimonialPage > 0) {
+        setTestimonialPage(testimonialPage - 1)
+      }
+    }
+  }
+
+  const morningSchedule = [
+    { timing: '6:00 am - 8:30 am', schedule: 'Session 1' },
+    { timing: '8:30 am - 9:30 am', schedule: 'Breakfast' },
+    { timing: '9:00 am - 10:20 am', schedule: 'Seva/Self Study' },
+    { timing: '10:25 am - 10:30 am', schedule: 'Mantra Chanting' },
+    { timing: '10:30 am - 11:30 am', schedule: 'Session 2' },
+    { timing: '11:40 am - 12:40 pm', schedule: 'Session 3' }
+  ]
+
+  const afternoonSchedule = [
+    { timing: '2:40 pm - 3:00 pm', schedule: 'Yog Nidra' },
+    { timing: '3:00 pm - 4:00 pm', schedule: 'Session 4' },
+    { timing: '4:10 pm - 5:45 pm', schedule: 'Session 5' },
+    { timing: '5:45 pm - 6:45 pm', schedule: 'Nature Walk' },
+    { timing: '7:00 pm - 8:00 pm', schedule: 'Satsang' },
+    { timing: '8:00 pm - 9:00 pm', schedule: 'Dinner' }
+  ]
+
+  return (
+    <div className={styles.pageContainer}>
+      <Header />
+      <main className={styles.main}>
+        <section className={styles.heroSection}>
+          <div className={styles.contentWrapper}>
+            {/* Left Column */}
+            <div className={styles.leftColumn}>
+              {/* Breadcrumbs */}
+              <nav className={styles.breadcrumbs}>
+                <Link href="/courses">Courses</Link>
+                <span className={styles.breadcrumbSeparator}>/</span>
+                <Link href="/courses/yoga">Yoga Courses</Link>
+                <span className={styles.breadcrumbSeparator}>/</span>
+                <span className={styles.breadcrumbActive}>Course Details</span>
+              </nav>
+
+              {/* Course Title */}
+              <h1 className={styles.courseTitle}>
+                200 hrs Yoga TTC Batch 1 - 1 Month TTC Online & On Campus - English
+              </h1>
+
+              {/* Short Description */}
+              <p className={styles.shortDescription}>
+                Mastery of asana, pranayama, and kriyas restores strength, flexibility, and vitality by re-energizing the flow of prana.
+              </p>
+
+              {/* Next Batch Information */}
+              <div className={styles.nextBatch}>
+                <span className={styles.nextBatchLabel}>Next Batch:</span>
+                <span className={styles.nextBatchDate}>October 15, 2024</span>
+                <span className={styles.nextBatchSeparator}></span>
+                <button 
+                  className={styles.viewAllLink}
+                  onClick={() => setShowUpcomingDatesModal(true)}
+                >
+                  View all
+                  <Image
+                    src="/icons/arrow_tilt.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className={styles.arrowIcon}
+                    unoptimized
+                  />
+                </button>
+              </div>
+
+              {/* Enroll Now Button */}
+              <button className={styles.enrollButton}>
+                Enroll Now
+              </button>
+
+              {/* Course Overview Box */}
+              <div className={styles.summaryBox}>
+                <div className={styles.summaryItem}>
+                  <div className={styles.summaryLabel}>Duration</div>
+                  <div className={styles.summaryValue}>1 Month</div>
+                </div>
+                <div className={styles.summaryDivider}></div>
+                <div className={styles.summaryItem}>
+                  <div className={styles.summaryLabel}>Teaching Method</div>
+                  <div className={styles.summaryValue}>Online</div>
+                </div>
+                <div className={styles.summaryDivider}></div>
+                <div className={styles.summaryItem}>
+                  <div className={styles.summaryLabel}>Language</div>
+                  <div className={styles.summaryValue}>English</div>
+                </div>
+                <div className={styles.summaryDivider}></div>
+                <div className={styles.summaryItem}>
+                  <div className={styles.summaryLabel}>Starts from</div>
+                  <div className={styles.summaryValue}>₹24,000</div>
+                </div>
+              </div>
+
+              {/* Navigation Tabs */}
+              <div className={styles.tabsContainer}>
+                {tabs.map((tab) => (
+                  <button
+                    key={tab}
+                    className={`${styles.tab} ${activeTab === tab ? styles.activeTab : ''}`}
+                    onClick={() => handleTabClick(tab)}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+
+              {/* Program Details Section */}
+              <div id="overview" className={styles.programDetails}>
+                <h2 className={styles.programDetailsTitle}>Program Details</h2>
+                <p className={styles.programDescription}>
+                  With over 1,00,000 successfully certified students, the 200 Hour Yoga Teacher Training Course at The Yoga Institute offers a deep and authentic immersion into the wisdom of Traditional Yoga. The curriculum provides a strong foundation through the systematic study and practice of principal Yoga Asanas, Pranayamas, Meditation, Kriyas, along with classical texts such as Patanjali&apos;s Yoga Sutra and the Hatha Yoga Pradipika. Beyond theory, the course emphasizes experiential learning, enabling students to internalize yogic principles through daily practice, self-reflection, and guided application. Participants gain hands-on exposure to teaching methodology, class sequencing, public speaking, and yogic lifestyle disciplines, preparing them to words need to work in the teach with clarity, confidence, and authenticity. Thoughtfully designed by Shri Yogendraji, Smt. Sita Devi Yogendra, Dr. Jayadeva Yogendra, and Dr. Hansaji J Yogendra, this one-month residential program goes beyond certification.
+                </p>
+              </div>
+            </div>
+
+            {/* Right Column */}
+            <div className={styles.rightColumn}>
+              {/* Main Image/Video Player */}
+              <div className={styles.videoPlayer}>
+                <Image
+                  src="/course-detail/hero_section.webp"
+                  alt="Yoga teacher training session"
+                  fill
+                  className={styles.videoImage}
+                  priority
+                />
+              </div>
+
+              {/* Sticky Summary Card */}
+              <div className={styles.stickyCard}>
+                <h2 className={styles.stickyCardTitle}>
+                  200 hrs Yoga TTC Batch 1 - 1 Month TTC Online & On Campus - English
+                </h2>
+                
+                <div className={styles.stickyCardSection}>
+                  <h3 className={styles.stickyCardSectionTitle}>Course Details:</h3>
+                <div className={styles.stickyCardDetails}>
+                  <div className={styles.stickyCardItem}>
+                    <span className={styles.checkmark}>✔</span>
+                    <span>Schedule: Mon - Sat (10:00 am - 6:00 pm)</span>
+                  </div>
+                  <div className={styles.stickyCardItem}>
+                    <span className={styles.checkmark}>✔</span>
+                    <span>Prerequisites: None</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className={styles.stickyCardSection}>
+                  <h3 className={styles.stickyCardSectionTitle}>Fees Details:</h3>
+                <div className={styles.feesDetails}>
+                  <div className={styles.feeItem}>
+                    <span className={styles.checkmark}>✔</span>
+                    <span>Online: Rs. 27,500/-</span>
+                  </div>
+                  <div className={styles.feeItem}>
+                    <span className={styles.checkmark}>✔</span>
+                    <span>Non-Residential: Rs. 33,000/- (Includes lunch and snacks)</span>
+                  </div>
+                  <div className={styles.feeItem}>
+                    <span className={styles.checkmark}>✔</span>
+                    <span>Residential: Rs. 60,000/- (Includes accommodation and 4 meals a day)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button className={styles.enrolButton}>
+                  Enrol Now
+                  <span className={styles.arrowContainer}>
+                    <Image
+                      src="/icons/arrow-right.svg"
+                      alt=""
+                      width={16}
+                      height={16}
+                      className={styles.enrolArrow}
+                    />
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Our Unique Offerings Section */}
+        <section id="unique-offerings" className={styles.uniqueOfferingsSection} key="unique-offerings">
+          <div className={styles.uniqueOfferingsContainer}>
+            <h2 className={styles.uniqueOfferingsTitle}>Our Unique Offerings</h2>
+            <p className={styles.uniqueOfferingsSubtitle}>
+              With over 1,00,000 successfully certified students, the 500-Hour Yoga Teacher Training
+            </p>
+            
+            <div className={styles.uniqueOfferingsGrid}>
+                {/* Card 1 - One-on-One Guidance */}
+                <div className={styles.offeringCard}>
+                  <div className={styles.offeringCardHeader}>
+                    <div className={styles.offeringIconWrapper}>
+                      <Image
+                        src="/icons/one-on-one-guidence.svg"
+                        alt="One-on-One Guidance"
+                        width={40}
+                        height={40}
+                        className={styles.offeringIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.offeringCardTitleWrapper}>
+                      <h3 className={styles.offeringCardTitle}>One-on-One Guidance from the Source</h3>
+                    </div>
+                  </div>
+                  <p className={styles.offeringCardDescription}>
+                    You will have an opportunity to directly interact with our Guru Dr. Hansaji Yogendra. She is always available to attend to your queries and give counsel.
+                  </p>
+                </div>
+
+                {/* Card 2 - Training Led by Masters */}
+                <div className={styles.offeringCard}>
+                  <div className={styles.offeringCardHeader}>
+                    <div className={styles.offeringIconWrapper}>
+                      <Image
+                        src="/icons/training-led-by-experience.svg"
+                        alt="Training Led by Experienced Masters"
+                        width={40}
+                        height={40}
+                        className={styles.offeringIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.offeringCardTitleWrapper}>
+                      <h3 className={styles.offeringCardTitle}>Training Led by Experienced Masters</h3>
+                    </div>
+                  </div>
+                  <p className={styles.offeringCardDescription}>
+                    Our expert trainers, over 40 in number, have mastered the yogic way of life and are proficient is passing on their learnings in a simple and practical way.
+                  </p>
+                </div>
+
+                {/* Card 3 - Training Led by Masters */}
+                <div className={styles.offeringCard}>
+                  <div className={styles.offeringCardHeader}>
+                    <div className={styles.offeringIconWrapper}>
+                      <Image
+                        src="/icons/training-led-by-experience.svg"
+                        alt="Training Led by Experienced Masters"
+                        width={40}
+                        height={40}
+                        className={styles.offeringIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.offeringCardTitleWrapper}>
+                      <h3 className={styles.offeringCardTitle}>Training Led by Experienced Masters</h3>
+                    </div>
+                  </div>
+                  <p className={styles.offeringCardDescription}>
+                    Our expert trainers, over 40 in number, have mastered the yogic way of life and are proficient is passing on their learnings in a simple and practical way.
+                  </p>
+                </div>
+
+                {/* Card 4 - One-on-One Guidance */}
+                <div className={styles.offeringCard}>
+                  <div className={styles.offeringCardHeader}>
+                    <div className={styles.offeringIconWrapper}>
+                      <Image
+                        src="/icons/one-on-one-guidence.svg"
+                        alt="One-on-One Guidance"
+                        width={40}
+                        height={40}
+                        className={styles.offeringIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.offeringCardTitleWrapper}>
+                      <h3 className={styles.offeringCardTitle}>One-on-One Guidance from the Source</h3>
+                    </div>
+                  </div>
+                  <p className={styles.offeringCardDescription}>
+                    You will have an opportunity to directly interact with our Guru Dr. Hansaji Yogendra. She is always available to attend to your queries and give counsel.
+                  </p>
+                </div>
+
+                {/* Card 5 - Training Led by Masters */}
+                <div className={styles.offeringCard}>
+                  <div className={styles.offeringCardHeader}>
+                    <div className={styles.offeringIconWrapper}>
+                      <Image
+                        src="/icons/training-led-by-experience.svg"
+                        alt="Training Led by Experienced Masters"
+                        width={40}
+                        height={40}
+                        className={styles.offeringIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.offeringCardTitleWrapper}>
+                      <h3 className={styles.offeringCardTitle}>Training Led by Experienced Masters</h3>
+                    </div>
+                  </div>
+                  <p className={styles.offeringCardDescription}>
+                    Our expert trainers, over 40 in number, have mastered the yogic way of life and are proficient is passing on their learnings in a simple and practical way.
+                  </p>
+                </div>
+
+                {/* Card 6 - Training Led by Masters */}
+                <div className={styles.offeringCard}>
+                  <div className={styles.offeringCardHeader}>
+                    <div className={styles.offeringIconWrapper}>
+                      <Image
+                        src="/icons/training-led-by-experience.svg"
+                        alt="Training Led by Experienced Masters"
+                        width={40}
+                        height={40}
+                        className={styles.offeringIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.offeringCardTitleWrapper}>
+                      <h3 className={styles.offeringCardTitle}>Training Led by Experienced Masters</h3>
+                    </div>
+                  </div>
+                  <p className={styles.offeringCardDescription}>
+                    Our expert trainers, over 40 in number, have mastered the yogic way of life and are proficient is passing on their learnings in a simple and practical way.
+                  </p>
+                </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Course Curriculum Section */}
+        <section id="curriculum" className={styles.curriculumSection} key="curriculum">
+            <div className={styles.curriculumContainer}>
+              <div className={styles.curriculumHeader}>
+                <div className={styles.curriculumLogo}>
+                  <Image
+                    src="/icons/अष्टांग.svg"
+                    alt="Ashtanga"
+                    width={200}
+                    height={200}
+                    className={styles.ashtangaLogo}
+                    unoptimized
+                  />
+                </div>
+                <div className={styles.curriculumHeaderContent}>
+                  <h2 className={styles.curriculumTitle}>Course Curriculum</h2>
+                  <div className={styles.curriculumSubtitleWrapper}>
+                    <p className={styles.curriculumSubtitle}>200 hrs Yoga TTC Batch 1</p>
+                    <Link href="#" className={styles.viewFullSyllabusLink}>
+                      View Full Syllabus
+                      <Image
+                        src="/icons/arrow_tilt.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className={styles.arrowIcon}
+                        unoptimized
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.curriculumModules}>
+                {curriculumModules.map((module) => (
+                  <div 
+                    key={module.id} 
+                    className={`${styles.curriculumModule} ${expandedModule === module.id ? styles.expanded : ''}`}
+                  >
+                    <div 
+                      className={styles.moduleHeader}
+                      onClick={() => toggleModule(module.id)}
+                    >
+                      <div className={styles.moduleHeaderContent}>
+                        <h3 className={styles.moduleTitle}>{module.title}</h3>
+                        <div className={styles.moduleMeta}>
+                          <Image
+                            src="/icons/clock.svg"
+                            alt=""
+                            width={16}
+                            height={16}
+                            className={styles.clockIcon}
+                            unoptimized
+                          />
+                          <span className={styles.moduleStatus}>{module.status}</span>
+                          <span className={styles.moduleSeparator}>•</span>
+                          <span className={styles.moduleMilestone}>{module.milestone}</span>
+                        </div>
+                      </div>
+                      <div className={`${styles.moduleToggle} ${expandedModule === module.id ? styles.moduleToggleOpen : ''}`}>
+                        <Image
+                          src="/icons/course_arrow.svg"
+                          alt=""
+                          width={34}
+                          height={34}
+                          className={styles.courseArrowIcon}
+                          unoptimized
+                        />
+                      </div>
+                    </div>
+
+                    {expandedModule === module.id && module.content && (
+                      <div className={styles.moduleContent}>
+                        {module.content.map((item, index) => (
+                          <div key={index} className={styles.moduleItem}>
+                            <div className={styles.moduleItemIcon}>
+                              <Image
+                                src={item.icon}
+                                alt=""
+                                width={24}
+                                height={24}
+                                className={styles.moduleIcon}
+                                unoptimized
+                              />
+                            </div>
+                            <div className={styles.moduleItemContent}>
+                              <h4 className={styles.moduleItemTitle}>{item.title}</h4>
+                              <p className={styles.moduleItemDescription}>{item.description}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className={styles.viewMoreContainer}>
+                <button 
+                  onClick={() => setShowDailySchedule(true)}
+                  className={styles.viewMoreLink}
+                  style={{ display: showDailySchedule ? 'none' : 'inline-block' }}
+                >
+                  View more
+                </button>
+              </div>
+              
+              {/* Daily Schedule Section */}
+              {showDailySchedule && (
+                <div className={styles.dailyScheduleSection}>
+                <h2 className={styles.dailyScheduleTitle}>Daily Schedule</h2>
+                <p className={styles.dailyScheduleSubtitle}>
+                  Build, deepen, and master your yoga practice with confidence.
+                </p>
+
+                <div className={styles.scheduleTables}>
+                  {/* Morning Schedule */}
+                  <div className={styles.scheduleTable}>
+                    <div className={styles.scheduleTableHeader}>
+                      <div className={styles.scheduleHeaderCell}>Timing</div>
+                      <div className={styles.scheduleHeaderCell}>Schedule</div>
+                    </div>
+                    {morningSchedule.map((item, index) => (
+                      <div 
+                        key={index} 
+                        className={`${styles.scheduleRow} ${index % 2 === 0 ? styles.scheduleRowPeach : styles.scheduleRowWhite}`}
+                      >
+                        <div className={styles.scheduleCell}>{item.timing}</div>
+                        <div className={styles.scheduleCell}>{item.schedule}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Afternoon Schedule */}
+                  <div className={styles.scheduleTable}>
+                    <div className={styles.scheduleTableHeader}>
+                      <div className={styles.scheduleHeaderCell}>Timing</div>
+                      <div className={styles.scheduleHeaderCell}>Schedule</div>
+                    </div>
+                    {afternoonSchedule.map((item, index) => (
+                      <div 
+                        key={index} 
+                        className={`${styles.scheduleRow} ${index % 2 === 0 ? styles.scheduleRowPeach : styles.scheduleRowWhite}`}
+                      >
+                        <div className={styles.scheduleCell}>{item.timing}</div>
+                        <div className={styles.scheduleCell}>{item.schedule}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={styles.viewLessContainer}>
+                  <button 
+                    onClick={() => setShowDailySchedule(false)}
+                    className={styles.viewLessLink}
+                  >
+                    View less
+                  </button>
+                </div>
+              </div>
+              )}
+
+              {/* Benefits Beyond the Mat Section */}
+              <div className={styles.benefitsSection}>
+                <div className={styles.benefitsLogo}>
+                  <Image
+                    src="/icons/अष्टांग.svg"
+                    alt="Ashtanga"
+                    width={120}
+                    height={40}
+                    className={styles.ashtangLogo}
+                    unoptimized
+                  />
+                </div>
+                <h2 className={styles.benefitsTitle}>Benefits Beyond the Mat</h2>
+                <p className={styles.benefitsSubtitle}>
+                  Build, deepen, and master your yoga practice with confidence.
+                </p>
+
+                <div className={styles.benefitsContent}>
+                  {/* Left Side - Image */}
+                  <div className={styles.benefitsImageWrapper}>
+                    <Image
+                      src="/course-detail/benefits_beyond.webp"
+                      alt="Woman meditating outdoors"
+                      width={600}
+                      height={800}
+                      className={styles.benefitsImage}
+                      unoptimized
+                    />
+                  </div>
+
+                  {/* Right Side - Benefits List */}
+                  <div className={styles.benefitsList}>
+                    {/* First Benefit - Highlighted */}
+                    <div className={styles.benefitCardHighlighted}>
+                      <div className={styles.benefitIconWrapper}>
+                        <Image
+                          src="/icons/bhavas-of-buddhi.svg"
+                          alt="Strong body"
+                          width={32}
+                          height={32}
+                          className={styles.benefitIcon}
+                          unoptimized
+                        />
+                      </div>
+                      <div className={styles.benefitContentWrapper}>
+                        <h3 className={styles.benefitCardTitle}>Building a Strong and Healthy Body</h3>
+                        <p className={styles.benefitCardDescription}>
+                          Train at the world&apos;s oldest organized yoga centre, recognized by AYUSH and Yoga Alliance.
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Other Benefits */}
+                    <div className={styles.benefitItem}>
+                      <div className={styles.benefitIconWrapper}>
+                        <Image
+                          src="/icons/bhavas-of-buddhi.svg"
+                          alt="Mental balance"
+                          width={24}
+                          height={24}
+                          className={styles.benefitIcon}
+                          unoptimized
+                        />
+                      </div>
+                      <span className={styles.benefitText}>Mental Balance & Awareness</span>
+                    </div>
+
+                    <div className={styles.benefitItem}>
+                      <div className={styles.benefitIconWrapper}>
+                        <Image
+                          src="/icons/restful.svg"
+                          alt="Restful sleep"
+                          width={24}
+                          height={24}
+                          className={styles.benefitIcon}
+                          unoptimized
+                        />
+                      </div>
+                      <span className={styles.benefitText}>Restful and Rejuvenating Sleep</span>
+                    </div>
+
+                    <div className={styles.benefitItem}>
+                      <div className={styles.benefitIconWrapper}>
+                        <Image
+                          src="/icons/bhavas-of-buddhi.svg"
+                          alt="Energy"
+                          width={24}
+                          height={24}
+                          className={styles.benefitIcon}
+                          unoptimized
+                        />
+                      </div>
+                      <span className={styles.benefitText}>Increased Energy & Vitality</span>
+                    </div>
+
+                    <div className={styles.benefitItem}>
+                      <div className={styles.benefitIconWrapper}>
+                        <Image
+                          src="/icons/bhavas-of-buddhi.svg"
+                          alt="Lifestyle"
+                          width={24}
+                          height={24}
+                          className={styles.benefitIcon}
+                          unoptimized
+                        />
+                      </div>
+                      <span className={styles.benefitText}>Lifestyle Transformation Journey</span>
+                    </div>
+
+                    <div className={styles.benefitItem}>
+                      <div className={styles.benefitIconWrapper}>
+                        <Image
+                          src="/icons/bhavas-of-buddhi.svg"
+                          alt="Community"
+                          width={24}
+                          height={24}
+                          className={styles.benefitIcon}
+                          unoptimized
+                        />
+                      </div>
+                      <span className={styles.benefitText}>Community Support & Connection</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Your Journey Beyond Certification Section */}
+              <div className={styles.journeySection}>
+                <h2 className={styles.journeyTitle}>Your Journey Beyond Certification</h2>
+                <p className={styles.journeySubtitle}>
+                  Build, deepen, and master your yoga practice with confidence.
+                </p>
+
+                {/* Three Benefit Cards */}
+                <div className={styles.journeyCards}>
+                  <div className={styles.journeyCard}>
+                    <div className={styles.journeyCardIcon}>
+                      <Image
+                        src="/icons/bhavas-of-buddhi.svg"
+                        alt="Teach with confidence"
+                        width={32}
+                        height={32}
+                        className={styles.journeyIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <h3 className={styles.journeyCardTitle}>Teach With Confidence</h3>
+                    <p className={styles.journeyCardDescription}>
+                      Learn to guide students safely through asanas, pranayamas, and meditation, understanding their individual needs and limitations.
+                    </p>
+                  </div>
+
+                  <div className={styles.journeyCard}>
+                    <div className={styles.journeyCardIcon}>
+                      <Image
+                        src="/icons/bhavas-of-buddhi.svg"
+                        alt="Deepen your practice"
+                        width={32}
+                        height={32}
+                        className={styles.journeyIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <h3 className={styles.journeyCardTitle}>Deepen Your Practice</h3>
+                    <p className={styles.journeyCardDescription}>
+                      Develop a strong personal sadhana rooted in traditional yoga philosophy, kriyas, and mindful living beyond the mat.
+                    </p>
+                  </div>
+
+                  <div className={styles.journeyCard}>
+                    <div className={styles.journeyCardIcon}>
+                      <Image
+                        src="/icons/bhavas-of-buddhi.svg"
+                        alt="Continue your journey"
+                        width={32}
+                        height={32}
+                        className={styles.journeyIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <h3 className={styles.journeyCardTitle}>Continue Your Journey</h3>
+                    <p className={styles.journeyCardDescription}>
+                      Build a foundation to advance into specialized areas like yoga therapy, meditation, philosophy, and higher-level certifications.
+                    </p>
+                  </div>
+                </div>
+
+                {/* From Learning to Lifelong Mastery */}
+                <div className={styles.masterySection}>
+                  <h3 className={styles.masteryTitle}>From Learning to Lifelong Mastery</h3>
+                  <p className={styles.masteryDescription}>
+                    Completing the 200-Hour Basic Yoga Teacher Training is just the beginning. With a strong foundation in asana, pranayama, kriyas, and yogic philosophy, you gain the clarity and confidence to deepen your personal practice and begin teaching with authenticity. Yoga is a journey of continuous learning. This training gives you the grounding to walk that path with purpose, discipline, and depth.
+                  </p>
+                </div>
+
+                {/* Image Examples */}
+                <div className={styles.journeyImages}>
+                  <div className={styles.journeyImageWrapper}>
+                    <Image
+                      src="/course-detail/learning-1.webp"
+                      alt="Yoga practice - meditation"
+                      width={400}
+                      height={300}
+                      className={styles.journeyImage}
+                      unoptimized
+                    />
+                  </div>
+                  <div className={styles.journeyImageWrapper}>
+                    <Image
+                      src="/course-detail/learning-2.webp"
+                      alt="Yoga practice - asanas"
+                      width={400}
+                      height={300}
+                      className={styles.journeyImage}
+                      unoptimized
+                    />
+                  </div>
+                  <div className={styles.journeyImageWrapper}>
+                    <Image
+                      src="/course-detail/learning-3.webp"
+                      alt="Yoga practice - group meditation"
+                      width={400}
+                      height={300}
+                      className={styles.journeyImage}
+                      unoptimized
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Facilities of the Institute Section */}
+              <div className={styles.facilitiesSection}>
+                <div className={styles.facilitiesHeader}>
+                  <div className={styles.facilitiesHeaderContent}>
+                    <h2 className={styles.facilitiesTitle}>Facilities of the Institute</h2>
+                    <p className={styles.facilitiesSubtitle}>
+                      Spaces designed to support learning, practice, and inner growth
+                    </p>
+                    <Link href="#" className={styles.exploreMoreLink}>
+                      Explore more
+                      <Image
+                        src="/icons/arrow-right.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className={styles.exploreArrow}
+                      />
+                    </Link>
+                  </div>
+                  <div className={styles.facilitiesLogo}>
+                    <span className={styles.pratyaharaText}>प्रत्याहार</span>
+                  </div>
+                </div>
+
+                <div className={styles.facilitiesCards}>
+                  <div className={styles.facilityCard}>
+                    <div className={styles.facilityImageWrapper}>
+                      <Image
+                        src="/course-detail/hostel.webp"
+                        alt="Hostel"
+                        width={300}
+                        height={200}
+                        className={styles.facilityImage}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.facilityCardContent}>
+                      <h3 className={styles.facilityCardTitle}>Hostel</h3>
+                      <p className={styles.facilityCardDescription}>
+                        Comfortable on-campus stay designed for rest, discipline, and focused learning.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className={styles.facilityCard}>
+                    <div className={styles.facilityImageWrapper}>
+                      <Image
+                        src="/course-detail/library.webp"
+                        alt="Library"
+                        width={300}
+                        height={200}
+                        className={styles.facilityImage}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.facilityCardContent}>
+                      <h3 className={styles.facilityCardTitle}>Library</h3>
+                      <p className={styles.facilityCardDescription}>
+                        A quiet, curated library supporting deep study, reflection, and lifelong learning.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className={styles.facilityCard}>
+                    <div className={styles.facilityImageWrapper}>
+                      <Image
+                        src="/course-detail/yogic_hall.webp"
+                        alt="Yogic Halls"
+                        width={300}
+                        height={200}
+                        className={styles.facilityImage}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.facilityCardContent}>
+                      <h3 className={styles.facilityCardTitle}>Yogic Halls</h3>
+                      <p className={styles.facilityCardDescription}>
+                        Dedicated yogic halls designed for silent, disciplined, and mindful practice.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className={styles.facilityCard}>
+                    <div className={styles.facilityImageWrapper}>
+                      <Image
+                        src="/course-detail/rooftop_space.webp"
+                        alt="Rooftop Space"
+                        width={300}
+                        height={200}
+                        className={styles.facilityImage}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.facilityCardContent}>
+                      <h3 className={styles.facilityCardTitle}>Rooftop Space</h3>
+                      <p className={styles.facilityCardDescription}>
+                        A serene rooftop space connecting practice with nature, light, and stillness.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Pagination Dots */}
+                <div className={styles.facilitiesPagination}>
+                  {[0, 1, 2, 3].map((index) => (
+                    <button
+                      key={index}
+                      className={`${styles.paginationDot} ${facilityPage === index ? styles.activeDot : ''}`}
+                      onClick={() => setFacilityPage(index)}
+                      aria-label={`Go to page ${index + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Meet Our Mentors Section */}
+              <div className={styles.mentorsSection}>
+                <div className={styles.mentorsContainer}>
+                  <h2 className={styles.mentorsTitle}>Meet Our Mentors</h2>
+                  <p className={styles.mentorsSubtitle}>
+                    Learn from experienced teachers dedicated to guiding your yogic journey.
+                  </p>
+
+                  {/* Main Mentor Profile */}
+                  <div className={styles.mainMentorProfile}>
+                    <div className={styles.mainMentorImageWrapper}>
+                      <Image
+                        src="/course-detail/ramendra_sir.webp"
+                        alt="Ramendra Sir"
+                        width={552}
+                        height={346}
+                        className={styles.mainMentorImage}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.mainMentorContent}>
+                      <h3 className={styles.mainMentorName}>Ramendra Sir</h3>
+                      <p className={styles.mainMentorTitle}>Hatha Yoga Teacher</p>
+                      <p className={styles.mainMentorDescription}>
+                        Ramendra Sir is a dedicated Hatha Yoga Teacher with deep roots in traditional yogic practices. He guides students through disciplined asana, pranayama, and mindful alignment for holistic well-being. His teaching emphasizes strength, balance, and inner awareness through authentic Hatha Yoga.
+                      </p>
+                      
+                      {/* Other Mentors */}
+                      <div className={styles.otherMentors}>
+                        <div className={styles.mentorThumbnail}>
+                          <Image
+                            src="/course-detail/mentor-1.webp"
+                            alt="Mentor 1"
+                            width={150}
+                            height={150}
+                            className={styles.mentorThumbnailImage}
+                            unoptimized
+                          />
+                        </div>
+                        <div className={styles.mentorThumbnail}>
+                          <Image
+                            src="/course-detail/mentor-2.webp"
+                            alt="Mentor 2"
+                            width={150}
+                            height={150}
+                            className={styles.mentorThumbnailImage}
+                            unoptimized
+                          />
+                        </div>
+                        <div className={styles.mentorThumbnail}>
+                          <Image
+                            src="/course-detail/mentor-3.webp"
+                            alt="Mentor 3"
+                            width={150}
+                            height={150}
+                            className={styles.mentorThumbnailImage}
+                            unoptimized
+                          />
+                        </div>
+                        <div className={styles.mentorThumbnail}>
+                          <Image
+                            src="/course-detail/mentor-4.webp"
+                            alt="Mentor 4"
+                            width={150}
+                            height={150}
+                            className={styles.mentorThumbnailImage}
+                            unoptimized
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Testimonials From Our Students Section */}
+              <div className={styles.testimonialsSection}>
+                <div className={styles.testimonialsContainer}>
+                  <h2 className={styles.testimonialsTitle}>Testimonials From Our Students</h2>
+                  <p className={styles.testimonialsSubtitle}>
+                    Hear directly from students who experienced the transformation
+                  </p>
+
+                  <div 
+                    className={styles.testimonialsCarouselContainer}
+                    onTouchStart={onTouchStart}
+                    onTouchMove={onTouchMove}
+                    onTouchEnd={onTouchEnd}
+                    onMouseDown={onMouseDown}
+                    onMouseMove={onMouseMove}
+                    onMouseUp={onMouseUp}
+                    onMouseLeave={onMouseLeave}
+                    onWheel={onWheel}
+                  >
+                    <div 
+                      className={styles.testimonialsCarousel}
+                      style={{
+                        transform: `translateX(calc(50% - ${testimonialPage * 585 + 292.5}px))`
+                      }}
+                    >
+                      {[0, 1, 2].map((index) => (
+                        <div
+                          key={index}
+                          className={`${styles.testimonialCardWrapper} ${testimonialPage === index ? styles.activeTestimonialWrapper : ''}`}
+                        >
+                          <div className={styles.testimonialCard}>
+                            <div className={styles.testimonialProfileWrapper}>
+                              <Image
+                                src="/course-detail/testimonial.webp"
+                                alt="Student"
+                                width={80}
+                                height={80}
+                                className={styles.testimonialProfileImage}
+                                unoptimized
+                              />
+                            </div>
+                            <h3 className={styles.testimonialName}>Malavika Krishnamurthy</h3>
+                            <p className={styles.testimonialText}>
+                              It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn&apos;t end there until I underwent a 3 Months Advanced Teachers&apos; Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes... <Link href="#" className={styles.readMoreLink}>Read More</Link>
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Pagination Dots */}
+                  <div className={styles.testimonialsPagination}>
+                    {[0, 1, 2].map((index) => (
+                      <button
+                        key={index}
+                        className={`${styles.testimonialDot} ${testimonialPage === index ? styles.activeTestimonialDot : ''}`}
+                        onClick={() => setTestimonialPage(index)}
+                        aria-label={`Go to testimonial ${index + 1}`}
+                      />
+                    ))}
+                  </div>
+                  </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Globally Recognised Certification Section */}
+        <section id="certification" className={styles.certificationSection}>
+            <div className={styles.certificationContainer}>
+              <h2 className={styles.certificationTitle}>Globally Recognised Certification</h2>
+              <p className={styles.certificationSubtitle}>
+                A credential respected by yoga institutions and professionals worldwide.
+              </p>
+
+              <div className={styles.certificationContent}>
+                {/* Left Side - Certificate Image */}
+                <div className={styles.certificateImageWrapper}>
+                  <Image
+                    src="/course-detail/certificate.webp"
+                    alt="Sample Certificate"
+                    width={600}
+                    height={450}
+                    className={styles.certificateImage}
+                    unoptimized
+                  />
+                </div>
+
+                {/* Right Side - Certification Details */}
+                <div className={styles.certificationDetails}>
+                  <h3 className={styles.certificationDetailsTitle}>
+                    Advanced Yoga Teacher Training Certification
+                  </h3>
+
+                  <div className={styles.certificationBenefits}>
+                    <div className={styles.certificationBenefitItem}>
+                      <span className={styles.certificationCheckmark}>✔</span>
+                      <span className={styles.certificationBenefitText}>
+                        Recognised Expertise - Establishes you as a qualified and trained yoga teacher with strong foundational and advanced knowledge.
+                      </span>
+                    </div>
+                    <div className={styles.certificationBenefitItem}>
+                      <span className={styles.certificationCheckmark}>✔</span>
+                      <span className={styles.certificationBenefitText}>
+                        Professional Credibility - Gain trust and recognition in yoga schools, studios, and wellness institutions worldwide.
+                      </span>
+                    </div>
+                    <div className={styles.certificationBenefitItem}>
+                      <span className={styles.certificationCheckmark}>✔</span>
+                      <span className={styles.certificationBenefitText}>
+                        Certified by Yoga Certification Board (AYUSH - Level 1)
+                      </span>
+                    </div>
+                    <div className={styles.certificationBenefitItem}>
+                      <span className={styles.certificationCheckmark}>✔</span>
+                      <span className={styles.certificationBenefitText}>
+                        Eligible to apply with Yoga Alliance USA (RYT 200)
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Certification Logos */}
+                  <div className={styles.certificationLogos}>
+                    <div className={styles.certificationLogo}>
+                      <Image
+                        src="/course-detail/certificate-2.webp"
+                        alt="Indian Yoga Association"
+                        width={120}
+                        height={80}
+                        className={styles.logoImage}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.certificationLogo}>
+                      <Image
+                        src="/course-detail/certificate-3.webp"
+                        alt="International Yoga Federation"
+                        width={120}
+                        height={80}
+                        className={styles.logoImage}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.certificationLogo}>
+                      <Image
+                        src="/course-detail/certificate-4.webp"
+                        alt="Yoga Alliance"
+                        width={120}
+                        height={80}
+                        className={styles.logoImage}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.certificationLogo}>
+                      <Image
+                        src="/course-detail/certificate-5.webp"
+                        alt="IAYT"
+                        width={120}
+                        height={80}
+                        className={styles.logoImage}
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        {/* FAQ Section */}
+        <section className={styles.faqSection}>
+            <div className={styles.faqContainer}>
+              <div className={styles.faqHeader}>
+                <div className={styles.faqLogo}>
+                  <Image
+                    src="/icons/धारणा.svg"
+                    alt="Dhaarana"
+                    width={120}
+                    height={40}
+                    className={styles.dhaaranaLogo}
+                    unoptimized
+                  />
+                </div>
+                <div className={styles.faqHeaderContent}>
+                  <h2 className={styles.faqTitle}>FAQ (Frequently asked question)</h2>
+                  <p className={styles.faqSubtitle}>
+                    Find answers to the most common questions about us.
+                  </p>
+                </div>
+              </div>
+
+              <div className={styles.faqItems}>
+                <div 
+                  className={`${styles.faqItem} ${expandedFAQ === 0 ? styles.faqItemExpanded : ''}`}
+                  onClick={() => setExpandedFAQ(expandedFAQ === 0 ? null : 0)}
+                >
+                  <div className={styles.faqQuestion}>
+                    <span className={styles.faqQuestionText}>How can i join in this 21 days Program?</span>
+                    <div className={`${styles.faqChevron} ${expandedFAQ === 0 ? styles.faqChevronOpen : ''}`}>
+                      <Image
+                        src="/icons/faq_arrow.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className={styles.faqArrowIcon}
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                  {expandedFAQ === 0 && (
+                    <div className={styles.faqAnswer}>
+                      <p>You can join the 21 days program by enrolling through our website or contacting our admissions team directly.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div 
+                  className={`${styles.faqItem} ${expandedFAQ === 1 ? styles.faqItemExpanded : ''}`}
+                  onClick={() => setExpandedFAQ(expandedFAQ === 1 ? null : 1)}
+                >
+                  <div className={styles.faqQuestion}>
+                    <span className={styles.faqQuestionText}>In which language this program is available</span>
+                    <div className={`${styles.faqChevron} ${expandedFAQ === 1 ? styles.faqChevronOpen : ''}`}>
+                      <Image
+                        src="/icons/faq_arrow.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className={styles.faqArrowIcon}
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                  {expandedFAQ === 1 && (
+                    <div className={styles.faqAnswer}>
+                      <p>This program is available in English and Hindi languages.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div 
+                  className={`${styles.faqItem} ${expandedFAQ === 2 ? styles.faqItemExpanded : ''}`}
+                  onClick={() => setExpandedFAQ(expandedFAQ === 2 ? null : 2)}
+                >
+                  <div className={styles.faqQuestion}>
+                    <span className={styles.faqQuestionText}>Is this program available both on campus and online</span>
+                    <div className={`${styles.faqChevron} ${expandedFAQ === 2 ? styles.faqChevronOpen : ''}`}>
+                      <Image
+                        src="/icons/faq_arrow.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className={styles.faqArrowIcon}
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                  {expandedFAQ === 2 && (
+                    <div className={styles.faqAnswer}>
+                      <p>Yes, this program is available both on campus and online, giving you the flexibility to choose the format that works best for you.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div 
+                  className={`${styles.faqItem} ${expandedFAQ === 3 ? styles.faqItemExpanded : ''}`}
+                  onClick={() => setExpandedFAQ(expandedFAQ === 3 ? null : 3)}
+                >
+                  <div className={styles.faqQuestion}>
+                    <span className={styles.faqQuestionText}>What are the prerequisites for this course?</span>
+                    <div className={`${styles.faqChevron} ${expandedFAQ === 3 ? styles.faqChevronOpen : ''}`}>
+                      <Image
+                        src="/icons/faq_arrow.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className={styles.faqArrowIcon}
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                  {expandedFAQ === 3 && (
+                    <div className={styles.faqAnswer}>
+                      <p>There are no prerequisites for this course. It is open to all individuals interested in learning yoga.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div 
+                  className={`${styles.faqItem} ${expandedFAQ === 4 ? styles.faqItemExpanded : ''}`}
+                  onClick={() => setExpandedFAQ(expandedFAQ === 4 ? null : 4)}
+                >
+                  <div className={styles.faqQuestion}>
+                    <span className={styles.faqQuestionText}>What is the duration of the program?</span>
+                    <div className={`${styles.faqChevron} ${expandedFAQ === 4 ? styles.faqChevronOpen : ''}`}>
+                      <Image
+                        src="/icons/faq_arrow.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className={styles.faqArrowIcon}
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                  {expandedFAQ === 4 && (
+                    <div className={styles.faqAnswer}>
+                      <p>The program duration is 1 month, with classes scheduled from Monday to Saturday.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div 
+                  className={`${styles.faqItem} ${expandedFAQ === 5 ? styles.faqItemExpanded : ''}`}
+                  onClick={() => setExpandedFAQ(expandedFAQ === 5 ? null : 5)}
+                >
+                  <div className={styles.faqQuestion}>
+                    <span className={styles.faqQuestionText}>What certification will I receive upon completion?</span>
+                    <div className={`${styles.faqChevron} ${expandedFAQ === 5 ? styles.faqChevronOpen : ''}`}>
+                      <Image
+                        src="/icons/faq_arrow.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className={styles.faqArrowIcon}
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                  {expandedFAQ === 5 && (
+                    <div className={styles.faqAnswer}>
+                      <p>Upon successful completion, you will receive a globally recognized 200-Hour Yoga Teacher Training Certificate from The Yoga Institute.</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+
+        {/* Refund Policy Section */}
+       
+      </main>
+      <Footer />
+
+      {/* Upcoming Dates Modal */}
+      {showUpcomingDatesModal && (
+        <>
+          <div 
+            className={styles.modalOverlay}
+            onClick={() => setShowUpcomingDatesModal(false)}
+          />
+          <div className={styles.upcomingDatesModal}>
+            <div className={styles.modalHeader}>
+              <h2 className={styles.modalTitle}>Upcoming Dates</h2>
+              <button 
+                className={styles.modalCloseButton}
+                onClick={() => setShowUpcomingDatesModal(false)}
+                aria-label="Close modal"
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M18 6L6 18M6 6L18 18" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div className={styles.upcomingDatesGrid}>
+              {upcomingDates.map((dateOption) => (
+                <div
+                  key={dateOption.id}
+                  className={`${styles.dateOption} ${selectedDateOption === dateOption.id ? styles.dateOptionSelected : ''}`}
+                  onClick={() => setSelectedDateOption(dateOption.id)}
+                >
+                  <div className={styles.dateOptionContent}>
+                    <div className={styles.dateOptionDateWrapper}>
+                      <Image
+                        src="/icons/calender.svg"
+                        alt="Calendar"
+                        width={18}
+                        height={18}
+                        className={selectedDateOption === dateOption.id ? styles.calendarIconSelected : styles.calendarIcon}
+                        unoptimized
+                      />
+                      <p className={styles.dateOptionDate}>{dateOption.dateRange}</p>
+                    </div>
+                    <div className={styles.dateOptionModeWrapper}>
+                      <Image
+                        src="/icons/online.svg"
+                        alt="Online"
+                        width={18}
+                        height={18}
+                        className={styles.onlineIcon}
+                        unoptimized
+                      />
+                      <p className={styles.dateOptionMode}>{dateOption.mode}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
