@@ -631,7 +631,7 @@
   min-height: auto;
   background: linear-gradient(180deg, #FFF1E4 0%, #FFFFFF 31.33%);
   padding: 80px 80px;
-  margin: 40px auto 0 auto;
+  margin: 20px auto 0 auto;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -643,21 +643,21 @@
     padding: 60px 40px;
     width: 100%;
     height: auto;
-    margin-top: 32px;
+    margin-top: 16px;
   }
 
   @media (max-width: 1024px) {
     padding: 60px 24px;
     width: 100%;
     height: auto;
-    margin-top: 24px;
+    margin-top: 12px;
   }
 
   @media (max-width: 768px) {
     padding: 40px 16px;
     width: 100%;
     height: auto;
-    margin-top: 20px;
+    margin-top: 10px;
   }
 }
 
@@ -781,7 +781,7 @@
 // Course Curriculum Section
 .curriculumSectionOuter {
   width: 1440px;
-  margin: 40px auto 0 auto;
+  // margin: 40px auto 0 auto;
   border-radius: 16px;
   overflow: hidden;
   background: #FFFFFF;
@@ -794,7 +794,7 @@
 
 .curriculumSection {
   width: 100%;
-  padding: 80px 80px;
+  // padding: 80px 80px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -832,32 +832,21 @@
 
 .curriculumLogo {
   position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 0;
-  opacity: 0.15;
+  top: 8px;
+  left: -68px;
+  z-index: 1;
+  width: 210px;
+  height: 59px;
+  opacity: 1;
 
   @media (max-width: 768px) {
     position: relative;
-    transform: none;
     top: 0;
-    margin-bottom: 16px;
-    opacity: 0.2;
-  }
-}
-
-.ashtangaLogo {
-  width: auto;
-  height: auto;
-  filter: brightness(0) saturate(100%) invert(67%) sepia(90%) saturate(500%) hue-rotate(350deg) brightness(105%) contrast(105%);
-
-  @media (max-width: 1024px) {
-    width: 200px;
-  }
-
-  @media (max-width: 768px) {
-    width: 150px;
+    left: 0;
+    margin-bottom: 24px;
+    text-align: center;
+    // width: 100%;
+    // height: auto;
   }
 }
 
@@ -912,7 +901,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #CA4625;
+  color: #FF6347;
   text-decoration: underline;
   font-weight: 500;
   font-size: 16px;
@@ -937,7 +926,8 @@
   transition: all 0.2s;
 
   &.expanded {
-    background-color: #FAFAFA;
+    background-color: #FFF8F1;
+    // border-left: 4px solid #236AD4; // Added accent left border as seen in image
   }
 }
 
@@ -950,8 +940,16 @@
   cursor: pointer;
   transition: background-color 0.2s;
 
+  .expanded & {
+    background-color: #FFF8F1;
+  }
+
   &:hover {
     background-color: #F5F5F5;
+
+    .expanded & {
+      background-color: #FFF1E3; // Slightly darker peach on hover when expanded
+    }
   }
 }
 
@@ -1087,7 +1085,7 @@
 }
 
 .viewMoreLink {
-  color: #CA4625;
+  color: #FF6347;
   text-decoration: none;
   font-weight: 500;
   font-size: 16px;
@@ -1095,6 +1093,7 @@
   border: none;
   cursor: pointer;
   padding: 0;
+  text-decoration: underline;
   font-family: inherit;
 
   &:hover {
@@ -1105,7 +1104,7 @@
 // Daily Schedule Section
 .dailyScheduleOuter {
   width: 1440px;
-  margin: 40px auto 0 auto;
+  margin: 20px auto 0 auto;
   border-radius: 16px;
   overflow: hidden;
   background: linear-gradient(180deg, #FFF6EE 0%, #FFFFFF 22%);
@@ -1132,6 +1131,7 @@
   font-weight: 700;
   color: #000000;
   margin: 0;
+  text-align: center;
 
   @media (max-width: 768px) {
     font-size: 28px;
@@ -1144,6 +1144,7 @@
   color: #666666;
   margin: 0;
   line-height: 1.6;
+  text-align: center;
 }
 
 .scheduleTables {
@@ -1228,12 +1229,13 @@
 }
 
 .viewLessLink {
-  color: #CA4625;
+  color: #FF6347;
   text-decoration: none;
   font-weight: 500;
   font-size: 16px;
   background: none;
   border: none;
+  text-decoration: underline;
   cursor: pointer;
   padding: 0;
   font-family: inherit;
@@ -1246,7 +1248,7 @@
 // Benefits Beyond the Mat Section
 .benefitsSectionOuter {
   width: 1440px;
-  margin: 40px auto 0 auto;
+  margin: 20px auto 0 auto;
   border-radius: 16px;
   overflow: hidden;
   background: #FFFFFF;
@@ -1270,21 +1272,35 @@
 
 .benefitsLogo {
   position: absolute;
-  // top: -5px;
-  left: 0;
+  top: 5px;
+  left: -80px;
   z-index: 1;
+  display: inline-block;
+  width: max-content;
+  height: auto;
+  opacity: 1;
+  overflow: visible; // Allow full text to show
 
   @media (max-width: 768px) {
     position: relative;
     top: 0;
-    margin-bottom: 16px;
+    left: 0;
+    margin-bottom: 24px;
+    text-align: center;
+    width: 100%;
+    // height: auto;
   }
 }
 
-.ashtangLogo {
-  width: 120px;
-  height: auto;
-  object-fit: contain;
+.ashtangaText {
+  font-family: var(--font-joti-one), cursive;
+  font-weight: 400;
+  font-size: 86px;
+  line-height: 100%;
+  color: #FFE8D7;
+  white-space: nowrap;
+  display: block;
+  transform: rotate(0deg);
 }
 
 .benefitsTitle {
@@ -1344,35 +1360,39 @@
 }
 
 .benefitCardHighlighted {
-  background-color: #FFE7D1;
-  border-radius: 8px;
-  padding: 24px;
+  background: #FFF4E6; // Light peach for active card
+  border: 1.04px solid #DEB887;
+  border-radius: 16px;
+  padding: 32px;
   display: flex;
-  gap: 16px;
+  gap: 20px;
   align-items: flex-start;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.03);
 }
 
 .benefitItem {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 0;
+  gap: 20px;
+  padding: 8px 36px; // Align icons with the active card's icon center
 }
 
 .benefitIconWrapper {
-  width: 48px;
-  height: 48px;
-  background-color: #FFE7D1;
+  width: 52px;
+  height: 52px;
+  background-color: #FFF4E6; // Non-active icon background
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: all 0.3s ease;
 }
 
 .benefitCardHighlighted .benefitIconWrapper {
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
+  background-color: #FFF9F2; // Active icon background
 }
 
 .benefitIcon {
@@ -1400,7 +1420,7 @@
 }
 
 .benefitCardTitle {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: #000000;
   margin: 0;
@@ -1412,20 +1432,22 @@
   font-weight: 400;
   color: #4D4D4D;
   margin: 0;
+  height: 44px;
+  width: 385.15px;
   line-height: 1.6;
 }
 
 .benefitText {
-  font-size: 16px;
-  font-weight: 400;
+  font-size: 20px;
+  font-weight: 700;
   color: #000000;
-  line-height: 1.5;
+  line-height: 1.2;
 }
 
 // Your Journey Beyond Certification Section
 .journeySectionOuter {
   width: 1440px;
-  margin: 40px auto 0 auto;
+  margin: 20px auto 0 auto;
   border-radius: 16px;
   overflow: hidden;
   background: linear-gradient(180deg, #FFF1E4 0%, #FFFFFF 31.33%);
@@ -1591,7 +1613,8 @@
 // Facilities of the Institute Section
 .facilitiesSectionOuter {
   width: 1440px;
-  margin: 40px auto 0 auto;
+  position: relative; // Anchor for absolute logo
+  margin: 20px auto 0 auto;
   border-radius: 16px;
   overflow: hidden;
   background: #FFFFFF;
@@ -1659,8 +1682,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #CA4625;
-  text-decoration: none;
+  color: #FF6347;
+  text-decoration: underline;
   font-weight: 500;
   font-size: 16px;
 
@@ -1676,25 +1699,35 @@
 
 .facilitiesLogo {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 80px;
+  right: 0px; // Near the right edge of the 1440px box
+  z-index: 1;
+  width: auto;
+  height: auto;
+  opacity: 1;
+
+  @media (max-width: 1440px) {
+    right: 20px;
+  }
 
   @media (max-width: 768px) {
     position: relative;
-    align-self: flex-end;
+    top: 0;
+    right: 0;
+    margin-bottom: 24px;
+    text-align: center;
+    width: 100%;
   }
 }
 
 .pratyaharaText {
-  font-size: 48px;
+  font-family: var(--font-joti-one), cursive;
   font-weight: 400;
-  color: #FFE7D1;
-  font-family: serif;
-  line-height: 1;
-
-  @media (max-width: 768px) {
-    font-size: 36px;
-  }
+  font-size: 86px;
+  line-height: 100%;
+  color: #FFE8D7;
+  white-space: nowrap;
+  display: block;
 }
 
 .facilitiesCards {
@@ -1739,16 +1772,32 @@
   object-fit: cover;
 }
 
+// .facilityCardContent {
+//   padding: 20px;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 8px;
+// }
+
 .facilityCardContent {
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  /* CENTERING */
+  align-items: center;
+  /* horizontal center */
+  justify-content: center;
+  /* vertical center */
+  text-align: center;
+  /* text alignment */
 }
 
+
 .facilityCardTitle {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 600;
   color: #000000;
   margin: 0;
   line-height: 1.4;
@@ -1757,7 +1806,7 @@
 .facilityCardDescription {
   font-size: 14px;
   font-weight: 400;
-  color: #4D4D4D;
+  color: #4E5566;
   margin: 0;
   line-height: 1.6;
 }
@@ -1792,7 +1841,7 @@
 // Meet Our Mentors Section
 .mentorsSectionOuter {
   width: 1440px;
-  margin: 40px auto 0 auto;
+  margin: 20px auto 0 auto;
   border-radius: 16px;
   overflow: hidden;
   background: linear-gradient(180deg, #FFF1E4 0%, #FFFFFF 31.33%);
@@ -1967,38 +2016,49 @@
 .mentorThumbnail {
   width: 151px;
   height: 167px;
+  min-width: 151px;
+  min-height: 167px;
   transform: rotate(0deg);
   opacity: 1;
-  border-radius: 12px;
-  box-shadow: 0px 0px 40px 0px rgba(71, 18, 107, 0.1); // #47126B1A
+  border-radius: 20px;
+  box-shadow: 0px 0px 40px 0px rgba(116, 33, 171, 0.1); // #47126B1A
   overflow: hidden;
   flex-shrink: 0;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
-  // background-color: #FFFFFF;
+  background-color: #FFFFFF;
+  padding: 12px; // Added padding to create the white frame
+  box-sizing: border-box; // Ensure padding is included in width/height
 
   &:hover {
     transform: scale(1.05);
   }
 
   @media (max-width: 768px) {
-    width: 120px;
-    height: 120px;
+    // width: 120px;
+    // height: 120px;
   }
 }
 
 .mentorThumbnailImage {
-  width: 100%;
-  height: 100%;
+  // width: 100%;
+  // height: 100%;
   object-fit: cover;
-  border-radius: 12px;
+  min-width: 151px;
+  min-height: 167px;
+  border-radius: 12px; // Restored border radius for the inner image
+}
+
+.activeMentorThumbnail {
+  border: 2px solid #CA4625;
+  box-shadow: 0px 0px 15px rgba(202, 70, 37, 0.4);
 }
 
 // Testimonials From Our Students Section
 .testimonialsSectionOuter {
   width: 1440px;
   height: 574px;
-  margin: 40px auto 0 auto;
+  margin: 20px auto 0 auto;
   border-radius: 16px;
   overflow: hidden;
   background: #FFFFFF;
@@ -2052,11 +2112,12 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  padding: 20px 0;
+  padding: 60px 0 20px 0; // Increased top padding to prevent cropping
   margin: 0 auto;
   max-width: 1440px;
   cursor: grab;
   user-select: none;
+  min-height: 400px;
 
   &:active {
     cursor: grabbing;
@@ -2069,7 +2130,7 @@
 
 .testimonialsCarousel {
   display: flex;
-  gap: 0;
+  // gap: 30px; // Restoring gap for visual clarity
   align-items: flex-start;
   justify-content: flex-start;
   position: relative;
@@ -2086,48 +2147,63 @@
 
 .testimonialCardWrapper {
   position: relative;
-  padding: 1px;
-  border-radius: 20px;
-  background: linear-gradient(180deg, #FF6347 0%, #E9735E 100%);
   flex-shrink: 0;
-  opacity: 0.5;
+  width: 585px; // Fixed width for consistent carousel step
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  border-radius: 16.31px;
+  // background: #D9D9D9;
+  padding: 0.82px;
+  opacity: 0.5; // Faded for side cards
   transform: scale(0.85);
-  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: opacity, transform;
+  // margin-top: 52.35px; // Vertical offset
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform, margin-top;
 
   @media (max-width: 768px) {
+    width: 100%;
     margin: 0;
-    opacity: 1;
     transform: scale(1);
+    opacity: 1;
   }
 }
 
 .activeTestimonialWrapper {
-  opacity: 1;
-  transform: scale(1);
   z-index: 10;
-  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: opacity, transform;
-
-  @media (max-width: 768px) {
-    transform: scale(1);
-  }
+  border-radius: 20px;
+  background: linear-gradient(180deg, #FF6347 0%, #E9735E 100%);
+  padding: 1px;
+  border: 1px solid;
+  transform: scale(1);
+  opacity: 1;
+  margin-top: 0;
 }
 
 .testimonialCard {
-  background-color: #FDF6F1;
-  border-radius: 20px;
+  background-color: #FEFEFE; // Non-active background
+  border-radius: 16.31px;
   padding: 24px;
   padding-top: 60px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  width: 585px;
-  height: 285px;
-  min-width: 585px;
+  width: 577px;
+  height: 280px;
+  // min-width: 477px;
   position: relative;
-  box-shadow: 0px 0px 40px 0px rgba(71, 18, 107, 0.1);
+  box-shadow: 0px 0px 32.62px 0px #47126B1A;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  .activeTestimonialWrapper & {
+    background-color: #FDF6F1;
+    border-radius: 20px;
+    width: 585px;
+    // height: 343px;
+    min-width: 585px;
+    // box-shadow: 0px 0px 40px 0px #47126B1A;
+  }
 
   @media (max-width: 1024px) {
     width: 480px;
@@ -2148,7 +2224,7 @@
   position: absolute;
   top: -40px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scale(0.8); // Smaller for side cards
   width: 80px;
   height: 80px;
   border-radius: 50%;
@@ -2156,6 +2232,11 @@
   border: 3px solid #FFFFFF;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   z-index: 2;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  .activeTestimonialWrapper & {
+    transform: translateX(-50%) scale(1);
+  }
 }
 
 .testimonialProfileImage {
@@ -2181,8 +2262,9 @@
   color: #4D4D4D;
   margin: 0;
   line-height: 1.6;
-  text-align: left;
-  width: 100%;
+  text-align: center; // Centered as per required design
+  width: 529px;
+  height: 140px;
 }
 
 .readMoreLink {
@@ -2200,7 +2282,7 @@
   justify-content: center;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: -20px;
 }
 
 .testimonialDot {
@@ -2225,8 +2307,8 @@
 // Globally Recognised Certification Section
 .certificationSectionOuter {
   width: 1440px;
-  margin: 40px auto 0 auto;
-  border-radius: 16px;
+  margin: 20px auto 0 auto;
+  // border-radius: 16px;
   overflow: hidden;
   background-color: #FBBC8D;
   box-sizing: border-box;
@@ -2241,7 +2323,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 2px dashed #D9D9D9;
+  background: #FBBC8D;
+
+  // border: 2px dashed #D9D9D9;
   padding: 80px 80px 0 80px;
 
   @media (max-width: 1366px) {
@@ -2304,14 +2388,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-top: -30px;
 }
 
 .certificateImage {
   width: 100%;
-  height: auto;
+  // height: auto;
   object-fit: contain;
   border-radius: 8px;
   // box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.activeCertificationLogo {
+  border: 1px solid #CA4625;
+  border-radius: 4px;
 }
 
 .certificationDetails {
@@ -2394,7 +2484,7 @@
   width: 1440px;
   background-color: #FFFFFF;
   padding: 80px 80px;
-  margin: 40px auto 0 auto;
+  margin: 20px auto 0 auto;
   border-radius: 16px;
   position: relative;
   box-sizing: border-box;
@@ -2425,31 +2515,48 @@
 .faqHeader {
   position: relative;
   margin-bottom: 48px;
-  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 86px; // Match font size to prevent clipping
 
   @media (max-width: 768px) {
     margin-bottom: 32px;
+    flex-direction: column;
+    min-height: auto;
   }
 }
 
 .faqLogo {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: -8px;
+  left: -8px;
   z-index: 1;
+  width: 210px;
+  // height: 59px;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
 
   @media (max-width: 768px) {
     position: relative;
+    top: 0;
+    left: 0;
     margin-bottom: 24px;
     text-align: center;
+    width: 100%;
   }
 }
 
-.dhaaranaLogo {
-  width: auto;
-  height: auto;
-  max-width: 120px;
-  filter: brightness(0) saturate(100%) invert(67%) sepia(90%) saturate(500%) hue-rotate(350deg) brightness(105%) contrast(105%);
+.dhaaranaText {
+  font-family: var(--font-joti-one), cursive;
+  font-weight: 400;
+  font-size: 86px;
+  line-height: 100%;
+  color: #FFE8D7;
+  white-space: nowrap;
+  display: block;
 }
 
 .faqHeaderContent {
@@ -2489,12 +2596,12 @@
 }
 
 .faqItem {
-  background-color: #F5F5F5;
+  background-color: #FFFFFF;
   border-radius: 8px;
   padding: 20px 24px;
   cursor: pointer;
   transition: all 0.3s ease;
-  border: 1px solid transparent;
+  border: 1px solid #D9D9D9;
 
   &:hover {
     background-color: #EEEEEE;
