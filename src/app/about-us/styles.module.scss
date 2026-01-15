@@ -1,4 +1,4 @@
-﻿@use 'sass:color';
+@use 'sass:color';
 // Design Tokens
 $about-text-primary: #1a1a1a;
 $about-text-secondary: #4d4d4d;
@@ -205,14 +205,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   // Show on web view (1024px and above) - Two line layout
   @media (min-width: 1024px) {
-    display: block; // Second line on web view: "Institute � Our Journey"
+    display: block; // Second line on web view: "Institute ? Our Journey"
   }
 }
 
 .headingLine2Mobile {
   // Show on mobile/tablet (max-width: 1023px) - Three line layout
   @media (max-width: 1023px) {
-    display: block; // Second line on mobile: "Institute � Our"
+    display: block; // Second line on mobile: "Institute ? Our"
   }
 
   // Hidden on web view (1024px and above)
@@ -405,7 +405,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     grid-template-areas:
       "image heading"
       "image content";
-    gap: 0 29.25px; // Row gap 0 (no gap between heading and description), Column gap 29.25px
+    gap: 24px 29.25px; // Row gap 24px (gap between heading and description), Column gap 29.25px
     align-items: flex-start;
     height: auto;
     min-height: 490px;
@@ -415,7 +415,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1366px) {
     height: 490px;
-    gap: 0 29.25px; // Row gap 0 (no gap between heading and description), Column gap 29.25px
+    gap: 24px 29.25px; // Row gap 24px (gap between heading and description), Column gap 29.25px
   }
 }
 
@@ -1376,35 +1376,38 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   color: #000000;
   margin: 0;
 
-  // Responsive breakpoints (s, m, l mobiles) - max-width: 1023px
-  @media (max-width: 1023px) {
-    font-family: 'Inter', $font-family;
-    font-weight: 700;
-    font-style: normal; // Bold is achieved through font-weight: 700
-    font-size: 28px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    text-align: center;
-    vertical-align: middle;
-    font-variant-numeric: lining-nums proportional-nums;
-    width: 100%; // Full width to prevent cropping
-    max-width: 100%; // Ensure it doesn't exceed container
-    min-width: 0; // Allow shrinking
-    height: auto; // Auto height to prevent cropping
-    overflow: visible; // Prevent text clipping
-    white-space: nowrap; // Keep title on a single line
-    box-sizing: border-box; // Include padding in width calculation
-  }
-
-  // Small mobile devices - reduce font size if needed to fit on one line
+  // Small mobile devices (320px - 480px)
   @media (max-width: 480px) {
-    font-size: 24px; // Smaller font for very small screens
+    font-size: 20px;
+    line-height: 120%;
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
   }
 
+  // Medium mobile devices (481px - 767px)
   @media (min-width: 481px) and (max-width: 767px) {
-    font-size: 26px; // Slightly smaller for small mobile
+    font-size: 24px;
+    line-height: 120%;
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
   }
 
+  // Tablets and larger mobiles (768px - 1023px)
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 28px;
+    line-height: 120%;
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  // Desktop
   @media (min-width: 1024px) {
     font-size: 40px;
   }
@@ -1427,6 +1430,21 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   opacity: 1;
   transform: rotate(0deg);
 
+  // Small mobile devices
+  @media (max-width: 480px) {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  // Medium mobile devices
+  @media (min-width: 481px) and (max-width: 767px) {
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  // Tablets
   @media (min-width: 768px) and (max-width: 1023px) {
     font-size: 18px;
     text-align: justify;
@@ -1434,7 +1452,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1024px) {
     width: 100%;
-    height: auto; // Fluid height in middle range
+    height: auto;
     font-size: 20px;
     letter-spacing: 0%;
     font-weight: 500;
@@ -1447,7 +1465,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (min-width: 1366px) {
     width: 717px;
-    height: 392px; // Restore fixed dimensions
+    height: 392px;
     text-align: left;
   }
 }
@@ -1461,6 +1479,21 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   font-weight: 500;
   text-align: justify;
 
+  // Small mobile devices
+  @media (max-width: 480px) {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  // Medium mobile devices
+  @media (min-width: 481px) and (max-width: 767px) {
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  // Tablets
   @media (min-width: 768px) and (max-width: 1023px) {
     font-size: 18px;
     text-align: justify;
@@ -4273,7 +4306,7 @@ opacity: 1;
     grid-template-areas:
       "image heading"
       "image content";
-    gap: 0 29.25px; // Row gap 0 (no gap between heading and description), Column gap 29.25px
+    gap: 24px 29.25px; // Row gap 24px (gap between heading and description), Column gap 29.25px
     align-items: flex-start;
     height: auto;
     min-height: 490px;
@@ -4283,7 +4316,7 @@ opacity: 1;
 
   @media (min-width: 1366px) {
     height: 490px;
-    gap: 0 29.25px; // Row gap 0 (no gap between heading and description), Column gap 29.25px
+    gap: 24px 29.25px; // Row gap 24px (gap between heading and description), Column gap 29.25px
   }
 }
 
@@ -5237,19 +5270,38 @@ opacity: 1;
   color: #000000;
   margin: 0;
 
-  // Responsive breakpoints (s, m, l mobiles) - max-width: 1023px
-  @media (max-width: 1023px) {
-    font-family: 'Inter', $font-family;
-    font-weight: 700;
-    font-style: normal; // Bold is achieved through font-weight: 700
-    font-size: 28px;
-    line-height: 100%;
-    letter-spacing: 0%;
+  // Small mobile devices (320px - 480px)
+  @media (max-width: 480px) {
+    font-size: 20px;
+    line-height: 120%;
     text-align: center;
-    vertical-align: middle;
-    font-variant-numeric: lining-nums proportional-nums;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
   }
 
+  // Medium mobile devices (481px - 767px)
+  @media (min-width: 481px) and (max-width: 767px) {
+    font-size: 24px;
+    line-height: 120%;
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+  }
+
+  // Tablets and larger mobiles (768px - 1023px)
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 28px;
+    line-height: 120%;
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  // Desktop
   @media (min-width: 1024px) {
     font-size: 40px;
   }
@@ -5272,6 +5324,21 @@ opacity: 1;
   opacity: 1;
   transform: rotate(0deg);
 
+  // Small mobile devices
+  @media (max-width: 480px) {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  // Medium mobile devices
+  @media (min-width: 481px) and (max-width: 767px) {
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  // Tablets
   @media (min-width: 768px) and (max-width: 1023px) {
     font-size: 18px;
     text-align: justify;
@@ -5279,7 +5346,7 @@ opacity: 1;
 
   @media (min-width: 1024px) {
     width: 100%;
-    height: auto; // Fluid height in middle range
+    height: auto;
     font-size: 20px;
     letter-spacing: 0%;
     font-weight: 500;
@@ -5292,7 +5359,7 @@ opacity: 1;
 
   @media (min-width: 1366px) {
     width: 717px;
-    height: 392px; // Restore fixed dimensions
+    height: 392px;
     text-align: left;
   }
 }
@@ -5306,6 +5373,21 @@ opacity: 1;
   font-weight: 500;
   text-align: justify;
 
+  // Small mobile devices
+  @media (max-width: 480px) {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  // Medium mobile devices
+  @media (min-width: 481px) and (max-width: 767px) {
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  // Tablets
   @media (min-width: 768px) and (max-width: 1023px) {
     font-size: 18px;
     text-align: justify;
