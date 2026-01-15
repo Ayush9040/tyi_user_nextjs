@@ -138,25 +138,25 @@ function findOriginalIndex(fact: any): number {
       return 2;
     }
   }
-  
+
   // For other entries, use findIndex with comprehensive matching
   return FACTS_DATA.findIndex(f => {
     // Match yearRange
     if (f.yearRange !== fact.yearRange) return false;
-    
+
     // Match title
     if (f.title !== fact.title) return false;
-    
+
     // Match type (handle undefined vs empty string)
     const fType = f.type || '';
     const factType = fact.type || '';
     if (fType !== factType) return false;
-    
+
     // Match galleryImages presence (gallery entries have galleryImages)
     const fHasGallery = !!f.galleryImages;
     const factHasGallery = !!fact.galleryImages;
     if (fHasGallery !== factHasGallery) return false;
-    
+
     return true;
   });
 }
@@ -337,12 +337,12 @@ export default function AboutUsPage() {
     const handleScrollTracking = () => {
       // Mark that user is scrolling
       isUserScrollingRef.current = true;
-      
+
       // Clear existing timeout
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current);
       }
-      
+
       // Reset scrolling flag after scroll stops (longer on mobile for touch scrolling)
       const scrollStopDelay = isMobile ? 400 : 200;
       scrollTimeoutRef.current = setTimeout(() => {
@@ -371,12 +371,12 @@ export default function AboutUsPage() {
 
     const handleScroll = () => {
       if (ticking) return;
-      
+
       const now = Date.now();
       if (now - lastUpdateTime < UPDATE_THROTTLE) {
         return;
       }
-      
+
       ticking = true;
       lastUpdateTime = now;
 
@@ -403,13 +403,13 @@ export default function AboutUsPage() {
           const elementTop = rect.top + window.scrollY;
           const elementBottom = elementTop + rect.height;
           const elementCenter = elementTop + rect.height / 2;
-          
+
           // Check if element is in viewport
           const isInViewport = elementBottom > viewportTop && elementTop < viewportTop + window.innerHeight;
-          
+
           if (isInViewport) {
             const distance = Math.abs(elementCenter - viewportCenter);
-            
+
             // Prefer elements closer to viewport center
             if (distance < closestDistance) {
               // Find original index
@@ -452,7 +452,7 @@ export default function AboutUsPage() {
       contentRefs.current = [];
       titleRefs.current = [];
     }, 50);
-    
+
     return () => clearTimeout(timeoutId);
   }, [clickedDotIndex]);
 
@@ -460,11 +460,11 @@ export default function AboutUsPage() {
   useEffect(() => {
     const handleUserScroll = () => {
       isUserScrollingManuallyRef.current = true;
-      
+
       if (scrollInteractionTimeoutRef.current) {
         clearTimeout(scrollInteractionTimeoutRef.current);
       }
-      
+
       scrollInteractionTimeoutRef.current = setTimeout(() => {
         isUserScrollingManuallyRef.current = false;
       }, isMobile ? 800 : 500);
@@ -549,7 +549,7 @@ export default function AboutUsPage() {
     window.addEventListener('scroll', handleInteractionStart, { passive: true });
     window.addEventListener('touchstart', handleInteractionStart, { passive: true });
     window.addEventListener('wheel', handleInteractionStart, { passive: true });
-    
+
     window.addEventListener('scrollend', handleInteractionEnd);
     window.addEventListener('touchend', handleInteractionEnd);
 
@@ -568,7 +568,7 @@ export default function AboutUsPage() {
   // Helper function to scroll timeline to active dot
   const scrollTimelineToActiveDot = React.useCallback((force = false) => {
     if (!timelineRef.current || isMobile || clickedDotIndex !== null) return;
-    
+
     // Prevent multiple simultaneous scrolls
     if (isScrollingTimelineRef.current) {
       // If forced (autoscroll), retry after a delay
@@ -581,7 +581,7 @@ export default function AboutUsPage() {
       }
       return;
     }
-    
+
     isScrollingTimelineRef.current = true;
 
     // Use requestAnimationFrame to ensure DOM is ready
@@ -590,7 +590,7 @@ export default function AboutUsPage() {
         isScrollingTimelineRef.current = false;
         return;
       }
-      
+
       const timelineContainer = timelineRef.current;
       const dotsContainer = timelineContainer.querySelector(`.${styles.timelineDotsContainer}`) as HTMLElement;
       if (!dotsContainer || dotsContainer.children.length === 0) {
@@ -614,7 +614,7 @@ export default function AboutUsPage() {
       // Ensure element is laid out
       const containerRect = timelineContainer.getBoundingClientRect();
       const dotRect = activeDot.getBoundingClientRect();
-      
+
       // Check if positions are valid
       if (containerRect.width === 0 || dotRect.width === 0) {
         // Retry after a short delay if layout isn't ready
@@ -622,7 +622,7 @@ export default function AboutUsPage() {
         setTimeout(() => scrollTimelineToActiveDot(force), 100);
         return;
       }
-      
+
       // Calculate positions relative to the container
       const dotLeft = dotRect.left - containerRect.left + timelineContainer.scrollLeft;
       const containerWidth = containerRect.width;
@@ -630,17 +630,17 @@ export default function AboutUsPage() {
 
       // Scroll to center the dot
       let targetScroll = dotLeft - containerWidth / 2 + dotRect.width / 2;
-      
+
       // For last index, ensure we don't scroll beyond max
       if (activeFactIndex === FACTS_DATA.length - 1) {
         targetScroll = Math.min(targetScroll, maxScroll);
       }
-      
+
       timelineContainer.scrollTo({
         left: Math.max(0, Math.min(targetScroll, maxScroll)),
         behavior: 'smooth'
       });
-      
+
       // Reset flag after scroll completes (smooth scroll takes ~500ms)
       setTimeout(() => {
         isScrollingTimelineRef.current = false;
@@ -660,32 +660,32 @@ export default function AboutUsPage() {
   //   const triggerAutoscroll = () => {
   //     const now = Date.now();
   //     if (now - lastTriggerTime < TRIGGER_COOLDOWN) return;
-      
+
   //     lastTriggerTime = now;
   //     hasAutoScrolledRef.current = true;
-      
+
   //     // Clear any pending scrolls from activeFactIndex effect
   //     if (timelineScrollQueueRef.current) {
   //       clearTimeout(timelineScrollQueueRef.current);
   //       timelineScrollQueueRef.current = null;
   //     }
-      
+
   //     // Reset scroll target to allow autoscroll
   //     lastScrollTargetRef.current = null;
-      
+
   //     // Wait for timeline to be ready
   //     const checkAndScroll = () => {
   //       if (!timelineRef.current || clickedDotIndex !== null) return;
-        
+
   //       const dotsContainer = timelineRef.current.querySelector(`.${styles.timelineDotsContainer}`) as HTMLElement;
   //       if (!dotsContainer || dotsContainer.children.length === 0) {
   //         setTimeout(checkAndScroll, 150);
   //         return;
   //       }
-        
+
   //       // Perform the scroll
   //       scrollTimelineToActiveDot(true);
-        
+
   //       // Allow activeFactIndex changes to scroll after autoscroll completes
   //       // Longer delay to prevent conflicts, especially at index 0
   //       setTimeout(() => {
@@ -693,7 +693,7 @@ export default function AboutUsPage() {
   //         lastScrollTargetRef.current = activeFactIndex; // Set target to prevent immediate re-scroll
   //       }, 1500); // Increased from 1200ms
   //     };
-      
+
   //     // Delay to ensure DOM is ready
   //     setTimeout(checkAndScroll, 500);
   //   };
@@ -708,7 +708,7 @@ export default function AboutUsPage() {
   //       }
   //     }
   //   };
-    
+
   //   // Check after mount
   //   setTimeout(checkInitial, 1000);
 
@@ -739,10 +739,10 @@ export default function AboutUsPage() {
   // COMMENTED OUT - Keep ONLY the IntersectionObserver for tracking scroll position
   // useEffect(() => {
   //   if (isMobile || !timelineRef.current || clickedDotIndex !== null || !isMounted) return;
-    
+
   //   // Don't scroll if currently auto-scrolling or already scrolling
   //   if (hasAutoScrolledRef.current || isScrollingTimelineRef.current) return;
-    
+
   //   // Skip if same target as last scroll (prevents duplicate scrolls)
   //   if (lastScrollTargetRef.current === activeFactIndex) return;
 
@@ -754,7 +754,7 @@ export default function AboutUsPage() {
   //   // Get the last valid index (FACTS_DATA.length - 1)
   //   const lastIndex = FACTS_DATA.length - 1;
   //   const isFirstOrLast = activeFactIndex === 0 || activeFactIndex === lastIndex;
-    
+
   //   // Queue the scroll with debounce - longer for first/last indices to prevent conflicts
   //   const debounceDelay = isFirstOrLast ? 400 : 300;
   //   timelineScrollQueueRef.current = setTimeout(() => {
@@ -763,42 +763,42 @@ export default function AboutUsPage() {
   //       timelineScrollQueueRef.current = null;
   //       return;
   //     }
-      
+
   //     // Check if timeline is in viewport
   //     const timelineRect = timelineRef.current.getBoundingClientRect();
   //     if (timelineRect.top >= window.innerHeight || timelineRect.bottom <= 0) {
   //       timelineScrollQueueRef.current = null;
   //       return;
   //     }
-      
+
   //     requestAnimationFrame(() => {
   //       if (!timelineRef.current) {
   //         timelineScrollQueueRef.current = null;
   //         return;
   //       }
-        
+
   //       const timelineContainer = timelineRef.current;
   //       const dotsContainer = timelineContainer.querySelector(`.${styles.timelineDotsContainer}`) as HTMLElement;
   //       if (!dotsContainer || dotsContainer.children.length <= activeFactIndex) {
   //         timelineScrollQueueRef.current = null;
   //         return;
   //       }
-        
+
   //       const activeDotWrapper = dotsContainer.children[activeFactIndex] as HTMLElement;
   //       if (!activeDotWrapper) {
   //         timelineScrollQueueRef.current = null;
   //         return;
   //       }
-        
+
   //       const activeDot = activeDotWrapper.querySelector(`.${styles.timelineDot}`) as HTMLElement;
   //       if (!activeDot) {
   //         timelineScrollQueueRef.current = null;
   //         return;
   //       }
-        
+
   //       const containerRect = timelineContainer.getBoundingClientRect();
   //       const dotRect = activeDot.getBoundingClientRect();
-        
+
   //       // Calculate if dot is already visible
   //       const dotLeft = dotRect.left - containerRect.left + timelineContainer.scrollLeft;
   //       const containerWidth = containerRect.width;
@@ -806,7 +806,7 @@ export default function AboutUsPage() {
   //       const visibleRight = visibleLeft + containerWidth;
   //       // Larger margin for first/last indices to prevent unnecessary scrolls
   //       const margin = isFirstOrLast ? containerWidth * 0.4 : containerWidth * 0.3;
-        
+
   //       // For last index, check if we're at max scroll (don't scroll if already at end)
   //       if (activeFactIndex === lastIndex) {
   //         const maxScroll = timelineContainer.scrollWidth - containerWidth;
@@ -818,7 +818,7 @@ export default function AboutUsPage() {
   //           return;
   //         }
   //       }
-        
+
   //       // Only scroll if dot is not visible
   //       if (dotLeft < visibleLeft + margin || dotLeft > visibleRight - margin) {
   //         lastScrollTargetRef.current = activeFactIndex;
@@ -827,7 +827,7 @@ export default function AboutUsPage() {
   //         // Even if not scrolling, update target to prevent re-triggering
   //         lastScrollTargetRef.current = activeFactIndex;
   //       }
-        
+
   //       timelineScrollQueueRef.current = null;
   //     });
   //   }, debounceDelay);
@@ -849,7 +849,7 @@ export default function AboutUsPage() {
       setClickedDotIndex(null);
       setActiveFactIndex(0);
       setSelectedYearRange(null);
-      
+
       // Scroll timeline to active dot after reset
       setTimeout(() => {
         if (timelineRef.current && !isMobile) {
@@ -869,7 +869,7 @@ export default function AboutUsPage() {
       behavior: 'smooth',
       block: 'start'
     });
-    
+
     // Scroll timeline to clicked dot after a delay to ensure DOM updates
     setTimeout(() => {
       if (timelineRef.current && !isMobile) {
@@ -1014,7 +1014,7 @@ export default function AboutUsPage() {
                   {/* Desktop: Name/Role first, then image */}
                   <h3 className={`${styles.legacyName} ${styles.legacyNameDesktop}`}>{legacy.name}</h3>
                   <p className={`${styles.legacyRole} ${styles.legacyRoleDesktop}`}>{legacy.role}</p>
-                  
+
                   {/* Image Area - Shows mobile image on responsive, desktop image on desktop */}
                   <div className={styles.legacyImageArea}>
                     <div className={styles.legacyImageWrapper}>
@@ -1038,13 +1038,13 @@ export default function AboutUsPage() {
                       />
                     </div>
                   </div>
-                  
+
                   {/* Mobile: Name/Role under image - Only visible on responsive breakpoints */}
                   <div className={styles.legacyNameRoleMobile}>
                     <h3 className={`${styles.legacyName} ${styles.legacyNameMobile}`}>{legacy.name}</h3>
                     <p className={`${styles.legacyRole} ${styles.legacyRoleMobile}`}>{legacy.role}</p>
                   </div>
-                  
+
                   <div className={`${styles.legacyContentArea} ${(index === 1 || index === 2 || index === 3) ? styles.reducedParagraphGap : ''}`}>
                     {legacy.description.map((paragraph, pIndex) => (
                       <p key={pIndex} className={styles.legacyParagraph}>
@@ -1134,11 +1134,11 @@ export default function AboutUsPage() {
               <div className={styles.timelineBaseLine}></div>
 
               {/* Active Progress Line */}
-              <div 
-                className={styles.timelineProgressBar} 
-                style={{ 
-                  width: clickedDotIndex === null 
-                    ? activeFactIndex === 0 
+              <div
+                className={styles.timelineProgressBar}
+                style={{
+                  width: clickedDotIndex === null
+                    ? activeFactIndex === 0
                       ? '0px'
                       : `calc(((100% - 120px) / ${FACTS_DATA.length - 1}) * ${activeFactIndex} + 60px)`
                     : clickedDotIndex === 0
@@ -1211,12 +1211,11 @@ export default function AboutUsPage() {
                 // Gallery Layout
                 <div
                   key={index}
-                  className={`${styles.galleryBlock} ${
-                    originalIndex % 2 !== 0 ? styles.reversed : ''
-                  } ${originalIndex === activeFactIndex ? styles.active : ''}`}
+                  className={`${styles.galleryBlock} ${originalIndex % 2 !== 0 ? styles.reversed : ''
+                    } ${originalIndex === activeFactIndex ? styles.active : ''}`}
                   data-year-range={fact.yearRange || ''}
                   data-fact-index={originalIndex}
-                  ref={(el) => { 
+                  ref={(el) => {
                     if (el) {
                       // Store ref at the display index (index in dataToDisplay)
                       contentRefs.current[index] = el;
@@ -1224,9 +1223,9 @@ export default function AboutUsPage() {
                   }}
                 >
                   <div className={styles.galleryTextContent}>
-                    <h3 
+                    <h3
                       className={styles.factHeading}
-                      ref={(el) => { 
+                      ref={(el) => {
                         if (el) {
                           titleRefs.current[index] = el;
                         }
@@ -1318,76 +1317,76 @@ export default function AboutUsPage() {
                           }}
                           className={styles.gallerySwiper}
                         >
-                        {/* Slide 1 - Gallery 1 top left, Gallery 2 tall right, Gallery 3 bottom left */}
-                        <SwiperSlide className={styles.gallerySwiperSlide}>
-                          <div className={styles.gallerySwiperGrid}>
-                            {/* Gallery 1 - Top left */}
-                            <div className={styles.gridImageWrapper}>
-                              <Image
-                                src={fact.galleryImagesMobile[0]}
-                                alt="Gallery 1"
-                                fill
-                                unoptimized
-                                className={styles.gridImage}
-                              />
+                          {/* Slide 1 - Gallery 1 top left, Gallery 2 tall right, Gallery 3 bottom left */}
+                          <SwiperSlide className={styles.gallerySwiperSlide}>
+                            <div className={styles.gallerySwiperGrid}>
+                              {/* Gallery 1 - Top left */}
+                              <div className={styles.gridImageWrapper}>
+                                <Image
+                                  src={fact.galleryImagesMobile[0]}
+                                  alt="Gallery 1"
+                                  fill
+                                  unoptimized
+                                  className={styles.gridImage}
+                                />
+                              </div>
+                              {/* Gallery 2 - Tall right, spans both rows */}
+                              <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
+                                <Image
+                                  src={fact.galleryImagesMobile[1]}
+                                  alt="Gallery 2"
+                                  fill
+                                  unoptimized
+                                  className={styles.gridImage}
+                                />
+                              </div>
+                              {/* Gallery 3 - Bottom left */}
+                              <div className={styles.gridImageWrapper}>
+                                <Image
+                                  src={fact.galleryImagesMobile[2]}
+                                  alt="Gallery 3"
+                                  fill
+                                  unoptimized
+                                  className={styles.gridImage}
+                                />
+                              </div>
                             </div>
-                            {/* Gallery 2 - Tall right, spans both rows */}
-                            <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
-                              <Image
-                                src={fact.galleryImagesMobile[1]}
-                                alt="Gallery 2"
-                                fill
-                                unoptimized
-                                className={styles.gridImage}
-                              />
+                          </SwiperSlide>
+                          {/* Slide 2 - Gallery 4 top left, Gallery 5 tall right, Gallery 6 bottom left */}
+                          <SwiperSlide className={styles.gallerySwiperSlide}>
+                            <div className={styles.gallerySwiperGrid}>
+                              {/* Gallery 4 - Top left */}
+                              <div className={styles.gridImageWrapper}>
+                                <Image
+                                  src={fact.galleryImagesMobile[3]}
+                                  alt="Gallery 4"
+                                  fill
+                                  unoptimized
+                                  className={styles.gridImage}
+                                />
+                              </div>
+                              {/* Gallery 5 - Tall right, spans both rows */}
+                              <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
+                                <Image
+                                  src={fact.galleryImagesMobile[4]}
+                                  alt="Gallery 5"
+                                  fill
+                                  unoptimized
+                                  className={styles.gridImage}
+                                />
+                              </div>
+                              {/* Gallery 6 - Bottom left */}
+                              <div className={styles.gridImageWrapper}>
+                                <Image
+                                  src={fact.galleryImagesMobile[5]}
+                                  alt="Gallery 6"
+                                  fill
+                                  unoptimized
+                                  className={styles.gridImage}
+                                />
+                              </div>
                             </div>
-                            {/* Gallery 3 - Bottom left */}
-                            <div className={styles.gridImageWrapper}>
-                              <Image
-                                src={fact.galleryImagesMobile[2]}
-                                alt="Gallery 3"
-                                fill
-                                unoptimized
-                                className={styles.gridImage}
-                              />
-                            </div>
-                          </div>
-                        </SwiperSlide>
-                        {/* Slide 2 - Gallery 4 top left, Gallery 5 tall right, Gallery 6 bottom left */}
-                        <SwiperSlide className={styles.gallerySwiperSlide}>
-                          <div className={styles.gallerySwiperGrid}>
-                            {/* Gallery 4 - Top left */}
-                            <div className={styles.gridImageWrapper}>
-                              <Image
-                                src={fact.galleryImagesMobile[3]}
-                                alt="Gallery 4"
-                                fill
-                                unoptimized
-                                className={styles.gridImage}
-                              />
-                            </div>
-                            {/* Gallery 5 - Tall right, spans both rows */}
-                            <div className={`${styles.gridImageWrapper} ${styles.tallImage}`}>
-                              <Image
-                                src={fact.galleryImagesMobile[4]}
-                                alt="Gallery 5"
-                                fill
-                                unoptimized
-                                className={styles.gridImage}
-                              />
-                            </div>
-                            {/* Gallery 6 - Bottom left */}
-                            <div className={styles.gridImageWrapper}>
-                              <Image
-                                src={fact.galleryImagesMobile[5]}
-                                alt="Gallery 6"
-                                fill
-                                unoptimized
-                                className={styles.gridImage}
-                              />
-                            </div>
-                          </div>
-                        </SwiperSlide>
+                          </SwiperSlide>
                         </Swiper>
                       </div>
                     )}
@@ -1397,11 +1396,10 @@ export default function AboutUsPage() {
                 // Standard Layout
                 <div
                   key={index}
-                  className={`${styles.factBlock} ${
-                    fact.yearRange === '1957 to 1961' || fact.yearRange === '1972 to 1976' 
-                      ? styles.reversed 
+                  className={`${styles.factBlock} ${fact.yearRange === '1957 to 1961' || fact.yearRange === '1972 to 1976'
+                      ? styles.reversed
                       : (originalIndex % 2 !== 0 ? styles.reversed : '')
-                  } ${originalIndex === activeFactIndex ? styles.active : ''}`}
+                    } ${originalIndex === activeFactIndex ? styles.active : ''}`}
                   data-year-range={fact.yearRange || ''}
                   data-fact-index={originalIndex}
                   ref={(el) => {

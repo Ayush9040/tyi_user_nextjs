@@ -41,20 +41,65 @@ export default function Hero() {
     }
   }, [])
 
+  // Auto-pause when video is 65% scrolled out of view
+useEffect(() => {
+  const video = videoRef.current;
+  if (!video) return;
+
+  const handleScroll = () => {
+    const rect = video.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+
+    // How much of the video is visible
+    const visibleHeight = Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0);
+    const totalHeight = rect.height;
+
+    const visiblePercentage = (visibleHeight / totalHeight) * 100;
+
+    // If less than 65% visible → auto pause
+    if (visiblePercentage < 35 && !video.paused) {
+      video.pause();
+    }
+  };
+
+  window.addEventListener("scroll", handleScroll);
+  return () => window.removeEventListener("scroll", handleScroll);
+}, []);
+
+
   return (
     <section className={styles.hero} role="banner">
       {/* Background decorative SVG - optional */}
       <div className={styles.decorativeBg} aria-hidden="true" />
 
+      
+
+
       {/* Video Container */}
       <div className={styles.videoContainer}>
+      <div
+        className={`${styles.thumbnail} ${isPlaying ? styles.thumbnailHidden : ''}`}
+      >
+        <Image
+          src="/assets/hero/thumbnail_bg.webp"
+          alt="Video thumbnail"
+          fill
+          priority
+          fetchPriority="high"
+          quality={50}
+          sizes="100vw"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
+
         <video
           ref={videoRef}
           className={styles.video}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
+          poster="/assets/hero/thumbnail_bg.webp"
           aria-label="Background video of The Yoga Institute"
         >
           <source

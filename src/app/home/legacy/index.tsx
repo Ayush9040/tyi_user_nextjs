@@ -55,7 +55,7 @@ const legacyFigures = [
 ]
 
 export default function Legacy() {
-  // Slider settings for mobile - showing 1 full image + partial next on right
+  // Slider settings
   const sliderSettings = {
     dots: true,
     arrows: false,
@@ -68,8 +68,21 @@ export default function Legacy() {
     pauseOnHover: true,
     pauseOnFocus: false,
     centerMode: false,
-    variableWidth: true, // Allow variable widths to show partial next card
+    variableWidth: true, // Allow partial next card on <768px
     responsive: [
+      // 768px–1023px: show 3 cards per slide, 2 dots total
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 3,
+          centerMode: false,
+          variableWidth: false,
+          autoplay: true,
+          autoplaySpeed: 5000,
+        },
+      },
+      // <768px: single card with partial next visible
       {
         breakpoint: 768,
         settings: {
@@ -79,16 +92,6 @@ export default function Legacy() {
           variableWidth: true,
           autoplay: true,
           autoplaySpeed: 5000,
-        },
-      },
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-          centerMode: false,
-          variableWidth: false,
-          autoplay: false, // Disable autoplay on desktop
         },
       },
     ],
@@ -108,7 +111,7 @@ export default function Legacy() {
               worlds first yoga center, transforming lives and training
               100,000+ teachers worldwide.
             </p>
-            <Link href="/legacy" className={styles.ctaLink}>
+            <Link href="/our-legacy" className={styles.ctaLink}>
               <span className={styles.ctaText}>View Our Legacy</span>
              <Image src="/icons/arrow_tilt.svg" alt="Arrow Right" width={20} height={20} />
             </Link>

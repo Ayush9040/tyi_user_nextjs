@@ -299,7 +299,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 // Card Image - Exact Figma dimensions: 404.65 x 417.03px
 .cardImageWrapper {
   width: 100%;
-  height: auto;
+  height: 340px;
   aspect-ratio: 405 / 417; // Maintain Figma aspect ratio
   position: relative;
   overflow: hidden;
@@ -314,6 +314,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   height: 100%;
   object-fit: cover;
   object-position: center;
+  border-radius: 20px;
   display: block;
   visibility: visible; // Ensure image is visible
 }
@@ -491,7 +492,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   }
 
   .cardImageWrapper {
-    height: 250px;
+    height: 340px;
   }
   
   .cardsContainer {
@@ -570,7 +571,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
     // Let Swiper control width on desktop - remove fixed widths
     width: 100%;
     max-width: 100%;
-    height: 620px;
+    height: 662px;
     flex-shrink: 0;
     margin: 0;
     transform: scale(1);
@@ -579,7 +580,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 
 
   .cardImageWrapper {
-    height: 280px; // Desktop height
+    height: 310px; // Desktop height
   }
 
   .cardContent {
@@ -621,11 +622,11 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
     // Let Swiper control width on large desktop
     width: 100%;
     max-width: 100%;
-    height: 630px;
+    height: 662px;
   }
 
   .cardImageWrapper {
-    height: 320px; // Larger images on big desktop
+    height: 345px; // Larger images on big desktop
   }
 }
 

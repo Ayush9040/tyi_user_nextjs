@@ -1,0 +1,500 @@
+// ===============================
+// VARIABLES
+// ===============================
+$signature-bg: #ffffff;
+$signature-text-primary: #1a1a1a;
+$signature-text-secondary: #262626;
+
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+  'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+
+// ===============================
+// BASE / MOBILE-FIRST (< 768px)
+// ===============================
+
+.outerSection {
+  position: relative;
+  width: 100%;
+  background-color: $signature-bg;
+  margin-top: -1px;
+}
+
+.eventsCard {
+  width: 100%;
+  padding: 25px 16px 35px 16px;
+  background: linear-gradient(180deg, #fff8ed 0%, #ffffff 100%);
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2em;
+  margin: 0;
+  width: 100%;
+  color: #0d0d0d;
+}
+
+.mobileDescription {
+  display: block;
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5em;
+  margin: 0;
+  width: 100%;
+  color: $signature-text-secondary;
+}
+
+.desktopDescription {
+  display: none;
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.556em;
+  margin: 0;
+  width: 100%;
+  color: $signature-text-secondary;
+}
+
+// ===============================
+// TABLET (≥ 768px)
+// ===============================
+@media (min-width: 768px) {
+  .eventsCard {
+    padding: 40px 32px 40px 32px;
+  }
+
+  .container {
+    gap: 48px;
+    margin-top: 0px;
+  }
+
+  .header {
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .mobileDescription {
+    display: none;
+  }
+
+  .desktopDescription {
+    display: block;
+    font-size: 16px;
+  }
+}
+
+// ===============================
+// DESKTOP (≥ 1024px)
+// ===============================
+@media (min-width: 1024px) {
+  .eventsCard {
+    padding: 46px 80px 46px 80px;
+  }
+
+  .container {
+    gap: 44px;
+  }
+
+  .title {
+    font-size: 48px;
+    color: $signature-text-primary;
+  }
+
+  .desktopDescription {
+    font-size: 18px;
+    line-height: 1.556em;
+    max-width: 980px;
+  }
+}
+
+// ===============================
+// LARGE DESKTOP (≥ 1440px)
+// ===============================
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1216px;
+    gap: 64px;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.21em;
+    width: auto;
+    max-width: 726px;
+  }
+
+  .desktopDescription {
+    width: auto;
+    max-width: 751.9px;
+    font-size: 18px;
+    line-height: 1.556em;
+  }
+}
+
+// ===============================
+// CARDS SECTION
+// ===============================
+.cardsGrid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  @media (min-width: 768px) {
+    .cardsGrid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+  }
+  
+  @media (min-width: 1200px) {
+    .cardsGrid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+  }
+  
+  .card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 305px; // Figma card width
+    min-height: 500px; // Minimum height as per Figma, but can grow if needed
+    background: #ffffff;
+    border: 0.776511px solid #F1F1F1; // Figma border
+    border-radius: 15.5302px; // Figma border radius
+    overflow: hidden; // Keep hidden for border-radius, but ensure content fits
+    background-color: rgba(252, 251, 249, 1); // Figma Main Background
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    flex-grow: 0;
+  }
+  
+  .imageWrap {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  
+  .cardImage {
+    width: 100%;
+    height: 218px; // figma
+    object-fit: cover;
+    border-radius: 15.5302px; // Border radius on all four corners
+  }
+  
+  .badge {
+    position: absolute;
+    left: 0;
+    bottom: -0.39px; // figma (positioned at bottom of image)
+    width: 132.24px; // figma
+    height: 37.74px; // figma
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 10.0946px 16.3067px 11.6477px 16.3067px; // figma
+    gap: 7.77px; // figma
+  
+    background: rgba(255, 244, 242, 0.9); // figma
+    border-radius: 0px 15.5302px 0px 0px; // figma (top-right corner only)
+  
+    font-family: $font-family;
+    font-weight: 600;
+    font-size: 16px; // figma
+    line-height: 100%; // figma (16px)
+    letter-spacing: -0.01em; // figma
+    color: #CA4625; // figma
+  }
+  
+  .cardBody {
+    padding: 24px 24px 16px 24px; // Figma: left: 24px, width: 257px, added bottom padding for buttons
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 1 auto; // Allow cardBody to grow and shrink as needed
+    min-height: auto; // Changed from 0 to auto so content can expand
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cardBodySingleLine {
+    gap: 20px; // Figma: gap: 20px for single-line title
+  }
+
+  .cardBodyTwoLine {
+    gap: 14px; // Figma: gap: 14px for two-line title
+  }
+  
+  .cardTitle {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family;
+    font-weight: 600; // figma
+    font-size: 18px; // figma
+    line-height: 126%; // figma (23px for single line, 46px for two lines)
+    letter-spacing: -0.005em; // figma
+    color: #11141B; // figma Primary
+    width: 100%;
+    max-width: 257px; // figma (251.59px for single, 257px for two-line)
+    min-height: 23px; // Single line height (figma)
+    max-height: 46px; // Two line height (figma)
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: none;
+    flex-grow: 0;
+  }
+  
+  .cardDesc {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family;
+    font-weight: 400; // figma
+    font-size: 14px; // figma
+    line-height: 25px; // figma (177% or 25px)
+    letter-spacing: -0.005em; // figma
+    color: #11141B; // figma Primary
+    width: 100%;
+    max-width: 257px; // figma
+    min-height: auto; // Allow height to adapt to content
+    height: auto; // Remove fixed height to avoid empty space
+    align-self: stretch;
+    flex-grow: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  .upcomingText {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family;
+    font-weight: 600; // figma
+    font-size: 16px; // figma
+    line-height: 25px; // figma (155% or 25px)
+    letter-spacing: -0.005em; // figma
+    color: #11141B; // figma Primary
+    width: 100%;
+    max-width: 257px; // figma
+    height: 25px; // figma
+    align-self: stretch;
+    flex-grow: 0;
+  }
+
+  .everyText {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family;
+    font-weight: 600; // figma
+    font-size: 14px; // figma
+    line-height: 25px; // figma (177% or 25px)
+    letter-spacing: -0.005em; // figma
+    color: #11141B; // figma Primary
+    width: 100%;
+    max-width: 257px; // figma
+    height: 25px; // figma
+    align-self: stretch;
+    flex-grow: 0;
+  }
+  
+  .cardActions {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 17px; // figma
+    width: 100%;
+    max-width: 257px; // figma
+    height: 30px; // figma
+    align-self: stretch;
+    flex-grow: 0;
+    margin-top: 0;
+  }
+  
+  .enquireBtn,
+  .applyBtn {
+    box-sizing: border-box;
+    width: 120px; // figma
+    height: 30px; // figma
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px; // figma
+    gap: 10px; // figma
+    border-radius: 5px; // figma
+    flex: none;
+    flex-grow: 0;
+    text-decoration: none;
+    font-family: $font-family;
+    font-size: 16px; // figma
+    line-height: 19px; // figma
+    white-space: nowrap; // Prevent text from wrapping to multiple lines
+    cursor: pointer;
+  }
+
+  .enquireBtn {
+    border: 1px solid #C4C4C4; // figma
+    background: #ffffff;
+    color: #000000; // figma
+    font-weight: 400; // figma
+  }
+
+  .applyBtn {
+    background: #CA4625; // figma
+    color: #FFFFFF; // figma
+    border: 1px solid #CA4625;
+    font-weight: 500; // figma
+    text-transform: capitalize; // figma
+  }
+  
+/* ===============================
+   SLICK WRAPPER (same style as reference)
+   =============================== */
+
+   .eventsSliderWrap {
+    width: 100%;
+    position: relative;
+  
+    /* slick list spacing hack: keeps outer padding same, adds gap between slides */
+    :global(.slick-list) {
+      margin: 0 -8px; /* must match slide horizontal padding */
+    }
+  
+    /* dots styling (same as reference) */
+    :global(.slick-dots) {
+      bottom: -8px;
+      list-style: none;
+      display: flex !important;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      position: absolute;
+  
+      li {
+        width: 8px;
+        height: 8px;
+        margin: 0;
+        padding: 0;
+        flex-shrink: 0;
+  
+        button {
+          width: 8px;
+          height: 8px;
+          padding: 0;
+          border-radius: 50%;
+          background: rgba(0, 0, 0, 0.2) !important;
+          background-color: rgba(0, 0, 0, 0.2) !important;
+          border: none;
+          cursor: pointer;
+          font-size: 0;
+          line-height: 0;
+          transition: background 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+  
+          &:hover {
+            background: rgba(0, 0, 0, 0.4) !important;
+            background-color: rgba(0, 0, 0, 0.4) !important;
+          }
+  
+          &:before {
+            display: none !important;
+            content: none !important;
+          }
+        }
+      }
+    }
+  
+    /* active dot */
+    :global(.slick-dots li.slick-active button),
+    :global(.slick-dots .slick-active button) {
+      background: rgba(188, 79, 49, 1) !important;
+      background-color: rgba(188, 79, 49, 1) !important;
+      transform: scale(1.2) !important;
+    }
+  
+    :global(.slick-dots li.slick-active button::before) {
+      display: none !important;
+      content: none !important;
+    }
+  }
+  
+  /* each slide padding + dots space */
+  .eventsSlide {
+    padding: 0 8px; /* match reference: horizontal gap + space for dots */
+  }
+
+/* Media query for 728px-1200px: two cards per row, cards should take full column width */
+@media screen and (min-width: 728px) and (max-width: 1200px) {
+  .card {
+    max-width: 100%; // Remove fixed width constraint so cards take full column width
+    width: 100%;
+  }
+
+  .cardDesc {
+    max-width: 100%; // Allow description to use full available width in this range
+  }
+
+  .eventsSliderWrap {
+    :global(.slick-dots) {
+      bottom: -25px; // Change from -8px to 0 for this breakpoint
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* each slide padding + dots space */
+  .eventsSlide {
+    padding: 0 8px 22px; /* match reference: horizontal gap + space for dots */
+  }
+
+  .card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .cardBody {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .cardTitle,
+  .cardDesc,
+  .upcomingText,
+  .everyText,
+  .cardActions {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,376 @@
+// ===============================
+// VARIABLES
+// ===============================
+$course-bg: #ffffff;
+$course-text-primary: #1a1a1a;
+$course-text-secondary: #262626;
+$course-accent: rgba(255, 99, 71, 1);
+
+$font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+  'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+
+// ===============================
+// BASE / MOBILE-FIRST (< 1024px)
+// ===============================
+
+.outerSection {
+  position: relative;
+  width: 100%;
+  background-color: $course-bg;
+  margin-top: -1px;
+}
+
+.coursesHero {
+  width: 100%;
+  padding: 25px 16px 40px 16px;
+  background: linear-gradient(180deg, #FFF4E6 0%, #FFFFFF 100%);
+}
+
+// Slider wrapper + dots
+.sliderWrapper {
+  width: 100%;
+  max-width: 1280px;
+  margin: 24px auto 0 auto;
+  position: relative;
+
+   // slick list spacing hack: keeps outer padding same, adds gap between slides
+   :global(.slick-list) {
+    margin: 0 -8px; // must match .slide horizontal padding
+  }
+
+  // slick dots styling, scoped
+  :global(.slick-dots) {
+    bottom: -8px;
+    list-style: none;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    position: absolute;
+
+    li {
+      width: 8px;
+      height: 8px;
+      margin: 0;
+      padding: 0;
+      flex-shrink: 0;
+
+      button {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.2) !important;
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        border: none;
+        cursor: pointer;
+        font-size: 0;
+        line-height: 0;
+        transition: background 0.3s ease, background-color 0.3s ease,
+          transform 0.3s ease;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.4) !important;
+          background-color: rgba(0, 0, 0, 0.4) !important;
+        }
+
+        &:before {
+          display: none !important;
+          content: none !important;
+        }
+      }
+    }
+  }
+
+  // active dot color using course accent
+  :global(.slick-dots li.slick-active button),
+  :global(.slick-dots .slick-active button) {
+    background: rgba(188, 79, 49, 1) !important;
+    background-color: rgba(188, 79, 49, 1) !important;
+    transform: scale(1.2) !important;
+  }
+
+  :global(.slick-dots li.slick-active button::before) {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+.slide {
+  padding: 0 8px 36px; // space for dots below
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+// shared columns
+.leftColumn,
+.rightColumn {
+  width: 100%;
+}
+
+// MOBILE HEADER (Trending + Title)
+.mobileHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+}
+
+// image
+.leftColumn {
+  position: relative;
+  min-height: 260px;
+}
+
+.heroImage {
+  object-fit: cover;
+  border-radius: 16px; // smaller on mobile
+}
+
+// right content wrapper
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center; // center for mobile
+  text-align: center;
+}
+
+// DESKTOP HEADER (inside right column)
+.heroHeader {
+  display: none; // hidden on mobile; shown on desktop
+  flex-direction: column;
+  gap: 16px;
+}
+
+// Trending label
+.smalltext {
+  font-family: $font-family-base;
+  font-weight: 500;
+  font-size: 12.11px;
+  line-height: 16.15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: $course-accent;
+  margin: 0;
+}
+
+.title {
+  font-family: $font-family-base;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.25;
+  color: $course-text-primary;
+  margin: 0;
+}
+
+.description,
+.descriptionMobile {
+  font-family: $font-family-base;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5em;
+  color: $course-text-secondary;
+  margin: 0;
+}
+
+// show only mobile description by default
+.description {
+  display: none;
+}
+
+.descriptionMobile {
+  display: block;
+}
+
+// Checklist – single column + centered on mobile
+.checklist {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 8px;
+  justify-items: center;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center; // centered vertically under 1024px
+  gap: 10px;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkText {
+  margin: 0;
+  font-family: $font-family-base;
+  font-size: 14px;
+  line-height: 1.4;
+  color: $course-text-secondary;
+}
+
+// CTA button – centered, content width
+.ctaButton {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 17.01px 26.5px 17.67px 26.5px;
+  background: $course-accent;
+  color: #ffffff;
+  border: none;
+  border-radius: 8.83px;
+  font-family: $font-family-base;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 90, 60, 1);
+    box-shadow: 0 10px 30px rgba(255, 99, 71, 0.4);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 16px rgba(255, 99, 71, 0.35);
+  }
+}
+
+// ===============================
+// TABLET TYPOGRAPHY TWEAK (768–1023px)
+// ===============================
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .coursesHero {
+    padding: 40px 32px 40px 32px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .descriptionMobile {
+    font-size: 14px;
+  }
+
+  .leftColumn {
+    min-height: 360px; // increased height for tablet
+  }
+}
+
+// ===============================
+// DESKTOP (≥ 1024px)
+// ===============================
+
+@media (min-width: 1024px) {
+  .coursesHero {
+    padding: 32px 80px 46px 80px;
+  }
+
+  .sliderWrapper {
+    margin-top: 32px;
+  }
+
+  .container {
+    flex-direction: row;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .mobileHeader {
+    display: none; // hide duplicate heading on desktop
+  }
+
+  .leftColumn {
+    width: 46%;
+    min-height: 520px;
+  }
+
+  .heroImage {
+    border-radius: 24px; // larger on desktop
+  }
+
+  .rightColumn {
+    width: 54%;
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 40px; // padding applies to header + desc + list + button
+    gap: 24px;
+  }
+
+  .heroHeader {
+    display: flex; // show desktop header
+  }
+
+  .description {
+    display: block; // use desktop description inside heroHeader
+    font-size: 18px;
+    line-height: 1.556em;
+  }
+
+  .descriptionMobile {
+    display: none; // hide mobile desc
+  }
+
+  .title {
+    font-size: 44px;
+  }
+
+  .checklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); // 2x2 on desktop
+    justify-items: flex-start;
+  }
+
+  .ctaButton {
+    align-self: flex-start;
+    margin-top: 6px; // slightly reduced gap for desktop
+  }
+}
+
+// ===============================
+// LARGE DESKTOP (≥ 1440px)
+// ===============================
+
+@media (min-width: 1440px) {
+  .sliderWrapper {
+    max-width: 1216px;
+  }
+
+  .container {
+    max-width: 1216px;
+  }
+
+  .leftColumn {
+    width: 45%;
+    min-height: 560px;
+  }
+
+  .rightColumn {
+    width: 55%;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.21em;
+  }
+}

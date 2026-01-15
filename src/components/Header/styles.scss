@@ -337,7 +337,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
 
 .tyi-header-program-btn {
   background: $tyi-highlight; // Light/Color/Brand/primary
-  color: $tyi-white; // Light/Color/Background/white
+  color: $tyi-ink; // Dark text for higher contrast
 }
 
 .tyi-header-login-btn:hover,
@@ -690,3 +690,14 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   }
 }
 
+@media (max-width: 1023px) {
+  /* When closed, no shadow should bleed into viewport */
+  .tyi-header-nav {
+    box-shadow: none !important;
+  }
+
+  /* When open, add shadow */
+  #tyi-header-nav-toggle:checked ~ .tyi-header-nav {
+    box-shadow: -24px 0 60px rgba(18, 4, 1, 0.25) !important;
+  }
+}

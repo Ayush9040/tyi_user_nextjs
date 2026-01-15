@@ -26,7 +26,7 @@ export default function SocialResponsibilityPage() {
               </button>
               <div className={styles.statsContainer}>
                 <div className={styles.statItem}>
-                  <div className={styles.statNumber}>40L+</div>
+                  <div className={styles.statNumber}>40+</div>
                   <div className={styles.statLabel}>Meals Served</div>
                 </div>
                 <div className={styles.statDivider} aria-hidden="true" />
@@ -57,7 +57,7 @@ export default function SocialResponsibilityPage() {
           </div>
         </section>
 
-{/* Annam Brahma Section */}
+        {/* Annam Brahma Section */}
         <section className={styles.annamBrahmaSection}>
           <div className={styles.annamBrahmaWrapper}>
             <div className={styles.annamBrahmaImageArea}>

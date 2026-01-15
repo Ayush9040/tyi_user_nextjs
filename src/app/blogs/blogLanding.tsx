@@ -3,10 +3,12 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Pagination from 'react-js-pagination'
 import './BlogLandingPage.scss'
 import { domains } from '@/lib/endPoints'
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 // TypeScript Interfaces
 interface Blog {
@@ -57,9 +59,7 @@ interface ApiResponse<T> {
   message?: string;
 }
 
-interface DropdownAlignRight {
-  [key: string]: boolean;
-}
+
 
 interface MobileMenuView {
   categories: 'categories';
@@ -93,6 +93,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   initialCategoryId = 'all'
 }) => {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategoryId);
   const [contentType, setContentType] = useState<string>('regular');
@@ -114,16 +115,10 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   };
 
   const handleTopNavCategorySelect = (categoryId: string) => {
-    setSelectedCategory(categoryId);
-    setRecentBlogsPage(1);
-    setContentType('category-specific');
-    setSelectedCategoryData(categoriesData.find(cat => cat._id === categoryId) || null);
-
+    // Just update the URL, let useEffect handle the rest
     const params = new URLSearchParams();
     params.set('category', categoryId);
     router.push(`/blogs?${params.toString()}`);
-
-    fetchCategoryBlogs(categoryId, 1, 10);
   };
   useEffect(() => {
     if (initialRecentBlogsTotal === 0 && initialRecentBlogs.length > 0) {
@@ -139,7 +134,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   const [openMenuCatId, setOpenMenuCatId] = useState<string | null>(null);
   const [activeMenuSub, setActiveMenuSub] = useState<string | null>(null);
   const [activeMenuLeaf, setActiveMenuLeaf] = useState<string | null>(null);
-  const [dropdownAlignRight, setDropdownAlignRight] = useState<DropdownAlignRight>({});
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [mobileMenuView, setMobileMenuView] = useState<MobileMenuViewType>('categories');
   const [selectedMobileCategory, setSelectedMobileCategory] = useState<Category | null>(null);
@@ -185,10 +180,10 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   }, [initialRecentBlogs.length]);
 
   useEffect(() => {
-    if (contentType === 'regular' && selectedCategory === 'all' && recentBlogs.length === 0) {
+    if (contentType === 'regular' && selectedCategory === 'all' && recentBlogs.length === 0 && recentArticlesCategory === 'all') {
       fetchRecentBlogs(null, 1, 10);
     }
-  }, [contentType, selectedCategory, recentBlogs.length]);
+  }, [contentType, selectedCategory, recentBlogs.length, recentArticlesCategory]);
 
   const [featuredStories] = useState<Blog[]>(initialFeaturedStories);
   const [popularArticles] = useState<Blog[]>(initialPopularArticles);
@@ -238,12 +233,9 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   };
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const categoryId = urlParams.get('category') || initialCategoryId;
-    const subId = urlParams.get('subcategory');
-    const leafId = urlParams.get('leaf');
+    const categoryId = searchParams.get('category') || initialCategoryId;
+    const subId = searchParams.get('subcategory');
+    const leafId = searchParams.get('leaf');
 
     if (categoryId && categoryId !== selectedCategory) {
       setSelectedCategory(categoryId);
@@ -282,12 +274,12 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         fetchCategoryBlogs(categoryId, 1, 10);
       }
     } else if (categoryId === 'all') {
-        setContentType('regular');
-        if (initialRecentBlogs.length === 0) {
-          fetchRecentBlogs(null, 1, 10);
-        }
+      setContentType('regular');
+      if (initialRecentBlogs.length === 0) {
+        fetchRecentBlogs(null, 1, 10);
       }
-  }, [categoriesData, initialCategoryId, selectedCategory, initialRecentBlogs.length]);
+    }
+  }, [searchParams, categoriesData, initialCategoryId, selectedCategory, initialRecentBlogs.length]);
 
   const handleSubmitSubscribe = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
@@ -550,11 +542,14 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     if (selectedCategory !== 'all') {
       setRecentBlogsPage(1);
     }
+  }, [selectedCategory]);
 
+  useEffect(() => {
     if (recentBlogsPage > 1) {
-      fetchRecentBlogs(selectedCategory, recentBlogsPage, 10);
+      const categoryToFetch = recentArticlesCategory === 'all' ? null : recentArticlesCategory;
+      fetchRecentBlogs(categoryToFetch, recentBlogsPage, 10);
     }
-  }, [recentBlogsPage, selectedCategory]);
+  }, [recentBlogsPage, recentArticlesCategory]);
 
   useEffect(() => {
     if (latestResearchesPage > 1 && contentType === 'latest_researches') {
@@ -708,7 +703,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     }
   };
 
-  const handleDropdownOpen = (catId: string, btnRef: { current: HTMLButtonElement | null }): void => {
+  const handleDropdownOpen = (catId: string): void => {
     if (openMenuCatId === catId) {
       setOpenMenuCatId(null);
       setActiveMenuSub(null);
@@ -719,17 +714,6 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     setOpenMenuCatId(catId);
     setActiveMenuSub(null);
     setActiveMenuLeaf(null);
-
-    setTimeout(() => {
-      if (btnRef.current) {
-        const btnRect = btnRef.current.getBoundingClientRect();
-        const dropdownWidth = 900;
-        setDropdownAlignRight(prev => ({
-          ...prev,
-          [catId]: btnRect.left + dropdownWidth > window.innerWidth
-        }));
-      }
-    }, 0);
   };
 
   const handleMobileMenuOpen = (): void => {
@@ -761,13 +745,13 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       setContentType('category-specific');
       setSelectedCategoryData(selectedMobileCategory);
       setSelectedSubcategoryData(subcategory);
-      
+
       if (selectedMobileCategory) {
         const params = new URLSearchParams();
         params.set('category', selectedMobileCategory._id);
         params.set('subcategory', subcategory._id);
         router.push(`/blogs?${params.toString()}`);
-        
+
         fetchSubcategoryBlogs(selectedMobileCategory._id, subcategory._id, 1, 10);
       }
     }
@@ -808,17 +792,9 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
     setActiveMenuLeaf(null);
 
     if (!category.subcategories || category.subcategories.length === 0) {
-      setContentType('category-specific');
-      setSelectedCategoryData(category);
-      setSelectedCategory(category._id);
-      setSelectedSubcategoryData(null);
-      setSelectedLeafCategoryData(null);
-
       const params = new URLSearchParams();
       params.set('category', category._id);
       router.push(`/blogs?${params.toString()}`);
-
-      fetchCategoryBlogs(category._id, 1, 10);
     }
   };
 
@@ -949,7 +925,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
   }, []);
 
   return (
-    <>
+    <main className="blog_wrapper">
+      <Header />
 
       {/* Header Menu Bar */}
       <div className="blog-header-menu-bar-centered">
@@ -961,7 +938,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             aria-label="Scroll left"
             style={{ display: canScrollLeft && menuData.length > 0 ? 'inline-flex' : 'none' }}
           >
-            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Left.svg'} alt="arrow-left" width={24} height={24} unoptimized />
+            <Image src={'/psychotherapy-counselling/images/Arrow_Left.svg'} alt="arrow-left" width={24} height={24} unoptimized />
           </button>
 
           <div className="blog-header-menu-desktop-scroll" ref={scrollRef}>
@@ -971,7 +948,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
               ) : (
                 menuData.map((cat, idx) => (
                   <div
-                    className={`blog-header-menu-dropdown${dropdownAlignRight[cat._id] ? ' open_right' : ''}`}
+                    className="blog-header-menu-dropdown"
                     key={cat._id}
                   >
                     <button
@@ -983,14 +960,14 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                           handleCategoryClick(cat);
                         } else if (cat.name === 'Latest Researches') {
                           if (cat.subcategories && cat.subcategories.length > 0) {
-                            handleDropdownOpen(cat._id, { current: menuBtnRefs.current[idx] });
+                            handleDropdownOpen(cat._id);
                           } else {
                             setContentType('latest_researches');
                             setSelectedCategoryData(cat);
                             setOpenMenuCatId(null);
                           }
                         } else if (cat.subcategories && cat.subcategories.length > 0) {
-                          handleDropdownOpen(cat._id, { current: menuBtnRefs.current[idx] });
+                          handleDropdownOpen(cat._id);
                         } else {
                           handleTopNavCategorySelect(cat._id);
                         }
@@ -999,7 +976,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                       {cat.name}
                       {cat.subcategories && cat.subcategories.length > 0 && (
                         <span className="dropdown-arrow">
-                          <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized />
+                          <Image src={'/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized />
                         </span>
                       )}
                     </button>
@@ -1025,13 +1002,13 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
                                     // If subcategory has no leaf categories, fetch blogs directly and close dropdown
                                     if (!hasLeafCategories) {
-                                      // Close dropdown and show category-specific view
+                                      // Close dropdown and show category-specific view via URL update
                                       setOpenMenuCatId(null);
-                                      setContentType('category-specific');
-                                      setSelectedCategoryData(cat);
-                                      setSelectedSubcategoryData(sub);
-                                      setSelectedLeafCategoryData(null); // Clear leaf category data
-                                      fetchSubcategoryBlogs(cat._id, sub._id, 1, 10);
+
+                                      const params = new URLSearchParams();
+                                      params.set('category', cat._id);
+                                      params.set('subcategory', sub._id);
+                                      router.push(`/blogs?${params.toString()}`);
                                     } else {
                                       // Has leaf categories - just show the leaf categories section (don't load blogs yet)
                                       setLeafCategoryBlogs([]);
@@ -1102,7 +1079,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                         >
                                           <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
                                           <div className="blog-header-menu-blog-excerpt">
-                                            Read Article <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
+                                            Read Article <Image src={'/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
                                           </div>
                                         </Link>
                                       ))}
@@ -1115,17 +1092,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                           setOpenMenuCatId(null);
                                           setActiveMenuSub(null);
                                           setActiveMenuLeaf(null);
-                                          setContentType('regular');
-                                          setSelectedCategory('all');
-                                          setSelectedCategoryData(null);
-                                          setSelectedSubcategoryData(null);
-                                          setSelectedLeafCategoryData(null);
-
                                           // Remove all URL parameters - show all blogs
                                           router.push('/blogs');
                                         }}
                                       >
-                                        See all Blogs <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                                        See all Blogs <Image src={'/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
                                       </div>
                                     </>
                                   )}
@@ -1169,7 +1140,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                     >
                                       <div className="blog-header-menu-blog-title">{truncateText(blog.title, 40)}</div>
                                       <div className="blog-header-menu-blog-excerpt">
-                                        Read Article <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
+                                        Read Article <Image src={'/psychotherapy-counselling/images/img_readArticle.svg'} style={{ marginLeft: '5px' }} alt="" width={16} height={16} unoptimized />
                                       </div>
                                     </Link>
                                   ))}
@@ -1191,7 +1162,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                                       router.push('/blogs');
                                     }}
                                   >
-                                    See all Blogs <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                                    See all Blogs <Image src={'/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
                                   </div>
                                 </>
                               )}
@@ -1214,7 +1185,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             aria-label="Scroll right"
             style={{ display: canScrollRight && menuData.length > 0 ? 'inline-flex' : 'none' }}
           >
-            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="arrow-right" width={24} height={24} unoptimized />
+            <Image src={'/psychotherapy-counselling/images/Arrow_Right.svg'} alt="arrow-right" width={24} height={24} unoptimized />
           </button>
         </div>
       </div>
@@ -1222,7 +1193,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       {/* Mobile Navigation */}
       <div className="blog-header-menu-mobile">
         <button className="blog-header-menu-mobile-btn" onClick={handleMobileMenuOpen}>
-          All category <span className="dropdown-arrow"><Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized /></span>
+          All category <span className="dropdown-arrow"><Image src={'/psychotherapy-counselling/images/dropdown_blog.svg'} alt="arrow-down" width={16} height={16} unoptimized /></span>
         </button>
       </div>
       {/* Mobile Menu Modal/Drawer */}
@@ -1320,16 +1291,11 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                             handleMobileCategoryClick(cat);
                           } else {
                             setIsMobileMenuOpen(false);
-                            setContentType('category-specific');
-                            setSelectedCategoryData(cat);
-                            setSelectedCategory(cat._id);
-                            
+
                             // Push to URL params
                             const params = new URLSearchParams();
                             params.set('category', cat._id);
                             router.push(`/blogs?${params.toString()}`);
-                            
-                            fetchCategoryBlogs(cat._id, 1, 10);
                           }
                         }}
                       >
@@ -1451,7 +1417,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                             }
                           }}
                         >
-                          See all blogs <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
+                          See all blogs <Image src={'/psychotherapy-counselling/images/Arrow_Right.svg'} alt="" width={16} height={16} unoptimized />
                         </div>
                       )}
 
@@ -1507,7 +1473,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
         <div className={`blog-hero-section`}>
           {/* LCP Image - optimized for performance */}
           <Image
-            src="/psychotherapy-counselling/psychotherapy-counselling/images/blog_desktop.svg"
+            src="/psychotherapy-counselling/images/blog_desktop.svg"
             alt="Yoga Resources and insights"
             className="blog-hero-bg-image blog-hero-bg-desktop"
             priority
@@ -1517,7 +1483,7 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
             unoptimized={false}
           />
           <Image
-            src="/psychotherapy-counselling/psychotherapy-counselling/images/blog_mobile.svg"
+            src="/psychotherapy-counselling/images/blog_mobile.svg"
             alt="Yoga Resources and insights"
             className="blog-hero-bg-image blog-hero-bg-mobile"
             priority
@@ -1712,8 +1678,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
       {/* Category-specific content */}
       {contentType === 'category-specific' && (
-        <div className="latest_researches-container">
-          <div className='blog-heading-guide'>
+        <div className="latest_researches_container">
+          <div className='blog_heading_guide'>
             <span onClick={() => {
               setContentType('regular'); // Reset to default view
               setSelectedCategory('all'); // Reset category filter (optional)
@@ -1729,35 +1695,35 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
               }, 100);
             }}
               style={{ cursor: 'pointer' }}>Home</span>
-            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+            <Image src={'/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
             <span>{selectedCategoryData?.name}</span>
             {selectedSubcategoryData && (
               <>
-                <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+                <Image src={'/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
                 <span>{selectedSubcategoryData.name}</span>
               </>
             )}
             {selectedLeafCategoryData && (
               <>
-                <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+                <Image src={'/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
                 <span>{selectedLeafCategoryData.name}</span>
               </>
             )}
           </div>
-          <div className="latest_researches-header">
-            <h1 className="latest_researches-title">{selectedCategoryData?.name}</h1>
+          <div>
+            <h1 className="latest_researches_title">{selectedCategoryData?.name}</h1>
           </div>
 
           {/* Research Cards Grid */}
-          <div className="latest_researches-grid">
+          <div className="latest_researches_grid">
             {categoryBlogsLoading ? (
-              <div className="latest_researches-loading">Loading articles...</div>
+              <div className="latest_researches_loading">Loading articles...</div>
             ) : categoryBlogs.length === 0 ? (
-              <div className="latest_researches-no-blogs">No articles found for this category.</div>
+              <div className="latest_researches_no_blogs">No articles found for this category.</div>
             ) : (
               categoryBlogs.map((blog) => (
-                <Link href={`/blogs/${blog?.slug}`} key={blog._id} className="latest_research-card">
-                  <div className="latest_research-image">
+                <Link href={`/blogs/${blog?.slug}`} key={blog._id} className="latest_research_card">
+                  <div className="latest_research_image">
                     <Image
                       src={blog.coverImage || `https://source.unsplash.com/random/600x400/?yoga,${blog._id}`}
                       alt={blog.title}
@@ -1766,14 +1732,14 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                       unoptimized
                     />
                   </div>
-                  <div className="latest_research-content">
-                    <h3 className="latest_research-title">{blog.title}</h3>
-                    <p className="latest_research-excerpt">{blog.excerpt}</p>
-                    <div className="latest_research-meta">
-                      <div className="latest_research-date">
+                  <div className="latest_research_content">
+                    <h3 className="latest_research_title">{blog.title}</h3>
+                    <p className="latest_research_excerpt">{blog.excerpt}</p>
+                    <div className="latest_research_meta">
+                      <div className="latest_research_date">
                         {formatDate(blog.createdAt || '')}
                       </div>
-                      <div className="latest_research-read-time">
+                      <div className="latest_research_read_time">
                         . {blog.meta ? blog.meta.match(/content="(\d+) minutes"/)?.[1] || '10' : '10'} min
                       </div>
                     </div>
@@ -1820,8 +1786,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
 
       {/* Latest Researches content */}
       {contentType === 'latest_researches' && (
-        <div className="latest_researches-container">
-          <div className='blog-heading-guide'>
+        <div className="latest_researches_container">
+          <div className='blog_heading_guide'>
             <span onClick={() => {
               setContentType('regular'); // Reset to default view
               setSelectedCategory('all'); // Reset category filter (optional)
@@ -1837,23 +1803,23 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
               }, 100);
             }}
               style={{ cursor: 'pointer' }}>Home</span>
-            <Image src={'/psychotherapy-counselling/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
+            <Image src={'/psychotherapy-counselling/images/blog_icon_inner.svg'} alt="" width={16} height={16} unoptimized />
             <span>{selectedCategoryData?.name}</span>
           </div>
-          <div className="latest_researches-header">
-            <h1 className="latest_researches-title">Latest Researches</h1>
+          <div>
+            <h1 className="latest_researches_title">Latest Researches</h1>
           </div>
 
           {/* Research Cards Grid */}
-          <div className="latest_researches-grid">
+          <div className="latest_researches_grid">
             {latestResearchesLoading ? (
-              <div className="latest_researches-loading">Loading articles...</div>
+              <div className="latest_researches_loading">Loading articles...</div>
             ) : latestResearchesBlogs.length === 0 ? (
-              <div className="latest_researches-no-blogs">No articles found for this category.</div>
+              <div className="latest_researches_no_blogs">No articles found for this category.</div>
             ) : (
               latestResearchesBlogs.map((blog) => (
-                <Link href={`/blogs/${blog?.slug}`} key={blog._id} className="latest_research-card">
-                  <div className="latest_research-image">
+                <Link href={`/blogs/${blog?.slug}`} key={blog._id} className="latest_research_card">
+                  <div className="latest_research_image">
                     <Image
                       src={blog.coverImage || `https://source.unsplash.com/random/600x400/?yoga,${blog._id}`}
                       alt={blog.title}
@@ -1862,14 +1828,14 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
                       unoptimized
                     />
                   </div>
-                  <div className="latest_research-content">
-                    <h3 className="latest_research-title">{blog.title}</h3>
-                    <p className="latest_research-excerpt">{blog.excerpt}</p>
-                    <div className="latest_research-meta">
-                      <div className="latest_research-date">
+                  <div className="latest_research_content">
+                    <h3 className="latest_research_title">{blog.title}</h3>
+                    <p className="latest_research_excerpt">{blog.excerpt}</p>
+                    <div className="latest_research_meta">
+                      <div className="latest_research_date">
                         {formatDate(blog.createdAt || '')}
                       </div>
-                      <div className="latest_research-read-time">
+                      <div className="latest_research_read_time">
                         {blog.meta ? blog.meta.match(/content="(\d+) minutes"/)?.[1] || '10' : '10'} min read
                       </div>
                     </div>
@@ -1930,7 +1896,8 @@ const BlogPageNew: React.FC<BlogLandingProps> = ({
       )}
 
       {/* <Footer /> */}
-    </>
+      <Footer />
+    </main>
   );
 }
 

@@ -19,8 +19,8 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .hero {
   position: relative;
   width: 100%;
-  min-height: 500px; // Ensures adequate space on small devices
-  height: 82vh; // Let the hero (and video) fill the viewport vertically
+  // min-height: 500px; // Ensures adequate space on small devices
+  height: 68vh; // Let the hero (and video) fill the viewport vertically
   overflow: hidden;
   background: linear-gradient(
     180deg,
@@ -72,10 +72,10 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .playButton {
   position: absolute;
   left: 50%;
-  top: 67%;
+  top: 60%;
   transform: translate(-50%, -50%);
-  width: 56px; // Mobile size
-  height: 56px;
+  width: 48px; // Mobile size
+  height: 48px;
   border-radius: 50%;
   background: $hero-play-button-bg;
   backdrop-filter: blur(10px);
@@ -135,7 +135,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .content {
   display: flex;
   flex-direction: column;
-  gap: 28px; // Mobile gap
+  gap: 20px; // Mobile gap
   width: 100%;
   align-items: center;
   justify-content: center;
@@ -146,7 +146,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .heading {
   font-family: $font-family;
   font-weight: 700;
-  font-size: 32px; // Mobile font size
+  font-size: 25px; // Mobile font size
   line-height: 1.2em; // Mobile line height
   color: $hero-text-primary;
   margin: 0;
@@ -167,7 +167,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 .description {
   font-family: $font-family;
   font-weight: 400;
-  font-size: 17px; // Mobile font size
+  font-size: 15px; // Mobile font size
   line-height: 1.5em;
   color: $hero-text-secondary;
   margin: 0;
@@ -237,6 +237,23 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     transform: scale(0.98);
   }
 }
+
+.thumbnail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  opacity: 1;          // <-- ADD THIS
+  transition: opacity 0.4s ease;
+}
+
+.thumbnailHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
 
 // Stats Section - Mobile
 .stats {
@@ -316,19 +333,31 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   display: none; // Hidden on mobile
 }
 
+@media(min-width: 350px) {
+  .heading {
+    font-size: 32px;
+    max-width: 350px;
+  }
+
+  .playButton {
+    top: 63%;
+  }
+}
+
 // ============================================
 // TABLET STYLES (768px and above)
 // ============================================
 @media (min-width: 768px) {
   .hero {
-    min-height: 600px;
-    height: 89vh;
+    // min-height: 600px;
+    height: 92vh;
     padding: 40px 32px;
     display: flex; // Keep flex for tablet
   }
 
   .heading {
     font-size: 48px;
+    max-width: 100%;
   }
 
   .contentContainer {
@@ -374,6 +403,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     width: 100%;
     gap: 16px;
     justify-content: center;
+    display: none;
   }
 
   .primaryButton {
@@ -703,6 +733,12 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 
 @media (min-height: 1500px) {
   .hero {
-    height: 26vh;
+    height: 17vh;
+  }
+}
+
+@media (min-width: 768px) and (min-height: 1500px) {
+  .hero {
+    height: 21vh;
   }
 }

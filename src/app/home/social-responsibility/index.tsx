@@ -26,7 +26,14 @@ const InitiativeCard = forwardRef<
   >
     <article ref={ref} className={styles.cardInner}>
       <div className={styles.cardImage}>
-        <Image src={image} alt={title} fill priority={priority} sizes={sizes} />
+        <Image
+          src={image}
+          alt={title}
+          fill
+          priority={priority}
+          sizes={sizes}
+          quality={50}
+        />
       </div>
       <div className={styles.cardOverlay}>
         <h3 className={styles.cardTitle}>{title}</h3>

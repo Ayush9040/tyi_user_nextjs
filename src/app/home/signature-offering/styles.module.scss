@@ -501,7 +501,7 @@ $font-family-decorative: 'Joti One', serif;
 .offeringImage {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   object-position: center;
   transition: opacity 0.3s ease;
 }
@@ -526,6 +526,12 @@ $font-family-decorative: 'Joti One', serif;
 .decorativeText img {
   width: 100%;
   height: 100%;
+}
+
+@media(max-width: 368px) {
+  .mobileCardImageWrapper {
+    height: 250px;
+  }
 }
 
 // ============================================
@@ -568,12 +574,12 @@ $font-family-decorative: 'Joti One', serif;
     align-items: flex-start;
   }
 
-  .accordionContainer {
-    display: flex;
-    flex: 0 0 45%;
-    max-width: 471.05px; // layout_PSBUH7 width (exact)
-    flex-direction: column;
-  }
+  // .accordionContainer {
+  //   display: flex;
+  //   flex: 0 0 45%;
+  //   max-width: 471.05px; // layout_PSBUH7 width (exact)
+  //   flex-direction: column;
+  // }
 
   .accordionTitle {
     font-size: 18px; // Headline/H 2, Semibold
@@ -589,6 +595,7 @@ $font-family-decorative: 'Joti One', serif;
     flex: 1;
     align-items: flex-start;
     justify-content: flex-start;
+    display: none;
   }
 
   .imageWrapper {
@@ -603,7 +610,7 @@ $font-family-decorative: 'Joti One', serif;
   }
 
   .mobileAccordionContainer {
-    display: none;
+    // display: none;
   }
 
   .mobileViewMoreContainer {
@@ -616,7 +623,7 @@ $font-family-decorative: 'Joti One', serif;
 // ============================================
 @media (min-width: 1024px) {
   .signatureOffering {
-    padding: 60px 80px;
+    padding: 60px 32px;
     padding-bottom: 0px;
   }
 
@@ -647,10 +654,12 @@ $font-family-decorative: 'Joti One', serif;
   }
 
   .content {
-    gap: 64px; // layout_PJASZ1 gap (exact)
+    gap: 19px; // layout_PJASZ1 gap (exact)
   }
 
   .accordionContainer {
+    display: flex;
+    flex-direction: column;
     flex: 0 0 471.05px; // layout_PSBUH7 width (exact)
     width: 471.05px;
   }
@@ -675,7 +684,7 @@ $font-family-decorative: 'Joti One', serif;
 
   .imageWrapper {
     width: 100%; // layout_P3RXTE width (exact)
-    height: 628px; // layout_P3RXTE height (exact)
+    height: 588px; // layout_P3RXTE height (exact)
     max-width: 100%;
   }
 
@@ -685,6 +694,26 @@ $font-family-decorative: 'Joti One', serif;
 
   .mobileAccordionContainer {
     display: none;
+  }
+}
+
+@media(min-width: 1200px) {
+  .signatureOffering {
+    padding: 60px 80px;
+    padding-bottom: 0px;
+  }
+  .content {
+    gap: 64px;
+  }
+  .imageWrapper {
+    width: 100%;
+    max-width: 100%; // layout_P3RXTE width (exact)
+    height: auto;
+    aspect-ratio: 681 / 628; // layout_P3RXTE dimensions (exact)
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: $signature-accordion-icon-bg-1; // Placeholder background
   }
 }
 

@@ -1,0 +1,571 @@
+@use 'sass:color';
+
+// ===============================
+// VARIABLES (keep yours)
+// ===============================
+$course-bg: #ffffff;
+$course-text-primary: #1a1a1a;
+$course-text-secondary: #262626;
+
+$font-family: 'Inter', 'Open Sans', sans-serif;
+$font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+  'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
+  'Helvetica Neue', sans-serif;
+
+$hero-brand-primary: #ff6347;
+$hero-background-white: #ffffff;
+
+// ============================================
+// BASE / MOBILE-FIRST ( stacked by default )
+// ============================================
+
+.mainWrapper {
+  width: 100%;
+  background-color: #ffffff;
+  background-image: linear-gradient(
+    180deg,
+    #FFE7D1 0%,
+    rgba(255, 231, 209, 0) 20%
+  );
+  min-height: 100vh;
+}
+
+.maxWidthContainer {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.outerSection {
+  position: relative;
+  width: 100%;
+  background-color: $course-bg;
+}
+
+.coursesHero {
+  width: 100%;
+  padding: 25px 16px 25px 16px;
+  background: linear-gradient(180deg, #ffe7d1 0%, #ffe7d100 100%);
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column; // ✅ default stacked
+  gap: 32px;
+
+  min-width: 0;
+}
+
+/* COLUMNS */
+.leftColumn,
+.rightColumn {
+  width: 100%;
+  min-width: 0;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rightColumn {
+  display: flex;
+  justify-content: center;
+}
+
+/* LEFT CONTENT (stacked alignment) */
+.heroHeader {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-family: $font-family-base;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2em;
+  color: $course-text-primary;
+  margin: 0;
+  width: 100%;
+  max-width: 900px;
+}
+
+.description {
+  font-family: $font-family-base;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: $course-text-secondary;
+  margin: 0;
+  width: 100%;
+  max-width: 900px;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  height: 44px;
+  border-radius: 999px;
+  background: $hero-brand-primary;
+  color: $hero-background-white;
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1em;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.statsRow {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+
+  border-right: 0.5px solid rgba(64, 64, 64, 1);
+  padding-right: 16px;
+  margin-right: 16px;
+
+  &:last-child {
+    border-right: none;
+    padding-right: 0;
+    margin-right: 0;
+  }
+}
+
+.statNumber {
+  font-family: $font-family;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.2em;
+  color: black;
+  white-space: nowrap;
+}
+
+.statLabel {
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4em;
+  color: rgba(64, 64, 64, 1);
+}
+
+/* ===========================================================
+   RIGHT IMAGE STACK — ✅ KEEP EXACTLY AS-IS
+   =========================================================== */
+
+.heroImageStack {
+  position: relative;
+  width: 100%;
+
+  /* ----- GROUP SIZE (scales smoothly 375 -> 1440) ----- */
+  --stack-w: clamp(343px, calc(343px + (100vw - 375px) * 0.2986), 661px);
+  --stack-h: clamp(
+    279.32px,
+    calc(279.32px + (100vw - 375px) * 0.2432),
+    538.28px
+  );
+
+  /* ----- HERO 1 (top big) ----- */
+  --h1-w: clamp(298.37px, calc(298.37px + (100vw - 375px) * 0.2597), 575px);
+  --h1-h: clamp(195.11px, calc(195.11px + (100vw - 375px) * 0.1698), 376px);
+  --h1-x: clamp(44.63px, calc(44.63px + (100vw - 375px) * 0.03884), 86px);
+  --h1-y: 0px;
+  --h1-r: clamp(
+    9.88525px,
+    calc(9.88525px + (100vw - 375px) * 0.00861),
+    19.05px
+  );
+
+  /* ----- HERO 2 (bottom-left) ----- */
+  --h2-w: clamp(154.12px, calc(154.12px + (100vw - 375px) * 0.13415), 297px);
+  --h2-h: clamp(112.6px, calc(112.6px + (100vw - 375px) * 0.09803), 217px);
+  --h2-x: 0px;
+  --h2-y: clamp(
+    141.29px,
+    calc(141.29px + (100vw - 375px) * 0.1229),
+    272.14px
+  );
+  --h2-r: clamp(
+    4.94003px,
+    calc(4.94003px + (100vw - 375px) * 0.00430),
+    9.52px
+  );
+
+  /* ----- HERO 3 (bottom-right) ----- */
+  --h3-w: clamp(183.69px, calc(183.69px + (100vw - 375px) * 0.15982), 354px);
+  --h3-h: clamp(128.69px, calc(128.69px + (100vw - 375px) * 0.11197), 248px);
+  --h3-x: clamp(159.31px, calc(159.31px + (100vw - 375px) * 0.13867), 307px);
+  --h3-y: clamp(
+    150.63px,
+    calc(150.63px + (100vw - 375px) * 0.13097),
+    290.14px
+  );
+  --h3-r: clamp(
+    9.88525px,
+    calc(9.88525px + (100vw - 375px) * 0.00861),
+    19.05px
+  );
+
+  width: var(--stack-w);
+  height: var(--stack-h);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* All figures are absolutely positioned in the stack */
+.heroImageMain,
+.heroImageSmall {
+  position: absolute;
+  overflow: hidden;
+  background: #f3f3f3;
+}
+
+.heroImageMain {
+  left: var(--h1-x);
+  top: var(--h1-y);
+  width: var(--h1-w);
+  height: var(--h1-h);
+  border-radius: var(--h1-r);
+}
+
+.heroImageSmallLeft {
+  left: var(--h2-x);
+  top: var(--h2-y);
+  width: var(--h2-w);
+  height: var(--h2-h);
+  border-radius: var(--h2-r);
+}
+
+.heroImageSmallRight {
+  left: var(--h3-x);
+  top: var(--h3-y);
+  width: var(--h3-w);
+  height: var(--h3-h);
+  border-radius: var(--h3-r);
+}
+
+/* Next Image fill */
+.heroImageMain :global(img),
+.heroImageSmall :global(img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================
+// TABLET (≥ 768px)
+// ============================================ */
+@media (min-width: 768px) {
+  .coursesHero {
+    padding: 40px 32px 40px 32px;
+  }
+
+  .container {
+    gap: 48px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .statsRow {
+    gap: 40px;
+  }
+
+  .statNumber {
+    font-size: 36px;
+  }
+
+  .statLabel {
+    font-size: 17px;
+    margin-top: 8px;
+  }
+
+  .ctaButton {
+    width: auto;
+    min-width: 120px;
+    height: 40px;
+    padding: 8px 16px;
+  }
+}
+
+/* ============================================
+// ✅ KEEP STACKED FROM 1024px TO 1329px (prevents image breaking)
+// ============================================ */
+@media (min-width: 1024px) {
+  .coursesHero {
+    padding: 40px 80px 40px 80px;
+  }
+
+  /* ✅ DO NOT switch to row here */
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 48px;
+  }
+
+  /* keep stacked alignment */
+  .heroHeader {
+    align-items: center;
+    text-align: center;
+  }
+
+  .heroActions {
+    justify-content: center;
+  }
+
+  .statsRow {
+    justify-content: center;
+  }
+
+  .statItem {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* keep image stack centered in stacked layout */
+  .heroImageStack {
+    margin: 0 auto;
+  }
+
+  .ctaButton {
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 99, 71, 0.3);
+      background: color.adjust($hero-brand-primary, $lightness: 5%);
+    }
+  }
+}
+
+/* ============================================
+// ✅ TWO-COLUMN ONLY FROM 1330px+ (layout-only change)
+// ============================================ */
+@media (min-width: 1330px) {
+  .container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 56px;
+  }
+
+  .leftColumn {
+    flex: 0 0 50%;
+    max-width: none;
+  }
+
+  .rightColumn {
+    flex: 0 0 50%;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .heroHeader {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .heroActions {
+    justify-content: flex-start;
+  }
+
+  .statsRow {
+    justify-content: flex-start;
+  }
+
+  .statItem {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* keep stack aligned nicely on desktop */
+  .heroImageStack {
+    margin: 0;
+  }
+}
+
+/* ============================================
+// LARGE DESKTOP (≥ 1440px) — match your perfect layout
+// ============================================ */
+@media (min-width: 1440px) {
+  .coursesHero {
+    padding: 80px 80px 80px 80px;
+  }
+
+  .container {
+    width: 1216px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.21em;
+  }
+
+  .description {
+    font-size: 18px;
+    line-height: 1.556em;
+  }
+
+  .statNumber {
+    font-size: 42px;
+  }
+}
+
+/* ============================================
+// SMALL MOBILE TYPOGRAPHY OVERRIDES
+// ============================================ */
+@media (max-width: 767px) {
+  .title {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  .description {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+
+@media (min-width: 1300px) and (max-width: 1441px) {
+  .container {
+    flex-direction: row;
+    align-items: center;
+
+    /* remove the unnecessary middle spacing */
+    justify-content: space-between;
+    gap: 0;          /* <- kills the added center gap */
+    column-gap: 0;   /* safety */
+  }
+
+  /* Let the image column size to its content so it doesn't
+     overflow out of the padded container (the flush-right bug) */
+  .rightColumn {
+    flex: 0 0 auto;          /* <- critical: no forced 50% */
+    width: auto;
+    max-width: 100%;
+    justify-content: flex-end; /* keep same intent */
+  }
+
+  /* Left column takes the remaining space */
+  .leftColumn {
+    flex: 1 1 0;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+/* ============================================
+// ✅ Keep 3 stats in one row down to 300px
+// ============================================ */
+@media (max-width: 392px) and (min-width: 300px) {
+  .statsRow {
+    flex-wrap: nowrap;           /* <-- prevents 3rd item dropping */
+    justify-content: space-between;
+    gap: 0;                      /* <-- remove gap; we’ll rely on padding */
+    width: 100%;
+  }
+
+  .statItem {
+    flex: 1 1 0;                 /* <-- each item shares width evenly */
+    min-width: 0;                /* <-- allows shrinking */
+    padding-right: 8px;          /* smaller spacing so 3 fit */
+    margin-right: 8px;
+  }
+
+  .statNumber {
+    font-size: clamp(22px, 7vw, 28px);
+  }
+
+  .statLabel {
+    font-size: clamp(12px, 3.6vw, 14px);
+  }
+}
+
+/* Optional: below 300px, allow wrapping again (if needed) */
+@media (max-width: 299px) {
+  .statsRow {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .statItem {
+    padding-right: 0;
+    margin-right: 0;
+    border-right: none;
+  }
+}
+
+/* ============================================
+   FIX: 300px–374px only (keep >375px untouched)
+   ============================================ */
+   @media (min-width: 350px) and (max-width: 374px) {
+    .heroImageStack {
+      width: 343px;        /* matches your clamp min */
+      height: 220.32px;    /* matches your clamp min */
+      transform: scale(0.78); /* 268 / 343 ≈ 0.781 */
+      transform-origin: top center;
+    }
+    .rightColumn {
+      justify-content: center;
+    }
+  }
+  
+   @media (min-width: 300px) and (max-width: 350px) {
+    .heroImageStack {
+      width: 300px;        /* matches your clamp min */
+      height: 200px;    /* matches your clamp min */
+      transform: scale(0.78); /* 268 / 343 ≈ 0.781 */
+      transform-origin: top center;
+      margin-left: -20px;
+    }
+    .rightColumn {
+      justify-content: start;
+    }
+  }
+  
