@@ -1259,33 +1259,35 @@ export default function CourseDetailPage() {
 
             {isMobile ? (
               <div className={styles.benefitsMobileLayout}>
-                <div className={styles.benefitsImageWrapperMobile}>
-                  <Image
-                    src="/course-detail/benefits_beyond.webp"
-                    alt="Meditation"
-                    width={600}
-                    height={800}
-                    className={styles.benefitsImage}
-                    unoptimized
-                  />
-                </div>
-
-                <div className={styles.benefitCardHighlighted}>
-                  <div className={styles.benefitIconWrapper}>
+                <div className={styles.highlightedBenefitUnit}>
+                  <div className={styles.benefitsImageWrapperMobile}>
                     <Image
-                      src={benefits[selectedBenefit].icon}
-                      alt={benefits[selectedBenefit].title}
-                      width={32}
-                      height={32}
-                      className={styles.benefitIcon}
+                      src="/course-detail/mobile/benefits_beyond.svg"
+                      alt="Meditation"
+                      width={600}
+                      height={800}
+                      className={styles.benefitsImage}
                       unoptimized
                     />
                   </div>
-                  <div className={styles.benefitContentWrapper}>
-                    <h3 className={styles.benefitCardTitle}>{benefits[selectedBenefit].title}</h3>
-                    <p className={styles.benefitCardDescription}>
-                      {benefits[selectedBenefit].description}
-                    </p>
+
+                  <div className={styles.benefitCardHighlighted}>
+                    <div className={styles.benefitIconWrapper}>
+                      <Image
+                        src={benefits[selectedBenefit].icon}
+                        alt={benefits[selectedBenefit].title}
+                        width={32}
+                        height={32}
+                        className={styles.benefitIcon}
+                        unoptimized
+                      />
+                    </div>
+                    <div className={styles.benefitContentWrapper}>
+                      <h3 className={styles.benefitCardTitle}>{benefits[selectedBenefit].title}</h3>
+                      <p className={styles.benefitCardDescription}>
+                        {benefits[selectedBenefit].description}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
