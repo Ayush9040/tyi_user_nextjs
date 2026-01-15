@@ -35,7 +35,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 .heroSection {
   width: 100%;
   background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 50%);
-  padding-top: 40px;
+  // padding-top: 40px;
   padding-bottom: 50px;
   padding-left: 24px;
   padding-right: 24px;
@@ -45,7 +45,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   position: relative;
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    padding-top: 40px;
+    // padding-top: 40px;
     padding-bottom: 60px;
     padding-left: 40px;
     padding-right: 40px;
@@ -172,8 +172,10 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     text-align: center;
     vertical-align: middle;
     font-variant-numeric: lining-nums proportional-nums;
-    width: 343px;
-    height: 117px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding: 0 24px;
     opacity: 1;
   }
 
@@ -210,6 +212,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .headingLine2Mobile {
+
   // Show on mobile/tablet (max-width: 1023px) - Three line layout
   @media (max-width: 1023px) {
     display: block; // Second line on mobile: "Institute ? Our"
@@ -222,6 +225,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .headingLine3 {
+
   // Show on mobile/tablet (max-width: 1023px) - Three line layout
   @media (max-width: 1023px) {
     display: block; // Third line on mobile: "Journey"
@@ -596,9 +600,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     line-height: 125%;
     white-space: nowrap;
     text-align: center;
-        vertical-align: middle;
-        position: relative;
-        // left: 3%;
+    vertical-align: middle;
+    position: relative;
+    // left: 3%;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -608,9 +612,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     font-size: 38px;
     line-height: 125%;
     text-align: center;
-        vertical-align: middle;
-        position: relative;
-      left: 20%;
+    vertical-align: middle;
+    position: relative;
+    left: 20%;
   }
 
   @media (min-width: 1024px) {
@@ -679,8 +683,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   transform: rotate(0deg);
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    gap: 24px;
-    // margin-top: 60px;
+    gap: 30px;
   }
 
   @media (min-width: 1024px) {
@@ -973,7 +976,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   opacity: 1;
   transform: rotate(0deg);
   border-radius: 20px;
-  
+
   // Responsive breakpoints (s, m, l) - Handle image sizing
   @media (max-width: 767px) {
     aspect-ratio: 3 / 4;
@@ -1112,6 +1115,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   width: 100%;
   min-width: 0; // Allow container to shrink
   padding: 0 8px; // Small padding to prevent edge touching
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    margin-top: 24px;
+    gap: 12px;
+    padding: 0 16px;
+  }
 
   @media (min-width: 1024px) {
     display: none;
@@ -1612,23 +1621,19 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     flex-direction: column;
     align-items: center;
-    gap: 0;
+    gap: 12px;
     line-height: 1.2;
     font-family: Inter;
-font-weight: 700;
-// font-style: Bold;
-font-size: 32px;
-leading-trim: NONE;
-line-height: 100%;
-letter-spacing: 0%;
-text-align: center;
-vertical-align: middle;
-width: 343px;
-height: 78px;
-
-opacity: 1;
-
-
+    font-weight: 700;
+    font-size: 32px;
+    leading-trim: NONE;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    width: 343px;
+    height: auto;
+    opacity: 1;
   }
 
   @media (min-width: 1024px) {
@@ -1696,7 +1701,7 @@ opacity: 1;
   height: 300px;
   margin: 0 auto;
   margin-bottom: 0;
-  
+
   @media (max-width: 767px) {
     // margin-bottom: 40px; // Space after timeline
   }
@@ -1722,7 +1727,9 @@ opacity: 1;
     left: 0;
     right: 0;
     width: 100%;
-    height: 25%;
+    height: 200px;
+    min-height: 200px;
+
     max-width: 100%;
     margin: 0 auto;
     padding: 0;
@@ -1735,14 +1742,16 @@ opacity: 1;
     @media (min-width: 1440px) {
       max-width: 1440px;
       left: 50%;
-      height: 200px;
+      height: 250px;
       transform: translateX(-50%);
     }
   }
+
   @media (min-width: 1026px) {
 
     height: 300px;
   }
+
   @media (min-width: 1023px) and (max-width: 1024px) {
 
     height: 195px;
@@ -1814,6 +1823,7 @@ opacity: 1;
     left: 6.25%; // Responsive positioning
     right: 6.25%;
   }
+
   // Small mobile (s)
   @media (max-width: 480px) {
     left: 2%;
@@ -1930,10 +1940,10 @@ opacity: 1;
   &.active {
     min-height: 320px;
     padding-bottom: 20px;
-    
+
     // Background color when selected in web view
     @media (min-width: 768px) {
-      
+
       border-radius: 20px;
       padding-left: 20px;
       padding-right: 20px;
@@ -1978,7 +1988,7 @@ opacity: 1;
     flex-shrink: 0;
 
     &.active {
-      min-height: 320px;
+      min-height: 180px;
     }
   }
 
@@ -2092,15 +2102,23 @@ opacity: 1;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    font-size: 11px; // Smaller font
-    top: 95px;
+    font-size: 14px;
+
+    top: 90px;
+
     max-width: 100px; // Limit width
     padding: 0 6px;
 
     &.active {
-      font-size: 16px; // Smaller active font
-      top: 125px;
-      max-width: 150px;
+      font-size: 24px;
+
+      top: 110px;
+
+      max-width: 250px;
+      width: auto;
+      color: #CA4625;
+      z-index: 12;
+
       padding: 4px 12px;
       line-height: 1.2;
       white-space: nowrap;
@@ -2109,7 +2127,7 @@ opacity: 1;
 
   @media (max-width: 480px) {
     font-size: 10px;
-    
+
     &.active {
       font-size: 14px;
     }
@@ -2206,7 +2224,7 @@ opacity: 1;
       margin-top: 0; // Active dot centers perfectly on line (no margin needed)
       margin-left: 0;
       margin-right: 0;
-      
+
     }
   }
 }
@@ -2302,7 +2320,7 @@ opacity: 1;
   box-sizing: border-box;
   transition: padding-top 0.3s ease;
   margin-top: 0;
-  
+
   @media (max-width: 767px) {
     // margin-top: 20px; // Space before facts
     gap: 50px; // Space between facts
@@ -2320,7 +2338,15 @@ opacity: 1;
 
   &.stickyContent {
     @media (max-width: 767px) {
-      padding-top: 350px; // More space when sticky
+      padding-top: 350px;
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      padding-top: 220px;
+    }
+
+    @media (min-width: 1024px) {
+      padding-top: 320px;
     }
   }
 }
@@ -2590,7 +2616,7 @@ opacity: 1;
 //   // Move image down slightly at 1024px only (except Growth Period)
 //   @media (min-width: 1024px) and (max-width: 1199px) {
 //     margin-top: 20px;
-    
+
 //     // Growth Period - no margin-top
 //     .factBlock[data-year-range="1956 - 1976"] & {
 //       margin-top: 0;
@@ -2842,7 +2868,7 @@ opacity: 1;
 //       background: #FBD9BA;
 //       opacity: 1;
 //       z-index: -1;
-      
+
 //       // Small mobile (s) - cover the wrapper area
 //       @media (max-width: 479px) {
 //         width: 100%;
@@ -3606,6 +3632,7 @@ opacity: 1;
     .galleryTextContent {
       order: 2;
     }
+
     .gallerySwiperContainer {
       order: 1;
     }
@@ -3808,7 +3835,7 @@ opacity: 1;
   :global(.swiper-button-next),
   :global(.swiper-button-prev) {
     display: none; // Hidden by default
-    
+
     // Show ONLY on mobile
     @media (max-width: 767px) {
       display: flex;
@@ -3986,7 +4013,7 @@ opacity: 1;
 .heroSection {
   width: 100%;
   background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 50%);
-  padding-top: 40px;
+  // padding-top: 40px;
   padding-bottom: 50px;
   padding-left: 24px;
   padding-right: 24px;
@@ -3996,7 +4023,7 @@ opacity: 1;
   position: relative;
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    padding-top: 40px;
+    // padding-top: 40px;
     padding-bottom: 60px;
     padding-left: 40px;
     padding-right: 40px;
@@ -4112,8 +4139,10 @@ opacity: 1;
     text-align: center;
     vertical-align: middle;
     font-variant-numeric: lining-nums proportional-nums;
-    width: 343px;
-    height: 117px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding: 0 24px;
     opacity: 1;
   }
 
@@ -4573,8 +4602,7 @@ opacity: 1;
   transform: rotate(0deg);
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    gap: 24px;
-    // margin-top: 60px;
+    gap: 30px;
   }
 
   @media (min-width: 1024px) {
@@ -4867,7 +4895,7 @@ opacity: 1;
   opacity: 1;
   transform: rotate(0deg);
   border-radius: 20px;
-  
+
   // Responsive breakpoints (s, m, l) - Handle image sizing
   @media (max-width: 767px) {
     aspect-ratio: 3 / 4;
@@ -5006,6 +5034,12 @@ opacity: 1;
   width: 100%;
   min-width: 0; // Allow container to shrink
   padding: 0 8px; // Small padding to prevent edge touching
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    margin-top: 24px;
+    gap: 12px;
+    padding: 0 16px;
+  }
 
   @media (min-width: 1024px) {
     display: none;
@@ -5328,7 +5362,7 @@ opacity: 1;
   @media (max-width: 480px) {
     font-size: 14px;
     line-height: 1.5;
-    text-align: left;
+    text-align: justify;
   }
 
   // Medium mobile devices
@@ -5360,7 +5394,7 @@ opacity: 1;
   @media (min-width: 1366px) {
     width: 717px;
     height: 392px;
-    text-align: left;
+    text-align: justify;
   }
 }
 
@@ -5377,7 +5411,7 @@ opacity: 1;
   @media (max-width: 480px) {
     font-size: 14px;
     line-height: 1.5;
-    text-align: left;
+    text-align: justify;
   }
 
   // Medium mobile devices
@@ -5447,4 +5481,3 @@ opacity: 1;
   width: 100%;
   height: 100%;
 }
-

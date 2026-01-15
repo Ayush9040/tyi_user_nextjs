@@ -486,8 +486,7 @@ export default function AboutUsPage() {
 
   // REPLACE the entire IntersectionObserver effect with this simplified version:
   useEffect(() => {
-    if (clickedDotIndex !== null) return; // Don't update during filtering
-
+    // Enable observer even during filtering to keep timeline in sync
     const currentDataToDisplay = getFactsData(clickedDotIndex);
     const observers: IntersectionObserver[] = [];
 
@@ -566,8 +565,10 @@ export default function AboutUsPage() {
   }, []);
 
   // Helper function to scroll timeline to active dot
-  const scrollTimelineToActiveDot = React.useCallback((force = false) => {
-    if (!timelineRef.current || isMobile || clickedDotIndex !== null) return;
+  const scrollTimelineToActiveDot = React.useCallback((targetIndex?: number, force = false) => {
+    if (!timelineRef.current) return;
+
+    const indexToScroll = targetIndex !== undefined ? targetIndex : activeFactIndex;
 
     // Prevent multiple simultaneous scrolls
     if (isScrollingTimelineRef.current) {
@@ -575,7 +576,7 @@ export default function AboutUsPage() {
       if (force) {
         setTimeout(() => {
           if (!isScrollingTimelineRef.current) {
-            scrollTimelineToActiveDot(force);
+            scrollTimelineToActiveDot(targetIndex, force);
           }
         }, 300);
       }
@@ -598,7 +599,7 @@ export default function AboutUsPage() {
         return;
       }
 
-      const activeDotWrapper = dotsContainer.children[activeFactIndex] as HTMLElement;
+      const activeDotWrapper = dotsContainer.children[indexToScroll] as HTMLElement;
       if (!activeDotWrapper) {
         isScrollingTimelineRef.current = false;
         return;
@@ -619,7 +620,7 @@ export default function AboutUsPage() {
       if (containerRect.width === 0 || dotRect.width === 0) {
         // Retry after a short delay if layout isn't ready
         isScrollingTimelineRef.current = false;
-        setTimeout(() => scrollTimelineToActiveDot(force), 100);
+        setTimeout(() => scrollTimelineToActiveDot(targetIndex, force), 100);
         return;
       }
 
@@ -632,7 +633,7 @@ export default function AboutUsPage() {
       let targetScroll = dotLeft - containerWidth / 2 + dotRect.width / 2;
 
       // For last index, ensure we don't scroll beyond max
-      if (activeFactIndex === FACTS_DATA.length - 1) {
+      if (indexToScroll === FACTS_DATA.length - 1) {
         targetScroll = Math.min(targetScroll, maxScroll);
       }
 
@@ -641,13 +642,13 @@ export default function AboutUsPage() {
         behavior: 'smooth'
       });
 
-      // Reset flag after scroll completes (smooth scroll takes ~500ms)
+      // Reset flag after scroll completes
       setTimeout(() => {
         isScrollingTimelineRef.current = false;
-        lastScrollTargetRef.current = null; // Reset target after scroll completes
+        lastScrollTargetRef.current = null;
       }, 600);
     });
-  }, [isMobile, clickedDotIndex, activeFactIndex]);
+  }, [activeFactIndex]);
 
   // Unified autoscroll effect: triggers when facts section comes into view
   // COMMENTED OUT - Keep ONLY the IntersectionObserver for tracking scroll position
@@ -735,110 +736,95 @@ export default function AboutUsPage() {
   //   };
   // }, [isMobile, clickedDotIndex, scrollTimelineToActiveDot, isMounted]);
 
-  // Scroll timeline horizontally when activeFactIndex changes (desktop only)
-  // COMMENTED OUT - Keep ONLY the IntersectionObserver for tracking scroll position
-  // useEffect(() => {
-  //   if (isMobile || !timelineRef.current || clickedDotIndex !== null || !isMounted) return;
+  // Scroll timeline horizontally when activeFactIndex changes
+  useEffect(() => {
+    if (!timelineRef.current || !isMounted) return;
 
-  //   // Don't scroll if currently auto-scrolling or already scrolling
-  //   if (hasAutoScrolledRef.current || isScrollingTimelineRef.current) return;
+    // Don't scroll if currently auto-scrolling or already scrolling
+    if (hasAutoScrolledRef.current || isScrollingTimelineRef.current) return;
 
-  //   // Skip if same target as last scroll (prevents duplicate scrolls)
-  //   if (lastScrollTargetRef.current === activeFactIndex) return;
+    // Skip if same target as last scroll (prevents duplicate scrolls)
+    if (lastScrollTargetRef.current === activeFactIndex) return;
 
-  //   // Clear any pending scroll
-  //   if (timelineScrollQueueRef.current) {
-  //     clearTimeout(timelineScrollQueueRef.current);
-  //   }
+    // Clear any pending scroll
+    if (timelineScrollQueueRef.current) {
+      clearTimeout(timelineScrollQueueRef.current);
+    }
 
-  //   // Get the last valid index (FACTS_DATA.length - 1)
-  //   const lastIndex = FACTS_DATA.length - 1;
-  //   const isFirstOrLast = activeFactIndex === 0 || activeFactIndex === lastIndex;
+    // Get the last valid index (FACTS_DATA.length - 1)
+    const lastIndex = FACTS_DATA.length - 1;
+    const isFirstOrLast = activeFactIndex === 0 || activeFactIndex === lastIndex;
 
-  //   // Queue the scroll with debounce - longer for first/last indices to prevent conflicts
-  //   const debounceDelay = isFirstOrLast ? 400 : 300;
-  //   timelineScrollQueueRef.current = setTimeout(() => {
-  //     // Double-check conditions after debounce
-  //     if (!timelineRef.current || clickedDotIndex !== null || hasAutoScrolledRef.current || isScrollingTimelineRef.current) {
-  //       timelineScrollQueueRef.current = null;
-  //       return;
-  //     }
+    // Queue the scroll with debounce
+    const debounceDelay = isFirstOrLast ? 400 : 300;
+    timelineScrollQueueRef.current = setTimeout(() => {
+      // Double-check conditions after debounce
+      if (!timelineRef.current || hasAutoScrolledRef.current || isScrollingTimelineRef.current) {
+        timelineScrollQueueRef.current = null;
+        return;
+      }
 
-  //     // Check if timeline is in viewport
-  //     const timelineRect = timelineRef.current.getBoundingClientRect();
-  //     if (timelineRect.top >= window.innerHeight || timelineRect.bottom <= 0) {
-  //       timelineScrollQueueRef.current = null;
-  //       return;
-  //     }
+      // Check if timeline is in viewport
+      const timelineRect = timelineRef.current.getBoundingClientRect();
+      if (timelineRect.top >= window.innerHeight || timelineRect.bottom <= 0) {
+        timelineScrollQueueRef.current = null;
+        return;
+      }
 
-  //     requestAnimationFrame(() => {
-  //       if (!timelineRef.current) {
-  //         timelineScrollQueueRef.current = null;
-  //         return;
-  //       }
+      requestAnimationFrame(() => {
+        if (!timelineRef.current) {
+          timelineScrollQueueRef.current = null;
+          return;
+        }
 
-  //       const timelineContainer = timelineRef.current;
-  //       const dotsContainer = timelineContainer.querySelector(`.${styles.timelineDotsContainer}`) as HTMLElement;
-  //       if (!dotsContainer || dotsContainer.children.length <= activeFactIndex) {
-  //         timelineScrollQueueRef.current = null;
-  //         return;
-  //       }
+        const timelineContainer = timelineRef.current;
+        const dotsContainer = timelineContainer.querySelector(`.${styles.timelineDotsContainer}`) as HTMLElement;
+        if (!dotsContainer || dotsContainer.children.length <= activeFactIndex) {
+          timelineScrollQueueRef.current = null;
+          return;
+        }
 
-  //       const activeDotWrapper = dotsContainer.children[activeFactIndex] as HTMLElement;
-  //       if (!activeDotWrapper) {
-  //         timelineScrollQueueRef.current = null;
-  //         return;
-  //       }
+        const activeDotWrapper = dotsContainer.children[activeFactIndex] as HTMLElement;
+        if (!activeDotWrapper) {
+          timelineScrollQueueRef.current = null;
+          return;
+        }
 
-  //       const activeDot = activeDotWrapper.querySelector(`.${styles.timelineDot}`) as HTMLElement;
-  //       if (!activeDot) {
-  //         timelineScrollQueueRef.current = null;
-  //         return;
-  //       }
+        const activeDot = activeDotWrapper.querySelector(`.${styles.timelineDot}`) as HTMLElement;
+        if (!activeDot) {
+          timelineScrollQueueRef.current = null;
+          return;
+        }
 
-  //       const containerRect = timelineContainer.getBoundingClientRect();
-  //       const dotRect = activeDot.getBoundingClientRect();
+        const containerRect = timelineContainer.getBoundingClientRect();
+        const dotRect = activeDot.getBoundingClientRect();
 
-  //       // Calculate if dot is already visible
-  //       const dotLeft = dotRect.left - containerRect.left + timelineContainer.scrollLeft;
-  //       const containerWidth = containerRect.width;
-  //       const visibleLeft = timelineContainer.scrollLeft;
-  //       const visibleRight = visibleLeft + containerWidth;
-  //       // Larger margin for first/last indices to prevent unnecessary scrolls
-  //       const margin = isFirstOrLast ? containerWidth * 0.4 : containerWidth * 0.3;
+        // Calculate if dot is already centered enough
+        const dotLeft = dotRect.left - containerRect.left + timelineContainer.scrollLeft;
+        const containerWidth = containerRect.width;
+        const visibleLeft = timelineContainer.scrollLeft;
+        const visibleRight = visibleLeft + containerWidth;
+        const margin = isFirstOrLast ? containerWidth * 0.4 : containerWidth * 0.3;
 
-  //       // For last index, check if we're at max scroll (don't scroll if already at end)
-  //       if (activeFactIndex === lastIndex) {
-  //         const maxScroll = timelineContainer.scrollWidth - containerWidth;
-  //         const currentScroll = timelineContainer.scrollLeft;
-  //         // If already near the end, don't scroll
-  //         if (currentScroll >= maxScroll - 50) {
-  //           lastScrollTargetRef.current = activeFactIndex;
-  //           timelineScrollQueueRef.current = null;
-  //           return;
-  //         }
-  //       }
+        // Only scroll if dot is not visible enough
+        if (dotLeft < visibleLeft + margin || dotLeft > visibleRight - margin) {
+          lastScrollTargetRef.current = activeFactIndex;
+          scrollTimelineToActiveDot(activeFactIndex);
+        } else {
+          lastScrollTargetRef.current = activeFactIndex;
+        }
 
-  //       // Only scroll if dot is not visible
-  //       if (dotLeft < visibleLeft + margin || dotLeft > visibleRight - margin) {
-  //         lastScrollTargetRef.current = activeFactIndex;
-  //         scrollTimelineToActiveDot();
-  //       } else {
-  //         // Even if not scrolling, update target to prevent re-triggering
-  //         lastScrollTargetRef.current = activeFactIndex;
-  //       }
+        timelineScrollQueueRef.current = null;
+      });
+    }, debounceDelay);
 
-  //       timelineScrollQueueRef.current = null;
-  //     });
-  //   }, debounceDelay);
-
-  //   return () => {
-  //     if (timelineScrollQueueRef.current) {
-  //       clearTimeout(timelineScrollQueueRef.current);
-  //       timelineScrollQueueRef.current = null;
-  //     }
-  //   };
-  // }, [activeFactIndex, isMobile, clickedDotIndex, scrollTimelineToActiveDot, isMounted]);
+    return () => {
+      if (timelineScrollQueueRef.current) {
+        clearTimeout(timelineScrollQueueRef.current);
+        timelineScrollQueueRef.current = null;
+      }
+    };
+  }, [activeFactIndex, clickedDotIndex, scrollTimelineToActiveDot, isMounted]);
 
   // Auto-scroll to active fact block (disabled - we want manual scroll to update timeline)
   // This effect is kept but disabled to prevent conflicts with user scrolling
@@ -864,18 +850,20 @@ export default function AboutUsPage() {
     setActiveFactIndex(index); // Set active index to clicked index
     setSelectedYearRange(null);
 
-    // Scroll to timeline section
-    timelineRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
+    // Scroll to timeline and then to content with offset
+    if (timelineRef.current) {
+      const targetTop = timelineOriginalTop.current ?? 0;
 
-    // Scroll timeline to clicked dot after a delay to ensure DOM updates
+      window.scrollTo({
+        top: Math.max(0, targetTop - 20),
+        behavior: 'smooth'
+      });
+    }
+
+    // Scroll timeline to clicked dot after a short delay
     setTimeout(() => {
-      if (timelineRef.current && !isMobile) {
-        scrollTimelineToActiveDot();
-      }
-    }, 200);
+      scrollTimelineToActiveDot(index);
+    }, 400);
   };
 
   return (
@@ -1397,8 +1385,8 @@ export default function AboutUsPage() {
                 <div
                   key={index}
                   className={`${styles.factBlock} ${fact.yearRange === '1957 to 1961' || fact.yearRange === '1972 to 1976'
-                      ? styles.reversed
-                      : (originalIndex % 2 !== 0 ? styles.reversed : '')
+                    ? styles.reversed
+                    : (originalIndex % 2 !== 0 ? styles.reversed : '')
                     } ${originalIndex === activeFactIndex ? styles.active : ''}`}
                   data-year-range={fact.yearRange || ''}
                   data-fact-index={originalIndex}
