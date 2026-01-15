@@ -1453,8 +1453,8 @@ export default function CourseDetailPage() {
                 <div className={styles.journeyImagesRowTop}>
                   <div className={styles.journeyImageWrapperMobileMain}>
                     <Image
-                      src="/course-detail/learning-3.webp"
-                      alt="Yoga practice - group meditation"
+                      src="/course-detail/mobile/learning-1.svg"
+                      alt="Yoga practice - meditation"
                       width={400}
                       height={300}
                       className={styles.journeyImage}
@@ -1465,7 +1465,7 @@ export default function CourseDetailPage() {
                 <div className={styles.journeyImagesRowBottom}>
                   <div className={styles.journeyImageWrapperMobileSmall}>
                     <Image
-                      src="/course-detail/learning-2.webp"
+                      src="/course-detail/mobile/learning-2.svg"
                       alt="Yoga practice - asanas"
                       width={400}
                       height={300}
@@ -1475,8 +1475,8 @@ export default function CourseDetailPage() {
                   </div>
                   <div className={styles.journeyImageWrapperMobileSmall}>
                     <Image
-                      src="/course-detail/learning-1.webp"
-                      alt="Yoga practice - meditation"
+                      src="/course-detail/mobile/learning-3.svg"
+                      alt="Yoga practice - group meditation"
                       width={400}
                       height={300}
                       className={styles.journeyImage}
