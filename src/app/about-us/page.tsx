@@ -363,7 +363,7 @@ export default function AboutUsPage() {
   // Update active fact based on scroll position (desktop only - IntersectionObserver handles mobile)
   useEffect(() => {
     // On mobile, skip this handler - IntersectionObserver handles it better
-    if (isMobile || isAutoScrolling || clickedDotIndex !== null) return;
+    if (isMobile) return;
 
     let ticking = false;
     let lastUpdateTime = 0;
@@ -444,17 +444,7 @@ export default function AboutUsPage() {
     };
   }, [isAutoScrolling, clickedDotIndex, isMobile]);
 
-  // Reset contentRefs and titleRefs when clickedDotIndex changes (which changes dataToDisplay)
-  useEffect(() => {
-    // Clear refs when filtering changes to allow re-population
-    // Use a small delay to ensure DOM updates are complete before clearing
-    const timeoutId = setTimeout(() => {
-      contentRefs.current = [];
-      titleRefs.current = [];
-    }, 50);
 
-    return () => clearTimeout(timeoutId);
-  }, [clickedDotIndex]);
 
   // Add this effect BEFORE the IntersectionObserver effect
   useEffect(() => {
@@ -486,6 +476,8 @@ export default function AboutUsPage() {
 
   // REPLACE the entire IntersectionObserver effect with this simplified version:
   useEffect(() => {
+    if (!isMobile) return;
+
     // Enable observer even during filtering to keep timeline in sync
     const currentDataToDisplay = getFactsData(clickedDotIndex);
     const observers: IntersectionObserver[] = [];
@@ -738,93 +730,9 @@ export default function AboutUsPage() {
 
   // Scroll timeline horizontally when activeFactIndex changes
   useEffect(() => {
-    if (!timelineRef.current || !isMounted) return;
-
-    // Don't scroll if currently auto-scrolling or already scrolling
-    if (hasAutoScrolledRef.current || isScrollingTimelineRef.current) return;
-
-    // Skip if same target as last scroll (prevents duplicate scrolls)
-    if (lastScrollTargetRef.current === activeFactIndex) return;
-
-    // Clear any pending scroll
-    if (timelineScrollQueueRef.current) {
-      clearTimeout(timelineScrollQueueRef.current);
-    }
-
-    // Get the last valid index (FACTS_DATA.length - 1)
-    const lastIndex = FACTS_DATA.length - 1;
-    const isFirstOrLast = activeFactIndex === 0 || activeFactIndex === lastIndex;
-
-    // Queue the scroll with debounce
-    const debounceDelay = isFirstOrLast ? 400 : 300;
-    timelineScrollQueueRef.current = setTimeout(() => {
-      // Double-check conditions after debounce
-      if (!timelineRef.current || hasAutoScrolledRef.current || isScrollingTimelineRef.current) {
-        timelineScrollQueueRef.current = null;
-        return;
-      }
-
-      // Check if timeline is in viewport
-      const timelineRect = timelineRef.current.getBoundingClientRect();
-      if (timelineRect.top >= window.innerHeight || timelineRect.bottom <= 0) {
-        timelineScrollQueueRef.current = null;
-        return;
-      }
-
-      requestAnimationFrame(() => {
-        if (!timelineRef.current) {
-          timelineScrollQueueRef.current = null;
-          return;
-        }
-
-        const timelineContainer = timelineRef.current;
-        const dotsContainer = timelineContainer.querySelector(`.${styles.timelineDotsContainer}`) as HTMLElement;
-        if (!dotsContainer || dotsContainer.children.length <= activeFactIndex) {
-          timelineScrollQueueRef.current = null;
-          return;
-        }
-
-        const activeDotWrapper = dotsContainer.children[activeFactIndex] as HTMLElement;
-        if (!activeDotWrapper) {
-          timelineScrollQueueRef.current = null;
-          return;
-        }
-
-        const activeDot = activeDotWrapper.querySelector(`.${styles.timelineDot}`) as HTMLElement;
-        if (!activeDot) {
-          timelineScrollQueueRef.current = null;
-          return;
-        }
-
-        const containerRect = timelineContainer.getBoundingClientRect();
-        const dotRect = activeDot.getBoundingClientRect();
-
-        // Calculate if dot is already centered enough
-        const dotLeft = dotRect.left - containerRect.left + timelineContainer.scrollLeft;
-        const containerWidth = containerRect.width;
-        const visibleLeft = timelineContainer.scrollLeft;
-        const visibleRight = visibleLeft + containerWidth;
-        const margin = isFirstOrLast ? containerWidth * 0.4 : containerWidth * 0.3;
-
-        // Only scroll if dot is not visible enough
-        if (dotLeft < visibleLeft + margin || dotLeft > visibleRight - margin) {
-          lastScrollTargetRef.current = activeFactIndex;
-          scrollTimelineToActiveDot(activeFactIndex);
-        } else {
-          lastScrollTargetRef.current = activeFactIndex;
-        }
-
-        timelineScrollQueueRef.current = null;
-      });
-    }, debounceDelay);
-
-    return () => {
-      if (timelineScrollQueueRef.current) {
-        clearTimeout(timelineScrollQueueRef.current);
-        timelineScrollQueueRef.current = null;
-      }
-    };
-  }, [activeFactIndex, clickedDotIndex, scrollTimelineToActiveDot, isMounted]);
+    // Scroll to center the dot
+    scrollTimelineToActiveDot(activeFactIndex);
+  }, [activeFactIndex, isMounted, scrollTimelineToActiveDot]);
 
   // Auto-scroll to active fact block (disabled - we want manual scroll to update timeline)
   // This effect is kept but disabled to prevent conflicts with user scrolling
@@ -1125,13 +1033,9 @@ export default function AboutUsPage() {
               <div
                 className={styles.timelineProgressBar}
                 style={{
-                  width: clickedDotIndex === null
-                    ? activeFactIndex === 0
-                      ? '0px'
-                      : `calc(((100% - 120px) / ${FACTS_DATA.length - 1}) * ${activeFactIndex} + 60px)`
-                    : clickedDotIndex === 0
-                      ? '0px'
-                      : `calc(((100% - 120px) / ${FACTS_DATA.length - 1}) * ${clickedDotIndex} + 60px)`
+                  width: activeFactIndex === 0
+                    ? '0px'
+                    : `calc(((100% - 120px) / ${FACTS_DATA.length - 1}) * ${activeFactIndex} + 60px)`
                 }}
               ></div>
 
@@ -1139,16 +1043,10 @@ export default function AboutUsPage() {
               <div className={styles.timelineDotsContainer}>
                 {FACTS_DATA.map((fact, index) => {
                   // Show all dots up to and including activeFactIndex as active
-                  const isActive =
-                    clickedDotIndex !== null
-                      ? index >= clickedDotIndex
-                      : index <= activeFactIndex;
+                  const isActive = index <= activeFactIndex;
 
                   // Show year range label for the current active node
-                  const isCurrentNode =
-                    clickedDotIndex !== null
-                      ? index === clickedDotIndex
-                      : index === activeFactIndex;
+                  const isCurrentNode = index === activeFactIndex;
 
                   return (
                     <div
