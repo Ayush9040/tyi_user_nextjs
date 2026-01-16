@@ -470,7 +470,7 @@ export default function AboutUsPage() {
     if (!isMobile) return;
 
     // Enable observer even during filtering to keep timeline in sync
-    const currentDataToDisplay = getFactsData(clickedDotIndex);
+
     const observers: IntersectionObserver[] = [];
 
     const options = {
