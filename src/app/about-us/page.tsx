@@ -123,8 +123,8 @@ const FACTS_DATA = [
 ];
 
 // Helper function to get facts data based on clicked index
-function getFactsData(clickedIndex: number | null) {
-  return clickedIndex !== null ? FACTS_DATA.slice(clickedIndex) : FACTS_DATA;
+function getFactsData() {
+  return FACTS_DATA;
 }
 
 // Helper function to find original index in FACTS_DATA, handling duplicates
@@ -370,7 +370,8 @@ export default function AboutUsPage() {
     const UPDATE_THROTTLE = 100;
 
     const handleScroll = () => {
-      if (ticking) return;
+      // Skip updates during programmatic scrolls
+      if (ticking || isAutoScrolling) return;
 
       const now = Date.now();
       if (now - lastUpdateTime < UPDATE_THROTTLE) {
@@ -381,7 +382,7 @@ export default function AboutUsPage() {
       lastUpdateTime = now;
 
       requestAnimationFrame(() => {
-        if (contentRefs.current.length === 0) {
+        if (contentRefs.current.every(ref => !ref)) {
           ticking = false;
           return;
         }
@@ -391,13 +392,8 @@ export default function AboutUsPage() {
         let closestIndex = -1;
         let closestDistance = Infinity;
 
-        const currentDataToDisplay = getFactsData(clickedDotIndex);
-
-        contentRefs.current.forEach((ref, displayIndex) => {
+        contentRefs.current.forEach((ref, originalIndex) => {
           if (!ref) return;
-
-          const fact = currentDataToDisplay[displayIndex];
-          if (!fact) return;
 
           const rect = ref.getBoundingClientRect();
           const elementTop = rect.top + window.scrollY;
@@ -412,13 +408,8 @@ export default function AboutUsPage() {
 
             // Prefer elements closer to viewport center
             if (distance < closestDistance) {
-              // Find original index
-              const originalIndex = findOriginalIndex(fact);
-
-              if (originalIndex !== -1) {
-                closestDistance = distance;
-                closestIndex = originalIndex;
-              }
+              closestDistance = distance;
+              closestIndex = originalIndex;
             }
           }
         });
@@ -490,31 +481,22 @@ export default function AboutUsPage() {
 
     const refToOriginalIndex = new Map<HTMLElement, number>();
 
-    titleRefs.current.forEach((ref, displayIndex) => {
+    titleRefs.current.forEach((ref, originalIndex) => {
       if (!ref) return;
 
-      const fact = currentDataToDisplay[displayIndex];
-      if (!fact) return;
+      const observer = new IntersectionObserver((entries) => {
+        // Skip updates during programmatic scrolls
+        if (isAutoScrolling) return;
 
-      const originalIndex = findOriginalIndex(fact);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio > 0.4) {
+            setActiveFactIndex(originalIndex);
+          }
+        });
+      }, options);
 
-      if (originalIndex !== -1) {
-        refToOriginalIndex.set(ref, originalIndex);
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio > 0.4) {
-              const idx = refToOriginalIndex.get(entry.target as HTMLElement);
-              if (idx !== undefined) {
-                setActiveFactIndex(idx);
-              }
-            }
-          });
-        }, options);
-
-        observer.observe(ref);
-        observers.push(observer);
-      }
+      observer.observe(ref);
+      observers.push(observer);
     });
 
     return () => {
@@ -738,32 +720,26 @@ export default function AboutUsPage() {
   // This effect is kept but disabled to prevent conflicts with user scrolling
 
   const handleTimelineClick = (index: number) => {
-    // Toggle off if clicking same dot
-    if (clickedDotIndex === index) {
-      setClickedDotIndex(null);
-      setActiveFactIndex(0);
-      setSelectedYearRange(null);
+    // Note: Cumulative filtering removed to support backward scrolling
+    // If user wants to "reset", they can click the same dot or scroll to top
 
-      // Scroll timeline to active dot after reset
-      setTimeout(() => {
-        if (timelineRef.current && !isMobile) {
-          scrollTimelineToActiveDot();
-        }
-      }, 100);
-      return;
-    }
+    // Mark as auto-scrolling to prevent scroll handlers from jumping index
+    setIsAutoScrolling(true);
 
-    // Cumulative filtering - show all items from clicked index onward
+    // Update active index
     setClickedDotIndex(index);
-    setActiveFactIndex(index); // Set active index to clicked index
-    setSelectedYearRange(null);
+    setActiveFactIndex(index);
 
-    // Scroll to timeline and then to content with offset
-    if (timelineRef.current) {
-      const targetTop = timelineOriginalTop.current ?? 0;
+    // Scroll to the content block for the clicked year
+    const targetEl = contentRefs.current[index];
+    if (targetEl) {
+      // Adjust offset for sticky timeline height (approx 200px-250px)
+      const offset = isMobile ? 180 : 250;
+      const targetRect = targetEl.getBoundingClientRect();
+      const targetTop = targetRect.top + window.scrollY;
 
       window.scrollTo({
-        top: Math.max(0, targetTop - 20),
+        top: Math.max(0, targetTop - offset),
         behavior: 'smooth'
       });
     }
@@ -772,6 +748,11 @@ export default function AboutUsPage() {
     setTimeout(() => {
       scrollTimelineToActiveDot(index);
     }, 400);
+
+    // Reset auto-scrolling flag after scroll completes
+    setTimeout(() => {
+      setIsAutoScrolling(false);
+    }, 1200);
   };
 
   return (
@@ -1083,7 +1064,7 @@ export default function AboutUsPage() {
           </div>
 
           <div className={`${styles.factsContentContainer} ${isTimelineSticky ? styles.stickyContent : ''}`} ref={factsContentRef}>
-            {getFactsData(clickedDotIndex).map((fact: any, index: number) => {
+            {getFactsData().map((fact: any, index: number) => {
               // Only render fact blocks that have content (title, description, or image)
               // Skip items that only have yearRange (they're only for timeline)
               if (!fact.title && !fact.description && !fact.image && !fact.type) {
@@ -1103,8 +1084,8 @@ export default function AboutUsPage() {
                   data-fact-index={originalIndex}
                   ref={(el) => {
                     if (el) {
-                      // Store ref at the display index (index in dataToDisplay)
-                      contentRefs.current[index] = el;
+                      // Store ref at the original index for direct lookup
+                      contentRefs.current[originalIndex] = el;
                     }
                   }}
                 >
@@ -1113,7 +1094,7 @@ export default function AboutUsPage() {
                       className={styles.factHeading}
                       ref={(el) => {
                         if (el) {
-                          titleRefs.current[index] = el;
+                          titleRefs.current[originalIndex] = el;
                         }
                       }}
                     >
@@ -1289,13 +1270,13 @@ export default function AboutUsPage() {
                   data-year-range={fact.yearRange || ''}
                   data-fact-index={originalIndex}
                   ref={(el) => {
-                    if (el) contentRefs.current[index] = el;
+                    if (el) contentRefs.current[originalIndex] = el;
                   }}
                 >
                   {/* TEXT FIRST - Order 1 */}
                   <div className={styles.factTextWrapper}>
                     <h3 className={styles.factHeading} ref={(el) => {
-                      if (el) titleRefs.current[index] = el;
+                      if (el) titleRefs.current[originalIndex] = el;
                     }}>
                       {fact.title}
                       {fact.yearRange && <span>({fact.yearRange})</span>}
