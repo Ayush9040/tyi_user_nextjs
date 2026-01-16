@@ -123,8 +123,8 @@ const FACTS_DATA = [
 ];
 
 // Helper function to get facts data based on clicked index
-function getFactsData(clickedIndex: number | null) {
-  return clickedIndex !== null ? FACTS_DATA.slice(clickedIndex) : FACTS_DATA;
+function getFactsData() {
+  return FACTS_DATA;
 }
 
 // Helper function to find original index in FACTS_DATA, handling duplicates
@@ -363,14 +363,15 @@ export default function AboutUsPage() {
   // Update active fact based on scroll position (desktop only - IntersectionObserver handles mobile)
   useEffect(() => {
     // On mobile, skip this handler - IntersectionObserver handles it better
-    if (isMobile || isAutoScrolling || clickedDotIndex !== null) return;
+    if (isMobile) return;
 
     let ticking = false;
     let lastUpdateTime = 0;
     const UPDATE_THROTTLE = 100;
 
     const handleScroll = () => {
-      if (ticking) return;
+      // Skip updates during programmatic scrolls
+      if (ticking || isAutoScrolling) return;
 
       const now = Date.now();
       if (now - lastUpdateTime < UPDATE_THROTTLE) {
@@ -381,7 +382,7 @@ export default function AboutUsPage() {
       lastUpdateTime = now;
 
       requestAnimationFrame(() => {
-        if (contentRefs.current.length === 0) {
+        if (contentRefs.current.every(ref => !ref)) {
           ticking = false;
           return;
         }
@@ -391,13 +392,8 @@ export default function AboutUsPage() {
         let closestIndex = -1;
         let closestDistance = Infinity;
 
-        const currentDataToDisplay = getFactsData(clickedDotIndex);
-
-        contentRefs.current.forEach((ref, displayIndex) => {
+        contentRefs.current.forEach((ref, originalIndex) => {
           if (!ref) return;
-
-          const fact = currentDataToDisplay[displayIndex];
-          if (!fact) return;
 
           const rect = ref.getBoundingClientRect();
           const elementTop = rect.top + window.scrollY;
@@ -412,13 +408,8 @@ export default function AboutUsPage() {
 
             // Prefer elements closer to viewport center
             if (distance < closestDistance) {
-              // Find original index
-              const originalIndex = findOriginalIndex(fact);
-
-              if (originalIndex !== -1) {
-                closestDistance = distance;
-                closestIndex = originalIndex;
-              }
+              closestDistance = distance;
+              closestIndex = originalIndex;
             }
           }
         });
@@ -444,17 +435,7 @@ export default function AboutUsPage() {
     };
   }, [isAutoScrolling, clickedDotIndex, isMobile]);
 
-  // Reset contentRefs and titleRefs when clickedDotIndex changes (which changes dataToDisplay)
-  useEffect(() => {
-    // Clear refs when filtering changes to allow re-population
-    // Use a small delay to ensure DOM updates are complete before clearing
-    const timeoutId = setTimeout(() => {
-      contentRefs.current = [];
-      titleRefs.current = [];
-    }, 50);
 
-    return () => clearTimeout(timeoutId);
-  }, [clickedDotIndex]);
 
   // Add this effect BEFORE the IntersectionObserver effect
   useEffect(() => {
@@ -486,8 +467,9 @@ export default function AboutUsPage() {
 
   // REPLACE the entire IntersectionObserver effect with this simplified version:
   useEffect(() => {
-    if (clickedDotIndex !== null) return; // Don't update during filtering
+    if (!isMobile) return;
 
+    // Enable observer even during filtering to keep timeline in sync
     const currentDataToDisplay = getFactsData(clickedDotIndex);
     const observers: IntersectionObserver[] = [];
 
@@ -499,31 +481,22 @@ export default function AboutUsPage() {
 
     const refToOriginalIndex = new Map<HTMLElement, number>();
 
-    titleRefs.current.forEach((ref, displayIndex) => {
+    titleRefs.current.forEach((ref, originalIndex) => {
       if (!ref) return;
 
-      const fact = currentDataToDisplay[displayIndex];
-      if (!fact) return;
+      const observer = new IntersectionObserver((entries) => {
+        // Skip updates during programmatic scrolls
+        if (isAutoScrolling) return;
 
-      const originalIndex = findOriginalIndex(fact);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio > 0.4) {
+            setActiveFactIndex(originalIndex);
+          }
+        });
+      }, options);
 
-      if (originalIndex !== -1) {
-        refToOriginalIndex.set(ref, originalIndex);
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio > 0.4) {
-              const idx = refToOriginalIndex.get(entry.target as HTMLElement);
-              if (idx !== undefined) {
-                setActiveFactIndex(idx);
-              }
-            }
-          });
-        }, options);
-
-        observer.observe(ref);
-        observers.push(observer);
-      }
+      observer.observe(ref);
+      observers.push(observer);
     });
 
     return () => {
@@ -566,8 +539,10 @@ export default function AboutUsPage() {
   }, []);
 
   // Helper function to scroll timeline to active dot
-  const scrollTimelineToActiveDot = React.useCallback((force = false) => {
-    if (!timelineRef.current || isMobile || clickedDotIndex !== null) return;
+  const scrollTimelineToActiveDot = React.useCallback((targetIndex?: number, force = false) => {
+    if (!timelineRef.current) return;
+
+    const indexToScroll = targetIndex !== undefined ? targetIndex : activeFactIndex;
 
     // Prevent multiple simultaneous scrolls
     if (isScrollingTimelineRef.current) {
@@ -575,7 +550,7 @@ export default function AboutUsPage() {
       if (force) {
         setTimeout(() => {
           if (!isScrollingTimelineRef.current) {
-            scrollTimelineToActiveDot(force);
+            scrollTimelineToActiveDot(targetIndex, force);
           }
         }, 300);
       }
@@ -598,7 +573,7 @@ export default function AboutUsPage() {
         return;
       }
 
-      const activeDotWrapper = dotsContainer.children[activeFactIndex] as HTMLElement;
+      const activeDotWrapper = dotsContainer.children[indexToScroll] as HTMLElement;
       if (!activeDotWrapper) {
         isScrollingTimelineRef.current = false;
         return;
@@ -619,7 +594,7 @@ export default function AboutUsPage() {
       if (containerRect.width === 0 || dotRect.width === 0) {
         // Retry after a short delay if layout isn't ready
         isScrollingTimelineRef.current = false;
-        setTimeout(() => scrollTimelineToActiveDot(force), 100);
+        setTimeout(() => scrollTimelineToActiveDot(targetIndex, force), 100);
         return;
       }
 
@@ -632,7 +607,7 @@ export default function AboutUsPage() {
       let targetScroll = dotLeft - containerWidth / 2 + dotRect.width / 2;
 
       // For last index, ensure we don't scroll beyond max
-      if (activeFactIndex === FACTS_DATA.length - 1) {
+      if (indexToScroll === FACTS_DATA.length - 1) {
         targetScroll = Math.min(targetScroll, maxScroll);
       }
 
@@ -641,13 +616,13 @@ export default function AboutUsPage() {
         behavior: 'smooth'
       });
 
-      // Reset flag after scroll completes (smooth scroll takes ~500ms)
+      // Reset flag after scroll completes
       setTimeout(() => {
         isScrollingTimelineRef.current = false;
-        lastScrollTargetRef.current = null; // Reset target after scroll completes
+        lastScrollTargetRef.current = null;
       }, 600);
     });
-  }, [isMobile, clickedDotIndex, activeFactIndex]);
+  }, [activeFactIndex]);
 
   // Unified autoscroll effect: triggers when facts section comes into view
   // COMMENTED OUT - Keep ONLY the IntersectionObserver for tracking scroll position
@@ -735,147 +710,49 @@ export default function AboutUsPage() {
   //   };
   // }, [isMobile, clickedDotIndex, scrollTimelineToActiveDot, isMounted]);
 
-  // Scroll timeline horizontally when activeFactIndex changes (desktop only)
-  // COMMENTED OUT - Keep ONLY the IntersectionObserver for tracking scroll position
-  // useEffect(() => {
-  //   if (isMobile || !timelineRef.current || clickedDotIndex !== null || !isMounted) return;
-
-  //   // Don't scroll if currently auto-scrolling or already scrolling
-  //   if (hasAutoScrolledRef.current || isScrollingTimelineRef.current) return;
-
-  //   // Skip if same target as last scroll (prevents duplicate scrolls)
-  //   if (lastScrollTargetRef.current === activeFactIndex) return;
-
-  //   // Clear any pending scroll
-  //   if (timelineScrollQueueRef.current) {
-  //     clearTimeout(timelineScrollQueueRef.current);
-  //   }
-
-  //   // Get the last valid index (FACTS_DATA.length - 1)
-  //   const lastIndex = FACTS_DATA.length - 1;
-  //   const isFirstOrLast = activeFactIndex === 0 || activeFactIndex === lastIndex;
-
-  //   // Queue the scroll with debounce - longer for first/last indices to prevent conflicts
-  //   const debounceDelay = isFirstOrLast ? 400 : 300;
-  //   timelineScrollQueueRef.current = setTimeout(() => {
-  //     // Double-check conditions after debounce
-  //     if (!timelineRef.current || clickedDotIndex !== null || hasAutoScrolledRef.current || isScrollingTimelineRef.current) {
-  //       timelineScrollQueueRef.current = null;
-  //       return;
-  //     }
-
-  //     // Check if timeline is in viewport
-  //     const timelineRect = timelineRef.current.getBoundingClientRect();
-  //     if (timelineRect.top >= window.innerHeight || timelineRect.bottom <= 0) {
-  //       timelineScrollQueueRef.current = null;
-  //       return;
-  //     }
-
-  //     requestAnimationFrame(() => {
-  //       if (!timelineRef.current) {
-  //         timelineScrollQueueRef.current = null;
-  //         return;
-  //       }
-
-  //       const timelineContainer = timelineRef.current;
-  //       const dotsContainer = timelineContainer.querySelector(`.${styles.timelineDotsContainer}`) as HTMLElement;
-  //       if (!dotsContainer || dotsContainer.children.length <= activeFactIndex) {
-  //         timelineScrollQueueRef.current = null;
-  //         return;
-  //       }
-
-  //       const activeDotWrapper = dotsContainer.children[activeFactIndex] as HTMLElement;
-  //       if (!activeDotWrapper) {
-  //         timelineScrollQueueRef.current = null;
-  //         return;
-  //       }
-
-  //       const activeDot = activeDotWrapper.querySelector(`.${styles.timelineDot}`) as HTMLElement;
-  //       if (!activeDot) {
-  //         timelineScrollQueueRef.current = null;
-  //         return;
-  //       }
-
-  //       const containerRect = timelineContainer.getBoundingClientRect();
-  //       const dotRect = activeDot.getBoundingClientRect();
-
-  //       // Calculate if dot is already visible
-  //       const dotLeft = dotRect.left - containerRect.left + timelineContainer.scrollLeft;
-  //       const containerWidth = containerRect.width;
-  //       const visibleLeft = timelineContainer.scrollLeft;
-  //       const visibleRight = visibleLeft + containerWidth;
-  //       // Larger margin for first/last indices to prevent unnecessary scrolls
-  //       const margin = isFirstOrLast ? containerWidth * 0.4 : containerWidth * 0.3;
-
-  //       // For last index, check if we're at max scroll (don't scroll if already at end)
-  //       if (activeFactIndex === lastIndex) {
-  //         const maxScroll = timelineContainer.scrollWidth - containerWidth;
-  //         const currentScroll = timelineContainer.scrollLeft;
-  //         // If already near the end, don't scroll
-  //         if (currentScroll >= maxScroll - 50) {
-  //           lastScrollTargetRef.current = activeFactIndex;
-  //           timelineScrollQueueRef.current = null;
-  //           return;
-  //         }
-  //       }
-
-  //       // Only scroll if dot is not visible
-  //       if (dotLeft < visibleLeft + margin || dotLeft > visibleRight - margin) {
-  //         lastScrollTargetRef.current = activeFactIndex;
-  //         scrollTimelineToActiveDot();
-  //       } else {
-  //         // Even if not scrolling, update target to prevent re-triggering
-  //         lastScrollTargetRef.current = activeFactIndex;
-  //       }
-
-  //       timelineScrollQueueRef.current = null;
-  //     });
-  //   }, debounceDelay);
-
-  //   return () => {
-  //     if (timelineScrollQueueRef.current) {
-  //       clearTimeout(timelineScrollQueueRef.current);
-  //       timelineScrollQueueRef.current = null;
-  //     }
-  //   };
-  // }, [activeFactIndex, isMobile, clickedDotIndex, scrollTimelineToActiveDot, isMounted]);
+  // Scroll timeline horizontally when activeFactIndex changes
+  useEffect(() => {
+    // Scroll to center the dot
+    scrollTimelineToActiveDot(activeFactIndex);
+  }, [activeFactIndex, isMounted, scrollTimelineToActiveDot]);
 
   // Auto-scroll to active fact block (disabled - we want manual scroll to update timeline)
   // This effect is kept but disabled to prevent conflicts with user scrolling
 
   const handleTimelineClick = (index: number) => {
-    // Toggle off if clicking same dot
-    if (clickedDotIndex === index) {
-      setClickedDotIndex(null);
-      setActiveFactIndex(0);
-      setSelectedYearRange(null);
+    // Note: Cumulative filtering removed to support backward scrolling
+    // If user wants to "reset", they can click the same dot or scroll to top
 
-      // Scroll timeline to active dot after reset
-      setTimeout(() => {
-        if (timelineRef.current && !isMobile) {
-          scrollTimelineToActiveDot();
-        }
-      }, 100);
-      return;
+    // Mark as auto-scrolling to prevent scroll handlers from jumping index
+    setIsAutoScrolling(true);
+
+    // Update active index
+    setClickedDotIndex(index);
+    setActiveFactIndex(index);
+
+    // Scroll to the content block for the clicked year
+    const targetEl = contentRefs.current[index];
+    if (targetEl) {
+      // Adjust offset for sticky timeline height (approx 200px-250px)
+      const offset = isMobile ? 180 : 250;
+      const targetRect = targetEl.getBoundingClientRect();
+      const targetTop = targetRect.top + window.scrollY;
+
+      window.scrollTo({
+        top: Math.max(0, targetTop - offset),
+        behavior: 'smooth'
+      });
     }
 
-    // Cumulative filtering - show all items from clicked index onward
-    setClickedDotIndex(index);
-    setActiveFactIndex(index); // Set active index to clicked index
-    setSelectedYearRange(null);
-
-    // Scroll to timeline section
-    timelineRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-
-    // Scroll timeline to clicked dot after a delay to ensure DOM updates
+    // Scroll timeline to clicked dot after a short delay
     setTimeout(() => {
-      if (timelineRef.current && !isMobile) {
-        scrollTimelineToActiveDot();
-      }
-    }, 200);
+      scrollTimelineToActiveDot(index);
+    }, 400);
+
+    // Reset auto-scrolling flag after scroll completes
+    setTimeout(() => {
+      setIsAutoScrolling(false);
+    }, 1200);
   };
 
   return (
@@ -1137,13 +1014,9 @@ export default function AboutUsPage() {
               <div
                 className={styles.timelineProgressBar}
                 style={{
-                  width: clickedDotIndex === null
-                    ? activeFactIndex === 0
-                      ? '0px'
-                      : `calc(((100% - 120px) / ${FACTS_DATA.length - 1}) * ${activeFactIndex} + 60px)`
-                    : clickedDotIndex === 0
-                      ? '0px'
-                      : `calc(((100% - 120px) / ${FACTS_DATA.length - 1}) * ${clickedDotIndex} + 60px)`
+                  width: activeFactIndex === 0
+                    ? '0px'
+                    : `calc(((100% - 120px) / ${FACTS_DATA.length - 1}) * ${activeFactIndex} + 60px)`
                 }}
               ></div>
 
@@ -1151,16 +1024,10 @@ export default function AboutUsPage() {
               <div className={styles.timelineDotsContainer}>
                 {FACTS_DATA.map((fact, index) => {
                   // Show all dots up to and including activeFactIndex as active
-                  const isActive =
-                    clickedDotIndex !== null
-                      ? index >= clickedDotIndex
-                      : index <= activeFactIndex;
+                  const isActive = index <= activeFactIndex;
 
                   // Show year range label for the current active node
-                  const isCurrentNode =
-                    clickedDotIndex !== null
-                      ? index === clickedDotIndex
-                      : index === activeFactIndex;
+                  const isCurrentNode = index === activeFactIndex;
 
                   return (
                     <div
@@ -1197,7 +1064,7 @@ export default function AboutUsPage() {
           </div>
 
           <div className={`${styles.factsContentContainer} ${isTimelineSticky ? styles.stickyContent : ''}`} ref={factsContentRef}>
-            {getFactsData(clickedDotIndex).map((fact: any, index: number) => {
+            {getFactsData().map((fact: any, index: number) => {
               // Only render fact blocks that have content (title, description, or image)
               // Skip items that only have yearRange (they're only for timeline)
               if (!fact.title && !fact.description && !fact.image && !fact.type) {
@@ -1217,8 +1084,8 @@ export default function AboutUsPage() {
                   data-fact-index={originalIndex}
                   ref={(el) => {
                     if (el) {
-                      // Store ref at the display index (index in dataToDisplay)
-                      contentRefs.current[index] = el;
+                      // Store ref at the original index for direct lookup
+                      contentRefs.current[originalIndex] = el;
                     }
                   }}
                 >
@@ -1227,7 +1094,7 @@ export default function AboutUsPage() {
                       className={styles.factHeading}
                       ref={(el) => {
                         if (el) {
-                          titleRefs.current[index] = el;
+                          titleRefs.current[originalIndex] = el;
                         }
                       }}
                     >
@@ -1397,19 +1264,19 @@ export default function AboutUsPage() {
                 <div
                   key={index}
                   className={`${styles.factBlock} ${fact.yearRange === '1957 to 1961' || fact.yearRange === '1972 to 1976'
-                      ? styles.reversed
-                      : (originalIndex % 2 !== 0 ? styles.reversed : '')
+                    ? styles.reversed
+                    : (originalIndex % 2 !== 0 ? styles.reversed : '')
                     } ${originalIndex === activeFactIndex ? styles.active : ''}`}
                   data-year-range={fact.yearRange || ''}
                   data-fact-index={originalIndex}
                   ref={(el) => {
-                    if (el) contentRefs.current[index] = el;
+                    if (el) contentRefs.current[originalIndex] = el;
                   }}
                 >
                   {/* TEXT FIRST - Order 1 */}
                   <div className={styles.factTextWrapper}>
                     <h3 className={styles.factHeading} ref={(el) => {
-                      if (el) titleRefs.current[index] = el;
+                      if (el) titleRefs.current[originalIndex] = el;
                     }}>
                       {fact.title}
                       {fact.yearRange && <span>({fact.yearRange})</span>}
