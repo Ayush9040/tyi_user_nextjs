@@ -24,6 +24,19 @@ interface CourseSection {
     questions?: any[]
 }
 
+export enum CourseSectionType {
+    OVERVIEW = 1,
+    UNIQUE_OFFERINGS = 2,
+    COURSE_CURRICULUM = 3,
+    SCHEDULE = 4,
+    BENEFITS = 5,
+    JOURNEY = 6,
+    MENTOR = 7,
+    CERTIFICATE = 8,
+    FAQ = 9,
+    REFUND_POLICY = 10
+}
+
 interface CourseData {
     _id: string
     title: string
@@ -92,7 +105,25 @@ export default function CourseDetailPage() {
 
     const getSection = (type: number) => courseData?.sections?.find((s: CourseSection) => s.type === type)
 
-    const tabs = ['Overview', 'Unique Offerings', 'Curriculum', 'Certification', 'Refund Policy']
+    const tabs = React.useMemo(() => {
+        if (!courseData?.sections) return []
+        const availableTabs: string[] = []
+        courseData.sections.forEach(section => {
+            switch (section.type) {
+                case CourseSectionType.OVERVIEW: availableTabs.push('Overview'); break
+                case CourseSectionType.UNIQUE_OFFERINGS: availableTabs.push('Unique Offerings'); break
+                case CourseSectionType.COURSE_CURRICULUM: availableTabs.push('Curriculum'); break
+                case CourseSectionType.CERTIFICATE: availableTabs.push('Certificate'); break
+                case CourseSectionType.REFUND_POLICY: availableTabs.push('Refund Policy'); break
+                default: break
+            }
+        })
+        // Fallback check for refund policy by title if type not explicitly 10
+        if (!availableTabs.includes('Refund Policy') && courseData.sections.some(s => s.title.toLowerCase().includes('refund'))) {
+            availableTabs.push('Refund Policy')
+        }
+        return availableTabs
+    }, [courseData?.sections])
 
     const upcomingDates = [
         { id: 0, dateRange: '1st Sep to 30th Sep 2024', mode: 'Online' },
@@ -111,7 +142,7 @@ export default function CourseDetailPage() {
             'Overview': 'overview',
             'Unique Offerings': 'unique-offerings',
             'Curriculum': 'curriculum',
-            'Certification': 'certification',
+            'Certificate': 'certification',
             'Refund Policy': 'refund-policy'
         }
 
@@ -137,7 +168,7 @@ export default function CourseDetailPage() {
         }
     }
 
-    const curriculumSection = getSection(3)
+    const curriculumSection = getSection(CourseSectionType.COURSE_CURRICULUM)
     const curriculumModules = curriculumSection?.chapters?.map((chapter: any, index: number) => ({
         id: index,
         title: chapter.title,
@@ -150,7 +181,7 @@ export default function CourseDetailPage() {
         }))
     })) || []
 
-    const mentorsSection = getSection(7)
+    const mentorsSection = getSection(CourseSectionType.MENTOR)
     const mentors = mentorsSection?.mentors?.map((m: any) => ({
         name: m.name,
         title: m.career,
@@ -158,7 +189,7 @@ export default function CourseDetailPage() {
         description: m.desc.replace(/<[^>]*>?/gm, '')
     })) || []
 
-    const certificationsSection = getSection(8)
+    const certificationsSection = getSection(CourseSectionType.CERTIFICATE)
     const certificates = certificationsSection?.certificates?.map((c: any) => ({
         title: c.name,
         image: c.imageURL,
@@ -167,14 +198,14 @@ export default function CourseDetailPage() {
         agency: '' // Data not directly available?
     })) || []
 
-    const benefitsSection = getSection(5)
+    const benefitsSection = getSection(CourseSectionType.BENEFITS)
     const benefits = benefitsSection?.cards?.map((card: any) => ({
         title: card.title,
         description: card.desc.replace(/<[^>]*>?/gm, ''),
         icon: card.icon || '/icons/bhavas-of-buddhi.svg'
     })) || []
 
-    const journeySection = getSection(6)
+    const journeySection = getSection(CourseSectionType.JOURNEY)
     const journeyCardsData = journeySection?.cards?.map((card: any) => ({
         title: card.title,
         description: card.desc.replace(/<[^>]*>?/gm, ''),
@@ -343,14 +374,14 @@ export default function CourseDetailPage() {
         }
     }, [])
 
-    const uniqueOfferingsSection = getSection(2)
+    const uniqueOfferingsSection = getSection(CourseSectionType.UNIQUE_OFFERINGS)
     const uniqueOfferings = uniqueOfferingsSection?.cards?.map((card: any) => ({
         icon: card.icon || '/icons/one-on-one-guidence.svg',
         title: card.title,
         description: card.desc.replace(/<[^>]*>?/gm, '')
     })) || []
 
-    const faqSection = getSection(9)
+    const faqSection = getSection(CourseSectionType.FAQ)
     const faqData = faqSection?.questions || []
 
     if (loading) {
@@ -361,15 +392,17 @@ export default function CourseDetailPage() {
         return <div className={styles.error}>Course not found.</div>
     }
 
-    const programDetails = getSection(1)
+    const programDetails = getSection(CourseSectionType.OVERVIEW)
     const mainBanner = courseData.bannerImages?.[0] || '/course-detail/hero_section.webp'
     const nextBatchDate = courseData.startDates?.[0] || 'TBA'
     const minFees = courseData.fees?.[0]?.amount || '0'
     const teachingMethod = courseData.fees?.[0]?.mode || 'Offline'
     const mainLanguage = courseData.languages?.[0] || 'English'
 
-    const scheduleSection = getSection(4)
+    const scheduleSection = getSection(CourseSectionType.SCHEDULE)
     const scheduleData = scheduleSection?.cards || []
+
+    const refundPolicySection = courseData.sections.find(s => s.type === CourseSectionType.REFUND_POLICY || s.title.toLowerCase().includes('refund'))
     const morningSchedule = scheduleData.slice(0, 6)
     const afternoonSchedule = scheduleData.slice(6)
 
@@ -1005,7 +1038,7 @@ export default function CourseDetailPage() {
 
                 {/* Benefits Beyond the Mat Section */}
                 {benefitsSection && (
-                    <section className={styles.benefitsSectionOuter}>
+                    <section id="benefits" className={styles.benefitsSectionOuter}>
                         <div className={styles.benefitsSection}>
                             <div className={styles.benefitsLogo}>
                                 <span className={styles.ashtangaText}>अष्टांग</span>
@@ -1134,7 +1167,7 @@ export default function CourseDetailPage() {
 
                 {/* Your Journey Beyond Certification Section */}
                 {journeySection && (
-                    <section className={styles.journeySectionOuter}>
+                    <section id="journey" className={styles.journeySectionOuter}>
                         <div className={styles.journeySection}>
                             <h2 className={styles.journeyTitle}>Your Journey Beyond Certification</h2>
                             <p className={styles.journeySubtitle}>
@@ -1384,7 +1417,7 @@ export default function CourseDetailPage() {
 
                 {/* Meet Our Mentors Section */}
                 {mentorsSection && (
-                    <section className={styles.mentorsSectionOuter}>
+                    <section id="mentors" className={styles.mentorsSectionOuter}>
                         <div className={styles.mentorsSection}>
                             <div className={styles.mentorsContainer}>
                                 <h2 className={styles.mentorsTitle}>Meet Our Mentors</h2>
@@ -1714,7 +1747,7 @@ export default function CourseDetailPage() {
 
                 {/* FAQ Section */}
                 {faqSection && (
-                    <section className={styles.faqSection}>
+                    <section id="faq" className={styles.faqSection}>
                         <div className={styles.faqLogo}>
                             <span className={styles.dhaaranaText}>धारणा</span>
                         </div>
@@ -1761,6 +1794,18 @@ export default function CourseDetailPage() {
                 )}
 
                 {/* Refund Policy Section */}
+                {refundPolicySection && (
+                    <section id="refund-policy" className={styles.faqSection}>
+                        <div className={styles.faqContainer}>
+                            <h2 className={styles.faqTitle}>{refundPolicySection.title}</h2>
+                            <div
+                                className={styles.faqAnswer}
+                                style={{ display: 'block', padding: '20px 0' }}
+                                dangerouslySetInnerHTML={{ __html: refundPolicySection.desc }}
+                            />
+                        </div>
+                    </section>
+                )}
 
             </main >
             <Footer />
