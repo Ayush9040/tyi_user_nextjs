@@ -123,7 +123,10 @@ const FACTS_DATA = [
 ];
 
 // Helper function to get facts data based on clicked index
-function getFactsData() {
+function getFactsData(index?: number | null) {
+  if (index !== null && index !== undefined) {
+    return [FACTS_DATA[index]];
+  }
   return FACTS_DATA;
 }
 
@@ -1064,7 +1067,7 @@ export default function AboutUsPage() {
           </div>
 
           <div className={`${styles.factsContentContainer} ${isTimelineSticky ? styles.stickyContent : ''}`} ref={factsContentRef}>
-            {getFactsData().map((fact: any, index: number) => {
+            {getFactsData(clickedDotIndex).map((fact: any, index: number) => {
               // Only render fact blocks that have content (title, description, or image)
               // Skip items that only have yearRange (they're only for timeline)
               if (!fact.title && !fact.description && !fact.image && !fact.type) {
