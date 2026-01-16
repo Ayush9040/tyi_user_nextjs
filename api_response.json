@@ -1,0 +1,385 @@
+{
+  "success": true,
+  "data": {
+    "schedule": {
+      "days": "Monday, Wednesday",
+      "timings": "7:00 AM - 12:00 PM"
+    },
+    "clevertapData": {
+      "name": "Checking New course again",
+      "courseType": "",
+      "courseSubType": "",
+      "courseCategory": "",
+      "courseCertificate": "",
+      "courseTopCategory": "",
+      "coursePreRequisite": ""
+    },
+    "_id": "6968c40e7c7e6ccfc1ac235c",
+    "title": "dummy sections newly done",
+    "courseSlug": "newly_done_22",
+    "desc": "dummy sections newly done",
+    "courseType": "COURSE",
+    "category": {
+      "_id": "69413dc4015460d895b830ed",
+      "name": "Basic YTTC - 200 hrs",
+      "desc": "Basic YTTC - 200",
+      "isDeleted": false,
+      "createdAt": "2025-12-16T11:08:52.195Z",
+      "updatedAt": "2025-12-17T05:11:14.347Z",
+      "__v": 0
+    },
+    "subcategory": {
+      "_id": "69413dff015460d895b830f4",
+      "name": "200 Hours",
+      "desc": "200 Hours",
+      "isDeleted": false,
+      "courseCategoryId": "69413dc4015460d895b830ed",
+      "createdAt": "2025-12-16T11:09:51.858Z",
+      "updatedAt": "2025-12-16T11:09:51.858Z",
+      "__v": 0
+    },
+    "startDates": [
+      "1 Nov 2025 to 30th Nov 2025"
+    ],
+    "tags": [],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "skillsLevel": "BEGINNER",
+    "status": "PUBLISHED",
+    "fees": [
+      {
+        "mode": "online",
+        "amount": 3700,
+        "currency": "INR",
+        "description": "",
+        "_id": "6968c40e7c7e6ccfc1ac235d"
+      }
+    ],
+    "sections": [
+      {
+        "imageURLs": [],
+        "type": 1,
+        "title": "Program Details",
+        "subTitle": "",
+        "desc": "<p>With over 1,00,000 successfully certified students, the 200 Hour Yoga Teacher Training Course at The Yoga Institute offers a deep and authentic immersion into the wisdom of Traditional Yoga. The curriculum provides a strong foundation through the systematic study and practice of principal Yoga Asanas, Pranayamas, Meditation, Kriyas, along with classical texts such as Patanjali’s Yoga Sutra and the Hatha Yoga Pradipika. Beyond theory, the course emphasizes experiential learning, enabling students to internalize yogic principles through daily practice, self-reflection, and guided application. Participants gain hands-on exposure to teaching methodology, class sequencing, public speaking, and yogic lifestyle disciplines, preparing them to words need to work in the teach with clarity, confidence, and authenticity.Thoughtfully designed by Shri Yogendraji, Smt. Sita Devi Yogendra, Dr. Jayadeva Yogendra, and Dr. Hansaji J Yogendra, this one-month residential program goes beyond certification.</p>\n",
+        "highlight": "",
+        "url": "",
+        "cards": [],
+        "chapters": [],
+        "mentors": [],
+        "certificates": [],
+        "questions": []
+      },
+      {
+        "imageURLs": [],
+        "type": 2,
+        "title": "Our Unique Offerings",
+        "subTitle": "With over 1,00,000 successfully certified students, the 500-Hour Yoga Teacher Training",
+        "desc": "",
+        "highlight": "",
+        "url": "",
+        "cards": [
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%285%29-%281%298119f655-489b-4fbb-9742-72979db898af.svg",
+            "title": "One-on-One Guidance from the Source",
+            "desc": "<p>You will have an opportunity to directly interact with our Guru Dr. Hansaji Yogendra. She is always available to attend to your queries and give counsel.</p>\n"
+          },
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%284%29-%281%292b4fa3b5-1747-4d08-91b9-418548388e2e.svg",
+            "title": "One-on-One Guidance from the Source",
+            "desc": "<p><span style=\"color: rgb(80,93,105);background-color: rgb(255,255,255);font-size: 14.4;font-family: Nunito, sans-serif;\">You will have an opportunity to directly interact with our Guru Dr. Hansaji Yogendra. She is always available to attend to your queries and give counsel.</span>&nbsp;</p>\n"
+          },
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%282%29-%281%296b889ca5-60b2-4a47-97fc-98bd753838f4.svg",
+            "title": "One-on-One Guidance from the Source",
+            "desc": "<p><span style=\"color: rgb(80,93,105);background-color: rgb(255,255,255);font-size: 14.4;font-family: Nunito, sans-serif;\">You will have an opportunity to directly interact with our Guru Dr. Hansaji Yogendra. She is always available to attend to your queries and give counsel.</span>&nbsp;</p>\n"
+          },
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%283%29-%281%295b995f5e-2e49-447a-98d3-6a6ce1da46e3.svg",
+            "title": "One-on-One Guidance from the Source",
+            "desc": "<p><span style=\"color: rgb(80,93,105);background-color: rgb(255,255,255);font-size: 14.4;font-family: Nunito, sans-serif;\">You will have an opportunity to directly interact with our Guru Dr. Hansaji Yogendra. She is always available to attend to your queries and give counsel.</span>&nbsp;</p>\n"
+          },
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%284%29-%281%292b4fa3b5-1747-4d08-91b9-418548388e2e.svg",
+            "title": "One-on-One Guidance from the Source",
+            "desc": "<p><span style=\"color: rgb(80,93,105);background-color: rgb(255,255,255);font-size: 14.4;font-family: Nunito, sans-serif;\">You will have an opportunity to directly interact with our Guru Dr. Hansaji Yogendra. She is always available to attend to your queries and give counsel.</span>&nbsp;</p>\n"
+          },
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%285%29-%281%298119f655-489b-4fbb-9742-72979db898af.svg",
+            "title": "One-on-One Guidance from the Source",
+            "desc": "<p><span style=\"color: rgb(80,93,105);background-color: rgb(255,255,255);font-size: 14.4;font-family: Nunito, sans-serif;\">You will have an opportunity to directly interact with our Guru Dr. Hansaji Yogendra. She is always available to attend to your queries and give counsel.</span>&nbsp;</p>\n"
+          }
+        ],
+        "chapters": [],
+        "mentors": [],
+        "certificates": [],
+        "questions": []
+      },
+      {
+        "imageURLs": [],
+        "type": 3,
+        "title": "Course Curriculum",
+        "subTitle": "200 hrs Yoga TTC Batch 1",
+        "desc": "",
+        "highlight": "",
+        "url": "https://tyi-test.theyogainstitute.org/",
+        "chapters": [
+          {
+            "title": "Bhavas of Buddhi – Basics of yoga education",
+            "desc": "<p>Congratulations on reaching this milestone. Watch the Introduction video and review the Capstone Overview before you begin.</p>\n",
+            "subChapters": [
+              {
+                "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%285%29-%281%298119f655-489b-4fbb-9742-72979db898af.svg",
+                "title": "Program Orientation & Learning Framework",
+                "desc": "<p>Introduction to the 500-Hour Intermediate Yoga Teacher Training, including course objectives, daily structure, learning methodology, discipline, and expectations for self-practice and participation.</p>\n"
+              },
+              {
+                "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%284%29-%281%292b4fa3b5-1747-4d08-91b9-418548388e2e.svg",
+                "title": "Assessment, Examination & Certification Process",
+                "desc": "<p>Clear explanation of examination guidelines, internal assessments, assignments, presentations, attendance requirements, and the evaluation process leading to successful course completion and certification.</p>\n"
+              },
+              {
+                "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%282%29-%281%296b889ca5-60b2-4a47-97fc-98bd753838f4.svg",
+                "title": "Foundations of Yoga Philosophy",
+                "desc": "<p><span style=\"color: rgb(80,93,105);background-color: rgb(255,255,255);font-size: 14.4;font-family: Nunito, sans-serif;\">Clear explanation of examination guidelines, internal assessments, assignments, presentations, attendance requirements, and the evaluation process leading to successful course completion and certification.</span>&nbsp;</p>\n"
+              }
+            ]
+          },
+          {
+            "title": "Bhavas of Buddhi – Basics of yoga education",
+            "desc": "<p>Module 1 - 2 Hours to Complete</p>\n",
+            "subChapters": []
+          }
+        ],
+        "cards": [],
+        "mentors": [],
+        "certificates": [],
+        "questions": []
+      },
+      {
+        "imageURLs": [],
+        "type": 4,
+        "title": "Daily Schedule",
+        "subTitle": "",
+        "desc": "<p>Build, deepen, and master your yoga practice with confidence</p>\n",
+        "highlight": "",
+        "url": "",
+        "cards": [
+          {
+            "timing": "6:00 am - 8:30 am",
+            "schedule": "Session 1"
+          },
+          {
+            "timing": "8:30 am - 9:30 am",
+            "schedule": "Breakfast"
+          },
+          {
+            "timing": "9:00 am - 10:20 am",
+            "schedule": "Seva/Self Study"
+          },
+          {
+            "timing": "10:25 am - 10:30 am",
+            "schedule": "Mantra Chanting"
+          },
+          {
+            "timing": "10:30 am - 11:30 am",
+            "schedule": "Session 2"
+          },
+          {
+            "timing": "11:40 am - 12:40 pm",
+            "schedule": "Session 3"
+          },
+          {
+            "timing": "2:40 pm - 3:00 pm",
+            "schedule": "Yog Nidra"
+          },
+          {
+            "timing": "3:00 pm - 4:00 pm",
+            "schedule": "Session 4"
+          },
+          {
+            "timing": "4:10 pm - 5:45 pm",
+            "schedule": "Session 5"
+          },
+          {
+            "timing": "5:45 pm - 6:45 pm",
+            "schedule": "Nature Walk"
+          }
+        ],
+        "chapters": [],
+        "mentors": [],
+        "certificates": [],
+        "questions": []
+      },
+      {
+        "imageURLs": [],
+        "type": 5,
+        "title": "Benefits Beyond the Mat",
+        "subTitle": "Build, deepen, and master your yoga practice with confidence",
+        "desc": "",
+        "highlight": "",
+        "url": "",
+        "cards": [
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%284%29-%281%292b4fa3b5-1747-4d08-91b9-418548388e2e.svg",
+            "title": "Building a Strong and Healthy Body",
+            "desc": "<p>Train at the world’s oldest organized yoga centre, recognized by AYUSH and Yoga Alliance. identify</p>\n",
+            "imageURL": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/BENEFIT-IMAGE/background-%282%29-%281%29cfb2c7fe-3451-4ef2-85c6-7ad8771742ca.png"
+          },
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%285%29-%281%298119f655-489b-4fbb-9742-72979db898af.svg",
+            "title": "Mental Balance & Awareness",
+            "desc": "<p><span style=\"color: rgb(80,93,105);background-color: rgb(255,255,255);font-size: 14.4;font-family: Nunito, sans-serif;\">Train at the world’s oldest organized yoga centre, recognized by AYUSH and Yoga Alliance.</span>&nbsp;</p>\n",
+            "imageURL": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/BENEFIT-IMAGE/background-%281%29-%281%29b23b2ca2-6ece-4ffd-bbe1-fb66472eec41.png"
+          }
+        ],
+        "chapters": [],
+        "mentors": [],
+        "certificates": [],
+        "questions": []
+      },
+      {
+        "type": 6,
+        "title": "Your Journey Beyond Certification",
+        "subTitle": "Build, deepen, and master your yoga practice with confidence",
+        "desc": "<p>Completing the 200-Hour Basic Yoga Teacher Training is just the beginning. With a strong foundation in asana, pranayama, kriyas, and yogic philosophy, you gain the clarity and confidence to deepen your personal practice and begin teaching with authenticity. Yoga is a journey of continuous learning. This training gives you the grounding to walk that path with purpose, discipline, and depth.</p>\n",
+        "highlight": "From Learning to Lifelong Mastery",
+        "url": "",
+        "imageURLs": [
+          "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/JOURNEY-IMAGE/rectangle-518326ed0067-8c00-4797-aa50-280efdb57489.png",
+          "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/JOURNEY-IMAGE/rectangle-5186af993457-6a61-408e-bb95-41c91f15083a.png",
+          "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/JOURNEY-IMAGE/rectangle-518265601acd-6762-444b-988f-da2d744ff7d7.png"
+        ],
+        "cards": [
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%283%29-%281%295b995f5e-2e49-447a-98d3-6a6ce1da46e3.svg",
+            "title": "Teach With Confidence",
+            "desc": "<p>Learn to guide students safely through asanas, pranayamas, and meditation ,understanding their individual needs and limitations.</p>\n"
+          },
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%285%29-%281%298119f655-489b-4fbb-9742-72979db898af.svg",
+            "title": "Teach With Confidence",
+            "desc": "<p>Learn to guide students safely through asanas, pranayamas, and meditation ,understanding their individual needs and limitations.</p>\n"
+          },
+          {
+            "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/background-%282%29-%281%296b889ca5-60b2-4a47-97fc-98bd753838f4.svg",
+            "title": "Teach With Confidence",
+            "desc": "<p><span style=\"color: rgb(80,93,105);background-color: rgb(255,255,255);font-size: 14.4;font-family: Nunito, sans-serif;\">Learn to guide students safely through asanas, pranayamas, and meditation ,understanding their individual needs and limitations.</span>&nbsp;</p>\n"
+          }
+        ],
+        "chapters": [],
+        "mentors": [],
+        "certificates": [],
+        "questions": []
+      },
+      {
+        "imageURLs": [],
+        "type": 7,
+        "title": "Meet Our Mentors",
+        "subTitle": "Learn from experienced teachers dedicated to guiding your yogic journey.",
+        "desc": "",
+        "highlight": "",
+        "url": "",
+        "mentors": [
+          {
+            "name": "Ramendra Sir",
+            "desc": "<p>Ramendra Sir is a dedicated Hatha Yoga Teacher with deep roots in traditional yogic practices. He guides students through disciplined asana, pranayama, and mindful alignment for holistic well-being. His teaching emphasizes strength, balance, and inner awareness through authentic Hatha Yoga.</p>\n",
+            "career": "Hatha Yoga Teacher",
+            "image": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/MENTOR-IMAGE/image-%284%2949aa3c21-4411-4473-b574-9e819f4d4f18.png"
+          },
+          {
+            "name": "Prem Sir",
+            "desc": "<p>Ramendra Sir is a dedicated Hatha Yoga Teacher with deep roots in traditional yogic practices. He guides students through disciplined asana, pranayama, and mindful alignment for holistic well-being. His teaching emphasizes strength, balance, and inner awareness through authentic Hatha Yoga.</p>\n",
+            "career": "Hatha Yoga Teacher",
+            "image": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/MENTOR-IMAGE/rectangle-5128c9f2156b-b3a1-402e-a6e2-a2db321c9cb5.png"
+          }
+        ],
+        "cards": [],
+        "chapters": [],
+        "certificates": [],
+        "questions": []
+      },
+      {
+        "imageURLs": [],
+        "type": 8,
+        "title": "Globally Recognised Certification",
+        "subTitle": "A credential respected by yoga institutions and professionals worldwide",
+        "desc": "",
+        "highlight": "",
+        "url": "",
+        "certificates": [
+          {
+            "name": "Advanced Yoga Teacher Training Certification",
+            "points": [
+              {
+                "title": "Expertise",
+                "desc": "ExpertiseExpertiseExpertiseExpertiseExpertiseExpertiseExpertiseExpertiseExpertise",
+                "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/checkcircle-%281%2967701413-4df4-4bfe-9133-c47bffc77435.svg"
+              },
+              {
+                "title": "Expertise",
+                "desc": "ExpertiseExpertiseExpertiseExpertiseExpertiseExpertise",
+                "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/checkcircle-%281%2967701413-4df4-4bfe-9133-c47bffc77435.svg"
+              }
+            ],
+            "imageURL": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/CERTIFICATE-IMAGE/image-43252a2ad6b-f993-4d13-9fa3-8b486af373d8.png"
+          },
+          {
+            "name": "Advanced Yoga Teacher Training Certification",
+            "points": [
+              {
+                "title": "Expertise",
+                "desc": "ExpertiseExpertiseExpertiseExpertise",
+                "icon": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/ICONS/checkcircle-%281%2967701413-4df4-4bfe-9133-c47bffc77435.svg"
+              }
+            ],
+            "imageURL": "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/CERTIFICATE-IMAGE/image-43276238118-d19c-4cce-9e06-d77d5d2d145e.png"
+          }
+        ],
+        "cards": [],
+        "chapters": [],
+        "mentors": [],
+        "questions": []
+      },
+      {
+        "imageURLs": [],
+        "type": 9,
+        "title": "FAQ",
+        "subTitle": "FAQ",
+        "desc": "",
+        "highlight": "",
+        "url": "",
+        "questions": [
+          {
+            "question": "FAQ?",
+            "answer": "FAQ2222"
+          },
+          {
+            "question": "FAQ?",
+            "answer": "FAQ?"
+          },
+          {
+            "question": "FAQ?",
+            "answer": "FAQ?"
+          }
+        ],
+        "cards": [],
+        "chapters": [],
+        "mentors": [],
+        "certificates": []
+      }
+    ],
+    "bannerImages": [
+      "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/COURSE-BANNER/image-7-%281%29a766acad-53e1-4087-95cc-e6959f69ecc2.png"
+    ],
+    "courseCardImages": [
+      "https://ecom-oss-bucket-prod.s3.ap-south-1.amazonaws.com/COURSE-CARD/rectangle-51886625625b-bbe1-40b6-9eec-4b6692864f28.png"
+    ],
+    "isDeleted": false,
+    "createdAt": "2026-01-15T10:40:14.421Z",
+    "updatedAt": "2026-01-15T10:40:14.421Z",
+    "__v": 0
+  }
+}
