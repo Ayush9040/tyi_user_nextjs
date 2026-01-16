@@ -24,7 +24,7 @@ interface CourseSection {
     questions?: any[]
 }
 
-export enum CourseSectionType {
+enum CourseSectionType {
     OVERVIEW = 1,
     UNIQUE_OFFERINGS = 2,
     COURSE_CURRICULUM = 3,
