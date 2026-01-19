@@ -122,11 +122,8 @@ const FACTS_DATA = [
   }
 ];
 
-// Helper function to get facts data based on clicked index
+// Helper function to get facts data - returns all data to support bidirectional scrolling
 function getFactsData(index?: number | null) {
-  if (index !== null && index !== undefined) {
-    return [FACTS_DATA[index]];
-  }
   return FACTS_DATA;
 }
 
@@ -198,7 +195,7 @@ export default function AboutUsPage() {
   // Detect mobile screen size and calculate timeline height
   useEffect(() => {
     const checkMobile = () => {
-      const mobile = window.innerWidth <= 767;
+      const mobile = window.innerWidth <= 1024; // Expanded to include s, m, l responsiveness ranges
       setIsMobile(mobile);
 
       // Calculate timeline height for vertical layout
@@ -505,7 +502,7 @@ export default function AboutUsPage() {
     return () => {
       observers.forEach((observer) => observer.disconnect());
     };
-  }, [clickedDotIndex]);
+  }, [clickedDotIndex, isMobile]);
 
   // Add scroll interaction tracking
   useEffect(() => {
@@ -547,45 +544,26 @@ export default function AboutUsPage() {
 
     const indexToScroll = targetIndex !== undefined ? targetIndex : activeFactIndex;
 
-    // Prevent multiple simultaneous scrolls
-    if (isScrollingTimelineRef.current) {
-      // If forced (autoscroll), retry after a delay
-      if (force) {
-        setTimeout(() => {
-          if (!isScrollingTimelineRef.current) {
-            scrollTimelineToActiveDot(targetIndex, force);
-          }
-        }, 300);
-      }
-      return;
-    }
-
-    isScrollingTimelineRef.current = true;
-
-    // Use requestAnimationFrame to ensure DOM is ready
+    // Use requestAnimationFrame to ensure DOM is ready and handle layout shifts
     requestAnimationFrame(() => {
       if (!timelineRef.current) {
-        isScrollingTimelineRef.current = false;
         return;
       }
 
       const timelineContainer = timelineRef.current;
       const dotsContainer = timelineContainer.querySelector(`.${styles.timelineDotsContainer}`) as HTMLElement;
       if (!dotsContainer || dotsContainer.children.length === 0) {
-        isScrollingTimelineRef.current = false;
         return;
       }
 
       const activeDotWrapper = dotsContainer.children[indexToScroll] as HTMLElement;
       if (!activeDotWrapper) {
-        isScrollingTimelineRef.current = false;
         return;
       }
 
       // Get the dot element inside the wrapper
       const activeDot = activeDotWrapper.querySelector(`.${styles.timelineDot}`) as HTMLElement;
       if (!activeDot) {
-        isScrollingTimelineRef.current = false;
         return;
       }
 
@@ -595,35 +573,25 @@ export default function AboutUsPage() {
 
       // Check if positions are valid
       if (containerRect.width === 0 || dotRect.width === 0) {
-        // Retry after a short delay if layout isn't ready
-        isScrollingTimelineRef.current = false;
-        setTimeout(() => scrollTimelineToActiveDot(targetIndex, force), 100);
+        // If not ready, retry once after a short delay
+        if (!force) {
+          setTimeout(() => scrollTimelineToActiveDot(targetIndex, true), 100);
+        }
         return;
       }
 
-      // Calculate positions relative to the container
+      // Calculate positions relative to the container's scrollable content
       const dotLeft = dotRect.left - containerRect.left + timelineContainer.scrollLeft;
       const containerWidth = containerRect.width;
       const maxScroll = timelineContainer.scrollWidth - containerWidth;
 
-      // Scroll to center the dot
-      let targetScroll = dotLeft - containerWidth / 2 + dotRect.width / 2;
-
-      // For last index, ensure we don't scroll beyond max
-      if (indexToScroll === FACTS_DATA.length - 1) {
-        targetScroll = Math.min(targetScroll, maxScroll);
-      }
+      // Scroll to center the dot within the container
+      const targetScroll = dotLeft - containerWidth / 2 + dotRect.width / 2;
 
       timelineContainer.scrollTo({
         left: Math.max(0, Math.min(targetScroll, maxScroll)),
         behavior: 'smooth'
       });
-
-      // Reset flag after scroll completes
-      setTimeout(() => {
-        isScrollingTimelineRef.current = false;
-        lastScrollTargetRef.current = null;
-      }, 600);
     });
   }, [activeFactIndex]);
 
@@ -730,14 +698,16 @@ export default function AboutUsPage() {
     setIsAutoScrolling(true);
 
     // Update active index
-    setClickedDotIndex(index);
     setActiveFactIndex(index);
+    // Reset clicked dot index after some time to allow normal scroll behavior
+    setClickedDotIndex(index);
 
     // Scroll to the content block for the clicked year
     const targetEl = contentRefs.current[index];
     if (targetEl) {
-      // Adjust offset for sticky timeline height (approx 200px-250px)
-      const offset = isMobile ? 180 : 250;
+      // Adjust offset for sticky timeline height
+      // Mobile (s, m, l) sticky timeline is around 200px-250px
+      const offset = isMobile ? 220 : 250;
       const targetRect = targetEl.getBoundingClientRect();
       const targetTop = targetRect.top + window.scrollY;
 
@@ -752,9 +722,10 @@ export default function AboutUsPage() {
       scrollTimelineToActiveDot(index);
     }, 400);
 
-    // Reset auto-scrolling flag after scroll completes
+    // Reset auto-scrolling flag and clicked state after scroll completes
     setTimeout(() => {
       setIsAutoScrolling(false);
+      setClickedDotIndex(null);
     }, 1200);
   };
 
