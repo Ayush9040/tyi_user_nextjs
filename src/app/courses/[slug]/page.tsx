@@ -17,6 +17,10 @@ interface CourseSection {
     desc: string
     highlight?: string
     url?: string
+    image?: string
+    imageURL?: string
+    img?: string
+    thumbnail?: string
     cards?: any[]
     chapters?: any[]
     mentors?: any[]
@@ -121,7 +125,7 @@ export default function CourseDetailPage() {
             }
         })
         // Fallback check for refund policy by title if type not explicitly 10
-        if (!availableTabs.includes('Refund Policy') && courseData.sections.some(s => s.title.toLowerCase().includes('refund'))) {
+        if (!availableTabs.includes('Refund Policy') && courseData.sections.some(s => s.title?.toLowerCase().includes('refund'))) {
             availableTabs.push('Refund Policy')
         }
         return availableTabs
@@ -296,7 +300,7 @@ export default function CourseDetailPage() {
     const uniqueOfferings = uniqueOfferingsSection?.cards?.map((card: any) => ({
         icon: card.icon || '/icons/one-on-one-guidence.svg',
         title: card.title,
-        description: card.desc.replace(/<[^>]*>?/gm, '')
+        description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || ''
     })) || []
 
     const faqSection = getSection(CourseSectionType.FAQ)
@@ -314,12 +318,12 @@ export default function CourseDetailPage() {
     const curriculumModules = curriculumSection?.chapters?.map((chapter: any, index: number) => ({
         id: index,
         title: chapter.title,
-        status: chapter.desc?.replace(/<[^>]*>?/gm, '') || '', // Remove HTML tags
+        status: (typeof chapter.desc === 'string' ? chapter.desc.replace(/<[^>]*>?/gm, '') : '') || '', // Remove HTML tags
         milestone: '', // No direct mapping in API? 
         content: chapter.subChapters?.map((sub: any) => ({
             icon: (sub as any).icon || '/icons/bhavas-of-buddhi.svg',
             title: (sub as any).title,
-            description: (sub as any).desc?.replace(/<[^>]*>?/gm, '') || ''
+            description: (typeof (sub as any).desc === 'string' ? (sub as any).desc.replace(/<[^>]*>?/gm, '') : '') || ''
         }))
     })) || []
 
@@ -328,7 +332,7 @@ export default function CourseDetailPage() {
         name: m.name,
         title: m.career,
         image: m.image,
-        description: m.desc?.replace(/<[^>]*>?/gm, '') || ''
+        description: (typeof m.desc === 'string' ? m.desc.replace(/<[^>]*>?/gm, '') : '') || ''
     })) || []
 
     const certificationsSection = getSection(CourseSectionType.CERTIFICATE)
@@ -343,14 +347,14 @@ export default function CourseDetailPage() {
     const benefitsSection = getSection(CourseSectionType.BENEFITS)
     const benefits = benefitsSection?.cards?.map((card: any) => ({
         title: card.title,
-        description: card.desc?.replace(/<[^>]*>?/gm, '') || '',
+        description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || '',
         icon: card.icon || '/icons/bhavas-of-buddhi.svg'
     })) || []
 
     const journeySection = getSection(CourseSectionType.JOURNEY)
     const journeyCardsData = journeySection?.cards?.map((card: any) => ({
         title: card.title,
-        description: card.desc?.replace(/<[^>]*>?/gm, '') || '',
+        description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || '',
         icon: card.icon || '/icons/bhavas-of-buddhi.svg'
     })) || []
 
@@ -403,8 +407,8 @@ export default function CourseDetailPage() {
     const mainLanguage = courseData.languages?.[0] || 'English'
     const courseDuration = courseData.duration || '1 Month'
 
-    const formatScheduleDays = (days: string) => {
-        if (!days) return ''
+    const formatScheduleDays = (days: any) => {
+        if (!days || typeof days !== 'string') return ''
         return days
             .replace(/Monday/gi, 'Mon')
             .replace(/Tuesday/gi, 'Tue')
@@ -418,7 +422,7 @@ export default function CourseDetailPage() {
     const scheduleSection = getSection(CourseSectionType.SCHEDULE)
     const scheduleData = scheduleSection?.cards || []
 
-    const refundPolicySection = courseData.sections.find(s => s.type === CourseSectionType.REFUND_POLICY || s.title.toLowerCase().includes('refund'))
+    const refundPolicySection = courseData.sections?.find(s => s.type === CourseSectionType.REFUND_POLICY || s.title?.toLowerCase().includes('refund'))
     const morningSchedule = scheduleData.slice(0, 6)
     const afternoonSchedule = scheduleData.slice(6)
 
@@ -879,7 +883,7 @@ export default function CourseDetailPage() {
                                     <div className={styles.curriculumHeaderContent}>
                                         <h2 className={styles.curriculumTitle}>{curriculumSection.title}</h2>
                                         <div className={styles.curriculumSubtitleWrapper}>
-                                            <p className={styles.curriculumSubtitle}>{curriculumSection.subTitle || curriculumSection.desc.replace(/<[^>]*>?/gm, '')}</p>
+                                            <p className={styles.curriculumSubtitle}>{curriculumSection.subTitle || (typeof curriculumSection.desc === 'string' ? curriculumSection.desc.replace(/<[^>]*>?/gm, '') : '')}</p>
                                             <Link href="#" className={styles.viewFullSyllabusLink}>
                                                 View Full Syllabus
                                                 <Image
@@ -978,7 +982,7 @@ export default function CourseDetailPage() {
                         <div className={styles.dailyScheduleSection}>
                             <h2 className={styles.dailyScheduleTitle}>{scheduleSection?.title || 'Daily Schedule'}</h2>
                             <p className={styles.dailyScheduleSubtitle}>
-                                {scheduleSection?.subTitle || scheduleSection?.desc?.replace(/<[^>]*>?/gm, '') || 'Build, deepen, and master your yoga practice with confidence.'}
+                                {scheduleSection?.subTitle || (typeof scheduleSection?.desc === 'string' ? scheduleSection.desc.replace(/<[^>]*>?/gm, '') : '') || 'Build, deepen, and master your yoga practice with confidence.'}
                             </p>
 
                             <div className={styles.scheduleTables}>
@@ -1053,7 +1057,7 @@ export default function CourseDetailPage() {
 
                             <h2 className={styles.benefitsTitle}>{benefitsSection.title}</h2>
                             <p className={styles.benefitsSubtitle}>
-                                {benefitsSection.subTitle || benefitsSection.desc.replace(/<[^>]*>?/gm, '') || 'Build, deepen, and master your yoga practice with confidence.'}
+                                {benefitsSection.subTitle || (typeof benefitsSection.desc === 'string' ? benefitsSection.desc.replace(/<[^>]*>?/gm, '') : '') || 'Build, deepen, and master your yoga practice with confidence.'}
                             </p>
 
                             {isMobile ? (
@@ -1061,7 +1065,7 @@ export default function CourseDetailPage() {
                                     <div className={styles.highlightedBenefitUnit}>
                                         <div className={styles.benefitsImageWrapperMobile}>
                                             <Image
-                                                src={courseData.bannerImages?.[1] || "/course-detail/mobile/benefits_beyond.svg"}
+                                                src={benefitsSection?.url || benefitsSection?.image || benefitsSection?.imageURL || benefitsSection?.img || benefitsSection?.thumbnail || courseData.bannerImages?.[1] || "/course-detail/mobile/benefits_beyond.svg"}
                                                 alt="Benefits"
                                                 width={600}
                                                 height={800}
@@ -1070,24 +1074,26 @@ export default function CourseDetailPage() {
                                             />
                                         </div>
 
-                                        <div className={styles.benefitCardHighlighted}>
-                                            <div className={styles.benefitIconWrapper}>
-                                                <Image
-                                                    src={benefits[selectedBenefit].icon}
-                                                    alt={benefits[selectedBenefit].title}
-                                                    width={32}
-                                                    height={32}
-                                                    className={styles.benefitIcon}
-                                                    unoptimized
-                                                />
+                                        {benefits.length > 0 && selectedBenefit < benefits.length && (
+                                            <div className={styles.benefitCardHighlighted}>
+                                                <div className={styles.benefitIconWrapper}>
+                                                    <Image
+                                                        src={benefits[selectedBenefit].icon}
+                                                        alt={benefits[selectedBenefit].title}
+                                                        width={32}
+                                                        height={32}
+                                                        className={styles.benefitIcon}
+                                                        unoptimized
+                                                    />
+                                                </div>
+                                                <div className={styles.benefitContentWrapper}>
+                                                    <h3 className={styles.benefitCardTitle}>{benefits[selectedBenefit].title}</h3>
+                                                    <p className={styles.benefitCardDescription}>
+                                                        {benefits[selectedBenefit].description}
+                                                    </p>
+                                                </div>
                                             </div>
-                                            <div className={styles.benefitContentWrapper}>
-                                                <h3 className={styles.benefitCardTitle}>{benefits[selectedBenefit].title}</h3>
-                                                <p className={styles.benefitCardDescription}>
-                                                    {benefits[selectedBenefit].description}
-                                                </p>
-                                            </div>
-                                        </div>
+                                        )}
                                     </div>
 
                                     <div className={styles.benefitsMobileList}>
@@ -1121,7 +1127,7 @@ export default function CourseDetailPage() {
                                 <div className={styles.benefitsContent}>
                                     <div className={styles.benefitsImageWrapper}>
                                         <Image
-                                            src={courseData.bannerImages?.[1] || "/course-detail/benefits_beyond.webp"}
+                                            src={benefitsSection?.url || benefitsSection?.image || benefitsSection?.imageURL || benefitsSection?.img || benefitsSection?.thumbnail || courseData.bannerImages?.[1] || "/course-detail/benefits_beyond.webp"}
                                             alt="Benefits"
                                             width={600}
                                             height={800}
@@ -1178,7 +1184,7 @@ export default function CourseDetailPage() {
                         <div className={styles.journeySection}>
                             <h2 className={styles.journeyTitle}>{journeySection.title}</h2>
                             <p className={styles.journeySubtitle}>
-                                {journeySection.subTitle || journeySection.desc.split('<h3')[0].replace(/<[^>]*>?/gm, '') || 'Build, deepen, and master your yoga practice with confidence.'}
+                                {journeySection.subTitle || (typeof journeySection.desc === 'string' ? journeySection.desc.split('<h3')[0].replace(/<[^>]*>?/gm, '') : '') || 'Build, deepen, and master your yoga practice with confidence.'}
                             </p>
 
                             {/* Three Benefit Cards */}
@@ -1244,8 +1250,8 @@ export default function CourseDetailPage() {
 
                             {/* From Learning to Lifelong Mastery */}
                             <div className={styles.masterySection}>
-                                <h3 className={styles.masteryTitle}>{journeySection.desc.includes('<h3') ? journeySection.desc.match(/<h3[^>]*>(.*?)<\/h3>/)?.[1] : 'From Learning to Lifelong Mastery'}</h3>
-                                <div className={styles.masteryDescription} dangerouslySetInnerHTML={{ __html: journeySection.desc.split('</h3>')[1] || journeySection.desc }} />
+                                <h3 className={styles.masteryTitle}>{typeof journeySection.desc === 'string' && journeySection.desc.includes('<h3') ? journeySection.desc.match(/<h3[^>]*>(.*?)<\/h3>/)?.[1] : 'From Learning to Lifelong Mastery'}</h3>
+                                <div className={styles.masteryDescription} dangerouslySetInnerHTML={{ __html: (typeof journeySection.desc === 'string' ? (journeySection.desc.split('</h3>')[1] || journeySection.desc) : '') || '' }} />
                             </div>
 
                             {/* Image Examples */}
@@ -1431,7 +1437,7 @@ export default function CourseDetailPage() {
                             <div className={styles.mentorsContainer}>
                                 <h2 className={styles.mentorsTitle}>{mentorsSection.title}</h2>
                                 <p className={styles.mentorsSubtitle}>
-                                    {mentorsSection.subTitle || mentorsSection.desc.replace(/<[^>]*>?/gm, '') || 'Learn from experienced teachers dedicated to guiding your yogic journey.'}
+                                    {mentorsSection.subTitle || (typeof mentorsSection.desc === 'string' ? mentorsSection.desc.replace(/<[^>]*>?/gm, '') : '') || 'Learn from experienced teachers dedicated to guiding your yogic journey.'}
                                 </p>
 
                                 {/* Main Mentor Profile */}
@@ -1661,7 +1667,7 @@ export default function CourseDetailPage() {
                             <div className={styles.certificationContainer}>
                                 <h2 className={styles.certificationTitle}>{certificationsSection.title}</h2>
                                 <p className={styles.certificationSubtitle}>
-                                    {certificationsSection.subTitle || certificationsSection.desc?.replace(/<[^>]*>?/gm, '') || 'A credential respected by yoga institutions and professionals worldwide.'}
+                                    {certificationsSection.subTitle || (typeof certificationsSection.desc === 'string' ? certificationsSection.desc.replace(/<[^>]*>?/gm, '') : '') || 'A credential respected by yoga institutions and professionals worldwide.'}
                                 </p>
 
                                 <div className={styles.certificationContent}>
@@ -1687,7 +1693,7 @@ export default function CourseDetailPage() {
                                                 </h3>
 
                                                 <div className={styles.certificationBenefits}>
-                                                    {certificates[selectedCertificate].benefits.map((benefit: string, index: number) => (
+                                                    {certificates[selectedCertificate].benefits?.map((benefit: string, index: number) => (
                                                         <div key={index} className={styles.certificationBenefitItem}>
                                                             <span className={styles.certificationCheckmark}>✔</span>
                                                             <span className={styles.certificationBenefitText}>
@@ -1740,7 +1746,7 @@ export default function CourseDetailPage() {
                                 <div className={styles.faqHeaderContent}>
                                     <h2 className={styles.faqTitle}>{faqSection.title}</h2>
                                     <p className={styles.faqSubtitle}>
-                                        {faqSection.subTitle || faqSection.desc?.replace(/<[^>]*>?/gm, '') || 'Find answers to the most common questions about us.'}
+                                        {faqSection.subTitle || (typeof faqSection.desc === 'string' ? faqSection.desc.replace(/<[^>]*>?/gm, '') : '') || 'Find answers to the most common questions about us.'}
                                     </p>
                                 </div>
                             </div>
@@ -1785,7 +1791,7 @@ export default function CourseDetailPage() {
                             <div
                                 className={styles.faqAnswer}
                                 style={{ display: 'block', padding: '20px 0' }}
-                                dangerouslySetInnerHTML={{ __html: refundPolicySection.desc }}
+                                dangerouslySetInnerHTML={{ __html: refundPolicySection.desc || '' }}
                             />
                         </div>
                     </section>
