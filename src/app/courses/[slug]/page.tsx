@@ -53,6 +53,8 @@ interface CourseData {
     bannerImages: string[]
     courseCardImages: string[]
     languages: string[]
+    preRequisite?: string
+    duration?: string
 }
 
 export default function CourseDetailPage() {
@@ -398,6 +400,7 @@ export default function CourseDetailPage() {
     const minFees = courseData.fees?.[0]?.amount || '0'
     const teachingMethod = courseData.fees?.[0]?.mode || 'Offline'
     const mainLanguage = courseData.languages?.[0] || 'English'
+    const courseDuration = courseData.duration || '1 Month'
 
     const scheduleSection = getSection(CourseSectionType.SCHEDULE)
     const scheduleData = scheduleSection?.cards || []
@@ -485,7 +488,7 @@ export default function CourseDetailPage() {
                                             <div className={styles.summaryBoxMobilePage}>
                                                 <div className={styles.summaryItemMobile}>
                                                     <div className={styles.summaryLabelMobile}>Duration</div>
-                                                    <div className={styles.summaryValueMobile}>1 Month</div>
+                                                    <div className={styles.summaryValueMobile}>{courseDuration}</div>
                                                 </div>
                                                 <div className={styles.summaryDividerVertical}></div>
                                                 <div className={styles.summaryItemMobile}>
@@ -561,7 +564,7 @@ export default function CourseDetailPage() {
                                                 </div>
                                                 <div className={styles.stickyCardItem}>
                                                     <span className={styles.checkmark}>✔</span>
-                                                    <span>Prerequisites: None</span>
+                                                    <span>Prerequisites: {courseData.preRequisite || 'None'}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -573,7 +576,7 @@ export default function CourseDetailPage() {
                                                     <div key={idx} className={styles.feeItem}>
                                                         <span className={styles.checkmark}>✔</span>
                                                         <div className={styles.feeItemContent}>
-                                                            <span>{fee.mode}: {fee.currency} {fee.amount}/-</span>
+                                                            <span>{fee.mode}: <span className={styles.feeAmount}>{fee.currency} {fee.amount}/-</span></span>
                                                             {fee.description && <span className={styles.feeItemSubtext}>{fee.description}</span>}
                                                         </div>
                                                     </div>
@@ -650,7 +653,7 @@ export default function CourseDetailPage() {
                                     <div className={styles.summaryBox}>
                                         <div className={styles.summaryItem}>
                                             <div className={styles.summaryLabel}>Duration</div>
-                                            <div className={styles.summaryValue}>1 Month</div>
+                                            <div className={styles.summaryValue}>{courseDuration}</div>
                                         </div>
                                         <div className={styles.summaryDivider}></div>
                                         <div className={styles.summaryItem}>
@@ -710,7 +713,7 @@ export default function CourseDetailPage() {
                                     <div className={styles.stickyCard}>
                                         <div className={styles.stickyCardContent}>
                                             <h2 className={styles.stickyCardTitle}>
-                                                200 hrs Yoga TTC Batch 1 - 1 Month TTC Online & On Campus - English
+                                                {courseData.title}
                                             </h2>
 
                                             <div className={styles.stickyCardSection}>
@@ -718,11 +721,11 @@ export default function CourseDetailPage() {
                                                 <div className={styles.stickyCardDetails}>
                                                     <div className={styles.stickyCardItem}>
                                                         <span className={styles.checkmark}>✔</span>
-                                                        <span>Schedule: Mon - Sat (10:00 am - 6:00 pm)</span>
+                                                        <span>Schedule: {courseData.schedule?.days} ({courseData.schedule?.timings})</span>
                                                     </div>
                                                     <div className={styles.stickyCardItem}>
                                                         <span className={styles.checkmark}>✔</span>
-                                                        <span>Prerequisites: None</span>
+                                                        <span>Prerequisites: {courseData.preRequisite || 'None'}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -730,24 +733,15 @@ export default function CourseDetailPage() {
                                             <div className={styles.stickyCardSection}>
                                                 <h3 className={styles.stickyCardSectionTitle}>Fees Details:</h3>
                                                 <div className={styles.feesDetails}>
-                                                    <div className={styles.feeItem}>
-                                                        <span className={styles.checkmark}>✔</span>
-                                                        <span>Online: Rs. 27,500/-</span>
-                                                    </div>
-                                                    <div className={styles.feeItem}>
-                                                        <span className={styles.checkmark}>✔</span>
-                                                        <div className={styles.feeItemContent}>
-                                                            <span>Non-Residential: Rs. 33,000/-</span>
-                                                            <span className={styles.feeItemSubtext}>(Includes lunch and snacks)</span>
+                                                    {courseData.fees?.map((fee: any, idx: number) => (
+                                                        <div key={idx} className={styles.feeItem}>
+                                                            <span className={styles.checkmark}>✔</span>
+                                                            <div className={styles.feeItemContent}>
+                                                                <span>{fee.mode}: <span className={styles.feeAmount}>{fee.currency} {fee.amount}/-</span></span>
+                                                                {fee.description && <span className={styles.feeItemSubtext}>{fee.description}</span>}
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div className={styles.feeItem}>
-                                                        <span className={styles.checkmark}>✔</span>
-                                                        <div className={styles.feeItemContent}>
-                                                            <span>Residential: Rs. 60,000/-</span>
-                                                            <span className={styles.feeItemSubtext}>(Includes accommodation and 4 meals a day)</span>
-                                                        </div>
-                                                    </div>
+                                                    ))}
                                                 </div>
                                             </div>
                                         </div>

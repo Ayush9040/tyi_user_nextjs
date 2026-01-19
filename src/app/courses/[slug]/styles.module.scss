@@ -691,8 +691,9 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 14px;
-  color: #4d4d4d;
+  font-size: 14.5px;
+  color: #0D0D0D;
+  font-weight: 400;
   line-height: 1.5;
 
   @media (max-width: 1024px) {
@@ -716,6 +717,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  font-size: 14.5px;
 
   @media (max-width: 1024px) {
     gap: 8px;
@@ -726,8 +728,9 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 14px;
-  color: #4d4d4d;
+  font-size: 14.5px;
+  color: #0D0D0D;
+  font-weight: 400;
   line-height: 1.5;
 
   @media (max-width: 1024px) {
@@ -740,6 +743,11 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.feeAmount {
+  font-weight: 600;
+  font-size: 14.5px;
 }
 
 .feeItemSubtext {
