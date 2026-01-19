@@ -1697,12 +1697,13 @@ export default function CourseDetailPage() {
 
                                                 {/* Certification Logos - Moved inside details to stay on the right */}
                                                 <div className={styles.certificationLogos}>
-                                                    {isMobile
-                                                        ? certificates.slice(1).map((cert: any, index: number) => (
+                                                    {certificates.map((cert: any, index: number) => {
+                                                        if (index === selectedCertificate) return null
+                                                        return (
                                                             <div
                                                                 key={index}
-                                                                className={`${styles.certificationLogo} ${selectedCertificate === index + 1 ? styles.activeCertificationLogo : ''}`}
-                                                                onClick={() => setSelectedCertificate(index + 1)}
+                                                                className={`${styles.certificationLogo} ${selectedCertificate === index ? styles.activeCertificationLogo : ''}`}
+                                                                onClick={() => setSelectedCertificate(index)}
                                                                 style={{ cursor: 'pointer' }}
                                                             >
                                                                 <Image
@@ -1714,27 +1715,8 @@ export default function CourseDetailPage() {
                                                                     unoptimized
                                                                 />
                                                             </div>
-                                                        ))
-                                                        : certificates.map((cert: any, index: number) => {
-                                                            if (index === selectedCertificate) return null
-                                                            return (
-                                                                <div
-                                                                    key={index}
-                                                                    className={styles.certificationLogo}
-                                                                    onClick={() => setSelectedCertificate(index)}
-                                                                    style={{ cursor: 'pointer' }}
-                                                                >
-                                                                    <Image
-                                                                        src={cert.logo}
-                                                                        alt={cert.agency}
-                                                                        width={120}
-                                                                        height={80}
-                                                                        className={styles.logoImage}
-                                                                        unoptimized
-                                                                    />
-                                                                </div>
-                                                            )
-                                                        })}
+                                                        )
+                                                    })}
                                                 </div>
                                             </div>
                                         </>
