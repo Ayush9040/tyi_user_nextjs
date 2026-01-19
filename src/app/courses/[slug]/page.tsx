@@ -170,90 +170,6 @@ export default function CourseDetailPage() {
         }
     }
 
-    const curriculumSection = getSection(CourseSectionType.COURSE_CURRICULUM)
-    const curriculumModules = curriculumSection?.chapters?.map((chapter: any, index: number) => ({
-        id: index,
-        title: chapter.title,
-        status: chapter.desc.replace(/<[^>]*>?/gm, ''), // Remove HTML tags
-        milestone: '', // No direct mapping in API? 
-        content: chapter.subChapters?.map((sub: any) => ({
-            icon: (sub as any).icon || '/icons/bhavas-of-buddhi.svg',
-            title: (sub as any).title,
-            description: (sub as any).desc.replace(/<[^>]*>?/gm, '')
-        }))
-    })) || []
-
-    const mentorsSection = getSection(CourseSectionType.MENTOR)
-    const mentors = mentorsSection?.mentors?.map((m: any) => ({
-        name: m.name,
-        title: m.career,
-        image: m.image,
-        description: m.desc.replace(/<[^>]*>?/gm, '')
-    })) || []
-
-    const certificationsSection = getSection(CourseSectionType.CERTIFICATE)
-    const certificates = certificationsSection?.certificates?.map((c: any) => ({
-        title: c.name,
-        image: c.imageURL,
-        benefits: c.points?.map((p: any) => `${p.title} - ${p.desc}`),
-        logo: c.imageURL, // Or use a specific logo if available
-        agency: '' // Data not directly available?
-    })) || []
-
-    const benefitsSection = getSection(CourseSectionType.BENEFITS)
-    const benefits = benefitsSection?.cards?.map((card: any) => ({
-        title: card.title,
-        description: card.desc.replace(/<[^>]*>?/gm, ''),
-        icon: card.icon || '/icons/bhavas-of-buddhi.svg'
-    })) || []
-
-    const journeySection = getSection(CourseSectionType.JOURNEY)
-    const journeyCardsData = journeySection?.cards?.map((card: any) => ({
-        title: card.title,
-        description: card.desc.replace(/<[^>]*>?/gm, ''),
-        icon: card.icon || '/icons/bhavas-of-buddhi.svg'
-    })) || []
-
-    const facilitiesData = [
-        {
-            title: 'Hostel',
-            description: 'Comfortable on-campus stay designed for rest, discipline, and focused learning.',
-            image: '/course-detail/hostel.webp'
-        },
-        {
-            title: 'Library',
-            description: 'A quiet, curated library supporting deep study, reflection, and lifelong learning.',
-            image: '/course-detail/library.webp'
-        },
-        {
-            title: 'Yogic Halls',
-            description: 'Dedicated yogic halls designed for silent, disciplined, and mindful practice.',
-            image: '/course-detail/yogic_hall.webp'
-        },
-        {
-            title: 'Rooftop Space',
-            description: 'A serene rooftop space connecting practice with nature, light, and stillness.',
-            image: '/course-detail/rooftop_space.webp'
-        }
-    ]
-
-    const testimonialsData = [
-        {
-            name: 'Malavika Krishnamurthy',
-            text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
-            image: '/course-detail/testimonial.webp'
-        },
-        {
-            name: 'Malavika Krishnamurthy',
-            text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
-            image: '/course-detail/testimonial.webp'
-        },
-        {
-            name: 'Malavika Krishnamurthy',
-            text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
-            image: '/course-detail/testimonial.webp'
-        }
-    ]
 
     const [selectedBenefit, setSelectedBenefit] = useState(0)
     const toggleModule = (id: number) => {
@@ -393,6 +309,105 @@ export default function CourseDetailPage() {
     if (!courseData) {
         return <div className={styles.error}>Course not found.</div>
     }
+
+    const curriculumSection = getSection(CourseSectionType.COURSE_CURRICULUM)
+    const curriculumModules = curriculumSection?.chapters?.map((chapter: any, index: number) => ({
+        id: index,
+        title: chapter.title,
+        status: chapter.desc?.replace(/<[^>]*>?/gm, '') || '', // Remove HTML tags
+        milestone: '', // No direct mapping in API? 
+        content: chapter.subChapters?.map((sub: any) => ({
+            icon: (sub as any).icon || '/icons/bhavas-of-buddhi.svg',
+            title: (sub as any).title,
+            description: (sub as any).desc?.replace(/<[^>]*>?/gm, '') || ''
+        }))
+    })) || []
+
+    const mentorsSection = getSection(CourseSectionType.MENTOR)
+    const mentors = mentorsSection?.mentors?.map((m: any) => ({
+        name: m.name,
+        title: m.career,
+        image: m.image,
+        description: m.desc?.replace(/<[^>]*>?/gm, '') || ''
+    })) || []
+
+    const certificationsSection = getSection(CourseSectionType.CERTIFICATE)
+    const certificates = certificationsSection?.certificates?.map((c: any) => ({
+        title: c.name,
+        image: c.imageURL,
+        benefits: c.points?.map((p: any) => `${p.title} - ${p.desc}`),
+        logo: c.secondaryImage || c.imageURL, // Try secondaryImage for logo
+        agency: c.agency || ''
+    })) || []
+
+    const benefitsSection = getSection(CourseSectionType.BENEFITS)
+    const benefits = benefitsSection?.cards?.map((card: any) => ({
+        title: card.title,
+        description: card.desc?.replace(/<[^>]*>?/gm, '') || '',
+        icon: card.icon || '/icons/bhavas-of-buddhi.svg'
+    })) || []
+
+    const journeySection = getSection(CourseSectionType.JOURNEY)
+    const journeyCardsData = journeySection?.cards?.map((card: any) => ({
+        title: card.title,
+        description: card.desc?.replace(/<[^>]*>?/gm, '') || '',
+        icon: card.icon || '/icons/bhavas-of-buddhi.svg'
+    })) || []
+
+    const facilitiesSection = courseData.sections.find((s: any) => s.title?.toLowerCase().includes('facilities'))
+    const apiFacilities = facilitiesSection?.cards?.map((card: any) => ({
+        title: card.title,
+        description: card.desc?.replace(/<[^>]*>?/gm, '') || '',
+        image: card.icon || '/course-detail/hostel.webp'
+    })) || []
+
+    const facilitiesData = apiFacilities.length > 0 ? apiFacilities : [
+        {
+            title: 'Hostel',
+            description: 'Comfortable on-campus stay designed for rest, discipline, and focused learning.',
+            image: '/course-detail/hostel.webp'
+        },
+        {
+            title: 'Library',
+            description: 'A quiet, curated library supporting deep study, reflection, and lifelong learning.',
+            image: '/course-detail/library.webp'
+        },
+        {
+            title: 'Yogic Halls',
+            description: 'Dedicated yogic halls designed for silent, disciplined, and mindful practice.',
+            image: '/course-detail/yogic_hall.webp'
+        },
+        {
+            title: 'Rooftop Space',
+            description: 'A serene rooftop space connecting practice with nature, light, and stillness.',
+            image: '/course-detail/rooftop_space.webp'
+        }
+    ]
+
+    const testimonialsSection = courseData.sections.find((s: any) => s.title?.toLowerCase().includes('testimonial'))
+    const apiTestimonials = testimonialsSection?.cards?.map((card: any) => ({
+        name: card.title,
+        text: card.desc?.replace(/<[^>]*>?/gm, '') || '',
+        image: card.icon || '/course-detail/testimonial.webp'
+    })) || []
+
+    const testimonialsData = apiTestimonials.length > 0 ? apiTestimonials : [
+        {
+            name: 'Malavika Krishnamurthy',
+            text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
+            image: '/course-detail/testimonial.webp'
+        },
+        {
+            name: 'Malavika Krishnamurthy',
+            text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
+            image: '/course-detail/testimonial.webp'
+        },
+        {
+            name: 'Malavika Krishnamurthy',
+            text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
+            image: '/course-detail/testimonial.webp'
+        }
+    ]
 
     const programDetails = getSection(CourseSectionType.OVERVIEW)
     const mainBanner = courseData.bannerImages?.[0] || '/course-detail/hero_section.webp'
@@ -781,7 +796,7 @@ export default function CourseDetailPage() {
                 {uniqueOfferingsSection && (
                     <section id="unique-offerings" className={styles.uniqueOfferingsSection} key="unique-offerings">
                         <div className={styles.uniqueOfferingsContainer}>
-                            <h2 className={styles.uniqueOfferingsTitle}>Our Unique Offerings</h2>
+                            <h2 className={styles.uniqueOfferingsTitle}>{uniqueOfferingsSection.title}</h2>
                             <p className={styles.uniqueOfferingsSubtitle}>
                                 With over 1,00,000 successfully certified students, the 500-Hour Yoga Teacher Training
                             </p>
@@ -876,9 +891,9 @@ export default function CourseDetailPage() {
                                         <span className={styles.ashtangaText}>अष्टांग</span>
                                     </div>
                                     <div className={styles.curriculumHeaderContent}>
-                                        <h2 className={styles.curriculumTitle}>Course Curriculum</h2>
+                                        <h2 className={styles.curriculumTitle}>{curriculumSection.title}</h2>
                                         <div className={styles.curriculumSubtitleWrapper}>
-                                            <p className={styles.curriculumSubtitle}>200 hrs Yoga TTC Batch 1</p>
+                                            <p className={styles.curriculumSubtitle}>{curriculumSection.subTitle || curriculumSection.desc.replace(/<[^>]*>?/gm, '')}</p>
                                             <Link href="#" className={styles.viewFullSyllabusLink}>
                                                 View Full Syllabus
                                                 <Image
@@ -975,9 +990,9 @@ export default function CourseDetailPage() {
                 {showDailySchedule && (
                     <section className={styles.dailyScheduleOuter}>
                         <div className={styles.dailyScheduleSection}>
-                            <h2 className={styles.dailyScheduleTitle}>Daily Schedule</h2>
+                            <h2 className={styles.dailyScheduleTitle}>{scheduleSection?.title || 'Daily Schedule'}</h2>
                             <p className={styles.dailyScheduleSubtitle}>
-                                Build, deepen, and master your yoga practice with confidence.
+                                {scheduleSection?.subTitle || scheduleSection?.desc?.replace(/<[^>]*>?/gm, '') || 'Build, deepen, and master your yoga practice with confidence.'}
                             </p>
 
                             <div className={styles.scheduleTables}>
@@ -1050,9 +1065,9 @@ export default function CourseDetailPage() {
                                 <span className={styles.ashtangaText}>अष्टांग</span>
                             </div>
 
-                            <h2 className={styles.benefitsTitle}>Benefits Beyond the Mat</h2>
+                            <h2 className={styles.benefitsTitle}>{benefitsSection.title}</h2>
                             <p className={styles.benefitsSubtitle}>
-                                Build, deepen, and master your yoga practice with confidence.
+                                {benefitsSection.subTitle || benefitsSection.desc.replace(/<[^>]*>?/gm, '') || 'Build, deepen, and master your yoga practice with confidence.'}
                             </p>
 
                             {isMobile ? (
@@ -1060,8 +1075,8 @@ export default function CourseDetailPage() {
                                     <div className={styles.highlightedBenefitUnit}>
                                         <div className={styles.benefitsImageWrapperMobile}>
                                             <Image
-                                                src="/course-detail/mobile/benefits_beyond.svg"
-                                                alt="Meditation"
+                                                src={courseData.bannerImages?.[1] || "/course-detail/mobile/benefits_beyond.svg"}
+                                                alt="Benefits"
                                                 width={600}
                                                 height={800}
                                                 className={styles.benefitsImage}
@@ -1120,8 +1135,8 @@ export default function CourseDetailPage() {
                                 <div className={styles.benefitsContent}>
                                     <div className={styles.benefitsImageWrapper}>
                                         <Image
-                                            src="/course-detail/benefits_beyond.webp"
-                                            alt="Meditation"
+                                            src={courseData.bannerImages?.[1] || "/course-detail/benefits_beyond.webp"}
+                                            alt="Benefits"
                                             width={600}
                                             height={800}
                                             className={styles.benefitsImage}
@@ -1175,9 +1190,9 @@ export default function CourseDetailPage() {
                 {journeySection && (
                     <section id="journey" className={styles.journeySectionOuter}>
                         <div className={styles.journeySection}>
-                            <h2 className={styles.journeyTitle}>Your Journey Beyond Certification</h2>
+                            <h2 className={styles.journeyTitle}>{journeySection.title}</h2>
                             <p className={styles.journeySubtitle}>
-                                Build, deepen, and master your yoga practice with confidence.
+                                {journeySection.subTitle || journeySection.desc.split('<h3')[0].replace(/<[^>]*>?/gm, '') || 'Build, deepen, and master your yoga practice with confidence.'}
                             </p>
 
                             {/* Three Benefit Cards */}
@@ -1243,10 +1258,8 @@ export default function CourseDetailPage() {
 
                             {/* From Learning to Lifelong Mastery */}
                             <div className={styles.masterySection}>
-                                <h3 className={styles.masteryTitle}>From Learning to Lifelong Mastery</h3>
-                                <p className={styles.masteryDescription}>
-                                    Completing the 200-Hour Basic Yoga Teacher Training is just the beginning. With a strong foundation in asana, pranayama, kriyas, and yogic philosophy, you gain the clarity and confidence to deepen your personal practice and begin teaching with authenticity. Yoga is a journey of continuous learning. This training gives you the grounding to walk that path with purpose, discipline, and depth.
-                                </p>
+                                <h3 className={styles.masteryTitle}>{journeySection.desc.includes('<h3') ? journeySection.desc.match(/<h3[^>]*>(.*?)<\/h3>/)?.[1] : 'From Learning to Lifelong Mastery'}</h3>
+                                <div className={styles.masteryDescription} dangerouslySetInnerHTML={{ __html: journeySection.desc.split('</h3>')[1] || journeySection.desc }} />
                             </div>
 
                             {/* Image Examples */}
@@ -1255,8 +1268,8 @@ export default function CourseDetailPage() {
                                     <div className={styles.journeyImagesRowTop}>
                                         <div className={styles.journeyImageWrapperMobileMain}>
                                             <Image
-                                                src="/course-detail/mobile/learning-1.svg"
-                                                alt="Yoga practice - meditation"
+                                                src={courseData.bannerImages?.[0] || "/course-detail/mobile/learning-1.svg"}
+                                                alt="Yoga practice"
                                                 width={400}
                                                 height={300}
                                                 className={styles.journeyImage}
@@ -1291,8 +1304,8 @@ export default function CourseDetailPage() {
                                 <div className={styles.journeyImages}>
                                     <div className={styles.journeyImageWrapper}>
                                         <Image
-                                            src="/course-detail/learning-1.webp"
-                                            alt="Yoga practice - meditation"
+                                            src={courseData.bannerImages?.[0] || "/course-detail/learning-1.webp"}
+                                            alt="Yoga practice"
                                             width={400}
                                             height={300}
                                             className={styles.journeyImage}
@@ -1301,8 +1314,8 @@ export default function CourseDetailPage() {
                                     </div>
                                     <div className={styles.journeyImageWrapper}>
                                         <Image
-                                            src="/course-detail/learning-2.webp"
-                                            alt="Yoga practice - asanas"
+                                            src={courseData.bannerImages?.[1] || "/course-detail/learning-2.webp"}
+                                            alt="Yoga practice"
                                             width={400}
                                             height={300}
                                             className={styles.journeyImage}
@@ -1311,8 +1324,8 @@ export default function CourseDetailPage() {
                                     </div>
                                     <div className={styles.journeyImageWrapper}>
                                         <Image
-                                            src="/course-detail/learning-3.webp"
-                                            alt="Yoga practice - group meditation"
+                                            src={courseData.bannerImages?.[2] || "/course-detail/learning-3.webp"}
+                                            alt="Yoga practice"
                                             width={400}
                                             height={300}
                                             className={styles.journeyImage}
@@ -1326,7 +1339,7 @@ export default function CourseDetailPage() {
                 )}
 
                 {/* Facilities of the Institute Section */}
-                {programDetails && (
+                {facilitiesSection && (
                     <section className={styles.facilitiesSectionOuter}>
                         <div className={styles.facilitiesLogo}>
                             <span className={styles.pratyaharaText}>प्रत्याहार</span>
@@ -1334,9 +1347,9 @@ export default function CourseDetailPage() {
                         <div className={styles.facilitiesSection}>
                             <div className={styles.facilitiesHeader}>
                                 <div className={styles.facilitiesHeaderContent}>
-                                    <h2 className={styles.facilitiesTitle}>Facilities of the Institute</h2>
+                                    <h2 className={styles.facilitiesTitle}>{facilitiesSection?.title || 'Facilities of the Institute'}</h2>
                                     <p className={styles.facilitiesSubtitle}>
-                                        Spaces designed to support learning, practice, and inner growth
+                                        {facilitiesSection?.subTitle || facilitiesSection?.desc?.replace(/<[^>]*>?/gm, '') || 'Spaces designed to support learning, practice, and inner growth'}
                                     </p>
                                     <Link href="#" className={styles.exploreMoreLink}>
                                         Explore more
@@ -1426,9 +1439,9 @@ export default function CourseDetailPage() {
                     <section id="mentors" className={styles.mentorsSectionOuter}>
                         <div className={styles.mentorsSection}>
                             <div className={styles.mentorsContainer}>
-                                <h2 className={styles.mentorsTitle}>Meet Our Mentors</h2>
+                                <h2 className={styles.mentorsTitle}>{mentorsSection.title}</h2>
                                 <p className={styles.mentorsSubtitle}>
-                                    Learn from experienced teachers dedicated to guiding your yogic journey.
+                                    {mentorsSection.subTitle || mentorsSection.desc.replace(/<[^>]*>?/gm, '') || 'Learn from experienced teachers dedicated to guiding your yogic journey.'}
                                 </p>
 
                                 {/* Main Mentor Profile */}
@@ -1544,13 +1557,13 @@ export default function CourseDetailPage() {
                 )}
 
                 {/* Testimonials From Our Students Section */}
-                {programDetails && (
+                {testimonialsSection && (
                     <section className={styles.testimonialsSectionOuter}>
                         <div className={styles.testimonialsSection}>
                             <div className={styles.testimonialsContainer}>
-                                <h2 className={styles.testimonialsTitle}>Testimonials From Our Students</h2>
+                                <h2 className={styles.testimonialsTitle}>{testimonialsSection?.title || 'Testimonials From Our Students'}</h2>
                                 <p className={styles.testimonialsSubtitle}>
-                                    Hear directly from students who experienced the transformation
+                                    {testimonialsSection?.subTitle || testimonialsSection?.desc?.replace(/<[^>]*>?/gm, '') || 'Hear directly from students who experienced the transformation'}
                                 </p>
 
                                 {isMobile ? (
@@ -1663,9 +1676,9 @@ export default function CourseDetailPage() {
                     <section id="certification" className={styles.certificationSectionOuter}>
                         <div className={styles.certificationSection}>
                             <div className={styles.certificationContainer}>
-                                <h2 className={styles.certificationTitle}>Globally Recognised Certification</h2>
+                                <h2 className={styles.certificationTitle}>{certificationsSection.title}</h2>
                                 <p className={styles.certificationSubtitle}>
-                                    A credential respected by yoga institutions and professionals worldwide.
+                                    {certificationsSection.subTitle || certificationsSection.desc?.replace(/<[^>]*>?/gm, '') || 'A credential respected by yoga institutions and professionals worldwide.'}
                                 </p>
 
                                 <div className={styles.certificationContent}>
@@ -1742,9 +1755,9 @@ export default function CourseDetailPage() {
                         <div className={styles.faqContainer}>
                             <div className={styles.faqHeader}>
                                 <div className={styles.faqHeaderContent}>
-                                    <h2 className={styles.faqTitle}>FAQ (Frequently asked question)</h2>
+                                    <h2 className={styles.faqTitle}>{faqSection.title}</h2>
                                     <p className={styles.faqSubtitle}>
-                                        Find answers to the most common questions about us.
+                                        {faqSection.subTitle || faqSection.desc?.replace(/<[^>]*>?/gm, '') || 'Find answers to the most common questions about us.'}
                                     </p>
                                 </div>
                             </div>
