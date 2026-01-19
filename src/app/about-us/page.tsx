@@ -122,11 +122,8 @@ const FACTS_DATA = [
   }
 ];
 
-// Helper function to get facts data based on clicked index
+// Helper function to get facts data - returns all data to support bidirectional scrolling
 function getFactsData(index?: number | null) {
-  if (index !== null && index !== undefined) {
-    return [FACTS_DATA[index]];
-  }
   return FACTS_DATA;
 }
 
@@ -701,8 +698,9 @@ export default function AboutUsPage() {
     setIsAutoScrolling(true);
 
     // Update active index
-    setClickedDotIndex(index);
     setActiveFactIndex(index);
+    // Reset clicked dot index after some time to allow normal scroll behavior
+    setClickedDotIndex(index);
 
     // Scroll to the content block for the clicked year
     const targetEl = contentRefs.current[index];
@@ -724,9 +722,10 @@ export default function AboutUsPage() {
       scrollTimelineToActiveDot(index);
     }, 400);
 
-    // Reset auto-scrolling flag after scroll completes
+    // Reset auto-scrolling flag and clicked state after scroll completes
     setTimeout(() => {
       setIsAutoScrolling(false);
+      setClickedDotIndex(null);
     }, 1200);
   };
 
