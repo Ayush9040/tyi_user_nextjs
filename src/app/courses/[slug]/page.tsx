@@ -402,6 +402,18 @@ export default function CourseDetailPage() {
     const mainLanguage = courseData.languages?.[0] || 'English'
     const courseDuration = courseData.duration || '1 Month'
 
+    const formatScheduleDays = (days: string) => {
+        if (!days) return ''
+        return days
+            .replace(/Monday/gi, 'Mon')
+            .replace(/Tuesday/gi, 'Tue')
+            .replace(/Wednesday/gi, 'Wed')
+            .replace(/Thursday/gi, 'Thu')
+            .replace(/Friday/gi, 'Fri')
+            .replace(/Saturday/gi, 'Sat')
+            .replace(/Sunday/gi, 'Sun')
+    }
+
     const scheduleSection = getSection(CourseSectionType.SCHEDULE)
     const scheduleData = scheduleSection?.cards || []
 
@@ -560,7 +572,7 @@ export default function CourseDetailPage() {
                                             <div className={styles.stickyCardDetails}>
                                                 <div className={styles.stickyCardItem}>
                                                     <span className={styles.checkmark}>✔</span>
-                                                    <span>Schedule: {courseData.schedule?.days} ({courseData.schedule?.timings})</span>
+                                                    <span>Schedule: {formatScheduleDays(courseData.schedule?.days)} ({courseData.schedule?.timings})</span>
                                                 </div>
                                                 <div className={styles.stickyCardItem}>
                                                     <span className={styles.checkmark}>✔</span>
@@ -721,7 +733,7 @@ export default function CourseDetailPage() {
                                                 <div className={styles.stickyCardDetails}>
                                                     <div className={styles.stickyCardItem}>
                                                         <span className={styles.checkmark}>✔</span>
-                                                        <span>Schedule: {courseData.schedule?.days} ({courseData.schedule?.timings})</span>
+                                                        <span>Schedule: {formatScheduleDays(courseData.schedule?.days)} ({courseData.schedule?.timings})</span>
                                                     </div>
                                                     <div className={styles.stickyCardItem}>
                                                         <span className={styles.checkmark}>✔</span>
