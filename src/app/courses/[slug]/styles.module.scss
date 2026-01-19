@@ -4120,20 +4120,21 @@
 }
 
 .facilitiesSubtitle {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 400;
   color: #000000;
   text-align: center;
   margin: 0;
-  line-height: 1.6;
+  line-height: 1.4;
+  opacity: 0.7;
 
   @media (max-width: 1024px) {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
   }
 
   @media (max-width: 480px) {
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 
@@ -4220,6 +4221,13 @@
   }
 }
 
+.facilitiesCardsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
 .facilitiesCards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -4251,11 +4259,12 @@
 
 .facilityCard {
   background-color: #FFFFFF;
-  border-radius: 8px;
+  border: 1px solid #F0F0F0;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
   transition: box-shadow 0.2s, transform 0.2s;
 
   @media (max-width: 1024px) {
@@ -4267,33 +4276,18 @@
   }
 
   &:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
   }
 }
 
 .facilityImageWrapper {
   width: 100%;
-  height: 200px;
+  height: 180px;
   overflow: hidden;
-  border-radius: 8px 8px 0 0;
 
   @media (max-width: 1024px) {
     height: 160px;
-    border-radius: 10px 10px 0 0;
-  }
-
-  @media (max-width: 768px) {
-    height: 180px;
-    border-radius: 8px 8px 0 0;
-  }
-
-  @media (max-width: 600px) {
-    height: 200px;
-  }
-
-  @media (max-width: 480px) {
-    height: 180px;
   }
 }
 
@@ -4301,11 +4295,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
-
-  .facilityCard:hover & {
-    transform: scale(1.05);
-  }
 }
 
 .facilityCardContent {
@@ -5135,7 +5124,7 @@
   align-items: flex-start;
   border-radius: 20px;
   padding: 1px;
-  opacity: 0.3;
+  // opacity: 0.1;
   /* Low opacity for side cards */
   transform: scale(0.85);
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -5159,7 +5148,7 @@
 .activeTestimonialWrapper {
   z-index: 10;
   border-radius: 20px;
-  border: 1.5px solid #FF8B71;
+  border: 1px solid #FF8B71;
   /* Coral border */
   transform: scale(1) !important;
   opacity: 1 !important;
@@ -5188,8 +5177,10 @@
   box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
 
   .activeTestimonialWrapper & {
-    background-color: #FFF9F4;
-    /* Light peach/beige background for focused card */
+    background-color: #FEF6F0;
+    /* Pale orange background */
+    border: 1px solid #FFBE9D;
+    /* Light orange border */
   }
 
   @media (max-width: 1024px) {

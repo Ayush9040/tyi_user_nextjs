@@ -354,14 +354,7 @@ export default function CourseDetailPage() {
         icon: card.icon || '/icons/bhavas-of-buddhi.svg'
     })) || []
 
-    const facilitiesSection = courseData.sections.find((s: any) => s.title?.toLowerCase().includes('facilities'))
-    const apiFacilities = facilitiesSection?.cards?.map((card: any) => ({
-        title: card.title,
-        description: card.desc?.replace(/<[^>]*>?/gm, '') || '',
-        image: card.icon || '/course-detail/hostel.webp'
-    })) || []
-
-    const facilitiesData = apiFacilities.length > 0 ? apiFacilities : [
+    const facilitiesData = [
         {
             title: 'Hostel',
             description: 'Comfortable on-campus stay designed for rest, discipline, and focused learning.',
@@ -384,14 +377,7 @@ export default function CourseDetailPage() {
         }
     ]
 
-    const testimonialsSection = courseData.sections.find((s: any) => s.title?.toLowerCase().includes('testimonial'))
-    const apiTestimonials = testimonialsSection?.cards?.map((card: any) => ({
-        name: card.title,
-        text: card.desc?.replace(/<[^>]*>?/gm, '') || '',
-        image: card.icon || '/course-detail/testimonial.webp'
-    })) || []
-
-    const testimonialsData = apiTestimonials.length > 0 ? apiTestimonials : [
+    const testimonialsData = [
         {
             name: 'Malavika Krishnamurthy',
             text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
@@ -1339,73 +1325,70 @@ export default function CourseDetailPage() {
                 )}
 
                 {/* Facilities of the Institute Section */}
-                {facilitiesSection && (
-                    <section className={styles.facilitiesSectionOuter}>
-                        <div className={styles.facilitiesLogo}>
-                            <span className={styles.pratyaharaText}>प्रत्याहार</span>
-                        </div>
-                        <div className={styles.facilitiesSection}>
-                            <div className={styles.facilitiesHeader}>
-                                <div className={styles.facilitiesHeaderContent}>
-                                    <h2 className={styles.facilitiesTitle}>{facilitiesSection?.title || 'Facilities of the Institute'}</h2>
-                                    <p className={styles.facilitiesSubtitle}>
-                                        {facilitiesSection?.subTitle || facilitiesSection?.desc?.replace(/<[^>]*>?/gm, '') || 'Spaces designed to support learning, practice, and inner growth'}
-                                    </p>
-                                    <Link href="#" className={styles.exploreMoreLink}>
-                                        Explore more
-                                        <Image
-
-                                            src="/icons/arrow_tilt.svg"
-                                            alt=""
-                                            width={16}
-                                            height={16}
-                                            className={styles.arrowIcon}
-                                            unoptimized
-
-
-                                        />
-                                    </Link>
-                                </div>
+                <section className={styles.facilitiesSectionOuter}>
+                    <div className={styles.facilitiesLogo}>
+                        <span className={styles.pratyaharaText}>प्रत्याहार</span>
+                    </div>
+                    <div className={styles.facilitiesSection}>
+                        <div className={styles.facilitiesHeader}>
+                            <div className={styles.facilitiesHeaderContent}>
+                                <h2 className={styles.facilitiesTitle}>Facilities of the Institute</h2>
+                                <p className={styles.facilitiesSubtitle}>
+                                    Spaces designed to support learning, practice, and inner growth
+                                </p>
+                                <Link href="#" className={styles.exploreMoreLink}>
+                                    Explore more
+                                    <Image
+                                        src="/icons/arrow_tilt.svg"
+                                        alt=""
+                                        width={16}
+                                        height={16}
+                                        className={styles.arrowIcon}
+                                        unoptimized
+                                    />
+                                </Link>
                             </div>
-                            {isMobile ? (
-                                <div className={styles.facilitiesMobileSliderWrapper}>
-                                    <div className={styles.facilitiesMobileSlider}>
-                                        <div
-                                            className={styles.facilitiesMobileTrack}
-                                            style={{ transform: `translateX(-${facilitiesActiveIndex * 100}%)` }}
-                                        >
-                                            {facilitiesData.map((facility: any, index: number) => (
-                                                <div key={index} className={styles.facilitiesMobileCard}>
-                                                    <div className={styles.facilityImageWrapper}>
-                                                        <Image
-                                                            src={facility.image}
-                                                            alt={facility.title}
-                                                            width={300}
-                                                            height={200}
-                                                            className={styles.facilityImage}
-                                                            unoptimized
-                                                        />
-                                                    </div>
-                                                    <div className={styles.facilityCardContent}>
-                                                        <h3 className={styles.facilityCardTitle}>{facility.title}</h3>
-                                                        <p className={styles.facilityCardDescription}>{facility.description}</p>
-                                                    </div>
+                        </div>
+                        {isMobile ? (
+                            <div className={styles.facilitiesMobileSliderWrapper}>
+                                <div className={styles.facilitiesMobileSlider}>
+                                    <div
+                                        className={styles.facilitiesMobileTrack}
+                                        style={{ transform: `translateX(-${facilitiesActiveIndex * 100}%)` }}
+                                    >
+                                        {facilitiesData.map((facility: any, index: number) => (
+                                            <div key={index} className={styles.facilitiesMobileCard}>
+                                                <div className={styles.facilityImageWrapper}>
+                                                    <Image
+                                                        src={facility.image}
+                                                        alt={facility.title}
+                                                        width={300}
+                                                        height={200}
+                                                        className={styles.facilityImage}
+                                                        unoptimized
+                                                    />
                                                 </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                    <div className={styles.facilitiesPagination}>
-                                        {facilitiesData.map((_: any, index: number) => (
-                                            <button
-                                                key={index}
-                                                className={`${styles.paginationDot} ${facilitiesActiveIndex === index ? styles.activeDot : ''}`}
-                                                onClick={() => setFacilitiesActiveIndex(index)}
-                                                aria-label={`Go to slide ${index + 1}`}
-                                            />
+                                                <div className={styles.facilityCardContent}>
+                                                    <h3 className={styles.facilityCardTitle}>{facility.title}</h3>
+                                                    <p className={styles.facilityCardDescription}>{facility.description}</p>
+                                                </div>
+                                            </div>
                                         ))}
                                     </div>
                                 </div>
-                            ) : (
+                                <div className={styles.facilitiesPagination}>
+                                    {facilitiesData.map((_: any, index: number) => (
+                                        <button
+                                            key={index}
+                                            className={`${styles.paginationDot} ${facilitiesActiveIndex === index ? styles.activeDot : ''}`}
+                                            onClick={() => setFacilitiesActiveIndex(index)}
+                                            aria-label={`Go to slide ${index + 1}`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        ) : (
+                            <div className={styles.facilitiesCardsWrapper}>
                                 <div className={styles.facilitiesCards}>
                                     {facilitiesData.map((facility: any, index: number) => (
                                         <div key={index} className={styles.facilityCard}>
@@ -1426,13 +1409,20 @@ export default function CourseDetailPage() {
                                         </div>
                                     ))}
                                 </div>
-                            )}
-
-                            {/* Pagination Dots */}
-
-                        </div>
-                    </section>
-                )}
+                                <div className={styles.facilitiesPagination}>
+                                    {facilitiesData.map((_: any, index: number) => (
+                                        <button
+                                            key={index}
+                                            className={`${styles.paginationDot} ${facilitiesActiveIndex === index ? styles.activeDot : ''}`}
+                                            onClick={() => setFacilitiesActiveIndex(index)}
+                                            aria-label={`Go to slide ${index + 1}`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </section>
 
                 {/* Meet Our Mentors Section */}
                 {mentorsSection && (
@@ -1557,82 +1547,25 @@ export default function CourseDetailPage() {
                 )}
 
                 {/* Testimonials From Our Students Section */}
-                {testimonialsSection && (
-                    <section className={styles.testimonialsSectionOuter}>
-                        <div className={styles.testimonialsSection}>
-                            <div className={styles.testimonialsContainer}>
-                                <h2 className={styles.testimonialsTitle}>{testimonialsSection?.title || 'Testimonials From Our Students'}</h2>
-                                <p className={styles.testimonialsSubtitle}>
-                                    {testimonialsSection?.subTitle || testimonialsSection?.desc?.replace(/<[^>]*>?/gm, '') || 'Hear directly from students who experienced the transformation'}
-                                </p>
+                <section className={styles.testimonialsSectionOuter}>
+                    <div className={styles.testimonialsSection}>
+                        <div className={styles.testimonialsContainer}>
+                            <h2 className={styles.testimonialsTitle}>Testimonials From Our Students</h2>
+                            <p className={styles.testimonialsSubtitle}>
+                                Hear directly from students who experienced the transformation
+                            </p>
 
-                                {isMobile ? (
-                                    <div className={styles.testimonialsMobileSliderWrapper}>
-                                        <div className={styles.testimonialsMobileSlider}>
-                                            <div
-                                                className={styles.testimonialsMobileTrack}
-                                                style={{ transform: `translateX(-${testimonialPage * 100}%)` }}
-                                            >
-                                                {testimonialsData.map((testimonial: any, index: number) => (
-                                                    <div key={index} className={styles.testimonialsMobileCard}>
-                                                        <div className={styles.testimonialMobileCardInner} style={{ border: '1px solid #FFBE9D', background: '#FDF6F1' }}>
-                                                            <div className={styles.testimonialProfileWrapperMobile}>
-                                                                <Image
-                                                                    src={testimonial.image}
-                                                                    alt="Student"
-                                                                    width={80}
-                                                                    height={80}
-                                                                    className={styles.testimonialProfileImage}
-                                                                    unoptimized
-                                                                />
-                                                            </div>
-                                                            <h3 className={styles.testimonialNameMobile}>{testimonial.name}</h3>
-                                                            <p className={styles.testimonialTextMobile}>
-                                                                {testimonial.text} <Link href="#" className={styles.readMoreLink}>Read More</Link>
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        </div>
-                                        <div className={styles.testimonialsPagination}>
-                                            {testimonialsData.map((_: any, index: number) => (
-                                                <button
-                                                    key={index}
-                                                    className={`${styles.testimonialDot} ${testimonialPage === index ? styles.activeTestimonialDot : ''}`}
-                                                    onClick={() => setTestimonialPage(index)}
-                                                    aria-label={`Go to testimonial ${index + 1}`}
-                                                />
-                                            ))}
-                                        </div>
-                                    </div>
-                                ) : (
-                                    <div
-                                        className={styles.testimonialsCarouselContainer}
-                                        onTouchStart={onTouchStart}
-                                        onTouchMove={onTouchMove}
-                                        onTouchEnd={onTouchEnd}
-                                        onMouseDown={onMouseDown}
-                                        onMouseMove={onMouseMove}
-                                        onMouseUp={onMouseUp}
-                                        onMouseLeave={onMouseLeave}
-                                        onWheel={onWheel}
-                                    >
+                            {isMobile ? (
+                                <div className={styles.testimonialsMobileSliderWrapper}>
+                                    <div className={styles.testimonialsMobileSlider}>
                                         <div
-                                            className={styles.testimonialsCarousel}
-                                            style={{
-                                                transform: `translateX(calc(50% - ${typeof window !== 'undefined' && window.innerWidth <= 1024
-                                                    ? testimonialPage * 440 + 210
-                                                    : testimonialPage * 615 + 292.5}px))`
-                                            }}
+                                            className={styles.testimonialsMobileTrack}
+                                            style={{ transform: `translateX(-${testimonialPage * 100}%)` }}
                                         >
                                             {testimonialsData.map((testimonial: any, index: number) => (
-                                                <div
-                                                    key={index}
-                                                    className={`${styles.testimonialCardWrapper} ${testimonialPage === index ? styles.activeTestimonialWrapper : ''}`}
-                                                >
-                                                    <div className={styles.testimonialCard}>
-                                                        <div className={styles.testimonialProfileWrapper}>
+                                                <div key={index} className={styles.testimonialsMobileCard}>
+                                                    <div className={styles.testimonialMobileCardInner} style={{ border: '1px solid #FFBE9D', background: '#FDF6F1' }}>
+                                                        <div className={styles.testimonialProfileWrapperMobile}>
                                                             <Image
                                                                 src={testimonial.image}
                                                                 alt="Student"
@@ -1642,34 +1575,84 @@ export default function CourseDetailPage() {
                                                                 unoptimized
                                                             />
                                                         </div>
-                                                        <h3 className={styles.testimonialName}>{testimonial.name}</h3>
-                                                        <p className={styles.testimonialText}>
+                                                        <h3 className={styles.testimonialNameMobile}>{testimonial.name}</h3>
+                                                        <p className={styles.testimonialTextMobile}>
                                                             {testimonial.text} <Link href="#" className={styles.readMoreLink}>Read More</Link>
                                                         </p>
                                                     </div>
                                                 </div>
                                             ))}
                                         </div>
-
-                                        <div className={styles.testimonialsPagination}>
-                                            {testimonialsData.map((_: any, index: number) => (
-                                                <button
-                                                    key={index}
-                                                    className={`${styles.testimonialDot} ${testimonialPage === index ? styles.activeTestimonialDot : ''}`}
-                                                    onClick={() => setTestimonialPage(index)}
-                                                    aria-label={`Go to testimonial ${index + 1}`}
-                                                />
-                                            ))}
-                                        </div>
                                     </div>
-                                )}
+                                    <div className={styles.testimonialsPagination}>
+                                        {testimonialsData.map((_: any, index: number) => (
+                                            <button
+                                                key={index}
+                                                className={`${styles.testimonialDot} ${testimonialPage === index ? styles.activeTestimonialDot : ''}`}
+                                                onClick={() => setTestimonialPage(index)}
+                                                aria-label={`Go to testimonial ${index + 1}`}
+                                            />
+                                        ))}
+                                    </div>
+                                </div>
+                            ) : (
+                                <div
+                                    className={styles.testimonialsCarouselContainer}
+                                    onTouchStart={onTouchStart}
+                                    onTouchMove={onTouchMove}
+                                    onTouchEnd={onTouchEnd}
+                                    onMouseDown={onMouseDown}
+                                    onMouseMove={onMouseMove}
+                                    onMouseUp={onMouseUp}
+                                    onMouseLeave={onMouseLeave}
+                                    onWheel={onWheel}
+                                >
+                                    <div
+                                        className={styles.testimonialsCarousel}
+                                        style={{
+                                            transform: `translateX(calc(50% - ${testimonialPage * 615 + 292.5}px))`
+                                        }}
+                                    >
+                                        {testimonialsData.map((testimonial: any, index: number) => (
+                                            <div
+                                                key={index}
+                                                className={`${styles.testimonialCardWrapper} ${testimonialPage === index ? styles.activeTestimonialWrapper : ''}`}
+                                            >
+                                                <div className={styles.testimonialCard}>
+                                                    <div className={styles.testimonialProfileWrapper}>
+                                                        <Image
+                                                            src={testimonial.image}
+                                                            alt="Student"
+                                                            width={80}
+                                                            height={80}
+                                                            className={styles.testimonialProfileImage}
+                                                            unoptimized
+                                                        />
+                                                    </div>
+                                                    <h3 className={styles.testimonialName}>{testimonial.name}</h3>
+                                                    <p className={styles.testimonialText}>
+                                                        {testimonial.text} <Link href="#" className={styles.readMoreLink}>Read More</Link>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
 
-                                {/* Pagination Dots */}
-
-                            </div>
+                                    <div className={styles.testimonialsPagination}>
+                                        {testimonialsData.map((_: any, index: number) => (
+                                            <button
+                                                key={index}
+                                                className={`${styles.testimonialDot} ${testimonialPage === index ? styles.activeTestimonialDot : ''}`}
+                                                onClick={() => setTestimonialPage(index)}
+                                                aria-label={`Go to testimonial ${index + 1}`}
+                                            />
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
                         </div>
-                    </section>
-                )}
+                    </div>
+                </section>
 
                 {/* Globally Recognised Certification Section */}
                 {certificationsSection && (
