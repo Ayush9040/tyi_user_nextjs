@@ -1205,67 +1205,65 @@ export default function CourseDetailPage() {
                             </p>
 
                             {isMobile ? (
-                                <div className={styles.benefitsMobileLayout}>
-                                    <div className={styles.highlightedBenefitUnit}>
-                                        <div className={styles.benefitsImageWrapperMobile}>
-                                            <Image
-                                                src={benefits[selectedBenefit].image}
-                                                alt="Benefits"
-                                                width={600}
-                                                height={800}
-                                                className={styles.benefitsImage}
-                                                unoptimized
-                                            />
-                                        </div>
+                                <div className={styles.benefitsMobileListOnly}>
+                                    {benefits.map((benefit: any, index: number) => {
+                                        const isActive = index === selectedBenefit
 
-                                        {benefits.length > 0 && selectedBenefit < benefits.length && (
-                                            <div className={styles.benefitCardHighlighted}>
-                                                <div className={styles.benefitIconWrapper}>
-                                                    <Image
-                                                        src={benefits[selectedBenefit].icon}
-                                                        alt={benefits[selectedBenefit].title}
-                                                        width={32}
-                                                        height={32}
-                                                        className={styles.benefitIcon}
-                                                        unoptimized
-                                                    />
-                                                </div>
-                                                <div className={styles.benefitContentWrapper}>
-                                                    <h3 className={styles.benefitCardTitle}>{benefits[selectedBenefit].title}</h3>
-                                                    <p className={styles.benefitCardDescription}>
-                                                        {benefits[selectedBenefit].description}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    <div className={styles.benefitsMobileList}>
-                                        {benefits.map((benefit: any, index: number) => {
-                                            const isActive = index === selectedBenefit
-                                            if (isActive) return null
-
-                                            return (
-                                                <div
-                                                    key={index}
-                                                    className={styles.benefitItem}
-                                                    onClick={() => setSelectedBenefit(index)}
-                                                >
-                                                    <div className={styles.benefitIconWrapper}>
-                                                        <Image
-                                                            src={benefit.icon}
-                                                            alt={benefit.title}
-                                                            width={24}
-                                                            height={24}
-                                                            className={styles.benefitIcon}
-                                                            unoptimized
-                                                        />
+                                        return (
+                                            <div
+                                                key={index}
+                                                className={`${styles.benefitMobileItemWrapper} ${isActive ? styles.expanded : ''}`}
+                                                onClick={() => setSelectedBenefit(index)}
+                                            >
+                                                {isActive ? (
+                                                    <div className={styles.highlightedBenefitUnit}>
+                                                        <div className={styles.benefitsImageWrapperMobile}>
+                                                            <Image
+                                                                src={benefit.image}
+                                                                alt={benefit.title}
+                                                                width={600}
+                                                                height={800}
+                                                                className={styles.benefitsImage}
+                                                                unoptimized
+                                                            />
+                                                        </div>
+                                                        <div className={styles.benefitCardHighlighted}>
+                                                            <div className={styles.benefitHeaderMobile}>
+                                                                <div className={styles.benefitIconWrapper}>
+                                                                    <Image
+                                                                        src={benefit.icon}
+                                                                        alt={benefit.title}
+                                                                        width={32}
+                                                                        height={32}
+                                                                        className={styles.benefitIcon}
+                                                                        unoptimized
+                                                                    />
+                                                                </div>
+                                                                <h3 className={styles.benefitCardTitle}>{benefit.title}</h3>
+                                                            </div>
+                                                            <p className={styles.benefitCardDescription}>
+                                                                {benefit.description}
+                                                            </p>
+                                                        </div>
                                                     </div>
-                                                    <span className={styles.benefitText}>{benefit.title}</span>
-                                                </div>
-                                            )
-                                        })}
-                                    </div>
+                                                ) : (
+                                                    <div className={styles.benefitItem}>
+                                                        <div className={styles.benefitIconWrapper}>
+                                                            <Image
+                                                                src={benefit.icon}
+                                                                alt={benefit.title}
+                                                                width={24}
+                                                                height={24}
+                                                                className={styles.benefitIcon}
+                                                                unoptimized
+                                                            />
+                                                        </div>
+                                                        <span className={styles.benefitText}>{benefit.title}</span>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )
+                                    })}
                                 </div>
                             ) : (
                                 <div className={styles.benefitsContent}>
