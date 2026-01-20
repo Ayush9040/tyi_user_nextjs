@@ -83,7 +83,7 @@
 
 .contentWrapper {
   width: 1280px;
-  height: 973px;
+  height: auto;
   display: flex;
   gap: 40px;
   position: relative;
@@ -369,7 +369,7 @@
   width: 786px;
   height: 126px;
   background: #FFFFFF;
-  border: 1px solid #FFCDC4;
+  border: 1px solid #FF6347;
   border-radius: 17.07px;
   display: flex;
   align-items: center;
@@ -659,9 +659,17 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E5E5E5;
+
+  &:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
 
   @media (max-width: 1024px) {
     gap: 8px;
+    padding-bottom: 12px;
   }
 }
 
@@ -764,6 +772,8 @@
   background-color: #CA4625;
   color: #FFFFFF;
   border: none;
+  outline: none;
+  text-decoration: underline;
   padding: 14px 24px;
   font-size: 16px;
   font-weight: 600;
@@ -776,7 +786,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 24px;
   width: 100%;
 
   @media (max-width: 1024px) {
@@ -784,6 +794,7 @@
     padding: 12px 20px;
     font-size: 14px;
     gap: 8px;
+    margin-top: 16px;
   }
 
   &:hover {
@@ -949,13 +960,13 @@
 .summaryBoxMobileWrapper {
   position: relative;
   width: 100%;
-  border: 1px solid #FF8B71; // More vibrant coral/orange border
-  border-radius: 16px; // More rounded
+  border: 1px solid #FF8B71;
+  border-radius: 16px;
   background: #FFFFFF;
   margin-top: 12px;
   overflow: hidden;
-  // padding: 28px 20px 36px 20px;
   box-sizing: border-box;
+  user-select: none;
 }
 
 .summaryBoxMobileSlider {
@@ -970,10 +981,11 @@
 }
 
 .summaryBoxMobilePage {
-  width: 50%; // one page
+  width: 50%;
   display: flex;
   align-items: center;
   justify-content: space-around;
+  flex-shrink: 0;
 }
 
 .summaryItemMobile {
@@ -1117,7 +1129,7 @@
   max-width: 1440px;
   min-height: auto;
   background: linear-gradient(180deg, #FFF1E4 0%, #FFFFFF 31.33%);
-  padding: 80px 80px;
+  // padding: 80px 80px;
   margin: 20px auto 0 auto;
   display: flex;
   justify-content: center;
@@ -1173,7 +1185,6 @@
 
 .uniqueOfferingsContainer {
   width: 100%;
-  max-width: 1280px;
   height: auto;
   display: flex;
   flex-direction: column;
@@ -1193,22 +1204,26 @@
   color: #000000;
   text-align: center;
   margin: 0;
+  margin-top: 24px;
   line-height: 1.2;
 
   @media (max-width: 1024px) {
     font-size: 28px;
+    margin-top: 20px;
   }
 
   // Tablet (768px)
   @media (max-width: 768px) {
     font-size: 26px;
     line-height: 1.3;
+    margin-top: 16px;
   }
 
   // Large mobile (480px)
   @media (max-width: 480px) {
     font-size: 24px;
     line-height: 1.3;
+    margin-top: 12px;
   }
 
   // Medium mobile (375px)
@@ -1615,26 +1630,6 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-
-  // Tablet (768px)
-  @media (max-width: 768px) {
-    padding: 48px 20px;
-  }
-
-  // Large mobile (480px)
-  @media (max-width: 480px) {
-    padding: 40px 16px;
-  }
-
-  // Medium mobile (375px)
-  @media (max-width: 375px) {
-    padding: 36px 16px;
-  }
-
-  // Small mobile (320px)
-  @media (max-width: 320px) {
-    padding: 32px 12px;
-  }
 }
 
 .curriculumContainer {
@@ -1646,11 +1641,13 @@
 
   @media (max-width: 1024px) {
     gap: 32px;
+    padding: 0 32px;
   }
 
   // Tablet (768px)
   @media (max-width: 768px) {
     gap: 28px;
+    padding: 0 20px;
   }
 
   // Large mobile (480px)
@@ -1710,28 +1707,42 @@
 
 .curriculumLogo {
   position: absolute;
-  top: 8px;
-  left: -68px;
-  z-index: 1;
-  width: 210px;
-  height: 59px;
-  opacity: 1;
+  top: 0px;
+  left: -20px;
+  z-index: 0;
+  width: max-content;
+  height: auto;
+  opacity: 0.35;
+  pointer-events: none;
+
+  @media (max-width: 1366px) {
+    left: -10px;
+    top: 5px;
+  }
 
   @media (max-width: 1024px) {
-    width: 160px;
-    height: 45px;
-    left: 0;
-    top: 0;
+    left: 20px; // Inside padding on mobile
+    top: 5px;
   }
 
   @media (max-width: 768px) {
-    left: -24px;
-    top: 0;
+    left: 15px;
+    top: 0px;
   }
 
   @media (max-width: 480px) {
-    left: -16px;
-    top: -25px;
+    left: 12px;
+    top: 0px;
+  }
+
+  @media (max-width: 375px) {
+    left: 10px;
+    top: 0px;
+  }
+
+  @media (max-width: 320px) {
+    left: 8px;
+    top: 0px;
   }
 }
 
@@ -1748,46 +1759,52 @@
 
   @media (max-width: 1024px) {
     gap: 8px;
+    align-items: center; // Ensure centered on mobile
+    text-align: center;
   }
 
   @media (max-width: 768px) {
     gap: 8px;
+    align-items: center;
+    text-align: center;
   }
 }
 
 .curriculumTitle {
   font-size: 36px;
   font-weight: 700;
-  color: #000000;
+  color: #0D0D0D;
   margin: 0;
+  margin-top: 24px;
   line-height: 1.2;
 
   @media (max-width: 1024px) {
-    font-size: 28px;
+    font-size: 32px;
+    margin-top: 20px;
   }
 
   // Tablet (768px)
   @media (max-width: 768px) {
-    font-size: 26px;
-    line-height: 1.3;
+    font-size: 30px;
+    line-height: 1.2;
+    margin-top: 16px;
   }
 
   // Large mobile (480px)
   @media (max-width: 480px) {
-    font-size: 24px;
-    line-height: 1.3;
+    font-size: 28px;
+    line-height: 1.2;
+    margin-top: 12px;
   }
 
   // Medium mobile (375px)
   @media (max-width: 375px) {
-    font-size: 22px;
-    line-height: 1.3;
+    font-size: 24px;
   }
 
   // Small mobile (320px)
   @media (max-width: 320px) {
-    font-size: 20px;
-    line-height: 1.3;
+    font-size: 22px;
   }
 }
 
@@ -1796,15 +1813,14 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  flex-wrap: wrap;
+  flex-wrap: wrap; // Allow wrapping but try to stay rows
 
   @media (max-width: 1024px) {
     gap: 8px;
   }
 
   @media (max-width: 768px) {
-    flex-direction: column;
-    gap: 8px;
+    gap: 10px; // Slightly more gap for wrapping
   }
 }
 
@@ -1847,35 +1863,21 @@
 .viewFullSyllabusLink {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   color: #FF6347;
   text-decoration: underline;
   font-weight: 500;
   font-size: 16px;
   white-space: nowrap;
 
+  .arrowIcon {
+    width: 14px;
+    height: 14px;
+    filter: none; // Keep brand orange icon as is
+  }
+
   @media (max-width: 1024px) {
     font-size: 14px;
-  }
-
-  // Tablet (768px)
-  @media (max-width: 768px) {
-    font-size: 15px;
-  }
-
-  // Large mobile (480px)
-  @media (max-width: 480px) {
-    font-size: 14px;
-  }
-
-  // Medium mobile (375px)
-  @media (max-width: 375px) {
-    font-size: 13px;
-  }
-
-  // Small mobile (320px)
-  @media (max-width: 320px) {
-    font-size: 13px;
   }
 
   &:hover {
@@ -1915,13 +1917,17 @@
 
 .curriculumModule {
   background-color: #FFFFFF;
-  border: 1px solid #D9D9D9;
-  border-radius: 8px;
+  border: 1px solid #E2E2E2;
+  border-radius: 12px;
   overflow: hidden;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.04);
+  margin-bottom: 4px; // Slight breathing room
 
   &.expanded {
     background-color: #FFF8F1;
+    border-color: #FFBE9D;
+    box-shadow: 0px 8px 16px rgba(255, 139, 113, 0.08);
   }
 }
 
@@ -1941,26 +1947,14 @@
 
   // Tablet (768px)
   @media (max-width: 768px) {
-    padding: 20px 18px;
-    gap: 14px;
+    padding: 24px 20px;
+    gap: 16px;
   }
 
   // Large mobile (480px)
   @media (max-width: 480px) {
-    padding: 18px 16px;
-    gap: 12px;
-  }
-
-  // Medium mobile (375px)
-  @media (max-width: 375px) {
-    padding: 16px 14px;
-    gap: 12px;
-  }
-
-  // Small mobile (320px)
-  @media (max-width: 320px) {
-    padding: 14px 12px;
-    gap: 10px;
+    padding: 20px 16px;
+    gap: 14px;
   }
 
   .expanded & {
@@ -1980,17 +1974,33 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px; // Reduced gap for tighter look
 
   @media (max-width: 1024px) {
-    gap: 8px;
+    gap: 4px;
+  }
+}
+
+.moduleSubtitle {
+  font-size: 15px;
+  color: #595959;
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 400;
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 13px;
   }
 }
 
 .moduleTitle {
   font-size: 18px;
   font-weight: 700;
-  color: #000000;
+  color: #0D0D0D;
   margin: 0;
   line-height: 1.4;
 
@@ -2013,13 +2023,7 @@
 
   // Medium mobile (375px)
   @media (max-width: 375px) {
-    font-size: 15px;
-    line-height: 1.4;
-  }
-
-  // Small mobile (320px)
-  @media (max-width: 320px) {
-    font-size: 14px;
+    font-size: 16px; // Slightly larger for better readability
     line-height: 1.4;
   }
 }
@@ -2029,36 +2033,16 @@
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  color: #666666;
+  color: #CA4625; // Matching clock icon color logic
   flex-wrap: wrap;
+
+  .expanded & {
+    display: none; // Hide meta info when card is expanded as per image
+  }
 
   @media (max-width: 1024px) {
     font-size: 12px;
     gap: 6px;
-  }
-
-  // Tablet (768px)
-  @media (max-width: 768px) {
-    font-size: 13px;
-    gap: 6px;
-  }
-
-  // Large mobile (480px)
-  @media (max-width: 480px) {
-    font-size: 12px;
-    gap: 6px;
-  }
-
-  // Medium mobile (375px)
-  @media (max-width: 375px) {
-    font-size: 12px;
-    gap: 5px;
-  }
-
-  // Small mobile (320px)
-  @media (max-width: 320px) {
-    font-size: 11px;
-    gap: 4px;
   }
 }
 
@@ -2066,6 +2050,8 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+  // Apply orange filter to common black SVG icons
+  filter: invert(36%) sepia(85%) saturate(1212%) hue-rotate(338deg) brightness(85%) contrast(92%);
 
   @media (max-width: 1024px) {
     width: 14px;
@@ -2073,21 +2059,9 @@
   }
 }
 
-.moduleStatus {
-  color: #666666;
-}
-
-.moduleSeparator {
-  color: #666666;
-  margin: 0 4px;
-
-  @media (max-width: 1024px) {
-    margin: 0 2px;
-  }
-}
-
-.moduleMilestone {
-  color: #666666;
+.moduleMetaText {
+  color: #595959;
+  font-weight: 500;
 }
 
 .moduleToggle {
@@ -2137,30 +2111,16 @@
 
   // Tablet (768px)
   @media (max-width: 768px) {
-    padding: 0 18px 18px 18px;
-    padding-top: 18px;
-    gap: 18px;
+    padding: 0 18px 24px 18px;
+    padding-top: 24px;
+    gap: 24px;
   }
 
   // Large mobile (480px)
   @media (max-width: 480px) {
-    padding: 0 16px 16px 16px;
-    padding-top: 16px;
-    gap: 16px;
-  }
-
-  // Medium mobile (375px)
-  @media (max-width: 375px) {
-    padding: 0 14px 14px 14px;
-    padding-top: 14px;
-    gap: 14px;
-  }
-
-  // Small mobile (320px)
-  @media (max-width: 320px) {
-    padding: 0 12px 12px 12px;
-    padding-top: 12px;
-    gap: 12px;
+    padding: 0 16px 24px 16px;
+    padding-top: 24px;
+    gap: 24px;
   }
 }
 
@@ -2195,77 +2155,39 @@
 }
 
 .moduleItemIcon {
-  width: 48px;
-  height: 48px;
-  background-color: #FFE7D1;
+  width: 40px;
+  height: 40px;
+  background-color: #FFE8D7; // Peach background
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 
-  @media (max-width: 1024px) {
+  @media (max-width: 768px) {
     width: 40px;
     height: 40px;
   }
 
-  // Tablet (768px)
-  @media (max-width: 768px) {
-    width: 44px;
-    height: 44px;
-  }
-
-  // Large mobile (480px)
   @media (max-width: 480px) {
     width: 40px;
     height: 40px;
-  }
-
-  // Medium mobile (375px)
-  @media (max-width: 375px) {
-    width: 38px;
-    height: 38px;
-  }
-
-  // Small mobile (320px)
-  @media (max-width: 320px) {
-    width: 36px;
-    height: 36px;
   }
 }
 
 .moduleIcon {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
 
-  @media (max-width: 1024px) {
-    width: 20px;
-    height: 20px;
-  }
-
-  // Tablet (768px)
   @media (max-width: 768px) {
-    width: 22px;
-    height: 22px;
-  }
-
-  // Large mobile (480px)
-  @media (max-width: 480px) {
-    width: 20px;
-    height: 20px;
-  }
-
-  // Medium mobile (375px)
-  @media (max-width: 375px) {
-    width: 19px;
-    height: 19px;
-  }
-
-  // Small mobile (320px)
-  @media (max-width: 320px) {
     width: 18px;
     height: 18px;
+  }
+
+  @media (max-width: 480px) {
+    width: 16px;
+    height: 16px;
   }
 
   :global(path),
@@ -2279,10 +2201,10 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px; // Tighter spacing for title/desc
 
   @media (max-width: 1024px) {
-    gap: 6px;
+    gap: 2px;
   }
 }
 
@@ -2372,22 +2294,22 @@
 
 .viewMoreLink {
   color: #FF6347;
-  text-decoration: none;
-  font-weight: 500;
+  text-decoration: underline;
+  font-weight: 600;
   font-size: 16px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0;
-  text-decoration: underline;
+  padding: 4px 0;
   font-family: inherit;
+  transition: opacity 0.2s;
 
-  @media (max-width: 1024px) {
-    font-size: 14px;
+  @media (max-width: 768px) {
+    font-size: 15px;
   }
 
   &:hover {
-    text-decoration: underline;
+    opacity: 0.8;
   }
 }
 
@@ -2611,22 +2533,26 @@
   color: #000000;
   margin: 0;
   text-align: center;
+  margin-top: 24px;
   line-height: 1.2;
 
   @media (max-width: 1024px) {
     font-size: 28px;
+    margin-top: 20px;
   }
 
   // Tablet (768px)
   @media (max-width: 768px) {
     font-size: 26px;
     line-height: 1.3;
+    margin-top: 16px;
   }
 
   // Large mobile (480px)
   @media (max-width: 480px) {
     font-size: 24px;
     line-height: 1.3;
+    margin-top: 12px;
   }
 
   // Medium mobile (375px)
@@ -3033,27 +2959,19 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 80px 80px;
-  max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
   position: relative;
 
-  @media (max-width: 1366px) {
-    padding: 60px 40px;
-  }
-
   @media (max-width: 1024px) {
-    padding: 50px 32px;
     gap: 20px;
   }
 
   @media (max-width: 768px) {
-    padding: 40px 24px;
     gap: 16px;
   }
 
   @media (max-width: 480px) {
-    padding: 32px 16px;
     gap: 16px;
   }
 }
@@ -3061,26 +2979,41 @@
 .benefitsLogo {
   position: absolute;
   top: 5px;
-  left: -80px;
-  z-index: 1;
-  display: inline-block;
+  left: -20px;
+  z-index: 0;
   width: max-content;
   height: auto;
-  opacity: 1;
+  opacity: 0.35;
   overflow: visible;
+  pointer-events: none;
+
+  @media (max-width: 1366px) {
+    left: -10px;
+  }
 
   @media (max-width: 1024px) {
-    left: 0;
-    top: 0;
+    left: 0px;
+    top: 5px;
   }
 
   @media (max-width: 768px) {
-    left: -2px;
+    left: -15px;
+    top: 0px;
   }
 
   @media (max-width: 480px) {
-    left: -1px;
-    top: 3px;
+    left: -10px;
+    top: -5px;
+  }
+
+  @media (max-width: 375px) {
+    left: -12px;
+    top: -5px;
+  }
+
+  @media (max-width: 320px) {
+    left: -15px;
+    top: -5px;
   }
 }
 
@@ -3099,11 +3032,19 @@
   }
 
   @media (max-width: 768px) {
-    font-size: 48px;
+    font-size: 44px;
   }
 
   @media (max-width: 480px) {
+    font-size: 40px;
+  }
+
+  @media (max-width: 375px) {
     font-size: 36px;
+  }
+
+  @media (max-width: 320px) {
+    font-size: 32px;
   }
 }
 
@@ -3113,20 +3054,21 @@
   color: #000000;
   text-align: center;
   margin: 0;
-  margin-top: 20px;
+  margin-top: 24px;
 
   @media (max-width: 1024px) {
     font-size: 28px;
-    margin-top: 10px;
+    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
-    margin-top: 0;
+    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
     font-size: 22px;
+    margin-top: 12px;
   }
 }
 
@@ -3485,27 +3427,22 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding: 80px 80px;
-  max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
 
   @media (max-width: 1366px) {
-    padding: 60px 40px;
     gap: 28px;
   }
 
   @media (max-width: 1024px) {
-    padding: 50px 32px;
     gap: 24px;
   }
 
   @media (max-width: 768px) {
-    padding: 40px 24px;
     gap: 20px;
   }
 
   @media (max-width: 480px) {
-    padding: 32px 16px;
     gap: 16px;
   }
 }
@@ -3516,17 +3453,21 @@
   color: #000000;
   text-align: center;
   margin: 0;
+  margin-top: 24px;
 
   @media (max-width: 1024px) {
     font-size: 28px;
+    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
+    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
     font-size: 22px;
+    margin-top: 12px;
   }
 }
 
@@ -3839,6 +3780,7 @@
 .journeyMobileSliderWrapper {
   overflow: hidden;
   width: 100%;
+  user-select: none;
 }
 
 .journeyMobileSlider {
@@ -3863,6 +3805,7 @@
   flex-direction: column;
   gap: 16px;
   box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
 
   @media (max-width: 480px) {
     padding: 16px;
@@ -4040,28 +3983,23 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding: 80px 80px;
   margin: 0 auto;
-  max-width: 1280px;
+  width: 100%;
   position: relative;
 
   @media (max-width: 1366px) {
-    padding: 60px 40px;
     gap: 28px;
   }
 
   @media (max-width: 1024px) {
-    padding: 50px 32px;
     gap: 24px;
   }
 
   @media (max-width: 768px) {
-    padding: 40px 24px;
     gap: 20px;
   }
 
   @media (max-width: 480px) {
-    padding: 32px 16px;
     gap: 16px;
   }
 }
@@ -4105,17 +4043,21 @@
   color: #000000;
   text-align: center;
   margin: 0;
+  margin-top: 24px;
 
   @media (max-width: 1024px) {
     font-size: 28px;
+    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
+    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
     font-size: 22px;
+    margin-top: 12px;
   }
 }
 
@@ -4174,28 +4116,40 @@
 .facilitiesLogo {
   position: absolute;
   top: 80px;
-  right: 0px;
-  z-index: 1;
+  right: -20px;
+  z-index: 0;
   width: auto;
   height: auto;
-  opacity: 1;
+  opacity: 0.35;
+  pointer-events: none;
 
   @media (max-width: 1440px) {
-    right: 20px;
+    right: -10px;
   }
 
   @media (max-width: 1024px) {
     top: 50px;
-    right: -32px;
+    right: 0px;
   }
 
   @media (max-width: 768px) {
-    right: -2px;
+    right: -15px;
+    top: 40px;
   }
 
   @media (max-width: 480px) {
-    right: -1px;
-    top: 0;
+    right: -10px;
+    top: 25px;
+  }
+
+  @media (max-width: 375px) {
+    right: -12px;
+    top: 20px;
+  }
+
+  @media (max-width: 320px) {
+    right: -15px;
+    top: 15px;
   }
 }
 
@@ -4213,11 +4167,19 @@
   }
 
   @media (max-width: 768px) {
-    font-size: 48px;
+    font-size: 44px;
   }
 
   @media (max-width: 480px) {
+    font-size: 40px;
+  }
+
+  @media (max-width: 375px) {
     font-size: 36px;
+  }
+
+  @media (max-width: 320px) {
+    font-size: 32px;
   }
 }
 
@@ -4365,6 +4327,7 @@
   overflow: hidden;
   width: 100%;
   margin-top: 24px;
+  user-select: none;
 }
 
 .facilitiesMobileSlider {
@@ -4388,6 +4351,7 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
 
   .facilityImageWrapper {
     width: 100%;
@@ -4518,7 +4482,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 80px 80px;
+  // padding: 80px 80px;
 
   @media (max-width: 1366px) {
     padding: 60px 40px;
@@ -4556,17 +4520,21 @@
   color: #000000;
   text-align: center;
   margin: 0;
+  margin-top: 24px;
 
   @media (max-width: 1024px) {
     font-size: 28px;
+    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
+    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
     font-size: 22px;
+    margin-top: 12px;
   }
 }
 
@@ -4837,6 +4805,7 @@
   overflow: hidden;
   width: 100%;
   margin-top: 24px;
+  user-select: none;
 }
 
 .otherMentorsMobileSlider {
@@ -4856,21 +4825,24 @@
   display: flex;
   justify-content: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .mentorThumbnailMobile {
   width: calc(50% - 6px);
   height: auto;
   aspect-ratio: 151 / 167;
-  border-radius: 12px;
+  border-radius: 20px;
   overflow: hidden;
   cursor: pointer;
   position: relative;
+  padding: 0;
+  flex-shrink: 0;
 
   // Use image styles from existing class
   img {
-    width: 100%;
-    height: 100%;
+    width: 100% !important;
+    height: 100% !important;
     object-fit: cover;
   }
 }
@@ -4880,26 +4852,31 @@
 ================================ */
 
 .mentorThumbnail {
-  width: 151px;
-  height: 167px;
-  border-radius: 12px;
+  width: 151px !important;
+  height: 167px !important;
+  border-radius: 20px;
   overflow: hidden;
   cursor: pointer;
   flex-shrink: 0;
   transition: transform 0.2s ease;
   box-sizing: border-box;
-  border: 1px solid transparent;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  display: block; // Ensure it behaves like a block container
+  position: relative;
 
   @media (max-width: 1024px) {
     width: 120px;
     height: 133px;
-    border-radius: 10px;
+    border-radius: 16px;
   }
 
   @media (max-width: 768px) {
     width: 110px;
     height: 122px;
-    border-radius: 8px;
+    border-radius: 14px;
   }
 
   @media (max-width: 480px) {
@@ -4919,10 +4896,11 @@
 }
 
 .mentorThumbnailImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
   display: block;
+  border-radius: 20px; // Match container radius for safety
 }
 
 /* ===============================
@@ -4999,26 +4977,50 @@
 }
 
 .testimonialsSection {
-  padding: 40px 80px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
+  position: relative; // For watermark
+}
+
+.testimonialsLogo {
+  position: absolute;
+  top: 0px;
+  left: -20px;
+  z-index: 0;
+  width: max-content;
+  height: auto;
+  opacity: 0.35;
+  pointer-events: none;
 
   @media (max-width: 1366px) {
-    padding: 40px 40px;
+    left: -10px;
   }
 
   @media (max-width: 1024px) {
-    padding: 40px 32px;
+    left: 0px;
+    top: 5px;
   }
 
   @media (max-width: 768px) {
-    padding: 32px 24px;
+    left: -15px;
+    top: 0px;
   }
 
   @media (max-width: 480px) {
-    padding: 24px 16px;
+    left: -10px;
+    top: -5px;
+  }
+
+  @media (max-width: 375px) {
+    left: -12px;
+    top: -5px;
+  }
+
+  @media (max-width: 320px) {
+    left: -15px;
+    top: -5px;
   }
 }
 
@@ -5045,17 +5047,21 @@
   color: #000000;
   text-align: center;
   margin: 0;
+  margin-top: 24px;
 
   @media (max-width: 1024px) {
     font-size: 28px;
+    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
+    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
     font-size: 20px;
+    margin-top: 12px;
   }
 }
 
@@ -5508,7 +5514,7 @@
   overflow: hidden;
   background-color: #FBBC8D;
   box-sizing: border-box;
-  border: 2px dashed #E5A576;
+
 
   @media (max-width: 1440px) {
     width: 100%;
@@ -5520,12 +5526,10 @@
 
   @media (max-width: 768px) {
     margin-top: 12px;
-    border-width: 1.5px;
+    margin-top: 12px;
   }
 
-  @media (max-width: 480px) {
-    border-width: 1px;
-  }
+  @media (max-width: 480px) {}
 }
 
 .certificationSection {
@@ -5534,27 +5538,6 @@
   justify-content: center;
   align-items: center;
   background: #FBBC8D;
-  padding: 80px 80px 60px 80px;
-
-  @media (max-width: 1366px) {
-    padding: 60px 40px 50px 40px;
-  }
-
-  @media (max-width: 1024px) {
-    padding: 50px 32px 40px 32px;
-  }
-
-  @media (max-width: 900px) {
-    padding: 40px 24px 32px 24px;
-  }
-
-  @media (max-width: 768px) {
-    padding: 32px 24px 24px 24px;
-  }
-
-  @media (max-width: 480px) {
-    padding: 24px 16px 20px 16px;
-  }
 }
 
 .certificationContainer {
@@ -5594,17 +5577,21 @@
   color: #000000;
   text-align: center;
   margin: 0;
+  margin-top: 24px;
 
   @media (max-width: 1024px) {
     font-size: 28px;
+    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
+    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
     font-size: 20px;
+    margin-top: 12px;
   }
 }
 
@@ -5833,6 +5820,7 @@
   gap: 16px;
   align-items: center;
   margin-top: 24px;
+  margin-bottom: 30px;
 
   @media (max-width: 1024px) {
     display: grid;
@@ -5840,11 +5828,13 @@
     gap: 16px;
     width: 100%;
     margin-top: 24px;
+    margin-bottom: 60px;
     overflow-x: visible;
   }
 
   @media (max-width: 768px) {
     gap: 12px;
+    margin-bottom: 40px;
   }
 }
 
@@ -5939,8 +5929,8 @@
   width: 100%;
   max-width: 1440px;
   background-color: #FFFFFF;
-  padding: 80px 80px;
-  margin: 20px auto 0 auto;
+  // padding: 80px 80px;
+  margin: 20px auto 80px auto;
   border-radius: 16px;
   position: relative;
   box-sizing: border-box;
@@ -6007,28 +5997,43 @@
 .faqLogo {
   position: absolute;
   top: -8px;
-  left: -8px;
-  z-index: 1;
-  width: 210px;
-  opacity: 1;
+  left: -20px;
+  z-index: 0;
+  width: max-content;
+  opacity: 0.35;
   display: flex;
   align-items: center;
-  overflow: hidden;
+  overflow: visible;
+  pointer-events: none;
+
+  @media (max-width: 1366px) {
+    left: -10px;
+    top: 5px;
+  }
 
   @media (max-width: 1024px) {
-    left: 0;
-    top: 0;
-    width: 160px;
+    left: 0px;
+    top: 10px;
   }
 
   @media (max-width: 768px) {
-    left: -24px;
-    top: 0;
+    left: -15px;
+    top: 5px;
   }
 
   @media (max-width: 480px) {
-    left: -16px;
-    top: -25px;
+    left: -10px;
+    top: 0px;
+  }
+
+  @media (max-width: 375px) {
+    left: -12px;
+    top: -5px;
+  }
+
+  @media (max-width: 320px) {
+    left: -15px;
+    top: -8px;
   }
 }
 
@@ -6046,11 +6051,19 @@
   }
 
   @media (max-width: 768px) {
-    font-size: 48px;
+    font-size: 44px;
   }
 
   @media (max-width: 480px) {
+    font-size: 40px;
+  }
+
+  @media (max-width: 375px) {
     font-size: 36px;
+  }
+
+  @media (max-width: 320px) {
+    font-size: 32px;
   }
 }
 
@@ -6077,17 +6090,21 @@
   color: #333333;
   margin: 0;
   text-align: center;
+  margin-top: 24px;
 
   @media (max-width: 1024px) {
     font-size: 28px;
+    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
+    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
     font-size: 20px;
+    margin-top: 12px;
   }
 }
 
@@ -6331,11 +6348,6 @@
 ================================ */
 
 @media (max-width: 768px) {
-  .faqLogo {
-    justify-content: center;
-    top: -8px;
-    left: -25px;
-  }
 
   .dhaaranaText {
     text-align: center;
@@ -6353,11 +6365,6 @@
     min-height: 24px;
   }
 
-  .faqLogo {
-    justify-content: center;
-    top: -8px;
-    left: -35px;
-  }
 
   .dhaaranaText {
     text-align: center;
@@ -6402,8 +6409,13 @@
   }
 
   @media (max-width: 480px) {
-    width: 330px;
+    width: 92%;
     padding: 24px 16px;
+  }
+
+  @media (max-width: 375px) {
+    width: 95%;
+    padding: 20px 12px;
   }
 }
 
@@ -6447,6 +6459,31 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, 1fr); // Maintain 2 columns
+    gap: 8px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 4px;
+
+    &::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #FF8B71;
+      border-radius: 4px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    gap: 6px;
+  }
 }
 
 .dateOption {
@@ -6458,6 +6495,14 @@
   cursor: pointer;
   transition: all 0.2s ease;
   background-color: #FDFBF9;
+
+  @media (max-width: 480px) {
+    padding: 8px; // Less padding for 2-col on mobile
+  }
+
+  @media (max-width: 360px) {
+    padding: 6px;
+  }
 }
 
 .dateOptionSelected {
@@ -6491,6 +6536,10 @@
   display: flex;
   align-items: flex-start;
   gap: 6px;
+
+  @media (max-width: 480px) {
+    gap: 4px;
+  }
 }
 
 .calendarIcon,
@@ -6501,6 +6550,11 @@
   margin-top: 2px;
   color: #000000;
   // filter: brightness(0) opacity(0.4);
+
+  @media (max-width: 480px) {
+    width: 12px;
+    height: 12px;
+  }
 }
 
 .dateOptionDate,
@@ -6510,6 +6564,14 @@
   color: #000000;
   margin: 0;
   font-weight: 500;
+
+  @media (max-width: 480px) {
+    font-size: 9.5px; // Smaller to fit 2 columns
+  }
+
+  @media (max-width: 360px) {
+    font-size: 8.5px;
+  }
 }
 
 .modalCloseButton {

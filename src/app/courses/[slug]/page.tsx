@@ -69,7 +69,8 @@ export default function CourseDetailPage() {
 
     const [activeTab, setActiveTab] = useState('Overview')
     const [expandedModule, setExpandedModule] = useState<number | null>(0)
-    const [showDailySchedule, setShowDailySchedule] = useState(false)
+    const [isCurriculumExpanded, setIsCurriculumExpanded] = useState(false)
+    const [isScheduleExpanded, setIsScheduleExpanded] = useState(false)
     const [testimonialPage, setTestimonialPage] = useState(1)
     const [touchStart, setTouchStart] = useState<number | null>(null)
     const [touchEnd, setTouchEnd] = useState<number | null>(null)
@@ -82,7 +83,6 @@ export default function CourseDetailPage() {
     const [selectedCertificate, setSelectedCertificate] = useState(0)
     const [isMobileUniqueOfferings, setIsMobileUniqueOfferings] = useState(false)
     const [isMobile, setIsMobile] = useState(false)
-    const [showAfternoonSchedule, setShowAfternoonSchedule] = useState(false)
     const [uniqueOfferingsActiveIndex, setUniqueOfferingsActiveIndex] = useState(0)
     const [journeyActiveIndex, setJourneyActiveIndex] = useState(0)
     const [summaryActiveIndex, setSummaryActiveIndex] = useState(0)
@@ -174,17 +174,75 @@ export default function CourseDetailPage() {
         }
     }
 
+    // Intersection Observer to update active tab based on scroll position
+    useEffect(() => {
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -70% 0px', // Trigger when section is 20% from top
+            threshold: 0
+        }
+
+        const observerCallback = (entries: IntersectionObserverEntry[]) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const sectionId = entry.target.id
+                    const tabMap: { [key: string]: string } = {
+                        'overview': 'Overview',
+                        'unique-offerings': 'Unique Offerings',
+                        'curriculum': 'Curriculum',
+                        'certification': 'Certificate',
+                        'refund-policy': 'Refund Policy'
+                    }
+
+                    const tabName = tabMap[sectionId]
+                    if (tabName && tabs.includes(tabName)) {
+                        setActiveTab(tabName)
+                    }
+                }
+            })
+        }
+
+        const observer = new IntersectionObserver(observerCallback, observerOptions)
+
+        // Observe all sections
+        const sections = [
+            'overview',
+            'unique-offerings',
+            'curriculum',
+            'certification',
+            'refund-policy'
+        ]
+
+        sections.forEach((sectionId) => {
+            const element = document.getElementById(sectionId)
+            if (element) {
+                observer.observe(element)
+            }
+        })
+
+        return () => {
+            sections.forEach((sectionId) => {
+                const element = document.getElementById(sectionId)
+                if (element) {
+                    observer.unobserve(element)
+                }
+            })
+        }
+    }, [tabs])
+
 
     const [selectedBenefit, setSelectedBenefit] = useState(0)
     const toggleModule = (id: number) => {
         setExpandedModule(expandedModule === id ? null : id)
     }
 
-    const minSwipeDistance = 50
+    const minSwipeDistance = 20
 
-    const onTouchStart = (e: React.TouchEvent) => {
+    const [activeSwipeSection, setActiveSwipeSection] = useState<string | null>(null)
+    const onTouchStart = (e: React.TouchEvent, section: string) => {
         setTouchEnd(null)
         setTouchStart(e.targetTouches[0].clientX)
+        setActiveSwipeSection(section)
     }
 
     const onTouchMove = (e: React.TouchEvent) => {
@@ -192,24 +250,71 @@ export default function CourseDetailPage() {
     }
 
     const onTouchEnd = () => {
-        if (!touchStart || !touchEnd) return
+        if (touchStart === null || touchEnd === null || !activeSwipeSection) {
+            setTouchStart(null)
+            setTouchEnd(null)
+            setActiveSwipeSection(null)
+            return
+        }
         const distance = touchStart - touchEnd
         const isLeftSwipe = distance > minSwipeDistance
         const isRightSwipe = distance < -minSwipeDistance
 
-        if (isLeftSwipe && testimonialPage < 2) {
-            setTestimonialPage(testimonialPage + 1)
+        if (activeSwipeSection === 'testimonials') {
+            if (isLeftSwipe && testimonialPage < testimonialsData.length - 1) {
+                setTestimonialPage(testimonialPage + 1)
+            }
+            if (isRightSwipe && testimonialPage > 0) {
+                setTestimonialPage(testimonialPage - 1)
+            }
+        } else if (activeSwipeSection === 'mentors') {
+            const maxMentorsPage = Math.ceil((mentors.length - 1) / 2) - 1
+            if (isLeftSwipe && mentorsActiveIndex < maxMentorsPage) {
+                setMentorsActiveIndex(mentorsActiveIndex + 1)
+            }
+            if (isRightSwipe && mentorsActiveIndex > 0) {
+                setMentorsActiveIndex(mentorsActiveIndex - 1)
+            }
+        } else if (activeSwipeSection === 'journey') {
+            if (isLeftSwipe && journeyActiveIndex < journeyCardsData.length - 1) {
+                setJourneyActiveIndex(journeyActiveIndex + 1)
+            }
+            if (isRightSwipe && journeyActiveIndex > 0) {
+                setJourneyActiveIndex(journeyActiveIndex - 1)
+            }
+        } else if (activeSwipeSection === 'facilities') {
+            if (isLeftSwipe && facilitiesActiveIndex < facilitiesData.length - 1) {
+                setFacilitiesActiveIndex(facilitiesActiveIndex + 1)
+            }
+            if (isRightSwipe && facilitiesActiveIndex > 0) {
+                setFacilitiesActiveIndex(facilitiesActiveIndex - 1)
+            }
+        } else if (activeSwipeSection === 'unique-offerings') {
+            if (isLeftSwipe && uniqueOfferingsActiveIndex < uniqueOfferings.length - 1) {
+                setUniqueOfferingsActiveIndex(uniqueOfferingsActiveIndex + 1)
+            }
+            if (isRightSwipe && uniqueOfferingsActiveIndex > 0) {
+                setUniqueOfferingsActiveIndex(uniqueOfferingsActiveIndex - 1)
+            }
+        } else if (activeSwipeSection === 'summary') {
+            if (isLeftSwipe && summaryActiveIndex < 1) {
+                setSummaryActiveIndex(summaryActiveIndex + 1)
+            }
+            if (isRightSwipe && summaryActiveIndex > 0) {
+                setSummaryActiveIndex(summaryActiveIndex - 1)
+            }
         }
-        if (isRightSwipe && testimonialPage > 0) {
-            setTestimonialPage(testimonialPage - 1)
-        }
+
         setTouchStart(null)
         setTouchEnd(null)
+        setActiveSwipeSection(null)
     }
 
-    const onMouseDown = (e: React.MouseEvent) => {
+    const onMouseDown = (e: React.MouseEvent, section: string) => {
         setIsDragging(true)
         setDragStart(e.clientX)
+        setTouchEnd(null)
+        setActiveSwipeSection(section)
     }
 
     const onMouseMove = (e: React.MouseEvent) => {
@@ -218,23 +323,66 @@ export default function CourseDetailPage() {
     }
 
     const onMouseUp = () => {
-        if (!isDragging || !dragStart || touchEnd === null) {
+        if (!isDragging || dragStart === null || touchEnd === null || !activeSwipeSection) {
             setIsDragging(false)
+            setDragStart(null)
+            setTouchEnd(null)
+            setActiveSwipeSection(null)
             return
         }
         const distance = dragStart - touchEnd
         const isLeftSwipe = distance > minSwipeDistance
         const isRightSwipe = distance < -minSwipeDistance
 
-        if (isLeftSwipe && testimonialPage < 2) {
-            setTestimonialPage(testimonialPage + 1)
+        if (activeSwipeSection === 'testimonials') {
+            if (isLeftSwipe && testimonialPage < testimonialsData.length - 1) {
+                setTestimonialPage(testimonialPage + 1)
+            }
+            if (isRightSwipe && testimonialPage > 0) {
+                setTestimonialPage(testimonialPage - 1)
+            }
+        } else if (activeSwipeSection === 'summary') {
+            if (isLeftSwipe && summaryActiveIndex < 1) {
+                setSummaryActiveIndex(summaryActiveIndex + 1)
+            }
+            if (isRightSwipe && summaryActiveIndex > 0) {
+                setSummaryActiveIndex(summaryActiveIndex - 1)
+            }
+        } else if (activeSwipeSection === 'mentors') {
+            const maxMentorsPage = Math.ceil((mentors.length - 1) / 2) - 1
+            if (isLeftSwipe && mentorsActiveIndex < maxMentorsPage) {
+                setMentorsActiveIndex(mentorsActiveIndex + 1)
+            }
+            if (isRightSwipe && mentorsActiveIndex > 0) {
+                setMentorsActiveIndex(mentorsActiveIndex - 1)
+            }
+        } else if (activeSwipeSection === 'journey') {
+            if (isLeftSwipe && journeyActiveIndex < journeyCardsData.length - 1) {
+                setJourneyActiveIndex(journeyActiveIndex + 1)
+            }
+            if (isRightSwipe && journeyActiveIndex > 0) {
+                setJourneyActiveIndex(journeyActiveIndex - 1)
+            }
+        } else if (activeSwipeSection === 'facilities') {
+            if (isLeftSwipe && facilitiesActiveIndex < facilitiesData.length - 1) {
+                setFacilitiesActiveIndex(facilitiesActiveIndex + 1)
+            }
+            if (isRightSwipe && facilitiesActiveIndex > 0) {
+                setFacilitiesActiveIndex(facilitiesActiveIndex - 1)
+            }
+        } else if (activeSwipeSection === 'unique-offerings') {
+            if (isLeftSwipe && uniqueOfferingsActiveIndex < uniqueOfferings.length - 1) {
+                setUniqueOfferingsActiveIndex(uniqueOfferingsActiveIndex + 1)
+            }
+            if (isRightSwipe && uniqueOfferingsActiveIndex > 0) {
+                setUniqueOfferingsActiveIndex(uniqueOfferingsActiveIndex - 1)
+            }
         }
-        if (isRightSwipe && testimonialPage > 0) {
-            setTestimonialPage(testimonialPage - 1)
-        }
+
         setIsDragging(false)
         setDragStart(null)
         setTouchEnd(null)
+        setActiveSwipeSection(null)
     }
 
     const onMouseLeave = () => {
@@ -265,35 +413,7 @@ export default function CourseDetailPage() {
     }, [])
 
     useEffect(() => {
-        const container = uniqueOfferingsScrollRef.current
-        if (!container) return
-        let timeoutId: number | undefined
-        const handleScroll = () => {
-            if (timeoutId) window.clearTimeout(timeoutId)
-            timeoutId = window.setTimeout(() => {
-                const cards = uniqueOfferingsCardRefs.current
-                if (!cards || cards.length === 0) return
-                const containerCenter = container.scrollLeft + container.clientWidth / 2
-                let closestIndex = 0
-                let smallestDiff = Infinity
-                for (let i = 0; i < cards.length; i++) {
-                    const card = cards[i]
-                    if (!card) continue
-                    const cardCenter = card.offsetLeft + card.clientWidth / 2
-                    const diff = Math.abs(containerCenter - cardCenter)
-                    if (diff < smallestDiff) {
-                        smallestDiff = diff
-                        closestIndex = i
-                    }
-                }
-                setUniqueOfferingsActiveIndex(closestIndex)
-            }, 120)
-        }
-        container.addEventListener('scroll', handleScroll, { passive: true } as any)
-        return () => {
-            container.removeEventListener('scroll', handleScroll)
-            if (timeoutId) window.clearTimeout(timeoutId)
-        }
+        // Scroll Index logic removed for uniqueOfferings as it now uses transforms
     }, [])
 
     const uniqueOfferingsSection = getSection(CourseSectionType.UNIQUE_OFFERINGS)
@@ -318,8 +438,8 @@ export default function CourseDetailPage() {
     const curriculumModules = curriculumSection?.chapters?.map((chapter: any, index: number) => ({
         id: index,
         title: chapter.title,
-        status: (typeof chapter.desc === 'string' ? chapter.desc.replace(/<[^>]*>?/gm, '') : '') || '', // Remove HTML tags
-        milestone: '', // No direct mapping in API? 
+        subtitle: (typeof chapter.desc === 'string' ? chapter.desc.replace(/<[^>]*>?/gm, '') : '') || '',
+        meta: chapter.durationText || `Module ${index + 1} - 2 Hours to Complete`,
         content: chapter.subChapters?.map((sub: any) => ({
             icon: (sub as any).icon || '/icons/bhavas-of-buddhi.svg',
             title: (sub as any).title,
@@ -344,12 +464,26 @@ export default function CourseDetailPage() {
         agency: c.agency || ''
     })) || []
 
+    // const benefitsSection = getSection(CourseSectionType.BENEFITS)
+    // const benefits = benefitsSection?.cards?.map((card: any) => ({
+    //     title: card.title,
+    //     description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || '',
+    //     icon: card.icon || '/icons/bhavas-of-buddhi.svg',
+    //     image: card.imageURL 
+
+    // })) || []
+
+
     const benefitsSection = getSection(CourseSectionType.BENEFITS)
     const benefits = benefitsSection?.cards?.map((card: any) => ({
         title: card.title,
         description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || '',
-        icon: card.icon || '/icons/bhavas-of-buddhi.svg'
+        icon: card.icon || '/icons/bhavas-of-buddhi.svg',
+        image: card.imageURL
+
     })) || []
+
+    console.log('debug: benefitsSection', benefitsSection)
 
     const journeySection = getSection(CourseSectionType.JOURNEY)
     const journeyCardsData = journeySection?.cards?.map((card: any) => ({
@@ -420,11 +554,17 @@ export default function CourseDetailPage() {
     }
 
     const scheduleSection = getSection(CourseSectionType.SCHEDULE)
-    const scheduleData = scheduleSection?.cards || []
+    const scheduleData = scheduleSection?.cards?.map((card: any) => ({
+        timing: card.title,
+        schedule: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || ''
+    })) || []
 
     const refundPolicySection = courseData.sections?.find(s => s.type === CourseSectionType.REFUND_POLICY || s.title?.toLowerCase().includes('refund'))
-    const morningSchedule = scheduleData.slice(0, 6)
-    const afternoonSchedule = scheduleData.slice(6)
+
+    // Split schedule data into two roughly equal columns
+    const splitIndex = Math.ceil(scheduleData.length / 2)
+    const morningSchedule = scheduleData.slice(0, splitIndex)
+    const afternoonSchedule = scheduleData.slice(splitIndex)
 
     return (
         <div className={styles.pageContainer}>
@@ -485,6 +625,7 @@ export default function CourseDetailPage() {
                                         fill
                                         className={styles.videoImage}
                                         priority
+                                        draggable={false}
                                     />
                                     <div className={styles.playButtonIcon}>
                                         <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -495,7 +636,16 @@ export default function CourseDetailPage() {
                                 </div>
 
                                 {/* Course Overview Box - Slider for mobile */}
-                                <div className={styles.summaryBoxMobileWrapper}>
+                                <div
+                                    className={styles.summaryBoxMobileWrapper}
+                                    onTouchStart={(e) => onTouchStart(e, 'summary')}
+                                    onTouchMove={onTouchMove}
+                                    onTouchEnd={onTouchEnd}
+                                    onMouseDown={(e) => onMouseDown(e, 'summary')}
+                                    onMouseMove={onMouseMove}
+                                    onMouseUp={onMouseUp}
+                                    onMouseLeave={onMouseLeave}
+                                >
                                     <div className={styles.summaryBoxMobileSlider}>
                                         <div
                                             className={styles.summaryBoxMobileTrack}
@@ -792,16 +942,25 @@ export default function CourseDetailPage() {
                             </p>
 
                             {isMobileUniqueOfferings ? (
-                                <div className={styles.uniqueOffersMobileSliderWrapper}>
-                                    <div ref={uniqueOfferingsScrollRef} className={styles.uniqueOffersCardsSlider}>
-                                        <div className={styles.uniqueOffersSliderTrack}>
+                                <div
+                                    className={styles.uniqueOffersMobileSliderWrapper}
+                                    onTouchStart={(e) => onTouchStart(e, 'unique-offerings')}
+                                    onTouchMove={onTouchMove}
+                                    onTouchEnd={onTouchEnd}
+                                    onMouseDown={(e) => onMouseDown(e, 'unique-offerings')}
+                                    onMouseMove={onMouseMove}
+                                    onMouseUp={onMouseUp}
+                                    onMouseLeave={onMouseLeave}
+                                >
+                                    <div className={styles.uniqueOffersCardsSlider}>
+                                        <div
+                                            className={styles.uniqueOffersSliderTrack}
+                                            style={{ transform: `translateX(-${uniqueOfferingsActiveIndex * 100}%)` }}
+                                        >
                                             {uniqueOfferings.map((offer: { icon: string; title: string; description: string }, index: number) => (
                                                 <div
                                                     key={`uo-${index}`}
                                                     className={`${styles.offeringCard} ${styles.uniqueOffersSliderCard}`}
-                                                    ref={(el) => {
-                                                        if (el) uniqueOfferingsCardRefs.current[index] = el as HTMLDivElement
-                                                    }}
                                                 >
                                                     <div className={styles.offeringCardHeader}>
                                                         <div className={styles.offeringIconWrapper}>
@@ -812,6 +971,7 @@ export default function CourseDetailPage() {
                                                                 height={40}
                                                                 className={styles.offeringIcon}
                                                                 unoptimized
+                                                                draggable={false}
                                                             />
                                                         </div>
                                                         <div className={styles.offeringCardTitleWrapper}>
@@ -829,14 +989,7 @@ export default function CourseDetailPage() {
                                                 key={`uod-${index}`}
                                                 className={`${styles.uniqueOffersIndicator} ${uniqueOfferingsActiveIndex === index ? styles.uniqueOffersIndicatorActive : ''
                                                     }`}
-                                                onClick={() => {
-                                                    const container = uniqueOfferingsScrollRef.current
-                                                    const card = uniqueOfferingsCardRefs.current[index]
-                                                    if (container && card) {
-                                                        container.scrollTo({ left: card.offsetLeft - 8, behavior: 'smooth' })
-                                                    }
-                                                    setUniqueOfferingsActiveIndex(index)
-                                                }}
+                                                onClick={() => setUniqueOfferingsActiveIndex(index)}
                                                 aria-label={`Slide ${index + 1}`}
                                                 aria-current={uniqueOfferingsActiveIndex === index ? 'true' : 'false'}
                                             />
@@ -900,7 +1053,7 @@ export default function CourseDetailPage() {
                                 </div>
 
                                 <div className={styles.curriculumModules}>
-                                    {curriculumModules.map((module: any) => (
+                                    {curriculumModules.slice(0, isCurriculumExpanded ? curriculumModules.length : 3).map((module: any) => (
                                         <div
                                             key={module.id}
                                             className={`${styles.curriculumModule} ${expandedModule === module.id ? styles.expanded : ''}`}
@@ -911,6 +1064,9 @@ export default function CourseDetailPage() {
                                             >
                                                 <div className={styles.moduleHeaderContent}>
                                                     <h3 className={styles.moduleTitle}>{module.title}</h3>
+                                                    {module.subtitle && (
+                                                        <p className={styles.moduleSubtitle}>{module.subtitle}</p>
+                                                    )}
                                                     <div className={styles.moduleMeta}>
                                                         <Image
                                                             src="/icons/clock.svg"
@@ -920,9 +1076,7 @@ export default function CourseDetailPage() {
                                                             className={styles.clockIcon}
                                                             unoptimized
                                                         />
-                                                        <span className={styles.moduleStatus}>{module.status}</span>
-                                                        <span className={styles.moduleSeparator}>•</span>
-                                                        <span className={styles.moduleMilestone}>{module.milestone}</span>
+                                                        <span className={styles.moduleMetaText}>{module.meta}</span>
                                                     </div>
                                                 </div>
                                                 <div className={`${styles.moduleToggle} ${expandedModule === module.id ? styles.moduleToggleOpen : ''}`}>
@@ -962,22 +1116,23 @@ export default function CourseDetailPage() {
                                         </div>
                                     ))}
                                 </div>
-                                <div className={styles.viewMoreContainer}>
-                                    <button
-                                        onClick={() => setShowDailySchedule(true)}
-                                        className={styles.viewMoreLink}
-                                        style={{ display: showDailySchedule ? 'none' : 'inline-block' }}
-                                    >
-                                        View more
-                                    </button>
-                                </div>
+                                {curriculumModules.length > 3 && (
+                                    <div className={styles.viewMoreContainer}>
+                                        <button
+                                            onClick={() => setIsCurriculumExpanded(!isCurriculumExpanded)}
+                                            className={styles.viewMoreLink}
+                                        >
+                                            {isCurriculumExpanded ? 'View less' : 'View more'}
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </section>
                 )}
 
                 {/* Daily Schedule Section */}
-                {showDailySchedule && (
+                {scheduleData.length > 0 && (
                     <section className={styles.dailyScheduleOuter}>
                         <div className={styles.dailyScheduleSection}>
                             <h2 className={styles.dailyScheduleTitle}>{scheduleSection?.title || 'Daily Schedule'}</h2>
@@ -992,7 +1147,7 @@ export default function CourseDetailPage() {
                                         <div className={styles.scheduleHeaderCell}>Timing</div>
                                         <div className={styles.scheduleHeaderCell}>Schedule</div>
                                     </div>
-                                    {morningSchedule.map((item: any, index: number) => (
+                                    {morningSchedule.slice(0, isScheduleExpanded ? undefined : 6).map((item: any, index: number) => (
                                         <div
                                             key={index}
                                             className={`${styles.scheduleRow} ${index % 2 === 0 ? styles.scheduleRowWhite : styles.scheduleRowPeach}`}
@@ -1003,46 +1158,35 @@ export default function CourseDetailPage() {
                                     ))}
                                 </div>
 
-                                {/* View More Button (Mobile Only) */}
-                                {isMobile && !showAfternoonSchedule && (
-                                    <div className={styles.viewMoreContainer} style={{ margin: '24px 0', display: 'flex', justifyContent: 'center' }}>
-                                        <button
-                                            onClick={() => setShowAfternoonSchedule(true)}
-                                            className={styles.viewMoreLink}
+                                {/* Afternoon Schedule - Always shown, but truncated by default */}
+                                <div className={styles.scheduleTable}>
+                                    <div className={styles.scheduleTableHeader}>
+                                        <div className={styles.scheduleHeaderCell}>Timing</div>
+                                        <div className={styles.scheduleHeaderCell}>Schedule</div>
+                                    </div>
+                                    {afternoonSchedule.slice(0, isScheduleExpanded ? undefined : 6).map((item: any, index: number) => (
+                                        <div
+                                            key={index}
+                                            className={`${styles.scheduleRow} ${index % 2 === 0 ? styles.scheduleRowWhite : styles.scheduleRowPeach}`}
                                         >
-                                            View more
-                                        </button>
-                                    </div>
-                                )}
-
-                                {/* Afternoon Schedule */}
-                                {(!isMobile || showAfternoonSchedule) && (
-                                    <div className={styles.scheduleTable}>
-                                        <div className={styles.scheduleTableHeader}>
-                                            <div className={styles.scheduleHeaderCell}>Timing</div>
-                                            <div className={styles.scheduleHeaderCell}>Schedule</div>
+                                            <div className={styles.scheduleCell}>{item.timing}</div>
+                                            <div className={styles.scheduleCell}>{item.schedule}</div>
                                         </div>
-                                        {afternoonSchedule.map((item: any, index: number) => (
-                                            <div
-                                                key={index}
-                                                className={`${styles.scheduleRow} ${index % 2 === 0 ? styles.scheduleRowWhite : styles.scheduleRowPeach}`}
-                                            >
-                                                <div className={styles.scheduleCell}>{item.timing}</div>
-                                                <div className={styles.scheduleCell}>{item.schedule}</div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
+                                    ))}
+                                </div>
                             </div>
 
-                            <div className={styles.viewLessContainer}>
-                                <button
-                                    onClick={() => setShowDailySchedule(false)}
-                                    className={styles.viewLessLink}
-                                >
-                                    View less
-                                </button>
-                            </div>
+                            {/* View More/Less Button - Show if ANY column has more than 6 items */}
+                            {(morningSchedule.length > 6 || afternoonSchedule.length > 6) && (
+                                <div className={styles.viewMoreContainer} style={{ marginTop: '24px' }}>
+                                    <button
+                                        onClick={() => setIsScheduleExpanded(!isScheduleExpanded)}
+                                        className={styles.viewMoreLink}
+                                    >
+                                        {isScheduleExpanded ? 'View less' : 'View more'}
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     </section>
                 )}
@@ -1065,7 +1209,7 @@ export default function CourseDetailPage() {
                                     <div className={styles.highlightedBenefitUnit}>
                                         <div className={styles.benefitsImageWrapperMobile}>
                                             <Image
-                                                src={benefitsSection?.url || benefitsSection?.image || benefitsSection?.imageURL || benefitsSection?.img || benefitsSection?.thumbnail || courseData.bannerImages?.[1] || "/course-detail/mobile/benefits_beyond.svg"}
+                                                src={benefits[selectedBenefit].image}
                                                 alt="Benefits"
                                                 width={600}
                                                 height={800}
@@ -1127,7 +1271,7 @@ export default function CourseDetailPage() {
                                 <div className={styles.benefitsContent}>
                                     <div className={styles.benefitsImageWrapper}>
                                         <Image
-                                            src={benefitsSection?.url || benefitsSection?.image || benefitsSection?.imageURL || benefitsSection?.img || benefitsSection?.thumbnail || courseData.bannerImages?.[1] || "/course-detail/benefits_beyond.webp"}
+                                            src={benefits[selectedBenefit].image}
                                             alt="Benefits"
                                             width={600}
                                             height={800}
@@ -1190,7 +1334,16 @@ export default function CourseDetailPage() {
                             {/* Three Benefit Cards */}
                             {/* Three Benefit Cards */}
                             {isMobile ? (
-                                <div className={styles.journeyMobileSliderWrapper}>
+                                <div
+                                    className={styles.journeyMobileSliderWrapper}
+                                    onTouchStart={(e) => onTouchStart(e, 'journey')}
+                                    onTouchMove={onTouchMove}
+                                    onTouchEnd={onTouchEnd}
+                                    onMouseDown={(e) => onMouseDown(e, 'journey')}
+                                    onMouseMove={onMouseMove}
+                                    onMouseUp={onMouseUp}
+                                    onMouseLeave={onMouseLeave}
+                                >
                                     <div className={styles.journeyMobileSlider}>
                                         <div
                                             className={styles.journeyMobileTrack}
@@ -1207,6 +1360,7 @@ export default function CourseDetailPage() {
                                                                 height={32}
                                                                 className={styles.journeyIcon}
                                                                 unoptimized
+                                                                draggable={false}
                                                             />
                                                         </div>
                                                         <h3 className={styles.journeyCardTitle}>{card.title}</h3>
@@ -1356,7 +1510,16 @@ export default function CourseDetailPage() {
                             </div>
                         </div>
                         {isMobile ? (
-                            <div className={styles.facilitiesMobileSliderWrapper}>
+                            <div
+                                className={styles.facilitiesMobileSliderWrapper}
+                                onTouchStart={(e) => onTouchStart(e, 'facilities')}
+                                onTouchMove={onTouchMove}
+                                onTouchEnd={onTouchEnd}
+                                onMouseDown={(e) => onMouseDown(e, 'facilities')}
+                                onMouseMove={onMouseMove}
+                                onMouseUp={onMouseUp}
+                                onMouseLeave={onMouseLeave}
+                            >
                                 <div className={styles.facilitiesMobileSlider}>
                                     <div
                                         className={styles.facilitiesMobileTrack}
@@ -1372,6 +1535,7 @@ export default function CourseDetailPage() {
                                                         height={200}
                                                         className={styles.facilityImage}
                                                         unoptimized
+                                                        draggable={false}
                                                     />
                                                 </div>
                                                 <div className={styles.facilityCardContent}>
@@ -1463,7 +1627,16 @@ export default function CourseDetailPage() {
 
                                                 {/* Other Mentors Thumbnails - Moved inside content container */}
                                                 {isMobile ? (
-                                                    <div className={styles.otherMentorsMobileSliderWrapper}>
+                                                    <div
+                                                        className={styles.otherMentorsMobileSliderWrapper}
+                                                        onTouchStart={(e) => onTouchStart(e, 'mentors')}
+                                                        onTouchMove={onTouchMove}
+                                                        onTouchEnd={onTouchEnd}
+                                                        onMouseDown={(e) => onMouseDown(e, 'mentors')}
+                                                        onMouseMove={onMouseMove}
+                                                        onMouseUp={onMouseUp}
+                                                        onMouseLeave={onMouseLeave}
+                                                    >
                                                         <div className={styles.otherMentorsMobileSlider}>
                                                             <div
                                                                 className={styles.otherMentorsMobileTrack}
@@ -1485,6 +1658,7 @@ export default function CourseDetailPage() {
                                                                                         height={167}
                                                                                         className={styles.mentorThumbnailImage}
                                                                                         unoptimized
+                                                                                        draggable={false}
                                                                                     />
                                                                                 </div>
                                                                                 {nextMentor && (
@@ -1533,8 +1707,7 @@ export default function CourseDetailPage() {
                                                                     <Image
                                                                         src={mentor.image}
                                                                         alt={mentor.name}
-                                                                        width={151}
-                                                                        height={167}
+                                                                        fill
                                                                         className={styles.mentorThumbnailImage}
                                                                         unoptimized
                                                                     />
@@ -1555,6 +1728,9 @@ export default function CourseDetailPage() {
                 {/* Testimonials From Our Students Section */}
                 <section className={styles.testimonialsSectionOuter}>
                     <div className={styles.testimonialsSection}>
+                        <div className={styles.testimonialsLogo}>
+                            <span className={styles.dhaaranaText}>धारणा</span>
+                        </div>
                         <div className={styles.testimonialsContainer}>
                             <h2 className={styles.testimonialsTitle}>Testimonials From Our Students</h2>
                             <p className={styles.testimonialsSubtitle}>
@@ -1562,7 +1738,16 @@ export default function CourseDetailPage() {
                             </p>
 
                             {isMobile ? (
-                                <div className={styles.testimonialsMobileSliderWrapper}>
+                                <div
+                                    className={styles.testimonialsMobileSliderWrapper}
+                                    onTouchStart={(e) => onTouchStart(e, 'testimonials')}
+                                    onTouchMove={onTouchMove}
+                                    onTouchEnd={onTouchEnd}
+                                    onMouseDown={(e) => onMouseDown(e, 'testimonials')}
+                                    onMouseMove={onMouseMove}
+                                    onMouseUp={onMouseUp}
+                                    onMouseLeave={onMouseLeave}
+                                >
                                     <div className={styles.testimonialsMobileSlider}>
                                         <div
                                             className={styles.testimonialsMobileTrack}
@@ -1579,11 +1764,12 @@ export default function CourseDetailPage() {
                                                                 height={80}
                                                                 className={styles.testimonialProfileImage}
                                                                 unoptimized
+                                                                draggable={false}
                                                             />
                                                         </div>
                                                         <h3 className={styles.testimonialNameMobile}>{testimonial.name}</h3>
                                                         <p className={styles.testimonialTextMobile}>
-                                                            {testimonial.text} <Link href="#" className={styles.readMoreLink}>Read More</Link>
+                                                            {testimonial.text} <Link href="#" onClick={(e) => e.preventDefault()} className={styles.readMoreLink}>Read More</Link>
                                                         </p>
                                                     </div>
                                                 </div>
@@ -1604,14 +1790,13 @@ export default function CourseDetailPage() {
                             ) : (
                                 <div
                                     className={styles.testimonialsCarouselContainer}
-                                    onTouchStart={onTouchStart}
+                                    onTouchStart={(e) => onTouchStart(e, 'testimonials')}
                                     onTouchMove={onTouchMove}
                                     onTouchEnd={onTouchEnd}
-                                    onMouseDown={onMouseDown}
+                                    onMouseDown={(e) => onMouseDown(e, 'testimonials')}
                                     onMouseMove={onMouseMove}
                                     onMouseUp={onMouseUp}
                                     onMouseLeave={onMouseLeave}
-                                    onWheel={onWheel}
                                 >
                                     <div
                                         className={styles.testimonialsCarousel}
@@ -1623,6 +1808,8 @@ export default function CourseDetailPage() {
                                             <div
                                                 key={index}
                                                 className={`${styles.testimonialCardWrapper} ${testimonialPage === index ? styles.activeTestimonialWrapper : ''}`}
+                                                onClick={() => setTestimonialPage(index)}
+                                                style={{ cursor: 'pointer' }}
                                             >
                                                 <div className={styles.testimonialCard}>
                                                     <div className={styles.testimonialProfileWrapper}>
@@ -1633,11 +1820,12 @@ export default function CourseDetailPage() {
                                                             height={80}
                                                             className={styles.testimonialProfileImage}
                                                             unoptimized
+                                                            draggable={false}
                                                         />
                                                     </div>
                                                     <h3 className={styles.testimonialName}>{testimonial.name}</h3>
                                                     <p className={styles.testimonialText}>
-                                                        {testimonial.text} <Link href="#" className={styles.readMoreLink}>Read More</Link>
+                                                        {testimonial.text} <Link href="#" onClick={(e) => e.preventDefault()} className={styles.readMoreLink}>Read More</Link>
                                                     </p>
                                                 </div>
                                             </div>
