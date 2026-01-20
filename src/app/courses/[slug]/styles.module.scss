@@ -1288,7 +1288,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  width: 100%;
+  width: 90%;
   margin-top: 24px;
 
   @media (max-width: 1024px) {
@@ -2868,12 +2868,14 @@
   overflow: hidden;
   background: #FFFFFF;
   box-sizing: border-box;
+  padding: 0 40px; // Desktop side padding
 
   @media (max-width: 1440px) {
     width: 100%;
   }
 
   @media (max-width: 1024px) {
+    padding: 0; // Reset padding for tablet/mobile
     margin-top: 16px;
     border-radius: 12px;
   }
@@ -3392,27 +3394,22 @@
 }
 
 // Your Journey Beyond Certification Section
+// Your Journey Beyond Certification Section
 .journeySectionOuter {
   width: 100%;
   max-width: 1440px;
-  margin: 20px auto 0 auto;
-  border-radius: 16px;
-  overflow: hidden;
-  background: linear-gradient(180deg, #FFF1E4 0%, #FFFFFF 31.33%);
+  margin: 0 auto;
+  padding: 64px 40px 0 40px; // Added desktop side padding
+  background: linear-gradient(180deg, #FFF9F5 0%, #FFFFFF 100%);
   box-sizing: border-box;
 
-  @media (max-width: 1440px) {
-    width: 100%;
-  }
-
   @media (max-width: 1024px) {
-    margin-top: 16px;
-    border-radius: 12px;
+    padding: 48px 0 0 0;
   }
 
   @media (max-width: 768px) {
-    margin-top: 12px;
-    border-radius: 8px;
+    padding: 32px 0 0 0;
+    border-radius: 0;
   }
 }
 
@@ -3441,44 +3438,43 @@
 }
 
 .journeyTitle {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 700;
-  color: #000000;
+  color: #121417; // Deepest slate/black
   text-align: center;
   margin: 0;
-  margin-top: 24px;
+  margin-top: 0; // Section padding handles top spacing
+  padding: 0 24px;
+  line-height: 1.2;
 
   @media (max-width: 1024px) {
     font-size: 28px;
-    margin-top: 20px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 24px;
-    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
-    font-size: 22px;
-    margin-top: 12px;
+    font-size: 24px;
+    letter-spacing: -0.01em;
   }
 }
 
 .journeySubtitle {
   font-size: 16px;
   font-weight: 400;
-  color: #000000;
+  color: #4D4D4D;
   text-align: center;
-  margin: 0;
+  margin: 16px auto 0 auto; // Precise gap below title
   line-height: 1.6;
+  max-width: 600px;
+  padding: 0 24px;
 
   @media (max-width: 1024px) {
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 15px;
+    max-width: 500px;
   }
 
   @media (max-width: 480px) {
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 1.5;
   }
 }
 
@@ -3541,26 +3537,16 @@
 .journeyCardIcon {
   width: 48px;
   height: 48px;
-  background-color: #FFE7D1;
+  background-color: #FFF2E8; // Specific warm peach from the image
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 
-  @media (max-width: 1024px) {
-    width: 40px;
-    height: 40px;
-  }
-
-  @media (max-width: 768px) {
-    width: 36px;
-    height: 36px;
-  }
-
   @media (max-width: 480px) {
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -3570,18 +3556,18 @@
   object-fit: contain;
 
   @media (max-width: 1024px) {
+    width: 28px;
+    height: 28px;
+  }
+
+  @media (max-width: 768px) {
     width: 24px;
     height: 24px;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 480px) {
     width: 20px;
     height: 20px;
-  }
-
-  @media (max-width: 480px) {
-    width: 18px;
-    height: 18px;
   }
 
   :global(path),
@@ -3592,40 +3578,36 @@
 }
 
 .journeyCardTitle {
-  font-size: 18px;
+  font-size: 19px; // Slightly more prominent
   font-weight: 700;
-  color: #000000;
+  color: #1A1A1A; // Absolute deep dark charcoal
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.2;
 
   @media (max-width: 1024px) {
-    font-size: 16px;
-    line-height: 1.3;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 15px;
+    font-size: 18px;
   }
 
   @media (max-width: 480px) {
-    font-size: 14px;
+    font-size: 17px;
   }
 }
 
 .journeyCardDescription {
   font-size: 14px;
   font-weight: 400;
-  color: #4D4D4D;
+  color: #64748B;
   margin: 0;
-  line-height: 1.6;
-
-  @media (max-width: 1024px) {
-    font-size: 12px;
-    line-height: 1.5;
-  }
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  text-align: left;
+  white-space: normal; // Ensure text wraps correctly
+  overflow-wrap: break-word; // Prevent horizontal overflow
+  width: 100%; // Ensure it stays within card bounds
 
   @media (max-width: 480px) {
-    font-size: 11px;
+    font-size: 13.5px;
+    line-height: 1.6;
   }
 }
 
@@ -3654,21 +3636,18 @@
 .masteryTitle {
   font-size: 24px;
   font-weight: 700;
-  color: #CA4625;
+  color: #FF6B54; // Premium coral/orange color from image
+  text-align: center;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.3;
 
   @media (max-width: 1024px) {
-    font-size: 20px;
-    line-height: 1.3;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 18px;
+    font-size: 22px;
   }
 
   @media (max-width: 480px) {
-    font-size: 16px;
+    font-size: 20px;
+    padding: 0 20px;
   }
 }
 
@@ -3676,22 +3655,25 @@
   font-size: 16px;
   font-weight: 400;
   color: #4D4D4D;
-  margin: 0;
-  line-height: 1.8;
+  margin: 0 auto;
+  line-height: 1.6;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 24px;
 
   @media (max-width: 1024px) {
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 0 20px;
   }
 
   @media (max-width: 768px) {
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 14px;
   }
 
   @media (max-width: 480px) {
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    padding: 0 16px;
   }
 }
 
@@ -3774,6 +3756,14 @@
   overflow: hidden;
   width: 100%;
   user-select: none;
+  padding: 0 16px;
+  margin-top: 40px; // Space between subtitle and cards
+  box-sizing: border-box;
+
+  @media (max-width: 480px) {
+    padding: 0 16px;
+    margin-top: 32px;
+  }
 }
 
 .journeyMobileSlider {
@@ -3783,26 +3773,28 @@
 
 .journeyMobileTrack {
   display: flex;
-  transition: transform 0.3s ease-in-out;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); // Smoother transition
   width: 100%;
 }
 
 .journeyMobileCard {
-  min-width: 100%;
+  width: 100%; // Strict width to parent
   box-sizing: border-box;
   background-color: #FFFFFF;
-  border: 1px solid #EBEBEB;
+  border: 1.2px solid #EAEAEA;
   border-radius: 12px;
-  padding: 24px;
+  padding: 28px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.05);
+  gap: 24px;
+  box-shadow: none;
   flex-shrink: 0;
+  overflow: hidden; // Contain all internal elements
+  word-wrap: break-word; // Extra safety for text
 
   @media (max-width: 480px) {
-    padding: 16px;
-    gap: 12px;
+    padding: 24px 20px;
+    gap: 20px;
   }
 }
 
@@ -3810,6 +3802,10 @@
   display: flex;
   align-items: center;
   gap: 16px;
+
+  @media (max-width: 480px) {
+    gap: 12px;
+  }
 }
 
 
@@ -3817,87 +3813,96 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 12px;
+  margin-top: 32px;
+  margin-bottom: 32px;
+
+  @media (max-width: 768px) {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 480px) {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    gap: 8px;
+  }
 }
 
 .journeyDot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background-color: #D9D9D9;
   border: none;
   padding: 0;
   cursor: pointer;
   transition: all 0.3s ease;
+
+  @media (max-width: 480px) {
+    width: 8px;
+    height: 8px;
+  }
 }
 
 .activeJourneyDot {
-  width: 10px;
-  height: 10px;
-  background-color: #CA4625;
+  width: 12px;
+  height: 12px;
+  background-color: #BF563B; // Matched rust color from image
+
+  @media (max-width: 480px) {
+    width: 10px;
+    height: 10px;
+  }
 }
 
 // Mobile Image Collage styles
 .journeyImagesMobile {
   position: relative;
-  width: 343px;
-  height: 278px;
-  margin: 40px auto;
-  opacity: 1;
-  display: block; // Changed from flex to block for absolute children
-}
-
-.journeyImagesRowTop,
-.journeyImagesRowBottom {
-  display: contents; // Allow children to position relative to .journeyImagesMobile
+  width: 100%;
+  max-width: 360px;
+  height: 380px; // Slightly more compact
+  margin: 64px auto; // More vertical breathing room
+  box-sizing: border-box;
 }
 
 .journeyImageWrapperMobileMain {
-  // learning-1
+  // Top large image - positioned towards right
   position: absolute;
-  width: 297px;
-  height: 194px;
-  left: 45px;
+  width: 300px;
+  height: 220px;
+  right: 0;
   top: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   z-index: 1;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(180deg, rgba(255, 233, 212, 0.2) 0%, rgba(255, 233, 212, 0) 100%);
-    pointer-events: none;
-  }
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05); // Subtle shadow for background layer
 }
 
 .journeyImageWrapperMobileSmall {
   position: absolute;
   overflow: hidden;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15); // Deeper shadows for overlapping layers
 
   &:nth-child(1) {
-    // learning-2
-    width: 153px;
-    height: 112px;
-    top: 141px;
+    // Middle left image - overlapping main
+    width: 180px;
+    height: 130px;
+    top: 140px;
     left: 0;
-    border-radius: 4px;
+    border-radius: 8px;
     z-index: 2;
   }
 
   &:nth-child(2) {
-    // learning-3
-    width: 183px;
-    height: 128px;
-    top: 150px;
-    left: 159px;
-    border-radius: 10px;
+    // Bottom right image - frontmost
+    width: 210px;
+    height: 150px;
+    top: 190px;
+    right: 5px;
+    border-radius: 12px;
     z-index: 3;
+    border: 3px solid #FFFFFF; // White border to pop against the left image
   }
 }
 
@@ -3951,23 +3956,20 @@
   width: 100%;
   max-width: 1440px;
   position: relative;
-  margin: 20px auto 0 auto;
+  margin: 0 auto; // Removed top margin
   border-radius: 16px;
   overflow: hidden;
   background: #FFFFFF;
   box-sizing: border-box;
-
-  @media (max-width: 1440px) {
-    width: 100%;
-  }
+  padding: 0 40px 64px 40px; // Added desktop side padding + existing bottom
 
   @media (max-width: 1024px) {
-    margin-top: 16px;
+    padding: 0 0 48px 0; // Reset side padding for tablets/mobile
     border-radius: 12px;
   }
 
   @media (max-width: 768px) {
-    margin-top: 12px;
+    padding-bottom: 40px;
     border-radius: 8px;
   }
 }
@@ -3979,6 +3981,7 @@
   margin: 0 auto;
   width: 100%;
   position: relative;
+  padding-top: 16px; // Aggressively reduced top padding
 
   @media (max-width: 1366px) {
     gap: 28px;
@@ -3986,14 +3989,12 @@
 
   @media (max-width: 1024px) {
     gap: 24px;
+    padding-top: 12px;
   }
 
   @media (max-width: 768px) {
     gap: 20px;
-  }
-
-  @media (max-width: 480px) {
-    gap: 16px;
+    padding-top: 8px;
   }
 }
 
@@ -4031,67 +4032,71 @@
 }
 
 .facilitiesTitle {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 700;
-  color: #000000;
+  color: #1A1A1A;
   text-align: center;
-  margin: 0;
-  margin-top: 24px;
+  margin: 24px 0 0 0; // Increased spacing
+  line-height: 1.2;
 
   @media (max-width: 1024px) {
     font-size: 28px;
-    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
-    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
     font-size: 22px;
-    margin-top: 12px;
   }
 }
 
 .facilitiesSubtitle {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 400;
-  color: #000000;
+  color: #4D4D4D;
   text-align: center;
-  margin: 0;
-  line-height: 1.4;
-  opacity: 0.7;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-    line-height: 1.5;
-  }
+  margin: 12px auto 0 auto;
+  line-height: 1.5;
+  max-width: 500px;
+  padding: 0 16px;
 
   @media (max-width: 480px) {
     font-size: 14px;
+    margin-top: 8px;
   }
 }
 
 .exploreMoreLink {
   display: flex;
   align-items: center;
-  gap: 4px;
-  color: #FF6347;
+  justify-content: center;
+  gap: 8px;
+  color: #FF6B54; // Coral color from image
   text-decoration: underline;
-  font-weight: 500;
-  font-size: 16px;
-
-  @media (max-width: 1024px) {
-    font-size: 14px;
-  }
+  text-underline-offset: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 16px;
+  width: 100%;
 
   @media (max-width: 480px) {
-    font-size: 13px;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+
+  .arrowIcon {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+
+    :global(path) {
+      stroke: #FF6B54;
+    }
   }
 
   &:hover {
-    text-decoration: underline;
     opacity: 0.8;
   }
 }
@@ -4108,71 +4113,30 @@
 
 .facilitiesLogo {
   position: absolute;
-  top: 80px;
-  right: -20px;
+  bottom: 0px;
+  right: 0px;
   z-index: 0;
-  width: auto;
-  height: auto;
-  opacity: 0.35;
+  opacity: 1;
   pointer-events: none;
-
-  @media (max-width: 1440px) {
-    right: -10px;
-  }
-
-  @media (max-width: 1024px) {
-    top: 50px;
-    right: 0px;
-  }
-
-  @media (max-width: 768px) {
-    right: -15px;
-    top: 40px;
-  }
-
-  @media (max-width: 480px) {
-    right: -10px;
-    top: 25px;
-  }
-
-  @media (max-width: 375px) {
-    right: -12px;
-    top: 20px;
-  }
-
-  @media (max-width: 320px) {
-    right: -15px;
-    top: 15px;
-  }
+  overflow: hidden;
 }
 
 .pratyaharaText {
   font-family: var(--font-joti-one), cursive;
   font-weight: 400;
-  font-size: 86px;
-  line-height: 100%;
-  color: #FFE8D7;
+  font-size: 80px;
+  line-height: 1;
+  color: #FFF2E8; // Very light peach color as seen in design
   white-space: nowrap;
   display: block;
-
-  @media (max-width: 1024px) {
-    font-size: 64px;
-  }
+  transform: translateY(20%); // Position half-visible at bottom
 
   @media (max-width: 768px) {
-    font-size: 44px;
+    font-size: 60px;
   }
 
   @media (max-width: 480px) {
-    font-size: 40px;
-  }
-
-  @media (max-width: 375px) {
-    font-size: 36px;
-  }
-
-  @media (max-width: 320px) {
-    font-size: 32px;
+    font-size: 50px;
   }
 }
 
@@ -4213,16 +4177,21 @@
 }
 
 .facilityCard {
+  width: 297px;
+  height: 305px;
   background-color: #FFFFFF;
-  border: 1px solid #F0F0F0;
+  border: 0.8px solid #D9D9D9;
   border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
   transition: box-shadow 0.2s, transform 0.2s;
+  box-sizing: border-box;
 
   @media (max-width: 1024px) {
+    width: 100%; // Responsive on smaller screens
+    height: auto;
     border-radius: 10px;
   }
 
@@ -4335,31 +4304,60 @@
 }
 
 .facilitiesMobileCard {
-  min-width: 100%;
+  width: 297px;
+  height: 305px;
   box-sizing: border-box;
   background-color: #FFFFFF;
-  border: 1px solid #EBEBEB;
-  border-radius: 12px;
-  overflow: hidden;
+  border: 0.8px solid #D9D9D9;
+  border-radius: 16px;
+  padding: 12px; // Internal padding to seat the image correctly
   display: flex;
   flex-direction: column;
-  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.05);
+  gap: 20px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.03);
   flex-shrink: 0;
+  word-wrap: break-word;
 
   .facilityImageWrapper {
     width: 100%;
-    height: 200px;
-    border-radius: 12px 12px 0 0;
+    height: 190px;
+    border-radius: 12px; // Rounded corners for the image itself
     overflow: hidden;
+    position: relative;
+
+    .facilityImage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   .facilityCardContent {
-    padding: 16px;
+    padding: 0 12px 16px 12px; // Adjusted for inward seating
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
     align-items: center;
     text-align: center;
+
+    .facilityCardTitle {
+      font-size: 22px; // Prominent like the image
+      font-weight: 700;
+      color: #000000;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .facilityCardDescription {
+      font-size: 15px; // Larger, clearer description
+      font-weight: 400;
+      color: #64748B; // Refined slate grey
+      line-height: 1.5;
+      margin: 0;
+      white-space: normal;
+      overflow-wrap: break-word;
+      width: 100%;
+    }
   }
 }
 
@@ -4381,37 +4379,29 @@
 }
 
 .paginationDot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   border: none;
   background-color: #D9D9D9;
   cursor: pointer;
   padding: 0;
-  transition: background-color 0.2s, transform 0.2s;
-
-  @media (max-width: 1024px) {
-    width: 10px;
-    height: 10px;
-  }
+  transition: all 0.3s ease;
 
   @media (max-width: 480px) {
     width: 8px;
     height: 8px;
   }
-
-  &:hover {
-    background-color: #CA4625;
-    transform: scale(1.2);
-  }
 }
 
 .activeDot {
-  background-color: #CA4625;
-  transform: scale(1.15);
+  background-color: #FF6B54; // Exact coral from design
+  width: 12px;
+  height: 12px;
 
-  @media (max-width: 1024px) {
-    transform: scale(1.2);
+  @media (max-width: 480px) {
+    width: 10px;
+    height: 10px;
   }
 }
 
@@ -4508,44 +4498,41 @@
 }
 
 .mentorsTitle {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 700;
-  color: #000000;
+  color: #1A1A1A;
   text-align: center;
-  margin: 0;
-  margin-top: 24px;
+  margin: 24px 0 0 0; // Increased spacing
+  line-height: 1.2;
 
   @media (max-width: 1024px) {
     font-size: 28px;
-    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
-    margin-top: 16px;
+    margin-top: 32px;
   }
 
   @media (max-width: 480px) {
     font-size: 22px;
-    margin-top: 12px;
+    margin-top: 24px;
   }
 }
 
 .mentorsSubtitle {
   font-size: 16px;
   font-weight: 400;
-  color: #000000;
+  color: #4D4D4D;
   text-align: center;
-  margin: 0;
-  line-height: 1.6;
-
-  @media (max-width: 1024px) {
-    font-size: 14px;
-    line-height: 1.5;
-  }
+  margin: 12px auto 0 auto;
+  line-height: 1.5;
+  max-width: 500px;
+  padding: 0 16px;
 
   @media (max-width: 480px) {
-    font-size: 13px;
+    font-size: 14px;
+    margin-top: 8px;
   }
 }
 
@@ -4595,34 +4582,19 @@
   position: relative;
   width: 100%;
   max-width: 552px;
-  height: 346px;
-  border-radius: 16px;
+  aspect-ratio: 552 / 346;
+  border-radius: 20px;
   overflow: hidden;
   background-color: #f2f2f2;
-
-  @media (max-width: 1200px) {
-    height: auto;
-    aspect-ratio: 552 / 346;
-  }
+  margin: 0 auto;
 
   @media (max-width: 1024px) {
-    border-radius: 12px;
-  }
-
-  @media (max-width: 900px) {
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
-    height: auto;
-    aspect-ratio: 552 / 346;
+    border-radius: 16px;
   }
 
   @media (max-width: 768px) {
-    border-radius: 10px;
-  }
-
-  @media (max-width: 480px) {
-    border-radius: 8px;
+    max-width: 100%;
+    border-radius: 12px;
   }
 }
 
@@ -4631,19 +4603,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  border-radius: 20px;
-
-  @media (max-width: 1024px) {
-    border-radius: 12px;
-  }
-
-  @media (max-width: 768px) {
-    border-radius: 10px;
-  }
-
-  @media (max-width: 480px) {
-    border-radius: 8px;
-  }
 }
 
 /* ===============================
@@ -4667,77 +4626,51 @@
 .mainMentorName {
   font-size: 24px;
   font-weight: 700;
-  color: #000000;
-  margin: 0 0 4px 0;
-
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  color: #1A1A1A;
+  margin: 24px 0 8px 0;
+  text-align: center;
 
   @media (max-width: 768px) {
-    font-size: 18px;
+    font-size: 22px;
   }
 
   @media (max-width: 480px) {
-    font-size: 16px;
+    font-size: 20px;
+    margin-top: 20px;
   }
 }
 
 .mainMentorTitle {
   font-size: 16px;
-  font-weight: 500;
-  color: #F54900;
+  font-weight: 600;
+  color: #FF6B54; // Coral color from image
   margin: 0 0 16px 0;
   line-height: 1.4;
-
-  @media (max-width: 1024px) {
-    font-size: 14px;
-    margin: 0 0 12px 0;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 13px;
-  }
+  text-align: center;
 
   @media (max-width: 480px) {
-    font-size: 12px;
-    margin: 0 0 10px 0;
+    font-size: 15px;
   }
 }
 
 .mainMentorDescription {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
-  color: #4E5566;
-  line-height: 1.35;
-  margin: 0 0 24px 0;
+  color: #5F6D7E;
+  line-height: 1.6;
+  margin: 0 auto 32px auto;
   width: 100%;
-  max-width: 580px;
-
-  @media (max-width: 1024px) {
-    font-size: 14px;
-    line-height: 1.4;
-    height: auto;
-    max-height: 84px;
-    margin: 0 0 20px 0;
-  }
-
-  @media (max-width: 600px) {
-    width: 100%;
-    max-width: 100%;
-    text-align: center;
-  }
+  max-width: 640px;
+  text-align: center;
 
   @media (max-width: 768px) {
-    font-size: 13px;
-    max-height: none;
-    -webkit-line-clamp: 5;
-    margin: 0 0 16px 0;
+    font-size: 14px;
+    padding: 0 12px;
   }
 
   @media (max-width: 480px) {
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    margin-bottom: 24px;
   }
 }
 
@@ -4749,13 +4682,14 @@
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
-  gap: 16px;
+  gap: 4px; // Ultra-tight gap
+  justify-content: center;
   align-items: center;
-  margin-top: 32px;
+  margin-top: 24px;
 
   @media (max-width: 1024px) {
-    gap: 12px;
-    margin-top: 24px;
+    gap: 3px;
+    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
@@ -4946,16 +4880,14 @@
 .testimonialsSectionOuter {
   width: 100%;
   max-width: 1440px;
-  height: 574px;
-  margin: 20px auto 0 auto;
-  border-radius: 16px;
-  overflow: hidden;
+  margin: 0 auto; // Clean margin
   background: #FFFFFF;
   box-sizing: border-box;
+  overflow: hidden; // Ensure watermark creates a clean cut if needed
+  padding-bottom: 40px;
 
   @media (max-width: 1440px) {
     width: 100%;
-    height: auto;
   }
 
   @media (max-width: 1024px) {
@@ -5035,44 +4967,39 @@
 }
 
 .testimonialsTitle {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 700;
-  color: #000000;
+  color: #1A1A1A;
   text-align: center;
-  margin: 0;
-  margin-top: 24px;
+  margin: 40px 0 0 0; // Increased spacing
+  line-height: 1.2;
 
   @media (max-width: 1024px) {
     font-size: 28px;
-    margin-top: 20px;
   }
 
   @media (max-width: 768px) {
     font-size: 24px;
-    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
-    font-size: 20px;
-    margin-top: 12px;
+    font-size: 22px;
   }
 }
 
 .testimonialsSubtitle {
   font-size: 16px;
   font-weight: 400;
-  color: #000000;
+  color: #4D4D4D;
   text-align: center;
-  margin: 0;
-  line-height: 1.6;
-
-  @media (max-width: 1024px) {
-    font-size: 14px;
-    line-height: 1.5;
-  }
+  margin: 12px auto 0 auto;
+  line-height: 1.5;
+  max-width: 600px;
+  padding: 0 16px;
 
   @media (max-width: 480px) {
-    font-size: 13px;
+    font-size: 14px;
+    margin-top: 8px;
   }
 }
 
@@ -5355,11 +5282,12 @@
 .testimonialsMobileSliderWrapper {
   overflow: hidden;
   width: 100%;
-  padding-top: 40px; // Space for the overlapping image
+  padding-top: 48px; // Increased space for overlapping image
+  padding-bottom: 20px;
 }
 
 .testimonialsMobileSlider {
-  overflow: hidden;
+  overflow: visible; // Allow image to overflow container if needed
   width: 100%;
 }
 
@@ -5367,6 +5295,7 @@
   display: flex;
   transition: transform 0.3s ease-in-out;
   width: 100%;
+  padding: 10px 0 40px 0; // Padding bottom for shadow/spacing
 }
 
 .testimonialsMobileCard {
@@ -5374,51 +5303,58 @@
   box-sizing: border-box;
   display: flex;
   justify-content: center;
-  padding: 0 4px; // Slight spacing if needed
+  padding: 0 16px; // Side padding for card
 }
 
 .testimonialMobileCardInner {
   position: relative;
   width: 100%;
   max-width: 100%;
-  border-radius: 16px;
+  border-radius: 24px;
   padding: 24px;
-  padding-top: 50px; // Space for image
+  padding-top: 64px; // More space for image
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  margin-top: 30px; // Push down to accommodate top image overlapping
+  background-color: #FFF9F5 !important; // Light peach background
+  border: 1px solid #FFAB91 !important; // Coral border
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.03);
 }
 
 .testimonialProfileWrapperMobile {
   position: absolute;
-  top: -40px;
+  top: -48px; // Pull up significantly
   left: 50%;
   transform: translateX(-50%);
-  width: 80px;
-  height: 80px;
+  width: 96px; // Larger image
+  height: 96px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid #FFFFFF;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: none; // No white border, image sits on top
   z-index: 2;
-  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .testimonialNameMobile {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  color: #000000;
+  color: #1A1A1A;
   text-align: center;
   margin: 0;
   margin-top: 8px;
 }
 
 .testimonialTextMobile {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
-  color: #000000;
+  color: #4D4D4D;
   text-align: center;
   line-height: 1.6;
   margin: 0;
@@ -5429,49 +5365,34 @@
   justify-content: center;
   align-items: center;
   gap: 8px;
-  margin-top: 40px;
-  /* Consistent spacing below cards */
-  position: relative;
-  z-index: 10;
-
-  @media (max-width: 1024px) {
-    margin-top: 32px;
-    gap: 10px;
-  }
+  margin-top: 16px;
+  width: 100%;
 }
 
 .testimonialDot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   border: none;
   background-color: #D9D9D9;
   cursor: pointer;
   padding: 0;
-  transition: background-color 0.2s, transform 0.2s;
-
-  @media (max-width: 1024px) {
-    width: 10px;
-    height: 10px;
-  }
+  transition: all 0.3s ease;
 
   @media (max-width: 480px) {
     width: 8px;
     height: 8px;
   }
-
-  &:hover {
-    background-color: #CA4625;
-    transform: scale(1.2);
-  }
 }
 
 .activeTestimonialDot {
-  background-color: #CA4625;
-  transform: scale(1.15);
+  background-color: #FF6B54;
+  width: 12px;
+  height: 12px;
 
-  @media (max-width: 1024px) {
-    transform: scale(1.2);
+  @media (max-width: 480px) {
+    width: 10px;
+    height: 10px;
   }
 }
 
@@ -5503,26 +5424,20 @@
 .certificationSectionOuter {
   width: 100%;
   max-width: 1440px;
-  margin: 20px auto 0 auto;
+  margin: 0 auto;
   overflow: hidden;
-  background-color: #FBBC8D;
+  background-color: #F8B482; // Updated match to image
   box-sizing: border-box;
-
-
-  @media (max-width: 1440px) {
-    width: 100%;
-  }
 
   @media (max-width: 1024px) {
     margin-top: 16px;
+    border-radius: 12px;
   }
 
   @media (max-width: 768px) {
     margin-top: 12px;
-    margin-top: 12px;
+    border-radius: 8px;
   }
-
-  @media (max-width: 480px) {}
 }
 
 .certificationSection {
@@ -5530,7 +5445,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #FBBC8D;
+  background: #F8B482;
 }
 
 .certificationContainer {
@@ -5565,44 +5480,34 @@
 }
 
 .certificationTitle {
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 700;
-  color: #000000;
+  color: #1A1A1A;
   text-align: center;
-  margin: 0;
-  margin-top: 24px;
-
-  @media (max-width: 1024px) {
-    font-size: 28px;
-    margin-top: 20px;
-  }
+  margin: 24px 0 24px 0; // Increased spacing
+  line-height: 1.2;
 
   @media (max-width: 768px) {
     font-size: 24px;
-    margin-top: 16px;
   }
 
   @media (max-width: 480px) {
-    font-size: 20px;
-    margin-top: 12px;
+    font-size: 22px;
   }
 }
 
 .certificationSubtitle {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
-  color: #000000;
+  color: #333333;
   text-align: center;
-  margin: 0;
-  line-height: 1.6;
-
-  @media (max-width: 1024px) {
-    font-size: 14px;
-    line-height: 1.5;
-  }
+  margin: 8px auto 0 auto;
+  line-height: 1.5;
+  max-width: 600px;
 
   @media (max-width: 480px) {
-    font-size: 13px;
+    font-size: 14px;
+    margin-top: 8px;
   }
 }
 
@@ -5646,51 +5551,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: -30px;
+  margin-top: 0;
 
-  @media (max-width: 1024px) {
-    margin-top: -20px;
-  }
-
-  @media (max-width: 900px) {
-    margin-top: 0;
-    /* Removed explicit order to let it flow naturally first in DOM or use flex toggle */
-  }
-
-  @media (max-width: 768px) {
-    padding: 0 20px;
-  }
-
-  @media (max-width: 480px) {
-    padding: 0 10px;
-    margin-bottom: 12px;
-  }
+  // Ensure image is top for mobile as per layout
+  order: -1;
 }
 
 .certificateImage {
   width: 100%;
-  max-width: 480px;
+  max-width: 100%;
   height: auto;
   object-fit: contain;
-  border-radius: 8px;
-
-  @media (max-width: 1024px) {
-    max-width: 400px;
-    border-radius: 6px;
-  }
-
-  @media (max-width: 900px) {
-    max-width: 450px;
-  }
-
-  @media (max-width: 768px) {
-    max-width: 380px;
-  }
-
-  @media (max-width: 480px) {
-    max-width: 100%;
-    border-radius: 4px;
-  }
+  border-radius: 12px;
+  // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  // border: 4px solid #fff; // White border often seen on certificates
 }
 
 .certificationDetails {
@@ -5713,121 +5587,70 @@
 }
 
 .certificationDetailsTitle {
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
-  color: #000000;
-  margin: 0;
-  line-height: 1.4;
-
-  @media (max-width: 1024px) {
-    font-size: 20px;
-    line-height: 1.3;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 18px;
-  }
+  color: #1A1A1A;
+  margin: 0 0 16px 0;
+  line-height: 1.3;
+  text-align: left;
 
   @media (max-width: 480px) {
-    font-size: 16px;
-  }
-}
-
-.certificationBenefits {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-
-  @media (max-width: 1024px) {
-    gap: 14px;
-  }
-
-  @media (max-width: 768px) {
-    gap: 12px;
+    font-size: 17px;
   }
 }
 
 .certificationBenefitItem {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-
-  @media (max-width: 1024px) {
-    gap: 10px;
-  }
-
-  @media (max-width: 768px) {
-    gap: 8px;
-  }
+  gap: 10px;
 }
 
 .certificationCheckmark {
-  color: #22c55e;
-  font-size: 20px;
+  color: #0E793C;
+  font-size: 10px; // Smaller tick
+  font-weight: 800; // Thicker tick
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #0E793C; // Circle border
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  margin-top: 2px;
-
-  @media (max-width: 1024px) {
-    font-size: 18px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 16px;
-  }
-
-  @media (max-width: 480px) {
-    font-size: 14px;
-    margin-top: 1px;
-  }
+  margin-top: 3px;
 }
 
 .certificationBenefitText {
   font-size: 16px;
-  font-weight: 400;
-  color: #000000;
-  line-height: 1.6;
+  font-weight: 500;
+  color: #1A1A1A;
+  line-height: 1.8;
   margin: 0;
-
-  @media (max-width: 1024px) {
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 13px;
-  }
+  text-align: left;
 
   @media (max-width: 480px) {
-    font-size: 12px;
-    line-height: 1.6;
+    font-size: 13.5px;
   }
-}
-
-.certificationBenefitTextStrong {
-  font-weight: 600;
 }
 
 .certificationLogos {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 32px;
+  width: 100%;
+  margin-top: 32px;
+  margin-bottom: 20px;
   align-items: center;
-  margin-top: 24px;
-  margin-bottom: 30px;
 
   @media (max-width: 1024px) {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    width: 100%;
-    margin-top: 24px;
-    margin-bottom: 60px;
-    overflow-x: visible;
+    gap: 20px;
   }
 
-  @media (max-width: 768px) {
-    gap: 12px;
-    margin-bottom: 40px;
+  @media (max-width: 480px) {
+    gap: 16px;
   }
 }
 
@@ -5835,58 +5658,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  // background: #FFFFFF;
-  // padding: 12px;
-  border-radius: 12px;
-  transition: all 0.2s ease;
+  background: transparent; // No white bg
+  border-radius: 8px;
+  aspect-ratio: 1;
+  padding: 0; // No padding
   border: 2px solid transparent;
-  flex-shrink: 0;
-  // box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.04);
-  aspect-ratio: 1 / 0.8;
-  width: auto;
-  height: auto;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.08);
-  }
-
-  @media (max-width: 1024px) {
-    padding: 16px;
-    border-radius: 10px;
-    width: 100%;
-    aspect-ratio: 1 / 0.8;
-  }
-
-  @media (max-width: 480px) {
-    padding: 12px;
-    border-radius: 8px;
-  }
+  box-shadow: none; // No shadow
 }
 
 .activeCertificationLogo {
   border: 2px solid #CA4625;
-
-  @media (max-width: 1024px) {
-    border-width: 1.5px;
-  }
-
-  @media (max-width: 480px) {
-    border-width: 1px;
-  }
 }
 
 .logoImage {
   width: 100%;
   height: 100%;
-  max-width: 120px;
-  max-height: 80px;
   object-fit: contain;
-
-  @media (max-width: 1024px) {
-    max-width: 100%;
-    max-height: 100%;
-  }
+  border-radius: 6px;
 }
 
 /* ===============================
