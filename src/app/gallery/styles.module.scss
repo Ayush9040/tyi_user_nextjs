@@ -199,6 +199,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative; // Added to anchor backgroundText
 }
 
 /* Content Container */
@@ -485,20 +486,19 @@
 /* Background Decorative Text */
 .backgroundText {
     position: absolute;
-    width: 91px;
-    height: 25px;
-    left: 0px;
-    top: 594px;
+    width: auto;
+    left: 40px;
+    bottom: -20px;
     font-family: 'Joti One', cursive;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 36px;
-    line-height: 48px;
-    display: none; // Hidden on desktop
+    font-size: 110px;
+    line-height: normal;
+    display: flex;
     align-items: center;
     color: #FFE8D7;
+    opacity: 0.7;
     pointer-events: none;
     z-index: -1;
+    white-space: nowrap;
 }
 
 
@@ -626,18 +626,15 @@
 
 .museumBgText {
     position: absolute;
-    width: 100%;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
+    width: auto;
+    left: 40px;
+    bottom: 20px;
     font-family: 'Joti One', cursive;
-    font-size: 80px;
+    font-size: 110px;
     color: #FFE8D7;
-    opacity: 0.5;
+    opacity: 0.7;
     pointer-events: none;
     z-index: -1;
-    display: none;
-    text-align: center;
 }
 
 /* Photo Albums Section */
@@ -1052,6 +1049,8 @@
         font-size: 28px;
         /* Slightly smaller for better fit */
         line-height: 1.2;
+        text-align: center;
+        justify-content: center;
     }
 
     .museumDescription {
@@ -1386,7 +1385,8 @@
         line-height: 1.2;
         color: #1D2026;
         text-align: center;
-        margin: 0 auto;
+        // margin: 0 auto;
+        margin: 30px auto;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1472,6 +1472,13 @@
         height: auto;
         position: relative;
         overflow: hidden;
+
+        .museumBgText {
+            font-size: 60px;
+            left: 0;
+            bottom: 20px;
+            opacity: 0.6;
+        }
     }
 
     .museumContainer {
@@ -1507,6 +1514,7 @@
         color: #141414;
         width: 100%;
         letter-spacing: -0.01em;
+        justify-content: center;
     }
 
     .imageSide {
@@ -1998,6 +2006,8 @@
 
     .museumTitle {
         font-size: 20px;
+        text-align: center;
+        justify-content: center;
     }
 
     .museumDescription {
@@ -2006,8 +2016,9 @@
     }
 
     .museumBgText {
-        font-size: 32px;
-        top: 30px;
+        font-size: 40px;
+        bottom: 10px; // Keep at bottom as per image
+        top: auto;
     }
 
     .newsletterSection {
