@@ -1182,10 +1182,10 @@
     }
 
     .formContent {
-        width: 60%;
-        /* Take up remaining space */
+        flex: 1;
+        /* Maximize width */
         min-width: 0;
-        gap: 30px;
+        gap: 20px;
     }
 
     .textGroup {
@@ -1193,8 +1193,11 @@
     }
 
     .newsletterTitle {
-        font-size: 28px;
-        line-height: 1.2;
+        font-size: 24px;
+        /* Reduced to fit on one line */
+        line-height: title;
+        white-space: nowrap;
+        /* Force single line if possible, or handle wrapping gracefully */
     }
 
     .newsletterSubtext {
@@ -1203,14 +1206,24 @@
     }
 
     .formGroup {
-        flex-direction: column;
-        /* Stack input and button on smaller screens if needed, or keep row with flex wrap */
+        flex-direction: row;
+        /* Match screenshot: side-by-side */
         gap: 15px;
         width: 100%;
+        align-items: flex-start;
+        /* Align input and button tops */
     }
 
     .inputWrapper {
-        width: 100%;
+        flex: 1;
+        /* Take remaining space */
+        width: auto;
+        min-width: 0;
+
+        .formDescription {
+            font-size: 14px;
+            white-space: nowrap;
+        }
     }
 
     .emailInput {
@@ -1219,9 +1232,13 @@
     }
 
     .subscribeBtn {
-        width: 100%;
-        /* Full width button on tablet often looks better */
+        width: auto;
+        /* Natural width */
+        min-width: 180px;
+        /* Prevent being too squashed */
+        padding: 0 24px;
         height: 60px;
+        /* Match input height */
     }
 
     .magazineStack {
