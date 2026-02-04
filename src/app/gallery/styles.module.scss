@@ -984,6 +984,257 @@
     }
 }
 
+@media (max-width: 1280px) and (min-width: 769px) {
+    .galleryGrid {
+        width: 1280px;
+        left: 50%;
+        transform: translateX(-50%) scale(0.7);
+        transform-origin: center top;
+        margin: 0 0 -100px 0;
+        margin: 0 0 -100px 0;
+        /* Adjust spacing since grid is shorter after scale */
+    }
+
+    .tabList {
+        min-width: 100%;
+    }
+
+    .tabContainer {
+        min-width: 100%;
+        padding: 0 20px;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .imageContainer {
+        height: auto;
+        height: auto;
+        aspect-ratio: 1236 / 735;
+    }
+
+    /* Museum Section Tablet/Small Desktop Adjustments */
+    .museumContainer {
+        width: 100%;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .imageSide {
+        width: 50%;
+        height: auto;
+        aspect-ratio: 620 / 464;
+        flex: 1;
+    }
+
+    .museumContent {
+        width: 50%;
+        flex: 1;
+    }
+
+    .museumTitle {
+        width: 100%;
+        font-size: 28px;
+        /* Slightly smaller for better fit */
+        line-height: 1.2;
+    }
+
+    .museumDescription {
+        width: 100%;
+        font-size: 16px;
+        /* Optimized readability */
+        line-height: 1.5;
+    }
+
+    /* Photo Albums Section Tablet Adjustments */
+    .albumsContainer,
+    .albumsGrid {
+        width: 100%;
+        gap: 15px;
+    }
+
+    /* Row 1: Large (2/3) + Medium (1/3) */
+    .albumsRow {
+        width: 100%;
+        display: flex;
+        gap: 15px;
+    }
+
+    .largeImage {
+        flex: 84837;
+        width: 0;
+        min-width: 0;
+        height: auto;
+        aspect-ratio: 848.37 / 600.93;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .mediumImage {
+        flex: 41674;
+        width: 0;
+        min-width: 0;
+        height: auto;
+        aspect-ratio: 416.74 / 600.93;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    /* Row 2: Staggered */
+    .staggeredGrid {
+        width: 100%;
+        display: flex;
+        gap: 15px;
+    }
+
+    .albumColumn {
+        flex: 41674;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-width: 0;
+    }
+
+    .rightAlbumStack {
+        flex: 84837;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-width: 0;
+    }
+
+    .nestedColumns {
+        width: 100%;
+        display: flex;
+        gap: 15px;
+    }
+
+    .nestedCol {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-width: 0;
+    }
+
+    /* Inner Images */
+    .imageSmall {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 416.74 / 297.67;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .imageExtraSmall {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 416.74 / 223.26;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    /* Ensure images in nested/flex containers fill their parents */
+    .albumColumn .mediumImage {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 416.74 / 600.93;
+    }
+
+    .rightAlbumStack .largeImage {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 848.37 / 600.93;
+    }
+
+    /* Newsletter Section Tablet Adjustments */
+    .newsletterSection {
+        width: 100%;
+        padding: 0 40px;
+        box-sizing: border-box;
+    }
+
+    .newsletterContainer {
+        width: 100%;
+        padding: 40px 20px;
+        min-height: auto;
+    }
+
+    .newsletterContent {
+        width: 100%;
+        gap: 20px;
+        justify-content: space-between;
+    }
+
+    .formContent {
+        width: 60%;
+        /* Take up remaining space */
+        min-width: 0;
+        gap: 30px;
+    }
+
+    .textGroup {
+        width: 100%;
+    }
+
+    .newsletterTitle {
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    .newsletterSubtext {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .formGroup {
+        flex-direction: column;
+        /* Stack input and button on smaller screens if needed, or keep row with flex wrap */
+        gap: 15px;
+        width: 100%;
+    }
+
+    .inputWrapper {
+        width: 100%;
+    }
+
+    .emailInput {
+        width: 100%;
+        height: 60px;
+    }
+
+    .subscribeBtn {
+        width: 100%;
+        /* Full width button on tablet often looks better */
+        height: 60px;
+    }
+
+    .magazineStack {
+        flex: 0 0 295.62px;
+        /* Prevent shrinking */
+        transform: scale(0.9);
+        /* Slight scale down if tight */
+        transform-origin: right center;
+    }
+
+    /* End Tablet Adjustments */
+}
+
 @media (max-width: 768px) {
     .heroSection {
         padding: 40px 16px;
