@@ -1775,9 +1775,11 @@
 
     /* Newsletter Section Mobile - Pixel Perfect Figma Specs */
     .newsletterSection {
-        padding: 40px 16px;
+        padding: 40px 0; // Remove side padding
         margin: 40px auto;
         width: 100%;
+        max-width: 100%;
+        overflow: hidden;
         display: flex;
         justify-content: center;
         box-sizing: border-box;
@@ -1787,7 +1789,7 @@
             height: auto;
             padding: 40px 20px;
             background: linear-gradient(180deg, #FFFDFC 0%, #FFDFC2 100%);
-            border-radius: 12px;
+            border-radius: 0; // Remove radius for full-bleed feel
             display: flex;
             flex-direction: column;
             align-items: center;
