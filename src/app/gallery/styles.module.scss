@@ -1420,7 +1420,7 @@
 
         .backgroundText {
             display: block;
-            font-size: clamp(60px, 15vw, 80px);
+            font-size: clamp(40px, 10vw, 60px); // Reduced from clamp(60px, 15vw, 80px)
             left: 0;
             bottom: -50px; // Adjusted to sit between sections as per image
             opacity: 0.5;
@@ -1454,7 +1454,7 @@
     }
 
     .imageContainer {
-        height: 204px;
+        height: 400px; // Reduced from 735px for better proportion at 768px
         border-radius: 12px;
     }
 
@@ -1482,7 +1482,7 @@
     }
 
     .museumSection {
-        padding: 40px 16px;
+        padding: 40px 16px; // Minimal horizontal padding
         margin: 40px auto;
         height: auto;
         position: relative;
@@ -1490,10 +1490,10 @@
 
         .museumBgText {
             display: block; // Show on mobile/tablet
-            font-size: 80px;
+            font-size: 50px; // Reduced from 80px for better proportion
             left: 0;
             bottom: 10px;
-            opacity: 0.6;
+            opacity: 0.5; // Slightly more subtle
         }
     }
 
@@ -1501,7 +1501,7 @@
         display: flex;
         flex-direction: column;
         width: 100%;
-        max-width: 343px;
+        max-width: 700px; // Increased to 700px to fill most of the 768px width
         gap: 20px;
         align-items: center;
         padding: 0;
