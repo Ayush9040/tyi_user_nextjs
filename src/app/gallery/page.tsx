@@ -117,7 +117,7 @@ export default function GalleryPage() {
                         </div>
                         <div className={styles.descriptionContainer}>
                             <p className={styles.contentDescription}>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.
                             </p>
                         </div>
                     </div>
@@ -197,6 +197,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet a
                                 <h3 className={styles.museumTitle}>Museum of Classical Yoga</h3>
                             </div>
                             <div className={styles.museumTextContainer}>
+                                <div className={styles.museumBgText}>अष्टांग</div>
                                 <p className={styles.museumDescription}>
                                     The world’s first yoga museum, Shri Yogendra Museum of Classical Yoga, defines classical yoga and its ancient and rich history. Inaugurated in 1987, by Shri Giani Zail Singh, President of India, it presents a historical and balanced view of Yoga, and takes you through a journey of it. The museum has an array of indoor and outdoor displays on the History of Yoga, sections on Raja Yoga (with special reference to Patanjali Yoga Sutra), Bhakti Yoga, Mantra Yoga, Tantra Yoga, Kriyas, ancient versus modern structure of Asanas (specially elaborated – through a long and patient study of the Asana structure of The Yoga Institute), Founder Shri Yogendra Ji’s historic personal effects and useful yogic tools.
                                 </p>

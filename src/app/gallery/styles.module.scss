@@ -624,6 +624,22 @@
     }
 }
 
+.museumBgText {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Joti One', cursive;
+    font-size: 80px;
+    color: #FFE8D7;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -1;
+    display: none;
+    text-align: center;
+}
+
 /* Photo Albums Section */
 .photoAlbumsSection {
     width: 100%;
@@ -1045,6 +1061,10 @@
         line-height: 1.5;
     }
 
+    .museumBgText {
+        font-size: 60px;
+    }
+
     /* Photo Albums Section Tablet Adjustments */
     .albumsContainer,
     .albumsGrid {
@@ -1446,12 +1466,12 @@
         left: 0px;
     }
 
-    /* Museum Section Mobile */
     .museumSection {
-        padding: 30px 16px 40px;
+        padding: 40px 16px;
         margin: 40px auto;
         height: auto;
         position: relative;
+        overflow: hidden;
     }
 
     .museumContainer {
@@ -1459,43 +1479,33 @@
         flex-direction: column;
         width: 100%;
         max-width: 343px;
-        gap: 16px;
+        gap: 20px;
         align-items: center;
         padding: 0;
         margin: 0 auto;
-        overflow: hidden; // Prevent accidental horizontal scroll
     }
 
     .museumContent {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        gap: 16px;
+        display: contents;
     }
 
     .museumHeader {
+        order: 1;
         width: 100%;
-        max-width: 343px;
-        min-height: 32px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 8px;
+        margin-bottom: 0;
     }
 
     .museumTitle {
         font-family: 'Inter', sans-serif;
-        font-weight: 600;
-        font-size: clamp(18px, 6vw, 24px);
+        font-weight: 700;
+        font-size: 24px;
         line-height: 1.2;
         text-align: center;
-        color: #1D2026;
-        margin: 0 auto;
+        color: #141414;
         width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         letter-spacing: -0.01em;
     }
 
@@ -1504,7 +1514,7 @@
         width: 100%;
         max-width: 343px;
         height: auto;
-        aspect-ratio: 343 / 257;
+        aspect-ratio: 343 / 230;
         border-radius: 24px;
         overflow: hidden;
         flex: none;
@@ -1514,28 +1524,36 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        border-radius: 24px;
     }
 
     .museumTextContainer {
         order: 3;
         width: 100%;
-        max-width: 343px;
-        height: auto;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .museumBgText {
+        display: block;
+        font-size: 40px;
+        opacity: 0.3;
+        top: 40px;
     }
 
     .museumDescription {
         font-family: 'Inter', sans-serif;
         font-weight: 400;
         font-size: 14px;
-        line-height: 22px;
+        line-height: 20px;
         text-align: center;
-        color: #262626;
+        color: #404040;
         width: 100%;
         margin: 0;
-        min-height: 330px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        padding: 10px 0;
+        min-height: auto;
     }
 
     .museumBtn {
@@ -1543,30 +1561,16 @@
         width: 177px;
         height: 56px;
         background: #FF6347;
-        border-radius: 8px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 16px;
-        border: none;
-        flex: none;
-        margin-top: 8px;
+        border-radius: 12px;
+        margin-top: 10px;
 
         span {
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
             font-size: 16px;
-            line-height: 20px;
-            color: #FFFFFF;
-            width: 145px;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: auto;
         }
     }
 
-    /* Photo Albums Section Mobile - Pixel Perfect Final */
+    /* Photo Albums Section Mobile - Flexible Staggered Grid (S, M, L) */
     .photoAlbumsSection {
         padding: 40px 16px;
         margin: 40px auto;
@@ -1578,7 +1582,7 @@
 
         .albumsContainer {
             width: 100%;
-            max-width: 343px;
+            max-width: 100%; // Fill available space
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1591,71 +1595,60 @@
                 justify-content: center;
                 align-items: center;
                 min-height: 32px;
-                margin: 0;
-                padding: 0;
+                margin-bottom: 8px;
 
                 .albumsTitle {
                     font-family: 'Inter', sans-serif;
-                    font-weight: 600;
-                    font-size: 24px;
-                    line-height: 31px;
+                    font-weight: 700;
+                    font-size: clamp(24px, 5vw, 28px);
+                    line-height: 1.2;
                     text-align: center;
-                    color: #1D2026;
+                    color: #141414;
                     margin: 0;
                     letter-spacing: -0.01em;
-                    display: block;
-                    width: 100%;
                 }
             }
 
             .albumsGrid {
-                width: 343px;
+                width: 100%; // Responsive width
                 display: flex;
                 flex-direction: column;
                 gap: 4px;
                 flex: none;
-                box-sizing: border-box;
 
                 .albumsRow {
                     display: flex;
                     flex-direction: row;
                     gap: 4px;
-                    width: 343px;
-                    height: 161px;
+                    width: 100%;
+                    height: auto;
                     flex: none;
-                    box-sizing: border-box;
 
                     .largeImage {
-                        width: 227px;
-                        height: 161px;
+                        width: 66.18%; // (227 / 343)
+                        height: auto;
+                        aspect-ratio: 227 / 161;
                         border-radius: 0 !important;
-                        border: none !important;
                         overflow: hidden;
-                        flex: none;
 
                         img {
-                            border-radius: 0 !important;
                             width: 100%;
                             height: 100%;
                             object-fit: cover;
-                            display: block;
                         }
                     }
 
                     .mediumImage {
-                        width: 112px;
-                        height: 161px;
+                        width: 32.65%; // (112 / 343)
+                        height: auto;
+                        aspect-ratio: 112 / 161;
                         border-radius: 0 !important;
-                        border: none !important;
                         overflow: hidden;
-                        flex: none;
 
                         img {
-                            border-radius: 0 !important;
                             width: 100%;
                             height: 100%;
                             object-fit: cover;
-                            display: block;
                         }
                     }
                 }
@@ -1664,146 +1657,112 @@
                     display: flex;
                     flex-direction: row;
                     gap: 4px;
-                    width: 343px;
-                    height: 328px;
+                    width: 100%;
+                    height: auto;
                     flex: none;
-                    box-sizing: border-box;
 
                     .albumColumn {
-                        width: 111px;
+                        width: 32.36%; // (111 / 343)
                         gap: 4px;
                         display: flex;
                         flex-direction: column;
-                        height: 328px;
-                        flex: none;
-                        box-sizing: border-box;
+                        height: auto;
 
                         .imageSmall,
                         .mediumImage,
                         .imageExtraSmall {
+                            width: 100%;
+                            height: auto;
                             border-radius: 0 !important;
-                            border: none !important;
-                            flex: none;
-                            box-sizing: border-box;
-
-                            img {
-                                border-radius: 0 !important;
-                                width: 100%;
-                                height: 100%;
-                                object-fit: cover;
-                                display: block;
-                            }
                         }
 
                         .imageSmall {
-                            width: 111px;
-                            height: 79px;
+                            aspect-ratio: 111 / 79;
                         }
 
                         .mediumImage {
-                            width: 111px;
-                            height: 161px;
+                            aspect-ratio: 111 / 161;
                         }
 
                         .imageExtraSmall {
-                            width: 111px;
-                            height: 80px;
+                            aspect-ratio: 111 / 80;
+                        }
+
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            display: block;
                         }
                     }
 
                     .rightAlbumStack {
-                        width: 228px;
+                        width: 66.47%; // (228 / 343)
                         gap: 4px;
                         display: flex;
                         flex-direction: column;
-                        height: 328px;
-                        flex: none;
-                        box-sizing: border-box;
+                        height: auto;
 
                         .largeImage {
-                            width: 228px;
-                            height: 161px;
+                            width: 100%;
+                            height: auto;
+                            aspect-ratio: 228 / 161;
                             border-radius: 0 !important;
-                            border: none !important;
-                            flex: none;
 
                             img {
-                                border-radius: 0 !important;
                                 width: 100%;
                                 height: 100%;
                                 object-fit: cover;
-                                display: block;
                             }
                         }
 
                         .nestedColumns {
-                            width: 228px;
+                            width: 100%;
                             gap: 4px;
                             display: flex;
                             flex-direction: row;
-                            height: 163px;
-                            flex: none;
+                            height: auto;
 
                             .nestedCol {
                                 display: flex;
                                 flex-direction: column;
                                 gap: 4px;
-                                flex: none;
 
                                 &:nth-child(1) {
-                                    width: 111px;
-
-                                    .imageSmall,
-                                    .imageExtraSmall {
-                                        border-radius: 0 !important;
-                                        border: none !important;
-
-                                        img {
-                                            border-radius: 0 !important;
-                                            width: 100%;
-                                            height: 100%;
-                                            object-fit: cover;
-                                            display: block;
-                                        }
-                                    }
+                                    width: 48.68%; // (111 / 228)
 
                                     .imageSmall {
-                                        width: 111px;
-                                        height: 79px;
+                                        aspect-ratio: 111 / 79;
                                     }
 
                                     .imageExtraSmall {
-                                        width: 111px;
-                                        height: 80px;
+                                        aspect-ratio: 111 / 80;
                                     }
                                 }
 
                                 &:nth-child(2) {
-                                    width: 113px;
-                                    gap: 5px;
-
-                                    .imageExtraSmall,
-                                    .imageSmall {
-                                        border-radius: 0 !important;
-                                        border: none !important;
-
-                                        img {
-                                            border-radius: 0 !important;
-                                            width: 100%;
-                                            height: 100%;
-                                            object-fit: cover;
-                                            display: block;
-                                        }
-                                    }
+                                    width: 49.56%; // (113 / 228)
 
                                     .imageExtraSmall {
-                                        width: 113px;
-                                        height: 79px;
+                                        aspect-ratio: 113 / 79;
                                     }
 
                                     .imageSmall {
-                                        width: 113px;
-                                        height: 79px;
+                                        aspect-ratio: 113 / 79;
+                                    }
+                                }
+
+                                .imageSmall,
+                                .imageExtraSmall {
+                                    width: 100%;
+                                    height: auto;
+                                    border-radius: 0 !important;
+
+                                    img {
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
+                                        display: block;
                                     }
                                 }
                             }
@@ -1825,16 +1784,16 @@
 
         .newsletterContainer {
             width: 100%;
-            max-width: 343px;
-            min-height: auto;
-            padding: 40px 0;
+            height: auto;
+            padding: 40px 20px;
             background: linear-gradient(180deg, #FFFDFC 0%, #FFDFC2 100%);
-            border-radius: 19.375px;
+            border-radius: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
             overflow: visible;
             box-sizing: border-box;
+            gap: 0;
 
             .newsletterContent {
                 width: 100%;
@@ -1845,7 +1804,6 @@
 
                 .formContent {
                     display: contents;
-                    /* Allows reordering children (.textGroup, .formGroup) */
                 }
 
                 .textGroup {
@@ -1854,8 +1812,8 @@
                     display: flex;
                     flex-direction: column;
                     align-items: center;
-                    gap: 18.71px;
-                    padding: 0 16px;
+                    gap: 16px;
+                    padding: 0;
                     box-sizing: border-box;
 
                     .newsletterTitle {
@@ -1863,7 +1821,7 @@
                         font-family: 'Inter', sans-serif;
                         font-weight: 700;
                         font-size: 24px;
-                        line-height: 42px;
+                        line-height: 32px;
                         text-align: center;
                         color: #000000;
                         margin: 0;
@@ -1874,21 +1832,21 @@
                         font-family: 'Inter', sans-serif;
                         font-weight: 500;
                         font-size: 14px;
-                        line-height: 28px;
+                        line-height: 22px;
                         text-align: center;
                         color: #52525B;
                         margin: 0;
+                        max-width: 320px;
                     }
                 }
 
                 .magazineStack {
                     order: 2;
                     width: 343px;
-                    height: 334.03px;
-                    margin: 32px 0;
+                    height: 340px;
+                    margin: 32px auto; // Centered horizontally
                     position: relative;
-                    display: flex;
-                    justify-content: center;
+                    display: block; // Changed from flex as absolute children don't need flex centering
 
                     .magazine {
                         position: absolute;
@@ -1937,8 +1895,8 @@
                     width: 100%;
                     display: flex;
                     flex-direction: column;
-                    gap: 12px;
-                    padding: 0 16px;
+                    gap: 20px;
+                    padding: 0;
                     box-sizing: border-box;
 
                     .inputWrapper {
@@ -1950,11 +1908,11 @@
 
                         .emailInput {
                             width: 100%;
-                            height: 48.14px;
+                            height: 48px;
                             background: #FAFAFA;
-                            border: 1.65px solid #DDDDDD;
-                            border-radius: 8.78px;
-                            padding: 0 17px;
+                            border: 1.5px solid #DDDDDD;
+                            border-radius: 8px;
+                            padding: 0 16px;
                             font-family: 'Inter', sans-serif;
                             font-size: 14px;
                             color: #141414;
@@ -1970,22 +1928,25 @@
                             width: 100%;
                             font-family: 'Inter', sans-serif;
                             font-weight: 400;
-                            font-size: 12px;
-                            line-height: 15px;
+                            font-size: 11px;
+                            line-height: 16px;
                             text-align: center;
                             color: #64748B;
                             margin: 0;
+                            white-space: nowrap; // Ensure description stays on one line
+                            display: flex;
+                            justify-content: center;
                         }
                     }
 
                     .subscribeBtn {
                         width: 100%;
-                        height: 36.88px;
+                        height: 48px;
                         background: #FF6347;
-                        border-radius: 5.9px;
+                        border-radius: 8px;
                         font-family: 'Inter', sans-serif;
                         font-weight: 600;
-                        font-size: 14px;
+                        font-size: 15px;
                         color: #FFFFFF;
                         display: flex;
                         justify-content: center;
@@ -1993,10 +1954,15 @@
                         padding: 0;
                         border: none;
                         cursor: pointer;
-                        transition: background 0.3s ease;
+                        transition: all 0.3s ease;
 
                         &:hover {
                             background: #FF4D31;
+                            transform: translateY(-2px);
+                        }
+
+                        &:active {
+                            transform: translateY(0);
                         }
                     }
                 }
@@ -2007,20 +1973,97 @@
 
 @media (max-width: 480px) {
     .heroSection {
-        padding: 30px 15px;
+        padding: 40px 16px;
     }
 
     .title {
-        font-size: 20px;
-        line-height: 25px;
+        font-size: 22px;
+        line-height: 28px;
     }
 
     .description {
         font-size: 14px;
-        line-height: 22px;
+        line-height: 20px;
     }
 
     .galleryGrid {
-        height: 256px;
+        height: 220px;
+    }
+
+    .imageCardContainer {
+        border-radius: 6px;
+    }
+
+    .museumTitle {
+        font-size: 20px;
+    }
+
+    .museumDescription {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .museumBgText {
+        font-size: 32px;
+        top: 30px;
+    }
+
+    .newsletterSection {
+        .newsletterContainer {
+            .newsletterContent {
+                .magazineStack {
+                    transform: scale(0.8);
+                    margin: 20px 0;
+                    height: 300px;
+                }
+
+                .formGroup {
+                    .subscribeBtn {
+                        height: 44px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 375px) {
+    .title {
+        font-size: 20px;
+    }
+
+    .galleryGrid {
+        height: 180px;
+    }
+
+    .card3 {
+        top: 24px;
+    }
+
+    .contentDescription {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .museumDescription {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .newsletterSection {
+        .newsletterContainer {
+            .newsletterContent {
+                .textGroup {
+                    .newsletterTitle {
+                        font-size: 22px;
+                    }
+                }
+
+                .magazineStack {
+                    transform: scale(0.7);
+                    height: 260px;
+                }
+            }
+        }
     }
 }
