@@ -8,14 +8,16 @@
 .heroSection {
     width: 100%;
     max-width: 1440px;
-    height: 735px;
+    height: auto;
+    min-height: auto;
     margin: 0 auto;
     background: linear-gradient(180deg, #FFE7D1 0%, rgba(255, 231, 209, 0) 100%);
     position: relative;
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding-top: 60px;
+    padding-top: 40px;
+    padding-bottom: 0px;
 }
 
 /* Hero Content Container */
@@ -24,9 +26,9 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
-    gap: 0px;
+    gap: 40px;
     width: 1280px;
-    height: 615px;
+    height: auto; // Changed from 1000px
 }
 
 /* Text Content */
@@ -79,9 +81,9 @@
 /* Gallery Grid */
 .galleryGrid {
     width: 1280px;
-    height: 372px;
+    height: 385px;
     position: relative;
-    margin: -90px auto 0;
+    margin: 0 auto;
 }
 
 /* Base Component Container (matches the Figma 'Component' layers) */
@@ -90,27 +92,26 @@
     background: rgba(218, 218, 218, 0.64);
     box-shadow: inset 3.42475px 4.28094px 9.1612px rgba(0, 0, 0, 0.25);
     border-radius: 10px;
-    width: 18.13%;
-    height: 47.97%;
+    width: 232px;
+    height: 295px;
     overflow: visible;
     /* To allow the internal image shadow to show out */
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 
     &:hover {
         transform: translateY(-10px);
         z-index: 10 !important;
+        box-shadow: inset 3.42475px 4.28094px 9.1612px rgba(0, 0, 0, 0.15), 0 10px 20px rgba(0, 0, 0, 0.1);
     }
 }
 
 /* Internal Image Layer (matches the Figma 'dress' layers) */
 .imageItem {
     position: absolute;
-    left: 0%;
-    right: -0.13%;
-    top: 0%;
-    bottom: 0%;
-    // width: 100.13%;
-    // height: 100%;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     border-radius: 8.56187px;
     display: block;
@@ -118,19 +119,19 @@
 
 /* Component 250 - Outer Left */
 .card1 {
-    left: 0%;
-    top: 39.51%;
+    left: 0px;
+    top: 0px;
     z-index: 1;
 
     .imageItem {
-        box-shadow: 0px 3.42475px 10.7023px 3.42475px rgba(0, 0, 0, 0.25);
+        filter: drop-shadow(0px 3.42475px 3.42475px rgba(0, 0, 0, 0.25));
     }
 }
 
 /* Component 247 - Inner Left */
 .card2 {
-    left: 20.47%;
-    top: 46.19%;
+    left: 262px;
+    top: 45px;
     z-index: 2;
 
     .imageItem {
@@ -140,24 +141,29 @@
 
 /* Component 251 - Center */
 .card3 {
-    left: 40.94%;
-    top: 52.03%;
+    left: 524px;
+    top: 90px;
     z-index: 3;
+    padding: 10px;
 
     .imageItem {
+        position: relative;
+        width: 100%;
+        height: 100%;
         box-shadow: 0px 3.42475px 10.7023px 3.42475px rgba(0, 0, 0, 0.25);
     }
 }
 
 /* Component 248 - Inner Right (Mirrored) */
 .card4 {
-    left: 61.4%;
-    top: 46.19%;
+    left: 786px;
+    top: 45px;
     z-index: 2;
     transform: matrix(-1, 0, 0, 1, 0, 0);
 
     .imageItem {
         filter: drop-shadow(0px 3.42475px 3.42475px rgba(0, 0, 0, 0.25));
+        transform: matrix(-1, 0, 0, 1, 0, 0);
     }
 
     &:hover {
@@ -167,10 +173,15 @@
 
 /* Component 249 - Outer Right (Mirrored) */
 .card5 {
-    left: 81.87%;
-    top: 39.51%;
+    left: 1048px;
+    top: 0px;
     z-index: 1;
     transform: matrix(-1, 0, 0, 1, 0, 0);
+
+    .imageItem {
+        filter: drop-shadow(0px 3.42475px 3.42475px rgba(0, 0, 0, 0.25));
+        transform: matrix(-1, 0, 0, 1, 0, 0);
+    }
 
     &:hover {
         transform: matrix(-1, 0, 0, 1, 0, 0) translateY(-10px);
@@ -181,7 +192,7 @@
 .contentSection {
     width: 100%;
     max-width: 1440px;
-    margin: 180px auto 80px;
+    margin: 60px auto 24px;
     padding: 0 40px;
     display: flex;
     justify-content: center;
@@ -411,6 +422,44 @@
     svg {
         width: 26px;
         height: 26px;
+    }
+}
+
+/* Video Player Styles */
+.videoWrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #000;
+}
+
+.galleryVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.closeVideoButton {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 99, 71, 0.9);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    z-index: 10;
+    transition: background 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+        background: #FF4D31;
+        transform: scale(1.1);
     }
 }
 

@@ -8,6 +8,62 @@ const Header = dynamic(() => import('@/components/Header'), { ssr: false });
 const Footer = dynamic(() => import('@/components/Footer'), { ssr: false });
 
 export default function GalleryPage() {
+    const tabsData = [
+        {
+            id: 'hostels',
+            label: 'Hostels',
+            image: '/gallery/hostel.webp',
+            description: 'Our hostels provide a serene and comfortable environment for students and sadhakas. Designed to promote a simple and yogic lifestyle, each room offers a peaceful retreat for reflection and rest after a day of learning.'
+        },
+        {
+            id: 'conference',
+            label: 'Conference Rooms',
+            image: '/gallery/photo_album1.webp',
+            description: 'Equipped with modern amenities, our conference rooms are ideal for workshops, seminars, and corporate retreats. These spaces blend professional functionality with a tranquil atmosphere.'
+        },
+        {
+            id: 'library',
+            label: 'Library',
+            image: '/gallery/photo_album4.webp',
+            description: 'Our library houses an extensive collection of yogic literature, ancient scriptures, and contemporary wellness books. It is a quiet sanctuary for deep study and intellectual exploration.'
+        },
+        {
+            id: 'bookstore',
+            label: 'Book Store',
+            image: '/gallery/photo_album3.webp',
+            description: 'The Book Store offers a curated selection of publications by The Yoga Institute, as well as yoga mats, props, and other spiritual merchandise to support your practice.'
+        },
+        {
+            id: 'halls',
+            label: 'Yoga Halls',
+            image: '/gallery/hero3.webp', // Using a suitable existing image
+            description: 'Our spacious and airy yoga halls are the heart of the institute. They provide the perfect environment for both group classes and personal practice, filled with positive energy and natural light.'
+        },
+        {
+            id: 'photo',
+            label: 'Photo editing',
+            image: '/gallery/photo_album6.webp',
+            description: 'Explore our specialized facilities for digital media and archival work, where we preserve the rich history and teachings of classical yoga for future generations.'
+        },
+        {
+            id: 'websites',
+            label: 'Websites',
+            image: '/gallery/photo_album10.webp',
+            description: 'Discover our digital platforms and resources designed to bring the traditional wisdom of yoga to a global audience, making it accessible to everyone, everywhere.'
+        }
+    ];
+
+    const [activeTab, setActiveTab] = React.useState(tabsData[0]);
+    const [isVideoVisible, setIsVideoVisible] = React.useState(false);
+
+    const handlePlayClick = () => {
+        setIsVideoVisible(true);
+    };
+
+    const closeVideo = () => {
+        setIsVideoVisible(false);
+    };
+
     return (
         <>
             <Header />
@@ -57,11 +113,11 @@ export default function GalleryPage() {
                 <section className={styles.contentSection}>
                     <div className={styles.contentContainer}>
                         <div className={styles.headingContainer}>
-                            <h2 className={styles.headline}>Some Headline text goes here</h2>
+                            <h2 className={styles.headline}>Experience Our Facilities</h2>
                         </div>
                         <div className={styles.descriptionContainer}>
                             <p className={styles.contentDescription}>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.
+                                Dive into the various spaces we have created to support your journey. From comfortable stays to dedicated learning centers, every corner of The Yoga Institute is built with purpose.
                             </p>
                         </div>
                     </div>
@@ -74,32 +130,52 @@ export default function GalleryPage() {
                         <div className={styles.tabSection}>
                             <div className={styles.tabList}>
                                 <div className={styles.tabContainer}>
-                                    <button className={`${styles.tab} ${styles.tabActive}`}>Hostels</button>
-                                    <button className={styles.tab}>Conference Rooms</button>
-                                    <button className={styles.tab}>Library</button>
-                                    <button className={styles.tab}>Book Store</button>
-                                    <button className={styles.tab}>Yoga Halls</button>
-                                    <button className={styles.tab}>Photo editing</button>
-                                    <button className={styles.tab}>Websites</button>
+                                    {tabsData.map((tab) => (
+                                        <button
+                                            key={tab.id}
+                                            className={`${styles.tab} ${activeTab.id === tab.id ? styles.tabActive : ''}`}
+                                            onClick={() => setActiveTab(tab)}
+                                        >
+                                            {tab.label}
+                                        </button>
+                                    ))}
                                 </div>
                             </div>
                         </div>
 
                         {/* Gallery Content */}
                         <div className={styles.galleryContent}>
-                            {/* Image Container */}
+                            {/* Image Container with Video Trigger */}
                             <div className={styles.imageContainer}>
-                                <img src="/gallery/hostel.webp" alt="Hostel" className={styles.galleryImage} />
-                                <div className={styles.playButton}>
-                                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-                                        <path d="M8 6.5L20 13L8 19.5V6.5Z" fill="white" />
-                                    </svg>
-                                </div>
+                                {!isVideoVisible ? (
+                                    <>
+                                        <img src={activeTab.image} alt={activeTab.label} className={styles.galleryImage} />
+                                        <div className={styles.playButton} onClick={handlePlayClick}>
+                                            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                                                <path d="M8 6.5L20 13L8 19.5V6.5Z" fill="white" />
+                                            </svg>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <div className={styles.videoWrapper}>
+                                        <video
+                                            className={styles.galleryVideo}
+                                            controls
+                                            autoPlay
+                                            src="https://www.w3schools.com/html/mov_bbb.mp4" // Placeholder video
+                                        >
+                                            Your browser does not support the video tag.
+                                        </video>
+                                        <button className={styles.closeVideoButton} onClick={closeVideo}>
+                                            ✕
+                                        </button>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Image Description */}
                             <p className={styles.imageDescription}>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.
+                                {activeTab.description}
                             </p>
                         </div>
                     </div>
