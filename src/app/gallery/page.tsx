@@ -121,6 +121,8 @@ export default function GalleryPage() {
                             </p>
                         </div>
                     </div>
+                    {/* Decorative Background Text */}
+                    <div className={styles.backgroundText}>अष्टांग</div>
                 </section>
 
                 {/* Tabbed Gallery Section */}
@@ -180,7 +182,7 @@ export default function GalleryPage() {
                         </div>
                     </div>
                     {/* Decorative Background Text */}
-                    <div className={styles.backgroundText}>अष्टांग</div>
+                    {/* <div className={styles.backgroundText}>अष्टांग</div> */}
                 </section>
 
                 {/* Museum Feature Section */}
