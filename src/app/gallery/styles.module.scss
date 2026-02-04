@@ -1009,6 +1009,40 @@
         /* Adjust spacing since grid is shorter after scale */
     }
 
+    /* Content Section - Experience Our Facilities */
+    .contentSection {
+        padding: 0 24px;
+        margin: 40px auto 24px;
+    }
+
+    .contentContainer {
+        width: 100%;
+        max-width: 100%;
+        gap: 16px;
+    }
+
+    .headingContainer {
+        width: 100%;
+        padding: 0 16px;
+    }
+
+    .headline {
+        font-size: 32px;
+        line-height: 40px;
+        max-width: 100%;
+    }
+
+    .descriptionContainer {
+        width: 100%;
+        padding: 0 16px;
+    }
+
+    .contentDescription {
+        font-size: 16px;
+        line-height: 24px;
+        max-width: 100%;
+    }
+
     .tabList {
         min-width: 100%;
     }
@@ -1420,9 +1454,9 @@
 
         .backgroundText {
             display: block;
-            font-size: clamp(40px, 10vw, 60px); // Reduced from clamp(60px, 15vw, 80px)
+            font-size: clamp(40px, 15vw, 80px);
             left: 0;
-            bottom: -50px; // Adjusted to sit between sections as per image
+            bottom: -60px; // Adjusted to sit between sections as per image
             opacity: 0.5;
             color: #FFE8D7;
         }
