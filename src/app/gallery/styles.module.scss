@@ -1594,8 +1594,8 @@
 
     /* Photo Albums Section Mobile - Flexible Staggered Grid (S, M, L) */
     .photoAlbumsSection {
-        padding: 40px 16px;
-        margin: 40px auto;
+        padding: 20px 16px; // Reduced top/bottom padding from 40px to 20px
+        margin: 0px auto; // Reduced from 40px to 20px
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1795,10 +1795,10 @@
         }
     }
 
-    /* Newsletter Section Mobile - Pixel Perfect Figma Specs */
+    /* Newsletter Section Mobile - Full Bleed (No Side Borders) */
     .newsletterSection {
         padding: 40px 0; // Remove side padding
-        margin: 40px auto;
+        margin: 0px auto; // Reduced from 40px to 20px
         width: 100%;
         max-width: 100%;
         overflow: hidden;
@@ -1809,7 +1809,7 @@
         .newsletterContainer {
             width: 100%;
             height: auto;
-            padding: 40px 20px;
+            padding: 20px 20px; // Reduced top/bottom padding from 40px to 20px
             background: linear-gradient(180deg, #FFFDFC 0%, #FFDFC2 100%);
             border-radius: 0; // Remove radius for full-bleed feel
             display: flex;
