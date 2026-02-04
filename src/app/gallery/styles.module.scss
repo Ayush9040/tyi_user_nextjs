@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Joti+One&display=swap');
+
 /* Gallery Page Styles */
 .galleryPage {
     width: 100%;
@@ -279,6 +281,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative; // Added for absolute positioning of background text
 }
 
 /* Tabbed Container */
@@ -477,6 +480,25 @@
     text-align: center;
     color: rgba(13, 18, 22, 0.7);
     margin: 0;
+}
+
+/* Background Decorative Text */
+.backgroundText {
+    position: absolute;
+    width: 91px;
+    height: 25px;
+    left: 0px;
+    top: 594px;
+    font-family: 'Joti One', cursive;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 48px;
+    display: none; // Hidden on desktop
+    align-items: center;
+    color: #FFE8D7;
+    pointer-events: none;
+    z-index: -1;
 }
 
 
@@ -964,21 +986,754 @@
 
 @media (max-width: 768px) {
     .heroSection {
-        padding: 40px 20px;
+        padding: 40px 16px;
     }
 
     .title {
-        font-size: 36px;
-        line-height: 45px;
+        font-size: 24px;
+        line-height: 29px;
+        width: 100%;
+        height: auto;
     }
 
     .description {
-        font-size: 16px;
-        line-height: 26px;
+        font-size: 14px;
+        line-height: 20px;
+        width: 100%;
+        height: auto;
     }
 
     .galleryGrid {
-        height: 300px;
+        width: 551px;
+        max-width: none;
+        height: 256px;
+        margin: 0;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .card1,
+    .card5 {
+        display: none;
+    }
+
+    .imageCardContainer {
+        width: 173px !important;
+        height: 220px !important;
+        border-radius: 8.56px !important;
+        padding: 0 !important;
+        background: rgba(218, 218, 218, 0.64);
+        box-shadow: inset 3.42475px 4.28094px 9.1612px rgba(0, 0, 0, 0.25);
+    }
+
+    .card2 {
+        left: 0px;
+        top: 0px;
+        z-index: 1;
+
+        .imageItem {
+            filter: drop-shadow(0px 3.42475px 3.42475px rgba(0, 0, 0, 0.25));
+            border-radius: 8.56px;
+        }
+    }
+
+    .card3 {
+        left: 189px;
+        top: 36px;
+        z-index: 2;
+
+        .imageItem {
+            box-shadow: 0px 3.42475px 10.7023px 3.42475px rgba(0, 0, 0, 0.25);
+            border-radius: 8.56px;
+        }
+    }
+
+    .card4 {
+        left: 378px;
+        top: 0px;
+        z-index: 1;
+        transform: matrix(-1, 0, 0, 1, 0, 0);
+
+        .imageItem {
+            filter: drop-shadow(0px 3.42475px 3.42475px rgba(0, 0, 0, 0.25));
+            transform: matrix(-1, 0, 0, 1, 0, 0);
+            border-radius: 8.56px;
+        }
+    }
+
+    /* Tabbed Gallery Mobile Refinements */
+    .contentSection {
+        margin: 30px auto 16px;
+        padding: 0 16px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .contentContainer {
+        width: 343px;
+        max-width: 100%;
+        gap: 8px; // Exact Figma gap
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .headingContainer,
+    .descriptionContainer {
+        width: 100%;
+        max-width: 343px;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .headline {
+        width: 100%;
+        max-width: 343px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: clamp(20px, 6vw, 24px);
+        line-height: 1.2;
+        color: #1D2026;
+        text-align: center;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        letter-spacing: -0.01em;
+    }
+
+    .contentDescription {
+        width: 100%;
+        height: 68px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 17px;
+        color: #262626;
+        text-align: center;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .tabbedGallerySection {
+        padding: 0 16px;
+        margin-bottom: 40px;
+    }
+
+    .tabbedContainer {
+        width: 100%;
+        gap: 24px;
+    }
+
+    .tabList {
+        min-width: unset;
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .tabContainer {
+        padding: 0 10px;
+        min-width: unset;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .tab {
+        font-size: 16px;
+        line-height: 22px;
+        padding: 8px 12px;
+        width: auto;
+    }
+
+    .imageContainer {
+        height: 204px;
+        border-radius: 12px;
+    }
+
+    .playButton {
+        width: 40px;
+        height: 40px;
+        padding: 10px;
+
+        svg {
+            width: 15px;
+            height: 15px;
+        }
+    }
+
+    .imageDescription {
+        font-size: 14px;
+        line-height: 20px;
+        color: #262626;
+    }
+
+    .backgroundText {
+        display: flex;
+        top: 594px;
+        left: 0px;
+    }
+
+    /* Museum Section Mobile */
+    .museumSection {
+        padding: 30px 16px 40px;
+        margin: 40px auto;
+        height: auto;
+        position: relative;
+    }
+
+    .museumContainer {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 343px;
+        gap: 16px;
+        align-items: center;
+        padding: 0;
+        margin: 0 auto;
+        overflow: hidden; // Prevent accidental horizontal scroll
+    }
+
+    .museumContent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 16px;
+    }
+
+    .museumHeader {
+        width: 100%;
+        max-width: 343px;
+        min-height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+    }
+
+    .museumTitle {
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: clamp(18px, 6vw, 24px);
+        line-height: 1.2;
+        text-align: center;
+        color: #1D2026;
+        margin: 0 auto;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        letter-spacing: -0.01em;
+    }
+
+    .imageSide {
+        order: 2;
+        width: 100%;
+        max-width: 343px;
+        height: auto;
+        aspect-ratio: 343 / 257;
+        border-radius: 24px;
+        overflow: hidden;
+        flex: none;
+    }
+
+    .museumImg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .museumTextContainer {
+        order: 3;
+        width: 100%;
+        max-width: 343px;
+        height: auto;
+    }
+
+    .museumDescription {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 22px;
+        text-align: center;
+        color: #262626;
+        width: 100%;
+        margin: 0;
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .museumBtn {
+        order: 4;
+        width: 177px;
+        height: 56px;
+        background: #FF6347;
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+        border: none;
+        flex: none;
+        margin-top: 8px;
+
+        span {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 20px;
+            color: #FFFFFF;
+            width: 145px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    /* Photo Albums Section Mobile - Pixel Perfect Final */
+    .photoAlbumsSection {
+        padding: 40px 16px;
+        margin: 40px auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        box-sizing: border-box;
+
+        .albumsContainer {
+            width: 100%;
+            max-width: 343px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            box-sizing: border-box;
+
+            .albumsHeader {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 32px;
+                margin: 0;
+                padding: 0;
+
+                .albumsTitle {
+                    font-family: 'Inter', sans-serif;
+                    font-weight: 600;
+                    font-size: 24px;
+                    line-height: 31px;
+                    text-align: center;
+                    color: #1D2026;
+                    margin: 0;
+                    letter-spacing: -0.01em;
+                    display: block;
+                    width: 100%;
+                }
+            }
+
+            .albumsGrid {
+                width: 343px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                flex: none;
+                box-sizing: border-box;
+
+                .albumsRow {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 4px;
+                    width: 343px;
+                    height: 161px;
+                    flex: none;
+                    box-sizing: border-box;
+
+                    .largeImage {
+                        width: 227px;
+                        height: 161px;
+                        border-radius: 0 !important;
+                        border: none !important;
+                        overflow: hidden;
+                        flex: none;
+
+                        img {
+                            border-radius: 0 !important;
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            display: block;
+                        }
+                    }
+
+                    .mediumImage {
+                        width: 112px;
+                        height: 161px;
+                        border-radius: 0 !important;
+                        border: none !important;
+                        overflow: hidden;
+                        flex: none;
+
+                        img {
+                            border-radius: 0 !important;
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            display: block;
+                        }
+                    }
+                }
+
+                .staggeredGrid {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 4px;
+                    width: 343px;
+                    height: 328px;
+                    flex: none;
+                    box-sizing: border-box;
+
+                    .albumColumn {
+                        width: 111px;
+                        gap: 4px;
+                        display: flex;
+                        flex-direction: column;
+                        height: 328px;
+                        flex: none;
+                        box-sizing: border-box;
+
+                        .imageSmall,
+                        .mediumImage,
+                        .imageExtraSmall {
+                            border-radius: 0 !important;
+                            border: none !important;
+                            flex: none;
+                            box-sizing: border-box;
+
+                            img {
+                                border-radius: 0 !important;
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                                display: block;
+                            }
+                        }
+
+                        .imageSmall {
+                            width: 111px;
+                            height: 79px;
+                        }
+
+                        .mediumImage {
+                            width: 111px;
+                            height: 161px;
+                        }
+
+                        .imageExtraSmall {
+                            width: 111px;
+                            height: 80px;
+                        }
+                    }
+
+                    .rightAlbumStack {
+                        width: 228px;
+                        gap: 4px;
+                        display: flex;
+                        flex-direction: column;
+                        height: 328px;
+                        flex: none;
+                        box-sizing: border-box;
+
+                        .largeImage {
+                            width: 228px;
+                            height: 161px;
+                            border-radius: 0 !important;
+                            border: none !important;
+                            flex: none;
+
+                            img {
+                                border-radius: 0 !important;
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                                display: block;
+                            }
+                        }
+
+                        .nestedColumns {
+                            width: 228px;
+                            gap: 4px;
+                            display: flex;
+                            flex-direction: row;
+                            height: 163px;
+                            flex: none;
+
+                            .nestedCol {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 4px;
+                                flex: none;
+
+                                &:nth-child(1) {
+                                    width: 111px;
+
+                                    .imageSmall,
+                                    .imageExtraSmall {
+                                        border-radius: 0 !important;
+                                        border: none !important;
+
+                                        img {
+                                            border-radius: 0 !important;
+                                            width: 100%;
+                                            height: 100%;
+                                            object-fit: cover;
+                                            display: block;
+                                        }
+                                    }
+
+                                    .imageSmall {
+                                        width: 111px;
+                                        height: 79px;
+                                    }
+
+                                    .imageExtraSmall {
+                                        width: 111px;
+                                        height: 80px;
+                                    }
+                                }
+
+                                &:nth-child(2) {
+                                    width: 113px;
+                                    gap: 5px;
+
+                                    .imageExtraSmall,
+                                    .imageSmall {
+                                        border-radius: 0 !important;
+                                        border: none !important;
+
+                                        img {
+                                            border-radius: 0 !important;
+                                            width: 100%;
+                                            height: 100%;
+                                            object-fit: cover;
+                                            display: block;
+                                        }
+                                    }
+
+                                    .imageExtraSmall {
+                                        width: 113px;
+                                        height: 79px;
+                                    }
+
+                                    .imageSmall {
+                                        width: 113px;
+                                        height: 79px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* Newsletter Section Mobile - Pixel Perfect Figma Specs */
+    .newsletterSection {
+        padding: 40px 16px;
+        margin: 40px auto;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        box-sizing: border-box;
+
+        .newsletterContainer {
+            width: 100%;
+            max-width: 343px;
+            min-height: auto;
+            padding: 40px 0;
+            background: linear-gradient(180deg, #FFFDFC 0%, #FFDFC2 100%);
+            border-radius: 19.375px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: visible;
+            box-sizing: border-box;
+
+            .newsletterContent {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+
+                .formContent {
+                    display: contents;
+                    /* Allows reordering children (.textGroup, .formGroup) */
+                }
+
+                .textGroup {
+                    order: 1;
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 18.71px;
+                    padding: 0 16px;
+                    box-sizing: border-box;
+
+                    .newsletterTitle {
+                        width: 100%;
+                        font-family: 'Inter', sans-serif;
+                        font-weight: 700;
+                        font-size: 24px;
+                        line-height: 42px;
+                        text-align: center;
+                        color: #000000;
+                        margin: 0;
+                    }
+
+                    .newsletterSubtext {
+                        width: 100%;
+                        font-family: 'Inter', sans-serif;
+                        font-weight: 500;
+                        font-size: 14px;
+                        line-height: 28px;
+                        text-align: center;
+                        color: #52525B;
+                        margin: 0;
+                    }
+                }
+
+                .magazineStack {
+                    order: 2;
+                    width: 343px;
+                    height: 334.03px;
+                    margin: 32px 0;
+                    position: relative;
+                    display: flex;
+                    justify-content: center;
+
+                    .magazine {
+                        position: absolute;
+                        border-radius: 11.43px;
+                        filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+                        overflow: hidden;
+
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            display: block;
+                        }
+                    }
+
+                    .magazineBack {
+                        width: 232.82px;
+                        height: 281.89px;
+                        left: 0;
+                        top: 0;
+                        transform: matrix(0.96, -0.29, 0.33, 0.94, 0, 0);
+                        z-index: 1;
+                    }
+
+                    .magazineMiddle {
+                        width: 233.9px;
+                        height: 280.49px;
+                        left: 45.86px;
+                        top: 13.83px;
+                        transform: matrix(0.98, -0.19, 0.22, 0.98, 0, 0);
+                        z-index: 2;
+                    }
+
+                    .magazineFront {
+                        width: 232.05px;
+                        height: 276.37px;
+                        left: 104.01px;
+                        top: 52.46px;
+                        transform: matrix(1, -0.02, 0.03, 1, 0, 0);
+                        z-index: 3;
+                    }
+                }
+
+                .formGroup {
+                    order: 3;
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                    padding: 0 16px;
+                    box-sizing: border-box;
+
+                    .inputWrapper {
+                        width: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 12px;
+                        align-items: center;
+
+                        .emailInput {
+                            width: 100%;
+                            height: 48.14px;
+                            background: #FAFAFA;
+                            border: 1.65px solid #DDDDDD;
+                            border-radius: 8.78px;
+                            padding: 0 17px;
+                            font-family: 'Inter', sans-serif;
+                            font-size: 14px;
+                            color: #141414;
+                            box-sizing: border-box;
+                            outline: none;
+
+                            &::placeholder {
+                                color: #B9B9B9;
+                            }
+                        }
+
+                        .formDescription {
+                            width: 100%;
+                            font-family: 'Inter', sans-serif;
+                            font-weight: 400;
+                            font-size: 12px;
+                            line-height: 15px;
+                            text-align: center;
+                            color: #64748B;
+                            margin: 0;
+                        }
+                    }
+
+                    .subscribeBtn {
+                        width: 100%;
+                        height: 36.88px;
+                        background: #FF6347;
+                        border-radius: 5.9px;
+                        font-family: 'Inter', sans-serif;
+                        font-weight: 600;
+                        font-size: 14px;
+                        color: #FFFFFF;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        padding: 0;
+                        border: none;
+                        cursor: pointer;
+                        transition: background 0.3s ease;
+
+                        &:hover {
+                            background: #FF4D31;
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -988,8 +1743,8 @@
     }
 
     .title {
-        font-size: 28px;
-        line-height: 35px;
+        font-size: 20px;
+        line-height: 25px;
     }
 
     .description {
@@ -998,6 +1753,6 @@
     }
 
     .galleryGrid {
-        height: 250px;
+        height: 256px;
     }
 }

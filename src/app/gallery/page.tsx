@@ -117,7 +117,7 @@ export default function GalleryPage() {
                         </div>
                         <div className={styles.descriptionContainer}>
                             <p className={styles.contentDescription}>
-                                Dive into the various spaces we have created to support your journey. From comfortable stays to dedicated learning centers, every corner of The Yoga Institute is built with purpose.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.
                             </p>
                         </div>
                     </div>
@@ -179,6 +179,8 @@ export default function GalleryPage() {
                             </p>
                         </div>
                     </div>
+                    {/* Decorative Background Text */}
+                    <div className={styles.backgroundText}>अष्टांग</div>
                 </section>
 
                 {/* Museum Feature Section */}
