@@ -155,7 +155,7 @@ export default function CorporatePage() {
                                     </div>
                                     <div className={styles.cardBottom}>
                                         <p className={styles.cardText}>{offer.text}</p>
-                                        <a href="#" className={styles.ctaLink}>
+                                        <a href="/corporate/brochure.pdf" download className={styles.ctaLink}>
                                             Download Brochure
                                         </a>
                                     </div>
@@ -202,7 +202,7 @@ export default function CorporatePage() {
                         <p className={styles.experienceDescription}>
                             These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
                         </p>
-                        <a href="#" className={styles.exploreLink}>
+                        <a href="/corporate/details" className={styles.exploreLink}>
                             Explore in detail <span>&gt;&gt;</span>
                         </a>
                     </div>
