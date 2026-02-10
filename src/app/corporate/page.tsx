@@ -164,6 +164,118 @@ export default function CorporatePage() {
                         ))}
                     </div>
                 </section>
+
+                <section className={styles.statsSection}>
+                    <div className={styles.statsContainer}>
+                        <div className={styles.statsLeft}>
+                            <h2 className={styles.statsHeading}>Numbers don’t lie</h2>
+                            <p className={styles.statsDescription}>
+                                Recognizing noteworthy milestones and achievements within our journey, showcasing success and perseverance.
+                            </p>
+                        </div>
+                        <div className={styles.statsRight}>
+                            <div className={`${styles.statItem} ${styles.statItem1}`}>
+                                <div className={styles.statContent}>
+                                    <h1 className={styles.statNumber}>80%</h1>
+                                    <p className={styles.statLabel}>Decrease in Stress levels</p>
+                                </div>
+                            </div>
+                            <div className={`${styles.statItem} ${styles.statItem2}`}>
+                                <div className={styles.statContent}>
+                                    <h1 className={styles.statNumber}>82%</h1>
+                                    <p className={styles.statLabel}>Improvement in Physical Stamina</p>
+                                </div>
+                            </div>
+                            <div className={`${styles.statItem} ${styles.statItem3}`}>
+                                <div className={styles.statContent}>
+                                    <h1 className={styles.statNumber}>75%</h1>
+                                    <p className={styles.statLabel}>Higher employee satisfaction</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section className={styles.experienceSection}>
+                    <div className={styles.experienceHeader}>
+                        <h2 className={styles.experienceTitle}>The Yoga Institute Experience</h2>
+                        <p className={styles.experienceDescription}>
+                            These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
+                        </p>
+                        <a href="#" className={styles.exploreLink}>
+                            Explore in detail <span>&gt;&gt;</span>
+                        </a>
+                    </div>
+                    <div className={styles.testimonialGrid}>
+                        {[
+                            {
+                                name: 'Elizabeth Thomas',
+                                role: 'HR Executive',
+                                image: '/corporate/testimonialcard1.webp',
+                                quote: 'Yogurts can be high in protein, calcium, vitamins, and live culture, or probiotics, which can enhance the gut microbiota.'
+                            },
+                            {
+                                name: 'Chris William',
+                                role: 'Growth Manager',
+                                image: '/corporate/testimonialcard2.webp',
+                                quote: 'Low-fat yogurt can be a useful source of protein on a weight-loss diet. Probiotics may boost the immune system.'
+                            },
+                            {
+                                name: 'Chris William',
+                                role: 'Growth Manager',
+                                image: '/corporate/testimonialcard3.webp',
+                                quote: 'Low-fat yogurt can be a useful source of protein on a weight-loss diet. Probiotics may boost the immune system.'
+                            }
+                        ].map((t, i) => (
+                            <div key={i} className={styles.testimonialCard}>
+                                <div className={styles.imageContainer}>
+                                    <div className={styles.greenCircle} />
+                                    <div className={styles.orangeArc} />
+                                    <img src={t.image} alt={t.name} className={styles.testimonialImage} />
+                                </div>
+                                <div className={styles.testimonialInfo}>
+                                    <h3 className={styles.testimonialName}>{t.name}</h3>
+                                    <p className={styles.testimonialRole}>{t.role}</p>
+                                    <p className={styles.testimonialQuote}>{t.quote}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <section className={styles.contactSection}>
+                    <div className={styles.contactOverlay} />
+                    <div className={styles.contactContainer}>
+                        <div className={styles.contactLogo}>
+                            <img
+                                src="/corporate/icons/tyiwhitelogo.svg"
+                                alt="The Yoga Institute"
+                                className={styles.footerLogoImage}
+                            />
+                        </div>
+                        <div className={styles.contactFormContainer}>
+                            <div className={styles.contactHeader}>
+                                <h3 className={styles.contactTitle}>Get in touch</h3>
+                                <p className={styles.contactSubtitle}>We are here for you! How can we help?</p>
+                            </div>
+                            <form className={styles.contactForm}>
+                                <div className={styles.formGroup}>
+                                    <label>Name</label>
+                                    <input type="text" className={styles.formInput} />
+                                </div>
+                                <div className={styles.formGroup}>
+                                    <label>Email</label>
+                                    <input type="email" className={styles.formInput} />
+                                </div>
+                                <div className={styles.formGroup}>
+                                    <label>Message</label>
+                                    <textarea className={`${styles.formInput} ${styles.formTextarea}`} />
+                                </div>
+                                <button type="submit" className={styles.submitButton}>Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
             </main>
             <Footer />
         </div>

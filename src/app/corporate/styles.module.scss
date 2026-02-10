@@ -223,22 +223,20 @@
 .trustedTitleWrapper {
     display: flex;
     flex-direction: column;
-    align-items: center; // Corrected to center
+    align-items: center;
+    justify-content: center;
     padding: 0px;
     width: 100%;
-    max-width: 1236px; // Match logo row width
     height: 32px;
-
-    /* Inside auto layout */
     flex: none;
     order: 0;
     align-self: stretch;
     flex-grow: 0;
+    text-align: center;
 }
 
 .trustedTitle {
     width: 100%;
-    max-width: 227px;
     height: 32px;
     font-family: 'Inter', sans-serif;
     font-style: normal;
@@ -246,13 +244,11 @@
     font-size: 24px;
     line-height: 32px;
     display: flex;
+    justify-content: center;
     align-items: center;
     text-align: center;
-    justify-content: center;
     font-feature-settings: 'pnum' on, 'lnum' on;
     color: #111827;
-
-    /* Inside auto layout */
     flex: none;
     order: 0;
     flex-grow: 0;
@@ -657,3 +653,603 @@
 .cardNutrition {
     background: #FCE7E6;
 }
+
+/* Stats Section */
+.statsSection {
+    width: 100%;
+    padding: 65px 0px;
+    background: #FFF4E6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @media (max-width: 1280px) {
+        padding: 64px 32px;
+    }
+}
+
+.statsContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1224px;
+    height: 226.34px; // Exact Figma height
+    gap: 159.12px; // Exact Figma gap
+
+    @media (max-width: 1024px) {
+        flex-direction: column;
+        align-items: center;
+        gap: 60px;
+        height: auto;
+        text-align: center;
+    }
+}
+
+.statsLeft {
+    width: 100%;
+    max-width: 416.16px;
+    display: flex;
+    flex-direction: column;
+    gap: 19.39px;
+
+    @media (max-width: 1024px) {
+        align-items: center;
+    }
+}
+
+.statsHeading {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 58px;
+    display: flex;
+    align-items: center;
+    font-feature-settings: 'pnum' on, 'lnum' on;
+    color: #0D0D0D;
+    margin: 0;
+
+    @media (max-width: 1024px) {
+        justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+        font-size: 32px;
+        line-height: 40px;
+    }
+}
+
+.statsDescription {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    font-feature-settings: 'pnum' on, 'lnum' on;
+    color: #404040;
+    margin: 0;
+
+    @media (max-width: 640px) {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+.statsRight {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 14.36px; // Exact Figma padding
+    gap: 0px 90px; // Exact Figma gap
+    width: 100%;
+    max-width: 648.72px;
+    height: 127.98px; // Exact Figma height
+
+    @media (max-width: 1024px) {
+        height: auto;
+        gap: 60px;
+    }
+
+    @media (max-width: 640px) {
+        gap: 32px;
+        flex-direction: column;
+    }
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    @media (max-width: 640px) {
+        align-items: center;
+        width: 100% !important;
+    }
+}
+
+.statItem1 {
+    width: 135px;
+
+    .statLabel {
+        width: 189px;
+        white-space: nowrap; // Keeps it on one line as per Figma height: 24px
+    }
+}
+
+.statItem2 {
+    width: 170px;
+
+    .statLabel {
+        width: 170px; // Wraps to 2 lines as per Figma height: 48px
+    }
+}
+
+.statItem3 {
+    width: 135px;
+
+    .statLabel {
+        width: 135px; // Wraps to 2 lines as per Figma height: 48px
+    }
+}
+
+.statContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11.4px;
+
+    @media (max-width: 640px) {
+        align-items: center;
+    }
+}
+
+.statNumber {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 68px;
+    display: flex;
+    align-items: center;
+    font-feature-settings: 'pnum' on, 'lnum' on;
+    color: #02140D;
+    margin: 0;
+
+    @media (max-width: 640px) {
+        font-size: 40px;
+        line-height: 48px;
+        justify-content: center;
+    }
+}
+
+.statLabel {
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    font-feature-settings: 'pnum' on, 'lnum' on;
+    color: #404040;
+    margin: 0;
+
+    @media (max-width: 640px) {
+        width: 100% !important;
+        justify-content: center;
+        text-align: center;
+        white-space: normal !important;
+    }
+}
+
+/* Experience Section */
+.experienceSection {
+    width: 100%;
+    padding: 60px 0px;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+
+    @media (max-width: 1280px) {
+        padding: 60px 40px;
+    }
+
+    @media (max-width: 768px) {
+        padding: 40px 20px;
+    }
+}
+
+.experienceHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 1280px;
+    gap: 14.55px;
+    padding: 0 20px;
+}
+
+.experienceTitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 46.54px;
+    line-height: 56px;
+    color: #1C1C1C;
+    margin: 0;
+    max-width: 682px;
+
+    @media (max-width: 768px) {
+        font-size: 32px;
+        line-height: 40px;
+    }
+}
+
+.experienceDescription {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 23.27px;
+    line-height: 27px;
+    color: #676767;
+    margin: 0;
+    max-width: 962px;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+.exploreLink {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 17.45px;
+    line-height: 21px;
+    color: #FF6347;
+    text-decoration-line: underline;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+
+    &:hover {
+        color: darken(#FF6347, 10%);
+    }
+}
+
+.testimonialGrid {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0px;
+
+    @media (max-width: 1024px) {
+        flex-wrap: wrap;
+        gap: 60px;
+        padding: 0 20px;
+    }
+}
+
+.testimonialCard {
+    position: relative;
+    width: 485px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    gap: 40px;
+    flex: none;
+
+    @media (max-width: 640px) {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+}
+
+.imageContainer {
+    position: relative;
+    width: 470px;
+    height: 552.98px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    @media (max-width: 640px) {
+        width: 100%;
+        max-width: 400px;
+        height: 400px;
+    }
+}
+
+// .greenCircle {
+//     position: absolute;
+//     width: 469.89px;
+//     height: 470px;
+//     left: 50%;
+//     transform: translateX(-50%);
+//     bottom: 0px;
+//     border: 1px solid #E5E5E5;
+//     border-radius: 50%;
+//     opacity: 1;
+//     z-index: 1;
+
+//     @media (max-width: 640px) {
+//         width: 300px;
+//         height: 300px;
+//     }
+// }
+
+// .orangeArc {
+//     position: absolute;
+//     width: 469.89px;
+//     height: 470px;
+//     left: 50%;
+//     bottom: 0px;
+//     border: 9px solid transparent;
+//     border-radius: 50%;
+//     z-index: 2;
+
+// Create bottom-left arc by showing only bottom and left borders
+//     border-bottom: 9px solid #FF6347;
+//     border-left: 9px solid #FF6347;
+//     transform: translateX(-50%) rotate(-45deg);
+
+//     @media (max-width: 640px) {
+//         width: 300px;
+//         height: 300px;
+//         border-width: 6px;
+//         border-bottom: 6px solid #FF6347;
+//         border-left: 6px solid #FF6347;
+//     }
+// }
+
+.testimonialImage {
+    position: absolute;
+    width: 470px;
+    height: auto;
+    max-height: 552.98px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    object-fit: contain;
+    object-position: bottom;
+
+    @media (max-width: 640px) {
+        width: 320px;
+        max-height: 400px;
+    }
+}
+
+.testimonialInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    max-width: 485px;
+
+    @media (max-width: 640px) {
+        width: 100%;
+    }
+}
+
+.testimonialName {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 36px;
+    color: #000000;
+    margin: 0;
+}
+
+.testimonialRole {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 29px;
+    color: #FF6347;
+    margin: 0;
+}
+
+.testimonialQuote {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 32px;
+    color: #414141;
+    margin: 0;
+    max-width: 485px;
+}
+
+/* Contact Section */
+.contactSection {
+    position: relative;
+    width: 100%;
+    height: 625px;
+    background-image: url('/corporate/getintouch.webp');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @media (max-width: 1024px) {
+        height: auto;
+        padding: 60px 20px;
+    }
+}
+
+.contactOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.contactContainer {
+    position: relative;
+    width: 100%;
+    max-width: 998px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 150px;
+    z-index: 2;
+
+    @media (max-width: 1024px) {
+        flex-direction: column;
+        gap: 60px;
+        max-width: 600px;
+    }
+}
+
+.contactLogo {
+    width: 302px;
+    height: auto;
+    flex: none;
+
+    @media (max-width: 640px) {
+        width: 200px;
+    }
+}
+
+.footerLogoImage {
+    width: 100%;
+    height: auto;
+}
+
+.contactFormContainer {
+    width: 546px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @media (max-width: 640px) {
+        width: 100%;
+    }
+}
+
+.contactHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 8.18px;
+    margin-bottom: 20px;
+}
+
+.contactTitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 29px;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.contactSubtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.formGroup label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 19px;
+    color: #FFFFFF;
+}
+
+.formInput {
+    width: 100%;
+    height: 40.92px;
+    background: transparent;
+    border: 0.818482px solid #D9D9D9;
+    border-radius: 6.55px;
+    padding: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #FFFFFF;
+    outline: none;
+    box-shadow: 0px 0px 0.82px rgba(0, 0, 0, 0.25);
+
+    &:focus {
+        border-color: #FFFFFF;
+    }
+}
+
+.formTextarea {
+    height: 90.03px;
+    resize: none;
+}
+
+.submitButton {
+    width: 100%;
+    height: 54.02px;
+    background: #FF6347;
+    border: 0.82px solid #FF6347;
+    border-radius: 6.55px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 22px;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 0.82px 1.64px rgba(16, 24, 40, 0.05);
+
+    &:hover {
+        background: darken(#FF6347, 5%);
+    }
+}
+
+// font-family: 'Inter',
+// sans-serif;
+// font-weight: 400;
+// font-size: 20px;
+// line-height: 32px;
+// color: #414141;
+// margin: 0;
+// max-width: 485px;
+// }
