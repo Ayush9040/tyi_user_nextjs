@@ -780,20 +780,22 @@
 
 .cardBgImage {
     position: absolute;
-    top: -15%; // Starts from top-left, slightly offset for organic crop
-    left: -15%;
-    width: 150%; // Oversized (140%-160% range)
+    top: 50%;
+    left: auto;
+    right: -20%;
+    width: 90%;
     height: auto;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.15; // Exact 12-18% range
-    mix-blend-mode: multiply; // Darker effect on base background
-    transform: rotate(-5deg); // Organic asymmetrical feel
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    transform: translateY(-50%);
 
     @media (max-width: 1024px) {
         top: auto;
         bottom: -50px;
         left: -50px;
+        right: auto;
         width: 240px;
         transform: rotate(0deg);
     }
@@ -806,6 +808,16 @@
 
 .cardLifestyle {
     background: #F0ECF8;
+
+    .cardBgImage {
+        left: -20%;
+        right: auto;
+        top: auto;
+        bottom: -20%;
+        width: 100%;
+        transform: rotate(0deg);
+        opacity: 0.3;
+    }
 }
 
 .cardYoga {
@@ -814,6 +826,16 @@
 
 .cardNutrition {
     background: #FCE7E6;
+
+    .cardBgImage {
+        left: -20%;
+        right: auto;
+        top: auto;
+        bottom: -20%;
+        width: 100%;
+        transform: rotate(0deg);
+        opacity: 0.3;
+    }
 }
 
 /* Stats Section */
@@ -1146,18 +1168,28 @@
 .testimonialGrid {
     display: flex;
     flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 40px;
+    justify-content: flex-start; // Start from left to avoid clipping if centered
+    align-items: flex-start;
+    gap: 48px;
     width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0px;
+    margin: 40px auto 0;
+    padding: 20px 0;
+    overflow-x: auto; // Allow scroll if it doesn't fit
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @media (min-width: 1600px) {
+        justify-content: center; // Center on very wide screens
+    }
 
     @media (max-width: 1024px) {
-        flex-wrap: wrap;
-        gap: 60px;
-        padding: 0 20px;
+        gap: 32px;
+        padding: 20px 16px;
     }
 
     @media (max-width: 768px) {
@@ -1182,129 +1214,129 @@
 }
 
 .testimonialCard {
-    position: relative;
-    width: 485px;
-    height: 786.51px;
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 0px;
-    gap: 40px;
+    gap: 32px;
     flex: none;
+    width: 470px;
+    height: auto;
+    position: relative;
+    overflow: visible;
+
+    @media (max-width: 1024px) {
+        width: 343px;
+        gap: 24px;
+    }
 
     @media (max-width: 768px) {
         min-width: 343px;
         width: 343px;
-        height: 554px;
-        gap: 16px;
         scroll-snap-align: center;
+        gap: 16px;
     }
 
-    @media (max-width: 640px) {
-        width: 343px;
-        max-width: 343px;
-        height: 554px;
+    @media (max-width: 425px) {
+        min-width: 320px;
+        width: 320px;
+    }
+
+    @media (max-width: 320px) {
+        min-width: 280px;
+        width: 280px;
     }
 }
 
 .imageContainer {
     position: relative;
     width: 470px;
-    height: 552.98px;
+    height: 553px;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
+    align-items: flex-start;
+    overflow: visible;
+    margin-top: 0;
 
-    @media (max-width: 768px) {
+    @media (max-width: 1024px) {
         width: 343px;
-        height: 393px;
+        height: 404px;
     }
 
-    @media (max-width: 640px) {
-        width: 343px;
-        max-width: 343px;
-        height: 393px;
+    @media (max-width: 425px) {
+        width: 300px;
+        height: 353px;
+    }
+
+    @media (max-width: 320px) {
+        width: 260px;
+        height: 306px;
     }
 }
 
-// .greenCircle {
-//     position: absolute;
-//     width: 469.89px;
-//     height: 470px;
-//     left: 50%;
-//     transform: translateX(-50%);
-//     bottom: 0px;
-//     border: 1px solid #E5E5E5;
-//     border-radius: 50%;
-//     opacity: 1;
-//     z-index: 1;
-
-//     @media (max-width: 768px) {
-//         width: 342.92px;
-//         height: 335.08px;
-//         border: 0.707217px solid #2E9A2A;
-//         opacity: 0.3;
-//     }
-
-//     @media (max-width: 640px) {
-//         width: 342.92px;
-//         height: 335.08px;
-//     }
-// }
-
-// .orangeArc {
-//     position: absolute;
-//     width: 469.89px;
-//     height: 470px;
-//     left: 50%;
-//     bottom: 0px;
-//     border: 9px solid transparent;
-//     border-radius: 50%;
-//     z-index: 2;
-//     // Create bottom-left arc by showing only bottom and left borders
-//     border-bottom: 9px solid #FF6347;
-//     border-left: 9px solid #FF6347;
-//     transform: translateX(-50%) rotate(-45deg);
-
-//     @media (max-width: 768px) {
-//         width: 332px;
-//         height: 343px;
-//         border: 6.36495px solid transparent;
-//         border-bottom: 6.36495px solid #FF6347;
-//         border-left: 6.36495px solid #FF6347;
-//         border-radius: 120.227px;
-//         transform: translateX(-50%) rotate(-90deg);
-//     }
-
-//     @media (max-width: 640px) {
-//         width: 332px;
-//         height: 343px;
-//         border-width: 6.36495px;
-//         border-bottom: 6.36495px solid #FF6347;
-//         border-left: 6.36495px solid #FF6347;
-//     }
-// }
-
-.testimonialImage {
+.greenRingSvg,
+.orangeArcSvg {
     position: absolute;
     width: 470px;
-    height: auto;
-    max-height: 552.98px;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 3;
-    object-fit: contain;
-    object-position: bottom;
+    height: 470px;
+    top: 83px;
+    left: 0;
+    pointer-events: none;
 
-    @media (max-width: 768px) {
-        width: 303.59px;
-        max-height: 443.44px;
+    @media (max-width: 1024px) {
+        width: 343px;
+        height: 343px;
+        top: 60px;
     }
 
-    @media (max-width: 640px) {
-        width: 303.59px;
-        max-height: 443.44px;
+    @media (max-width: 425px) {
+        width: 300px;
+        height: 300px;
+        top: 53px;
+    }
+
+    @media (max-width: 320px) {
+        width: 260px;
+        height: 260px;
+        top: 46px;
+    }
+}
+
+.greenRingSvg {
+    z-index: 1;
+}
+
+.orangeArcSvg {
+    z-index: 5;
+}
+
+.testimonialImage {
+    width: 470px;
+    height: 553px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    object-fit: contain;
+    object-position: bottom center;
+    clip-path: inset(0px 0 0 0 round 0 0 235px 235px);
+
+    @media (max-width: 1024px) {
+        width: 343px;
+        height: 404px;
+        clip-path: inset(0px 0 0 0 round 0 0 171.5px 171.5px);
+    }
+
+    @media (max-width: 425px) {
+        width: 300px;
+        height: 353px;
+        clip-path: inset(0px 0 0 0 round 0 0 150px 150px);
+    }
+
+    @media (max-width: 320px) {
+        width: 260px;
+        height: 306px;
+        clip-path: inset(0px 0 0 0 round 0 0 130px 130px);
     }
 }
 
@@ -1314,12 +1346,12 @@
     align-items: center;
     text-align: center;
     padding: 0px;
-    gap: 10px;
+    gap: 8px; // Closer gap for name/role
     width: 100%;
     max-width: 485px;
 
     @media (max-width: 768px) {
-        gap: 16px;
+        gap: 12px;
         max-width: 343px;
         height: auto;
         min-height: 137px;
@@ -1333,55 +1365,68 @@
 
 .testimonialName {
     font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 30px;
-    line-height: 36px;
-    color: #000000;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 29px;
+    color: #111827;
     margin: 0;
 
+    @media (max-width: 1024px) {
+        font-size: 22px;
+    }
+
     @media (max-width: 768px) {
+        font-size: 20px;
+    }
+
+    @media (max-width: 320px) {
         font-size: 18px;
-        line-height: 22px;
-        width: auto;
-        height: auto;
-        text-align: center;
     }
 }
 
 .testimonialRole {
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    font-size: 24px;
-    line-height: 29px;
-    color: #FF6347;
+    font-size: 18px;
+    line-height: 22px;
+    color: #F87171;
     margin: 0;
 
-    @media (max-width: 768px) {
+    @media (max-width: 1024px) {
         font-size: 16px;
-        line-height: 19px;
-        width: auto;
-        height: auto;
-        text-align: center;
+    }
+
+    @media (max-width: 768px) {
+        font-size: 14px;
     }
 }
 
 .testimonialQuote {
     font-family: 'Inter', sans-serif;
     font-weight: 400;
-    font-size: 20px;
-    line-height: 32px;
-    color: #414141;
-    margin: 0;
-    max-width: 485px;
+    font-size: 18px;
+    line-height: 28px;
+    color: #667085;
+    margin-top: 8px;
+    max-width: 100%;
+    text-align: center;
+
+    @media (max-width: 1024px) {
+        font-size: 16px;
+        line-height: 24px;
+    }
 
     @media (max-width: 768px) {
         font-size: 14px;
         line-height: 23px;
-        width: 100%;
-        max-width: 343px;
-        height: auto;
-        min-height: 68px;
-        text-align: center;
+        margin-top: 4px;
+        max-width: 290px;
+    }
+
+    @media (max-width: 320px) {
+        font-size: 12px;
+        line-height: 20px;
+        max-width: 240px;
     }
 }
 
@@ -1491,6 +1536,8 @@
 .contactHeader {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    /* Centering children */
     gap: 8.18px;
     margin-bottom: 20px;
 }
@@ -1498,19 +1545,37 @@
 .contactTitle {
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    font-size: 24px;
-    line-height: 29px;
+    font-size: 30px;
+    /* Increased size for better hierarchy */
+    line-height: 38px;
+    text-align: center;
+    /* Centering text */
     color: #FFFFFF;
     margin: 0;
+
+    @media (max-width: 768px) {
+        font-size: 24px;
+        line-height: 32px;
+    }
 }
 
 .contactSubtitle {
     font-family: 'Inter', sans-serif;
     font-weight: 400;
-    font-size: 14px;
-    line-height: 17px;
-    color: #FFFFFF;
+    font-size: 20px;
+    /* Increased size for better readability */
+    line-height: 30px;
+    text-align: center;
+    /* Centering text */
+    color: #EAECF0;
+    /* Softer white for subtitle */
     margin: 0;
+    white-space: nowrap;
+
+    @media (max-width: 768px) {
+        font-size: 16px;
+        line-height: 24px;
+    }
 }
 
 .contactForm {

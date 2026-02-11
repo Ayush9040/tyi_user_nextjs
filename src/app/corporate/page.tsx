@@ -204,7 +204,7 @@ const CorporatePage = () => {
                             These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
                         </p>
                         <a href="/corporate/details" className={styles.exploreLink}>
-                            Explore in detail <span>&gt;&gt;</span>
+                            Explore more <span>&gt;&gt;</span>
                         </a>
                     </div>
                     <TestimonialCarousel styles={styles} />
