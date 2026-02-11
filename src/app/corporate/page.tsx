@@ -2,8 +2,9 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import styles from './styles.module.scss';
+import { TestimonialCarousel } from './TestimonialCarousel';
 
-export default function CorporatePage() {
+const CorporatePage = () => {
     return (
         <div className={styles.pageWrapper}>
             <Header />
@@ -206,41 +207,7 @@ export default function CorporatePage() {
                             Explore in detail <span>&gt;&gt;</span>
                         </a>
                     </div>
-                    <div className={styles.testimonialGrid}>
-                        {[
-                            {
-                                name: 'Elizabeth Thomas',
-                                role: 'HR Executive',
-                                image: '/corporate/testimonialcard1.webp',
-                                quote: 'Yogurts can be high in protein, calcium, vitamins, and live culture, or probiotics, which can enhance the gut microbiota.'
-                            },
-                            {
-                                name: 'Chris William',
-                                role: 'Growth Manager',
-                                image: '/corporate/testimonialcard2.webp',
-                                quote: 'Low-fat yogurt can be a useful source of protein on a weight-loss diet. Probiotics may boost the immune system.'
-                            },
-                            {
-                                name: 'Chris William',
-                                role: 'Growth Manager',
-                                image: '/corporate/testimonialcard3.webp',
-                                quote: 'Low-fat yogurt can be a useful source of protein on a weight-loss diet. Probiotics may boost the immune system.'
-                            }
-                        ].map((t, i) => (
-                            <div key={i} className={styles.testimonialCard}>
-                                <div className={styles.imageContainer}>
-                                    <div className={styles.greenCircle} />
-                                    <div className={styles.orangeArc} />
-                                    <img src={t.image} alt={t.name} className={styles.testimonialImage} />
-                                </div>
-                                <div className={styles.testimonialInfo}>
-                                    <h3 className={styles.testimonialName}>{t.name}</h3>
-                                    <p className={styles.testimonialRole}>{t.role}</p>
-                                    <p className={styles.testimonialQuote}>{t.quote}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <TestimonialCarousel styles={styles} />
                 </section>
 
                 <section className={styles.contactSection}>
@@ -280,4 +247,6 @@ export default function CorporatePage() {
             <Footer />
         </div>
     );
-}
+};
+
+export default CorporatePage;
