@@ -256,6 +256,11 @@
     order: 2;
     align-self: stretch;
     flex-grow: 0;
+
+    @media (max-width: 1024px) {
+        padding: 30px 0;
+        gap: 16px;
+    }
 }
 
 /* Optional: Add fading edges */
@@ -307,10 +312,14 @@
     align-items: center;
     text-align: center;
     font-feature-settings: 'pnum' on, 'lnum' on;
-    color: #111827;
+    color: #1D2026;
     flex: none;
     order: 0;
     flex-grow: 0;
+
+    @media (max-width: 1024px) {
+        line-height: 31px;
+    }
 }
 
 .logoRow {
