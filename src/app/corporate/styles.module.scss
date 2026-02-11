@@ -21,6 +21,10 @@
     order: 1;
     align-self: stretch;
     flex-grow: 0;
+
+    @media (max-width: 1024px) {
+        padding: 32px 0px;
+    }
 }
 
 .containerMain {
@@ -37,6 +41,11 @@
     flex: none;
     order: 0;
     flex-grow: 0;
+
+    @media (max-width: 1024px) {
+        padding: 0 16px;
+        gap: 24px;
+    }
 }
 
 .textContainer {
@@ -56,6 +65,13 @@
     flex: none;
     order: 0;
     flex-grow: 0;
+
+    @media (max-width: 1024px) {
+        width: 100%;
+        max-width: 343px;
+        gap: 16px;
+        align-items: center;
+    }
 }
 
 .headingWrapper {
@@ -71,7 +87,19 @@
     flex: none;
     order: 0;
     flex-grow: 0;
+
+    @media (max-width: 1200px) {
+        height: auto;
+    }
+
+    @media (max-width: 1024px) {
+        padding: 0;
+        width: 100%;
+        max-width: 343px;
+    }
 }
+
+
 
 .heading {
     width: 100%;
@@ -100,6 +128,15 @@
         font-size: 40px;
         line-height: 50px;
     }
+
+    @media (max-width: 1024px) {
+        font-size: 28px;
+        line-height: 36px;
+        width: 100%;
+        max-width: 343px;
+        height: auto;
+        min-height: 72px;
+    }
 }
 
 .describeWrapper {
@@ -116,6 +153,12 @@
     flex: none;
     order: 1;
     flex-grow: 0;
+
+    @media (max-width: 1024px) {
+        height: auto;
+        width: 100%;
+        max-width: 343px;
+    }
 }
 
 .describeInner {
@@ -130,6 +173,13 @@
     flex: none;
     order: 0;
     flex-grow: 0;
+
+    @media (max-width: 1024px) {
+        width: 100%;
+        max-width: 343px;
+        height: auto;
+        padding: 0;
+    }
 }
 
 .description {
@@ -155,7 +205,11 @@
 
     @media (max-width: 1024px) {
         width: 100%;
+        max-width: 343px;
         height: auto;
+        min-height: 72px;
+        font-size: 12px;
+        line-height: 18px;
     }
 }
 
@@ -174,12 +228,12 @@
     flex-grow: 0;
 
     @media (max-width: 1024px) {
-        height: 400px;
+        width: 100%;
+        max-width: 343px;
+        height: 220px;
+        border-radius: 12px;
     }
 
-    @media (max-width: 768px) {
-        height: 300px;
-    }
 }
 
 .trustedSection {
@@ -332,11 +386,6 @@
     gap: 32px;
     width: 100%;
     max-width: 1280px;
-
-    /* Inside auto layout */
-    flex: none;
-    order: 0;
-    flex-grow: 0;
 }
 
 .featuresHeaderContent {
