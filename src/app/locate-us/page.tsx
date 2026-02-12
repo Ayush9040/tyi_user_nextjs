@@ -259,57 +259,35 @@ export default function LocateUs() {
                         </div>
                     </div>
 
-                    <div className={styles.newsletterSection}>
-                        <div className={styles.newsletterContainer}>
-                            <div className={styles.newsletterContent}>
-                                <div className={styles.newsletterText}>
-                                    <h2 className={styles.newsletterHeading}>Subscribe to our Free Monthly e-newsletter</h2>
-                                    <p className={styles.newsletterDescription}>Sign up today Writing copy is time-consuming and difficult. Headlime&apos;s artificial intelligence can take your thoughts.</p>
+                </div>
+
+            </main>
+            <div className={styles.newsletterSection}>
+                <div className={styles.newsletterContainer}>
+                    <div className={styles.newsletterContent}>
+                        <div className={styles.formContent}>
+                            <h2 className={styles.newsletterTitle}>Subscribe to our Free Monthly e-newsletter</h2>
+                            <p className={styles.newsletterSubtext}>Sign up today Writing copy is time-consuming and difficult. Headlime&apos;s artificial intelligence can take your thoughts.</p>
+                            <div className={styles.formGroup}>
+                                <div className={styles.inputWrapper}>
+                                    <input type="email" placeholder="Enter your email" className={styles.emailInput} />
+                                    <p className={styles.formDescription}>Weekly newsletter only. No spam, unsubscribe at any time.</p>
                                 </div>
-                                <div className={styles.newsletterForm}>
-                                    <div className={styles.inputGroup}>
-                                        <input type="email" placeholder="Enter your email" className={styles.emailInput} />
-                                        <p className={styles.formHint}>Weekly newsletter only. No spam, unsubscribe at any time.</p>
-                                    </div>
-                                    <button className={styles.subscribeButton}>Subscribe Now</button>
-                                </div>
+                                <button className={styles.subscribeBtn}>Subscribe Now</button>
                             </div>
-                            <div className={styles.newsletterImageWrapper}>
-                                <Image
-                                    src="/locate-us/e-newsletter.webp"
-                                    alt="Newsletter"
-                                    width={295}
-                                    height={317}
-                                    className={styles.newsletterImageSingle}
-                                />
-                                <div className={styles.magazineStack}>
-                                    <Image
-                                        src="/locate-us/e-news1.webp"
-                                        alt="Magazine 1"
-                                        width={233}
-                                        height={282}
-                                        className={styles.magazineImg1}
-                                    />
-                                    <Image
-                                        src="/locate-us/e-news2.webp"
-                                        alt="Magazine 2"
-                                        width={234}
-                                        height={280}
-                                        className={styles.magazineImg2}
-                                    />
-                                    <Image
-                                        src="/locate-us/e-news3.webp"
-                                        alt="Magazine 3"
-                                        width={232}
-                                        height={276}
-                                        className={styles.magazineImg3}
-                                    />
-                                </div>
-                            </div>
+                        </div>
+                        <div className={styles.newsletterImageWrapper}>
+                            <Image
+                                src="/locate-us/e-newsletter.webp"
+                                alt="Newsletter"
+                                width={295}
+                                height={317}
+                                className={styles.newsletterImageSingle}
+                            />
                         </div>
                     </div>
                 </div>
-            </main>
+            </div>
             <Footer />
         </div>
     );
