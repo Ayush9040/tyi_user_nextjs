@@ -921,47 +921,7 @@
     }
 }
 
-.magazineStack {
-    width: 295.62px;
-    height: 317.27px;
-    position: relative;
-}
 
-.magazine {
-    position: absolute;
-    width: 202.48px;
-    height: 265.17px;
-    filter: drop-shadow(0px 3.46px 3.46px rgba(0, 0, 0, 0.25));
-    border-radius: 9.85px;
-    overflow: hidden;
-
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-}
-
-.magazineBack {
-    left: 0;
-    top: 0;
-    transform: matrix(0.95, -0.32, 0.3, 0.95, 0, 0);
-    z-index: 1;
-}
-
-.magazineMiddle {
-    left: 39.5px;
-    top: 13.1px;
-    transform: matrix(0.98, -0.21, 0.2, 0.98, 0, 0);
-    z-index: 2;
-}
-
-.magazineFront {
-    left: 89.6px;
-    top: 49.8px;
-    transform: matrix(1, -0.02, 0.02, 1, 0, 0);
-    z-index: 3;
-}
 
 .newsletterImageWrapper {
     width: 295.62px;
