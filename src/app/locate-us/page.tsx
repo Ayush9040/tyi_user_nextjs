@@ -264,7 +264,7 @@ export default function LocateUs() {
                             <div className={styles.newsletterContent}>
                                 <div className={styles.newsletterText}>
                                     <h2 className={styles.newsletterHeading}>Subscribe to our Free Monthly e-newsletter</h2>
-                                    <p className={styles.newsletterDescription}>Sign up today. Writing copy is time-consuming and difficult. Headlime&apos;s artificial intelligence can take your thoughts.</p>
+                                    <p className={styles.newsletterDescription}>Sign up today Writing copy is time-consuming and difficult. Headlime&apos;s artificial intelligence can take your thoughts.</p>
                                 </div>
                                 <div className={styles.newsletterForm}>
                                     <div className={styles.inputGroup}>
@@ -282,6 +282,29 @@ export default function LocateUs() {
                                     height={317}
                                     className={styles.newsletterImageSingle}
                                 />
+                                <div className={styles.magazineStack}>
+                                    <Image
+                                        src="/locate-us/e-news1.webp"
+                                        alt="Magazine 1"
+                                        width={233}
+                                        height={282}
+                                        className={styles.magazineImg1}
+                                    />
+                                    <Image
+                                        src="/locate-us/e-news2.webp"
+                                        alt="Magazine 2"
+                                        width={234}
+                                        height={280}
+                                        className={styles.magazineImg2}
+                                    />
+                                    <Image
+                                        src="/locate-us/e-news3.webp"
+                                        alt="Magazine 3"
+                                        width={232}
+                                        height={276}
+                                        className={styles.magazineImg3}
+                                    />
+                                </div>
                             </div>
                         </div>
                     </div>

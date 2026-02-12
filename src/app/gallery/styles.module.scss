@@ -156,6 +156,57 @@
     }
 }
 
+.magazineStack {
+    display: none;
+    position: relative;
+    width: 343px;
+    height: 334.03px;
+
+    @media (max-width: 1023px) {
+        display: block;
+    }
+}
+
+.magazineImg1,
+.magazineImg2,
+.magazineImg3 {
+    position: absolute !important;
+    border-radius: 11.4286px;
+}
+
+.magazineImg1 {
+    width: 232.82px !important;
+    height: 281.89px !important;
+    left: 0px;
+    top: 0px;
+    background: top center / cover no-repeat;
+    box-shadow: 0px 4.01463px 4.01463px rgba(0, 0, 0, 0.25);
+    transform: matrix(0.96, -0.29, 0.33, 0.94, 0, 0);
+    z-index: 1;
+}
+
+.magazineImg2 {
+    width: 233.9px !important;
+    height: 280.49px !important;
+    left: 45.86px;
+    top: 13.83px;
+    background: top center / cover no-repeat;
+    filter: drop-shadow(0px 4.01463px 4.01463px rgba(0, 0, 0, 0.25));
+    transform: matrix(0.98, -0.19, 0.22, 0.98, 0, 0);
+    z-index: 2;
+}
+
+.magazineImg3 {
+    width: 232.05px !important;
+    height: 276.37px !important;
+    left: 104.01px;
+    top: 52.46px;
+    background: top center / cover no-repeat;
+    box-shadow: 0px 4.01463px 4.01463px rgba(0, 0, 0, 0.25);
+    transform: matrix(1, -0.02, 0.03, 1, 0, 0);
+    z-index: 3;
+}
+
 /* Component 248 - Inner Right (Mirrored) */
 .card4 {
     left: 786px;
@@ -842,6 +893,15 @@
     align-items: flex-start;
     gap: 18px;
     width: 100%;
+
+    @media (max-width: 1023px) {
+        width: 100%;
+        max-width: 343px;
+        height: auto;
+        gap: 18.71px;
+        align-items: center;
+        margin: 0 auto;
+    }
 }
 
 .newsletterTitle {
@@ -851,6 +911,14 @@
     line-height: 42px;
     color: #000000;
     margin: 0;
+
+    @media (max-width: 1023px) {
+        width: 100%;
+        height: auto;
+        font-size: 24px;
+        line-height: 1.5;
+        text-align: center;
+    }
 }
 
 .newsletterSubtext {
@@ -860,6 +928,15 @@
     line-height: 42px;
     color: #52525B;
     margin: 0;
+
+    @media (max-width: 1023px) {
+        width: 120%;
+        height: auto;
+        font-size: 13.5px;
+        line-height: 2;
+        text-align: center;
+        letter-spacing: -0.02em;
+    }
 }
 
 .formGroup {
