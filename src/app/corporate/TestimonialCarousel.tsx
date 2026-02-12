@@ -68,12 +68,22 @@ export const TestimonialCarousel = ({ styles: passedStyles }: { styles?: Record<
                         <div className={activeStyles.imageContainer}>
                             {/* Layer 1: Green Ring (Behind Subject) */}
                             <svg className={activeStyles.greenRingSvg} viewBox="0 0 470 470">
-                                <path
-                                    d="M 437 118 A 234 234 0 1 1 33 118"
+                                <defs>
+                                    <mask id={`face-mask-${i}`}>
+                                        <rect x="0" y="0" width="470" height="470" fill="white" />
+                                        {/* Hide the top-center part where the face is */}
+                                        <rect x="160" y="0" width="150" height="180" fill="black" />
+                                    </mask>
+                                </defs>
+                                <circle
+                                    cx="235"
+                                    cy="235"
+                                    r="234"
                                     fill="none"
                                     stroke="#2E9A2A"
                                     strokeWidth="1"
                                     strokeOpacity="0.3"
+                                    mask={`url(#face-mask-${i})`}
                                 />
                             </svg>
 
@@ -81,9 +91,9 @@ export const TestimonialCarousel = ({ styles: passedStyles }: { styles?: Record<
                             <img src={t.image} alt={t.name} className={activeStyles.testimonialImage} />
 
                             {/* Layer 3: Orange Arc (Foreground) */}
-                            <svg className={activeStyles.orangeArcSvg} viewBox="0 0 470 470">
+                            <svg className={activeStyles.orangeArcSvg} viewBox="0 0 470 470" style={{ overflow: 'visible' }}>
                                 <path
-                                    d="M 32 352 A 234 234 0 0 0 438 352"
+                                    d="M 11 300 A 234 234 0 0 0 459 300"
                                     fill="none"
                                     stroke="#FF6347"
                                     strokeWidth="9"
