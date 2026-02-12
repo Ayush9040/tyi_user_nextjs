@@ -393,10 +393,14 @@ const GalleryPage = () => {
                                 <button className={styles.subscribeBtn}>Subscribe Now</button>
                             </div>
                         </div>
-                        <div className={styles.magazineStack}>
-                            <div className={`${styles.magazine} ${styles.magazineBack}`}><img src="/gallery/e-news3.webp" alt="News 3" /></div>
-                            <div className={`${styles.magazine} ${styles.magazineMiddle}`}><img src="/gallery/e-news2.webp" alt="News 2" /></div>
-                            <div className={`${styles.magazine} ${styles.magazineFront}`}><img src="/gallery/e-news1.webp" alt="News 1" /></div>
+                        <div className={styles.newsletterImageWrapper}>
+                            <Image
+                                src="/gallery/e-newsletter.webp"
+                                alt="Newsletter"
+                                width={295}
+                                height={317}
+                                className={styles.newsletterImageSingle}
+                            />
                         </div>
                     </div>
                 </div>

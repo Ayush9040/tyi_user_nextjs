@@ -963,6 +963,22 @@
     z-index: 3;
 }
 
+.newsletterImageWrapper {
+    width: 295.62px;
+    height: 317.27px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.newsletterImageSingle {
+    width: 295.62px !important;
+    height: 317.27px !important;
+    object-fit: contain;
+    border-radius: 9.8499px;
+}
+
 /* Responsive Design */
 @media (max-width: 1440px) {
     .heroSection {
