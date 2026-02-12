@@ -96,6 +96,15 @@ export default function LocateUs() {
                                     alt="The Yoga Institute Campus"
                                     width={624}
                                     height={336}
+                                    className={styles.desktopHero}
+                                    priority
+                                />
+                                <Image
+                                    src="/locate-us/mobile/heromobile.webp"
+                                    alt="The Yoga Institute Campus"
+                                    width={343}
+                                    height={220}
+                                    className={styles.mobileHero}
                                     priority
                                 />
                             </div>
