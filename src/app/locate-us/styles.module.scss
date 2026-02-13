@@ -60,9 +60,9 @@
     @media (max-width: 1023px) {
         gap: 24px;
         padding: 0;
-        width: 343px;
-        max-width: 720px;
-        height: 361px;
+        width: 100%;
+        max-width: 343px;
+        height: auto;
     }
 }
 
@@ -87,8 +87,9 @@
 
     @media (max-width: 1023px) {
         gap: 16px;
-        width: 343px;
-        height: 371px;
+        width: 100%;
+        max-width: 343px;
+        height: auto;
     }
 }
 
@@ -440,6 +441,7 @@
     @media (max-width: 1023px) {
         width: 343px;
         height: 246px;
+        background: #FBFBFB;
         border-radius: 14px;
         order: 2;
         padding: 0;
@@ -467,7 +469,10 @@
         height: 206px;
         left: 20px;
         top: 20px;
+        display: flex;
+        flex-direction: column;
         align-items: flex-start;
+        padding: 0px;
         gap: 16px;
     }
 }
@@ -492,10 +497,13 @@
     @media (max-width: 1023px) {
         width: 303px;
         height: 24px;
+        font-family: 'Inter', sans-serif;
         font-size: 20px;
         line-height: 24px;
+        font-weight: 700;
         text-align: center;
         justify-content: center;
+        color: #0D1216;
     }
 }
 
@@ -513,9 +521,17 @@
     flex-grow: 0;
 
     @media (max-width: 1023px) {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0px;
+        gap: 16px;
         width: 303px;
         height: 165.9px;
-        gap: 16px;
+        flex: none;
+        order: 1;
+        align-self: stretch;
+        flex-grow: 0;
     }
 }
 
@@ -532,9 +548,16 @@
     flex-grow: 0;
 
     @media (max-width: 1023px) {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0px 0px 0.9px;
         width: 303px;
         height: 17.9px;
-        padding: 0px 0px 0.9px;
+        flex: none;
+        order: 0;
+        align-self: stretch;
+        flex-grow: 0;
     }
 }
 
@@ -559,10 +582,13 @@
     @media (max-width: 1023px) {
         width: 303px;
         height: 17px;
+        font-family: 'Inter', sans-serif;
         font-size: 16px;
         line-height: 32px;
+        font-weight: 600;
         text-align: center;
         justify-content: center;
+        color: #0D0D0D;
     }
 }
 
@@ -580,9 +606,17 @@
     flex-grow: 0;
 
     @media (max-width: 1023px) {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0px;
+        gap: 8px;
         width: 303px;
         height: 132px;
-        gap: 8px;
+        flex: none;
+        order: 1;
+        align-self: stretch;
+        flex-grow: 0;
     }
 }
 
@@ -600,6 +634,7 @@
 
     @media (max-width: 1023px) {
         gap: 8px;
+        justify-content: center;
     }
 }
 
@@ -635,9 +670,16 @@
     flex-grow: 1;
 
     @media (max-width: 1023px) {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0px;
         width: 303px;
         height: 60px;
-        align-items: flex-start;
+        flex: none;
+        order: 0;
+        align-self: stretch;
+        flex-grow: 0;
     }
 }
 
@@ -662,8 +704,11 @@
     @media (max-width: 1023px) {
         width: 303px;
         height: 60px;
+        font-family: 'Inter', sans-serif;
         font-size: 14px;
         line-height: 20px;
+        font-weight: 400;
+        color: #404040;
         text-align: center;
         justify-content: center;
     }
@@ -689,8 +734,11 @@
     @media (max-width: 1023px) {
         width: 303px;
         height: 28px;
+        font-family: 'Inter', sans-serif;
         font-size: 14px;
         line-height: 28px;
+        font-weight: 400;
+        color: #404040;
         text-align: center;
         justify-content: center;
     }
@@ -716,8 +764,11 @@
     @media (max-width: 1023px) {
         width: 303px;
         height: 28px;
+        font-family: 'Inter', sans-serif;
         font-size: 14px;
         line-height: 28px;
+        font-weight: 400;
+        color: #FF6347;
         text-align: center;
         justify-content: center;
     }
