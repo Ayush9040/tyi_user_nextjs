@@ -1,6 +1,6 @@
 import React from 'react';
 import type { CMSBlogResponse } from '@/types';
-import endpoints from '@/lib/endPoints';
+import endpoints from '@/lib/endpoints';
 import BlogDetailClient from './BlogDetailClient';
 
 interface BlogDetailPageProps { params: Promise<{ slug: string }>; }

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import './styles.scss'
-import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endPoints'
+import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endpoints'
 import baseDomain, { homeAssets } from '../../../public/assets/images/imageAsset'
 
 type NavSubLink = {
@@ -24,12 +24,12 @@ type QuickLink = {
   label: string
   href: string
   icon:
-    | 'subscribe'
-    | 'volunteer'
-    | 'donate'
-    | 'corporate'
-    | 'alumni'
-    | 'shop'
+  | 'subscribe'
+  | 'volunteer'
+  | 'donate'
+  | 'corporate'
+  | 'alumni'
+  | 'shop'
 }
 
 const navLinks: NavLink[] = [
@@ -308,15 +308,15 @@ const Header = () => {
 
           <nav className="tyi-header-nav" aria-label="Primary navigation">
             <div className="tyi-header-nav-mobile-head">
-            <Link href={DISABLED_HREF} aria-label="The Yoga Institute home">
-              <Image
-                src="/assets/header/logo.svg"
-                alt="The Yoga Institute logo"
-                width={131}
-                height={48}
-                priority
-              />
-            </Link>
+              <Link href={DISABLED_HREF} aria-label="The Yoga Institute home">
+                <Image
+                  src="/assets/header/logo.svg"
+                  alt="The Yoga Institute logo"
+                  width={131}
+                  height={48}
+                  priority
+                />
+              </Link>
               <label
                 htmlFor="tyi-header-nav-toggle"
                 className="tyi-header-nav-close"
@@ -326,15 +326,14 @@ const Header = () => {
               </label>
             </div>
 
-            
+
 
             <ul>
               {navLinks.map((link) => (
                 <li
                   key={link.id}
-                  className={`tyi-header-nav-item${
-                    link.subLinks ? ' has-children' : ''
-                  }`}
+                  className={`tyi-header-nav-item${link.subLinks ? ' has-children' : ''
+                    }`}
                 >
                   {link.subLinks && (
                     <input

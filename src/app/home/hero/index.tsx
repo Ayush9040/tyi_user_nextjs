@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endPoints'
+import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endpoints'
 import styles from './styles.module.scss'
 
 export default function Hero() {
@@ -42,29 +42,29 @@ export default function Hero() {
   }, [])
 
   // Auto-pause when video is 65% scrolled out of view
-useEffect(() => {
-  const video = videoRef.current;
-  if (!video) return;
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
 
-  const handleScroll = () => {
-    const rect = video.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
+    const handleScroll = () => {
+      const rect = video.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
 
-    // How much of the video is visible
-    const visibleHeight = Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0);
-    const totalHeight = rect.height;
+      // How much of the video is visible
+      const visibleHeight = Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0);
+      const totalHeight = rect.height;
 
-    const visiblePercentage = (visibleHeight / totalHeight) * 100;
+      const visiblePercentage = (visibleHeight / totalHeight) * 100;
 
-    // If less than 65% visible → auto pause
-    if (visiblePercentage < 35 && !video.paused) {
-      video.pause();
-    }
-  };
+      // If less than 65% visible → auto pause
+      if (visiblePercentage < 35 && !video.paused) {
+        video.pause();
+      }
+    };
 
-  window.addEventListener("scroll", handleScroll);
-  return () => window.removeEventListener("scroll", handleScroll);
-}, []);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
 
   return (
@@ -72,25 +72,25 @@ useEffect(() => {
       {/* Background decorative SVG - optional */}
       <div className={styles.decorativeBg} aria-hidden="true" />
 
-      
+
 
 
       {/* Video Container */}
       <div className={styles.videoContainer}>
-      <div
-        className={`${styles.thumbnail} ${isPlaying ? styles.thumbnailHidden : ''}`}
-      >
-        <Image
-          src="/assets/hero/thumbnail_bg.webp"
-          alt="Video thumbnail"
-          fill
-          priority
-          fetchPriority="high"
-          quality={50}
-          sizes="100vw"
-          style={{ objectFit: "cover" }}
-        />
-      </div>
+        <div
+          className={`${styles.thumbnail} ${isPlaying ? styles.thumbnailHidden : ''}`}
+        >
+          <Image
+            src="/assets/hero/thumbnail_bg.webp"
+            alt="Video thumbnail"
+            fill
+            priority
+            fetchPriority="high"
+            quality={50}
+            sizes="100vw"
+            style={{ objectFit: "cover" }}
+          />
+        </div>
 
         <video
           ref={videoRef}
@@ -128,9 +128,8 @@ useEffect(() => {
 
       {/* Content Container */}
       <div
-        className={`${styles.contentContainer} ${
-          isPlaying ? styles.contentContainerHidden : ''
-        }`}
+        className={`${styles.contentContainer} ${isPlaying ? styles.contentContainerHidden : ''
+          }`}
       >
         <div className={styles.content}>
           {/* Heading */}
@@ -182,13 +181,12 @@ useEffect(() => {
               <div className={styles.statLabel}>Countries</div>
             </div>
           </div>
-      </div>
+        </div>
       </div>
 
       <div
-        className={`${styles.statsMobile} ${
-          isPlaying ? styles.statsMobileHidden : ''
-        }`}
+        className={`${styles.statsMobile} ${isPlaying ? styles.statsMobileHidden : ''
+          }`}
       >
         <div className={styles.statItemMob}>
           <div className={styles.statNumberMob}>100+</div>

@@ -1,7 +1,7 @@
 import BlogLandingWrapper from './BlogLandingWrapper';
 
 // Allow static generation for better performance
-import { domains } from '@/lib/endPoints';
+import { domains } from '@/lib/endpoints';
 
 // Base API domain (env-driven with sensible default)
 // Try the test domain first for test builds
@@ -11,14 +11,14 @@ const cmsBaseDomain = process.env.NEXT_PUBLIC_CMS_BASE_DOMAIN || 'https://tyi-te
 const createFetchOptions = () => {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 1000); // 1 second timeout for faster failure
-  
+
   // Clean up timeout when request completes
   const originalSignal = controller.signal;
   const cleanup = () => clearTimeout(timeoutId);
-  
+
   // Add event listener to clean up timeout
   originalSignal.addEventListener('abort', cleanup);
-  
+
   return {
     next: { revalidate: 3600 }, // Cache for 1 hour (3600 seconds)
     headers: {
@@ -78,14 +78,14 @@ async function fetchCategories(): Promise<Category[]> {
     // Use the primary domain first for faster SSR
     const url = `${cmsBaseDomain}/category`;
     const response = await fetch(url, createFetchOptions());
-    
+
     if (response.ok) {
       const contentType = response.headers.get('content-type');
       if (contentType && contentType.includes('application/json')) {
         const data = await response.json();
-        
+
         const categories = data;
-        
+
         const sortedCategories = categories.sort((a: Category, b: Category) => {
           if (a.name === 'Philosophy') return -1;
           if (b.name === 'Philosophy') return 1;
@@ -93,16 +93,16 @@ async function fetchCategories(): Promise<Category[]> {
           if (b.name === 'Latest Researches') return -1;
           return 0;
         });
-        
+
         const philosophy = sortedCategories.find((cat: Category) => cat.name === 'Philosophy');
         const latestResearches = sortedCategories.find((cat: Category) => cat.name === 'Latest Researches');
         const otherCategories = sortedCategories.filter((cat: Category) => cat.name !== 'Philosophy' && cat.name !== 'Latest Researches').reverse();
-        
+
         const finalCategories = [philosophy, ...otherCategories, latestResearches].filter(Boolean);
         return finalCategories;
       }
     }
-    
+
     // Return empty array if API fails - client will handle fallback
     return [];
   } catch (error) {
@@ -113,10 +113,10 @@ async function fetchCategories(): Promise<Category[]> {
 
 async function fetchRecentBlogs(categoryId: string | null = null, page: number = 1, limit: number = 10): Promise<{ blogs: Blog[], total: number }> {
   try {
-    
-    
+
+
     const endpoints = ['/post', '/posts', '/api/post'];
-    
+
     for (const domain of domains) {
       for (const endpoint of endpoints) {
         try {
@@ -124,19 +124,19 @@ async function fetchRecentBlogs(categoryId: string | null = null, page: number =
           if (categoryId && categoryId !== 'all') {
             url += `&category=${categoryId}`;
           }
-          
+
           const response = await fetch(url, createFetchOptions());
-          
+
           if (response.ok) {
             const contentType = response.headers.get('content-type');
-            
+
             if (contentType && contentType.includes('application/json')) {
               try {
                 const data = await response.json();
-                
+
                 const blogs = data.data || [];
                 const total = data.count || data.total || data.totalCount || blogs.length;
-                
+
                 if (blogs.length > 0) {
                   return { blogs, total };
                 }
@@ -150,7 +150,7 @@ async function fetchRecentBlogs(categoryId: string | null = null, page: number =
         }
       }
     }
-    
+
     return { blogs: [], total: 0 };
   } catch (error) {
     return { blogs: [], total: 0 };
@@ -159,24 +159,24 @@ async function fetchRecentBlogs(categoryId: string | null = null, page: number =
 
 async function fetchFeaturedStories(): Promise<Blog[]> {
   try {
-   
-    
+
+
     const endpoints = ['/post', '/posts', '/api/post'];
-    
+
     for (const domain of domains) {
       for (const endpoint of endpoints) {
         try {
           const url = `${domain}${endpoint}?page=1&limit=5&feature=true&isRecommended=true`;
           const response = await fetch(url, createFetchOptions());
-          
+
           if (response.ok) {
             const contentType = response.headers.get('content-type');
-            
+
             if (contentType && contentType.includes('application/json')) {
               try {
                 const data: ApiResponse<Blog[]> = await response.json();
                 const blogs = data.data || [];
-                
+
                 if (blogs.length > 0) {
                   return blogs;
                 }
@@ -190,7 +190,7 @@ async function fetchFeaturedStories(): Promise<Blog[]> {
         }
       }
     }
-    
+
     return [];
   } catch (error) {
     return [];
@@ -199,24 +199,24 @@ async function fetchFeaturedStories(): Promise<Blog[]> {
 
 async function fetchPopularArticles(): Promise<Blog[]> {
   try {
-   
-    
+
+
     const endpoints = ['/post', '/posts', '/api/post'];
-    
+
     for (const domain of domains) {
       for (const endpoint of endpoints) {
         try {
           const url = `${domain}${endpoint}?page=1&limit=3&popular=true&isRecommended=true`;
           const response = await fetch(url, createFetchOptions());
-          
+
           if (response.ok) {
             const contentType = response.headers.get('content-type');
-            
+
             if (contentType && contentType.includes('application/json')) {
               try {
                 const data: ApiResponse<Blog[]> = await response.json();
                 const blogs = data.data || [];
-                
+
                 if (blogs.length > 0) {
                   return blogs;
                 }
@@ -230,7 +230,7 @@ async function fetchPopularArticles(): Promise<Blog[]> {
         }
       }
     }
-    
+
     return [];
   } catch (error) {
     return [];
@@ -239,16 +239,16 @@ async function fetchPopularArticles(): Promise<Blog[]> {
 
 async function fetchAllBlogs(): Promise<Blog[]> {
   try {
-    
-    
+
+
     const endpoints = ['/post', '/posts', '/api/post'];
-    
+
     for (const domain of domains) {
       for (const endpoint of endpoints) {
         try {
           const url = `${domain}${endpoint}?page=1&limit=10&isRecommended=true`;
           const response = await fetch(url, createFetchOptions());
-          
+
           if (response.ok) {
             const contentType = response.headers.get('content-type');
             if (contentType && contentType.includes('application/json')) {
@@ -261,7 +261,7 @@ async function fetchAllBlogs(): Promise<Blog[]> {
         }
       }
     }
-    
+
     return [];
   } catch (error) {
     return [];
@@ -277,7 +277,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
   const resolvedSearchParams = await searchParams;
   // Extract category ID from search params server-side
   const categoryId = typeof resolvedSearchParams.id === 'string' ? resolvedSearchParams.id : 'all';
-  
+
   // Fetch all data in parallel with timeout
   let categories: Category[] = [];
   let recentBlogsData: { blogs: Blog[], total: number } = { blogs: [], total: 0 };
@@ -309,7 +309,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
 
   return (
     <main>
-      <BlogLandingWrapper 
+      <BlogLandingWrapper
         categories={categories}
         recentBlogs={recentBlogsData.blogs}
         recentBlogsTotal={recentBlogsData.total}

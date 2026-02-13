@@ -1,7 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import './styles.scss'
-import { BASE_URL_LOGO } from '@/lib/endPoints'
+import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endpoints'
 import {
   email2,
   location1,
@@ -484,7 +484,7 @@ const Footer = () => {
                 className="footer-mobile__social-link"
                 aria-label="Facebook"
               >
-               <Image
+                <Image
                   src="/assets/footer/fb.svg"
                   alt="Twitter icon"
                   width={24}
@@ -518,7 +518,7 @@ const Footer = () => {
                 className="footer-mobile__social-link"
                 aria-label="Instagram"
               >
-                 <Image
+                <Image
                   src="/assets/footer/it.svg"
                   alt="Twitter icon"
                   width={24}
