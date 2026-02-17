@@ -1,15 +1,11 @@
 const baseDomain = 'https://ecom-static-site-prod.s3.ap-south-1.amazonaws.com'
-// import mayoga from '../images/mayoga.jpg'
-// import fullmoonCard from '../images/fullmoon.webp'
-// import physiotherapy from '../images/physiotherapy.jpg'
-// import MA_YOGA_2025 from '../images/MA_YOGA_2025.jpeg'
-
-const fullmoonCard = '/images/fullmoon.webp';
-const physiotherapy = '/images/physiotherapy.jpg';
-const MA_YOGA_2025 = '/images/MA_YOGA_2025.jpeg';
+// import mayoga from '../../../public/assets/images/mayoga.jpg'
+const fullmoonCard = '/assets/images/fullmoon.webp'
+const physiotherapy = '/assets/images/physiotherapy.jpg'
+const MA_YOGA_2025 = '/assets/images/MA_YOGA_2025.jpeg'
 
 export const extraImage = {
-  mayogaImg: MA_YOGA_2025,
+  mayogaImg: `${MA_YOGA_2025}`,
 }
 
 export const background = {
@@ -1357,6 +1353,7 @@ export const factAssets = {
   factAsset34: '/Home/Facts/1990-2000/15.jpg',
   factAsset35: '/Home/Facts/1990-2000/16.jpg',
   factAsset36: '/Home/Facts/1990-2000/17.jpg',
+  factAsset37: '/Home/Facts/1990-2000/17.jpg',
   factAsset38: '/Home/Facts/1990-2000/18.jpg',
   factAsset39: '/Home/Facts/1990-2000/19.jpg',
   factAsset40: '/Home/Facts/1990-2000/20.jpg',

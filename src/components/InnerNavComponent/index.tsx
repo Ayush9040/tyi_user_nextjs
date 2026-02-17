@@ -19,7 +19,7 @@ import {
   Cart,
   CartBlack,
   CartWhite,
-} from '../../../public/icons/icon';
+} from '@/assets/icons/icon';
 
 interface MenuItem {
   title: string;
@@ -75,7 +75,7 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
   }, [cart, pathname]);
 
   const isNutriDietLanding = pathname.includes("/nutri-diet");
-  
+
   useEffect(() => {
     if (pathname === '/blogs') {
       setShowSearch(true);
@@ -97,13 +97,13 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
     <>
       <div className="inner-nav-container">
         <div className="mega-nav">
-        <div className="hamburger" onClick={() => setNav(!nav)}>
-          {abc.color === 'black'
-            ? CommonHamburger1
-            : abc.color === 'white'
-              ? CommonHamburger
-              : Hamburger}
-        </div>
+          <div className="hamburger" onClick={() => setNav(!nav)}>
+            {abc.color === 'black'
+              ? CommonHamburger1
+              : abc.color === 'white'
+                ? CommonHamburger
+                : Hamburger}
+          </div>
 
           <div className={isLoggedIn ? 'main-logo main-logo-2' : 'main-logo'} id={`${abc.color}`}>
             {isNutriDietLanding && (

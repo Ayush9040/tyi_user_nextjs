@@ -1,0 +1,138 @@
+.certificationSection {
+    padding: 20px 0;
+    background: #fff5eb;
+    margin: 10px 0;
+
+    .container {
+        max-width: 1216px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .sectionHeader {
+        text-align: center;
+        margin-bottom: 30px;
+
+        .sectionTitle {
+            font-family: var(--font-inter), sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .sectionSubtitle {
+            font-family: var(--font-inter), sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: #262626;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+    }
+
+    .certificationContent {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            gap: 30px;
+        }
+    }
+
+    .mainCertificate {
+        flex: 0 0 auto;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        background: #fff;
+        max-width: 450px;
+
+        @media (max-width: 768px) {
+            max-width: 100%;
+        }
+
+        .certThumb {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    }
+
+    .desktopLogoGrid {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        @media (max-width: 768px) {
+            display: none;
+        }
+
+        .logoItem {
+            width: 160px;
+            height: 160px;
+            background: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+
+            .logoImg {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                padding: 10px;
+            }
+        }
+    }
+
+    .mobileLogoSlider {
+        display: none;
+        width: 100%;
+
+        @media (max-width: 768px) {
+            display: block;
+        }
+
+        .swiperContainer {
+            padding-bottom: 40px;
+
+            :global(.swiper-pagination-bullet) {
+                background: #ff6347;
+                opacity: 0.3;
+            }
+
+            :global(.swiper-pagination-bullet-active) {
+                opacity: 1;
+                width: 20px;
+                border-radius: 5px;
+            }
+        }
+
+        .logoItem {
+            margin: 0 auto;
+            width: 160px;
+            height: 160px;
+            background: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+
+            .logoImg {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                padding: 10px;
+            }
+        }
+    }
+}

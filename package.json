@@ -12,10 +12,9 @@
     "dev:clean": "npm run clean && npm run dev"
   },
   "dependencies": {
-    "next": "^15.5.7",
-    "or": "^0.2.0",
-    "react": "^19.1.4",
-    "react-dom": "^19.1.4",
+    "next": "14.2.14",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
     "react-js-pagination": "^3.0.3",
     "react-slick": "^0.31.0",
     "sass": "^1.94.2",
