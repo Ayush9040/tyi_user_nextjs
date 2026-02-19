@@ -1,7 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import './styles.scss'
-import { BASE_URL_LOGO } from '@/lib/endPoints'
+import { BASE_URL_LOGO } from '@/lib/endpoints'
 import {
   email2,
   location1,

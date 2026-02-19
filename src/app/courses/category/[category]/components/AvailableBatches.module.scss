@@ -147,6 +147,10 @@
                     background: #fff;
                     border: 1px solid #e0e0e0;
                     color: #1a1a1a;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-decoration: none;
 
                     &:hover {
                         background: #f8f9fa;
