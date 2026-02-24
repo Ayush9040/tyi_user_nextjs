@@ -5,7 +5,8 @@ import Image from 'next/image'
 import Footer from '@/components/Footer'
 import './styles.scss'
 import Link from 'next/link'
-import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endpoints'
+
+import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endpoints'
 
 export default function PsychotherapyDetail() {
     const [activeTab, setActiveTab] = useState('basic');

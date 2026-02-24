@@ -1,7 +1,10 @@
-'use client';
-
+import { Suspense } from 'react';
 import SignInClient from './SignInClient';
 
 export default function SignInPage() {
-    return <SignInClient />;
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <SignInClient />
+        </Suspense>
+    );
 }

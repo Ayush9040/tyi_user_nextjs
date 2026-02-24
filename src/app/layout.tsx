@@ -69,6 +69,13 @@ const jotiOne = Joti_One({
   adjustFontFallback: true,
 });
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#FF6347',
+};
+
 export const metadata = {
   title: "World's Oldest Yoga Institute - The Yoga Institute",
   description: "Founded in 1918 by Shri Yogendra Ji, The Yoga Institute is the world's first yoga center, transforming lives and training 100,000+ teachers worldwide. Explore our signature offerings, publications, and wellness programs.",
@@ -112,12 +119,6 @@ export const metadata = {
   // Favicon is automatically handled by Next.js from public/favicon.ico
   // No need to specify icons metadata to avoid conflicts
   manifest: '/site.webmanifest',
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 5,
-  },
-  themeColor: '#FF6347',
   category: 'wellness',
 };
 

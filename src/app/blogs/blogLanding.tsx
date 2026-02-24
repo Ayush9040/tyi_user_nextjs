@@ -6,9 +6,9 @@ import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Pagination from 'react-js-pagination'
 import './BlogLandingPage.scss'
-import { domains } from '@/lib/endpoints'
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { domains } from '@/lib/endpoints'
 
 // TypeScript Interfaces
 interface Blog {

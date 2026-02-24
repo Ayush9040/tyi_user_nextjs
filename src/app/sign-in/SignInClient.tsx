@@ -764,6 +764,10 @@ function SignIn() {
                         </> :
                             <>
                                 {pageIndexEmail == '1' && <>
+                                    <div className="back-link" onClick={() => setPageIndex('1')}>
+                                        <img src='/assets/sign/left_Arr_login.svg' /> Back
+                                    </div>
+
                                     <div className="header">Log In Or Sign up to TYI Account</div>
                                     <div className="sub-header">Welcome to The Yoga Institute</div>
                                     <br /><br />
