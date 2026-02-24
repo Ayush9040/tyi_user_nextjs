@@ -175,20 +175,20 @@ export default function LocateUs() {
                 </div>
 
                 <div className={styles.branchesSection}>
-                    <div className={styles.branchesHeaderContainer}>
-                        <div className={styles.branchesHeadingFrame}>
-                            <h2 className={styles.branchesHeadingTitle}>Branches</h2>
-                        </div>
-                        <div className={styles.branchesDescriptionFrame}>
-                            <div className={styles.branchesDescriptionWrapper}>
-                                <p className={styles.branchesDescriptionText}>
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.
-                                </p>
+                    <div className={styles.branchesTopArea}>
+                        <div className={styles.branchesHeaderContainer}>
+                            <div className={styles.branchesHeadingFrame}>
+                                <h2 className={styles.branchesHeadingTitle}>Branches</h2>
+                            </div>
+                            <div className={styles.branchesDescriptionFrame}>
+                                <div className={styles.branchesDescriptionWrapper}>
+                                    <p className={styles.branchesDescriptionText}>
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.
+                                    </p>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div className={styles.tabsMainContainer}>
                         <div className={styles.tabsSectionFrame}>
                             <div className={styles.tabList}>
                                 <div className={styles.tabItemsContainer}>
@@ -204,67 +204,67 @@ export default function LocateUs() {
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        <div className={styles.officeGridFrame}>
-                            <div className={styles.officeGridWrapper}>
-                                {branchesData[activeTab as keyof typeof branchesData]?.map((branch, index) => (
-                                    <div key={index} className={styles.officeCard}>
-                                        <div className={styles.cardHeadingFrame}>
-                                            <h3 className={styles.cardCityName}>{branch.city}</h3>
-                                            <div className={styles.hoverArrowIcon}>
-                                                <Image
-                                                    src="/locate-us/icon/arrowupright.svg"
-                                                    alt="Arrow"
-                                                    width={28}
-                                                    height={28}
-                                                />
-                                            </div>
-                                        </div>
-
-                                        <div className={styles.cardInfoRow}>
-                                            <div className={styles.cardIconFrame}>
-                                                <Image
-                                                    src="/locate-us/icon/navigationarrow.svg"
-                                                    alt="Location"
-                                                    width={24}
-                                                    height={24}
-                                                />
-                                            </div>
-                                            <div className={styles.cardInfoTextContainer}>
-                                                <p className={styles.cardAddressText}>{branch.address}</p>
-                                            </div>
-                                        </div>
-
-                                        <div className={styles.cardInfoRow}>
-                                            <div className={styles.cardIconFrame}>
-                                                <Image
-                                                    src="/locate-us/icon/phone.svg"
-                                                    alt="Phone"
-                                                    width={24}
-                                                    height={24}
-                                                />
-                                            </div>
-                                            <div className={styles.cardInfoTextContainer}>
-                                                <p className={styles.cardPhoneText}>{branch.phone}</p>
-                                            </div>
-                                        </div>
-
-                                        <div className={styles.cardInfoRow}>
-                                            <div className={styles.cardIconFrame}>
-                                                <Image
-                                                    src="/locate-us/icon/envelope.svg"
-                                                    alt="Email"
-                                                    width={24}
-                                                    height={24}
-                                                />
-                                            </div>
-                                            <div className={styles.cardInfoTextContainer}>
-                                                <a href={`mailto:${branch.email}`} className={styles.cardEmailLink}>{branch.email}</a>
-                                            </div>
+                    <div className={styles.officeGridFrame}>
+                        <div className={styles.officeGridWrapper}>
+                            {branchesData[activeTab as keyof typeof branchesData]?.map((branch, index) => (
+                                <div key={index} className={styles.officeCard}>
+                                    <div className={styles.cardHeadingFrame}>
+                                        <h3 className={styles.cardCityName}>{branch.city}</h3>
+                                        <div className={styles.hoverArrowIcon}>
+                                            <Image
+                                                src="/locate-us/icon/arrowupright.svg"
+                                                alt="Arrow"
+                                                width={28}
+                                                height={28}
+                                            />
                                         </div>
                                     </div>
-                                ))}
-                            </div>
+
+                                    <div className={styles.cardInfoRow}>
+                                        <div className={styles.cardIconFrame}>
+                                            <Image
+                                                src="/locate-us/icon/navigationarrow.svg"
+                                                alt="Location"
+                                                width={24}
+                                                height={24}
+                                            />
+                                        </div>
+                                        <div className={styles.cardInfoTextContainer}>
+                                            <p className={styles.cardAddressText}>{branch.address}</p>
+                                        </div>
+                                    </div>
+
+                                    <div className={styles.cardInfoRow}>
+                                        <div className={styles.cardIconFrame}>
+                                            <Image
+                                                src="/locate-us/icon/phone.svg"
+                                                alt="Phone"
+                                                width={24}
+                                                height={24}
+                                            />
+                                        </div>
+                                        <div className={styles.cardInfoTextContainer}>
+                                            <p className={styles.cardPhoneText}>{branch.phone}</p>
+                                        </div>
+                                    </div>
+
+                                    <div className={styles.cardInfoRow}>
+                                        <div className={styles.cardIconFrame}>
+                                            <Image
+                                                src="/locate-us/icon/envelope.svg"
+                                                alt="Email"
+                                                width={24}
+                                                height={24}
+                                            />
+                                        </div>
+                                        <div className={styles.cardInfoTextContainer}>
+                                            <a href={`mailto:${branch.email}`} className={styles.cardEmailLink}>{branch.email}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </div>
 

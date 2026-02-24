@@ -36,6 +36,12 @@
     @media (max-width: 1023px) {
         padding: 40px 16px;
     }
+
+    @media (max-width: 375px) {
+        padding: 32px 12px;
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
 
 .container {
@@ -54,15 +60,20 @@
     @media (max-width: 1240px) {
         width: 100%;
         height: auto;
-        padding: 0 24px;
+        padding: 0 30px;
     }
 
     @media (max-width: 1023px) {
         gap: 24px;
         padding: 0;
         width: 100%;
-        max-width: 343px;
+        max-width: 100%;
         height: auto;
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 375px) {
+        gap: 20px;
     }
 }
 
@@ -88,8 +99,15 @@
     @media (max-width: 1023px) {
         gap: 16px;
         width: 100%;
-        max-width: 343px;
+        max-width: 100%;
         height: auto;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 375px) {
+        padding: 0 12px;
+        gap: 12px;
     }
 }
 
@@ -105,8 +123,14 @@
     align-self: stretch;
     flex-grow: 0;
 
+    @media (max-width: 1144px) {
+        width: 100%;
+        padding: 0 20px;
+        height: auto;
+    }
+
     @media (max-width: 1023px) {
-        width: 343px;
+        width: 100%;
         padding: 0;
         height: auto;
     }
@@ -141,9 +165,13 @@
 
     @media (max-width: 1023px) {
         font-size: 32px;
-        line-height: 39px;
-        width: 343px;
-        height: 39px;
+        line-height: 1.2;
+        width: 100%;
+        height: auto;
+    }
+
+    @media (max-width: 375px) {
+        font-size: 28px;
     }
 }
 
@@ -159,8 +187,14 @@
     order: 1;
     flex-grow: 0;
 
+    @media (max-width: 1100px) {
+        width: 100%;
+    }
+
     @media (max-width: 1023px) {
-        width: 343px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 }
 
@@ -175,9 +209,17 @@
     order: 0;
     flex-grow: 0;
 
-    @media (max-width: 1023px) {
-        width: 343px;
+    @media (max-width: 1100px) {
+        width: 100%;
         height: auto;
+        padding: 0;
+    }
+
+    @media (max-width: 1023px) {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        padding: 0;
     }
 }
 
@@ -189,8 +231,7 @@
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    display: flex;
-    align-items: center;
+    display: block;
     text-align: center;
     color: #404040;
     font-feature-settings: 'pnum' on, 'lnum' on;
@@ -207,8 +248,14 @@
     @media (max-width: 1023px) {
         font-size: 14px;
         line-height: 20px;
-        width: 343px;
-        height: 220px;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+    }
+
+    @media (max-width: 375px) {
+        font-size: 13px;
+        line-height: 19px;
     }
 }
 
@@ -224,6 +271,7 @@
     align-items: center;
     text-align: center;
     justify-content: center;
+    flex-wrap: wrap;
     color: #000000;
     font-feature-settings: 'pnum' on, 'lnum' on;
     flex: none;
@@ -237,10 +285,21 @@
     }
 
     @media (max-width: 1023px) {
-        width: 343px;
-        height: 24px;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
         font-size: 14px;
-        line-height: 36px;
+        line-height: 24px;
+    }
+
+    @media (max-width: 375px) {
+        font-size: 13px;
+        flex-direction: column;
+        gap: 2px;
+
+        span {
+            margin-left: 0;
+        }
     }
 }
 
@@ -268,8 +327,13 @@
     @media (max-width: 1023px) {
         width: 250px;
         height: 40px;
-        padding: 18px;
+        padding: 14px 18px;
         border-radius: 8px;
+    }
+
+    @media (max-width: 375px) {
+        width: 100%;
+        max-width: 240px;
     }
 }
 
@@ -378,13 +442,16 @@
     flex-grow: 0;
 
     @media (max-width: 1240px) {
-        flex-direction: column;
+        flex-direction: row;
         width: 100%;
         height: auto;
-        align-items: center;
+        align-items: stretch;
+        justify-content: space-between;
     }
 
     @media (max-width: 1023px) {
+        flex-direction: column;
+        align-items: center;
         gap: 24px;
     }
 }
@@ -404,9 +471,17 @@
         object-fit: cover;
     }
 
+    @media (max-width: 1240px) {
+        width: calc(50% - 12px);
+        height: auto;
+        aspect-ratio: 624/336;
+    }
+
     @media (max-width: 1023px) {
-        width: 343px;
-        height: 220px;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 343/220;
         border-radius: 8px;
         flex: none;
         order: 1;
@@ -434,13 +509,16 @@
     position: relative;
 
     @media (max-width: 1240px) {
-        width: 100%;
-        height: 336px;
+        width: calc(50% - 12px);
+        height: auto;
+        min-height: 336px;
     }
 
     @media (max-width: 1023px) {
-        width: 343px;
-        height: 246px;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 200px;
         background: #FBFBFB;
         border-radius: 14px;
         order: 2;
@@ -463,17 +541,23 @@
     left: 40px;
     top: 40px;
 
+    @media (max-width: 1240px) {
+        width: calc(100% - 80px);
+        left: 40px;
+    }
+
     @media (max-width: 1023px) {
-        position: absolute;
-        width: 303px;
-        height: 206px;
-        left: 20px;
-        top: 20px;
+        position: static;
+        width: 100%;
+        height: auto;
+        left: auto;
+        top: auto;
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 0px;
+        padding: 20px;
         gap: 16px;
+        box-sizing: border-box;
     }
 }
 
@@ -495,11 +579,12 @@
     margin: 0;
 
     @media (max-width: 1023px) {
-        width: 303px;
-        height: 24px;
+        width: 100%;
+        max-width: 303px;
+        height: auto;
         font-family: 'Inter', sans-serif;
         font-size: 20px;
-        line-height: 24px;
+        line-height: 1.2;
         font-weight: 700;
         text-align: center;
         justify-content: center;
@@ -526,8 +611,9 @@
         align-items: center;
         padding: 0px;
         gap: 16px;
-        width: 303px;
-        height: 165.9px;
+        width: 100%;
+        max-width: 303px;
+        height: auto;
         flex: none;
         order: 1;
         align-self: stretch;
@@ -552,8 +638,9 @@
         flex-direction: column;
         align-items: center;
         padding: 0px 0px 0.9px;
-        width: 303px;
-        height: 17.9px;
+        width: 100%;
+        max-width: 303px;
+        height: auto;
         flex: none;
         order: 0;
         align-self: stretch;
@@ -580,11 +667,12 @@
     margin: 0;
 
     @media (max-width: 1023px) {
-        width: 303px;
-        height: 17px;
+        width: 100%;
+        max-width: 303px;
+        height: auto;
         font-family: 'Inter', sans-serif;
         font-size: 16px;
-        line-height: 32px;
+        line-height: 1.2;
         font-weight: 600;
         text-align: center;
         justify-content: center;
@@ -611,8 +699,9 @@
         align-items: center;
         padding: 0px;
         gap: 8px;
-        width: 303px;
-        height: 132px;
+        width: 100%;
+        max-width: 303px;
+        height: auto;
         flex: none;
         order: 1;
         align-self: stretch;
@@ -797,7 +886,7 @@
 
     @media (max-width: 1440px) {
         width: 100%;
-        padding: 0 40px 0px;
+        padding: 0 30px 0px;
     }
 
     @media (max-width: 768px) {
@@ -805,6 +894,7 @@
         margin-top: 60px;
         gap: 32px;
         width: 100%;
+        height: auto;
     }
 }
 
@@ -827,6 +917,12 @@
         align-items: center;
         gap: 8px;
     }
+
+    @media (min-width: 1024px) and (max-width: 1320px) {
+        width: 100%;
+        align-items: center;
+        max-width: 100%;
+    }
 }
 
 .branchesHeadingFrame {
@@ -843,7 +939,7 @@
 
     @media (max-width: 1060px) {
         width: 100%;
-        padding: 0 20px;
+        padding: 0;
         height: auto;
     }
 }
@@ -874,6 +970,9 @@
         line-height: 31px;
         color: #1D2026;
         font-weight: 600;
+        letter-spacing: -0.01em;
+        justify-content: center;
+        text-align: center;
     }
 }
 
@@ -911,7 +1010,7 @@
 
     @media (max-width: 1060px) {
         width: 100%;
-        padding: 0 10.36px;
+        padding: 0;
         height: auto;
     }
 }
@@ -942,24 +1041,22 @@
         line-height: 20px;
         color: #262626;
         font-weight: 400;
+        justify-content: center;
+        text-align: center;
     }
 }
 
-.tabsMainContainer {
+.branchesTopArea {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0.1px 0px;
     gap: 40px;
-    width: 1236px;
-    height: auto;
-    flex: none;
-    order: 1;
-    flex-grow: 0;
+    width: 100%;
 
-    @media (max-width: 1236px) {
+    @media (max-width: 1060px) {
+        gap: 24px;
+        align-items: center;
         width: 100%;
-        height: auto;
     }
 }
 
@@ -977,6 +1074,7 @@
 
     @media (max-width: 1236px) {
         width: 100%;
+        max-width: 100%;
     }
 }
 
@@ -1004,7 +1102,14 @@
     @media (max-width: 1236px) {
         width: 100%;
         justify-content: flex-start;
-        padding-left: 20px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    @media (min-width: 1024px) and (max-width: 1320px) {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
     }
 }
 
@@ -1015,23 +1120,24 @@
     align-items: flex-start;
     padding: 0px;
     gap: 32px;
-    width: 1284px;
-    min-width: 1284px;
+    width: 100%;
+    min-width: 100%;
     height: 39px;
     flex: none;
     order: 0;
     align-self: stretch;
     flex-grow: 0;
 
-    @media (max-width: 768px) {
+    @media (max-width: 1060px) {
         gap: 10px;
+        width: max-content;
         min-width: max-content;
-        padding-right: 20px;
+        padding: 0;
     }
 
-    @media (max-width: 1284px) {
-        min-width: max-content;
-        padding-right: 20px;
+    @media (min-width: 1024px) and (max-width: 1320px) {
+        justify-content: center;
+        width: 100%;
     }
 }
 
@@ -1047,23 +1153,31 @@
     transition: all 0.2s;
 
     &:nth-child(1) {
-        width: 59px;
+        width: 54px;
     }
 
     &:nth-child(2) {
-        width: 109px;
+        width: 99px;
     }
 
     &:nth-child(3) {
-        width: 76px;
+        width: 70px;
     }
 
     &:nth-child(4) {
-        width: 112px;
+        width: 102px;
     }
 
     &:nth-child(5) {
-        width: 54px;
+        width: 97px;
+    }
+
+    &:nth-child(6) {
+        width: 120px;
+    }
+
+    &:nth-child(7) {
+        width: 88px;
     }
 
     &.active {
@@ -1097,7 +1211,7 @@
     flex-grow: 0;
     white-space: nowrap;
 
-    @media (max-width: 768px) {
+    @media (max-width: 1060px) {
         font-size: 16px;
         line-height: 22px;
     }
@@ -1116,10 +1230,20 @@
     order: 1;
     flex-grow: 0;
 
-    @media (max-width: 1236px) {
+    @media (max-width: 1060px) {
         width: 100%;
+        max-width: 100%;
         height: auto;
         padding: 0;
+        gap: 24px;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    @media (min-width: 1024px) and (max-width: 1320px) {
+        width: 100%;
+        padding: 0;
+        align-items: center;
     }
 }
 
@@ -1127,7 +1251,7 @@
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     align-content: flex-start;
     padding: 0px;
     gap: 30px;
@@ -1138,12 +1262,25 @@
     align-self: stretch;
     flex-grow: 0;
 
-    @media (max-width: 1186px) {
+    @media (max-width: 1023px) {
         width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
         height: auto;
         justify-content: center;
-        flex-direction: column; // Stack cards vertically on mobile
-        align-items: center;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    @media (min-width: 1024px) and (max-width: 1320px) {
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        align-content: flex-start;
     }
 }
 
@@ -1156,7 +1293,8 @@
     gap: 10px;
     width: 375px;
     max-width: 600px;
-    height: 218.9px;
+    height: auto;
+    min-height: 218px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 16px;
@@ -1165,6 +1303,7 @@
     flex-grow: 0;
     transition: all 0.3s ease;
     cursor: pointer;
+    overflow: hidden;
 
     &:hover {
         background: rgba(255, 99, 71, 0.05);
@@ -1191,41 +1330,53 @@
         }
     }
 
+    @media (max-width: 1023px) {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: unset;
+        flex: 0 1 auto;
+        align-self: stretch;
+        overflow: hidden;
+    }
+
     @media (max-width: 768px) {
         padding: 20px;
         width: 100%;
+        max-width: 100%;
         height: auto;
+        overflow: hidden;
     }
 
-    @media (max-width: 400px) {
+    @media (max-width: 480px) {
         width: 100%;
+        max-width: 100%;
         height: auto;
+        padding: 16px;
+        gap: 8px;
+    }
+
+    @media (min-width: 1024px) and (max-width: 1320px) {
+        width: calc(33.333% - 14px);
+        height: auto;
+        min-height: 200px;
+        padding: 20px;
+        flex: 0 0 calc(33.333% - 14px);
     }
 }
 
 .cardHeadingFrame {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: space-between;
     padding: 0px 0px 0.9px;
-    width: 315px;
-    height: 32.9px;
-    flex: none;
+    width: 100%;
+    height: auto;
     order: 0;
     align-self: stretch;
-    flex-grow: 0;
     transition: all 0.3s ease;
-
-    @media (max-width: 315px) {
-        width: 100%;
-    }
-
-    @media (max-width: 768px) {
-        width: 100%;
-        max-width: 303px;
-        align-items: center;
-        justify-content: space-between;
-    }
+    min-width: 0;
 }
 
 .cardCityName {
@@ -1273,23 +1424,19 @@
     align-items: flex-start;
     padding: 0px;
     gap: 8px;
-    width: 315px;
+    width: 100%;
     height: auto;
-    flex: none;
     align-self: stretch;
-    flex-grow: 0;
-
-    @media (max-width: 315px) {
-        width: 100%;
-    }
+    min-width: 0;
+    overflow: hidden;
 }
 
 .cardIconFrame {
     width: 24px;
+    min-width: 24px;
     height: 24px;
-    flex: none;
+    flex: 0 0 24px;
     order: 0;
-    flex-grow: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1310,85 +1457,74 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
-    width: 283px;
+    flex: 1;
+    min-width: 0;
     height: auto;
-    flex: none;
     order: 1;
-    flex-grow: 1;
-
-    @media (max-width: 768px) {
-        width: 100%;
-        max-width: 283px;
-    }
+    overflow: hidden;
 }
 
 .cardAddressText {
-    width: 283px;
-    height: 48px;
+    width: 100%;
+    height: auto;
     font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    display: flex;
-    align-items: center;
+    display: block;
     color: #404040;
     font-feature-settings: 'pnum' on, 'lnum' on;
     margin: 0;
-    flex: none;
-    order: 1;
-    align-self: stretch;
-    flex-grow: 1;
+    word-break: break-word;
+    overflow-wrap: break-word;
 
-    @media (max-width: 283px) {
-        width: 100%;
+    @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 22px;
     }
 }
 
 .cardPhoneText {
-    width: 283px;
-    height: 24px;
+    width: 100%;
+    height: auto;
     font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    display: flex;
-    align-items: center;
+    display: block;
     color: #404040;
     font-feature-settings: 'pnum' on, 'lnum' on;
     margin: 0;
-    flex: none;
-    order: 1;
-    align-self: stretch;
-    flex-grow: 1;
+    word-break: break-all;
+    overflow-wrap: break-word;
 
-    @media (max-width: 283px) {
-        width: 100%;
+    @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 22px;
     }
 }
 
 .cardEmailLink {
-    width: 283px;
-    height: 24px;
+    width: 100%;
+    height: auto;
     font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    display: flex;
-    align-items: center;
+    display: block;
     color: #FF6347;
     text-decoration: none;
     font-feature-settings: 'pnum' on, 'lnum' on;
     margin: 0;
-    flex: none;
-    order: 1;
-    align-self: stretch;
-    flex-grow: 1;
+    word-break: break-all;
+    overflow-wrap: break-word;
 
-    @media (max-width: 283px) {
-        width: 100%;
+    @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 22px;
     }
 }
 
