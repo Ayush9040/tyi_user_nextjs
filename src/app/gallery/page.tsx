@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import styles from './styles.module.scss';
 import Header from '@/components/Header'
@@ -9,11 +9,58 @@ import Footer from '@/components/Footer'
 // Swiper imports
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Pagination } from 'swiper/modules';
+import type { Swiper as SwiperType } from 'swiper';
 
 // Swiper styles
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
+
+
+const tabsData = [
+    {
+        id: 'hostels',
+        label: 'Hostels',
+        image: '/gallery/hostel.webp',
+        description: 'Our hostels provide a serene and comfortable environment for students and sadhakas. Designed to promote a simple and yogic lifestyle, each room offers a peaceful retreat for reflection and rest after a day of learning.'
+    },
+    {
+        id: 'conference',
+        label: 'Conference Rooms',
+        image: '/gallery/photo_album1.webp',
+        description: 'Equipped with modern amenities, our conference rooms are ideal for workshops, seminars, and corporate retreats. These spaces blend professional functionality with a tranquil atmosphere.'
+    },
+    {
+        id: 'library',
+        label: 'Library',
+        image: '/gallery/photo_album4.webp',
+        description: 'Our library houses an extensive collection of yogic literature, ancient scriptures, and contemporary wellness books. It is a quiet sanctuary for deep study and intellectual exploration.'
+    },
+    {
+        id: 'bookstore',
+        label: 'Book Store',
+        image: '/gallery/photo_album3.webp',
+        description: 'The Book Store offers a curated selection of publications by The Yoga Institute, as well as yoga mats, props, and other spiritual merchandise to support your practice.'
+    },
+    {
+        id: 'halls',
+        label: 'Yoga Halls',
+        image: '/gallery/hero3.webp',
+        description: 'Our spacious and airy yoga halls are the heart of the institute. They provide the perfect environment for both group classes and personal practice, filled with positive energy and natural light.'
+    },
+    {
+        id: 'photo',
+        label: 'Photo editing',
+        image: '/gallery/photo_album6.webp',
+        description: 'Explore our specialized facilities for digital media and archival work, where we preserve the rich history and teachings of classical yoga for future generations.'
+    },
+    {
+        id: 'websites',
+        label: 'Websites',
+        image: '/gallery/photo_album10.webp',
+        description: 'Discover our digital platforms and resources designed to bring the traditional wisdom of yoga to a global audience, making it accessible to everyone, everywhere.'
+    }
+];
 
 const GalleryPage = () => {
     const [activeTabId, setActiveTabId] = useState('hostels');
@@ -21,6 +68,9 @@ const GalleryPage = () => {
     const [isMounted, setIsMounted] = useState(false);
     const [windowWidth, setWindowWidth] = useState(0);
     const [activeIndex, setActiveIndex] = useState(2);
+    const heroSwiperRef = useRef<SwiperType | null>(null);
+    const [heroSwiperInstance, setHeroSwiperInstance] = useState<SwiperType | null>(null);
+    const heroAutoScrollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
     useEffect(() => {
         setIsMounted(true);
@@ -31,50 +81,37 @@ const GalleryPage = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const tabsData = [
-        {
-            id: 'hostels',
-            label: 'Hostels',
-            image: '/gallery/hostel.webp',
-            description: 'Our hostels provide a serene and comfortable environment for students and sadhakas. Designed to promote a simple and yogic lifestyle, each room offers a peaceful retreat for reflection and rest after a day of learning.'
-        },
-        {
-            id: 'conference',
-            label: 'Conference Rooms',
-            image: '/gallery/photo_album1.webp',
-            description: 'Equipped with modern amenities, our conference rooms are ideal for workshops, seminars, and corporate retreats. These spaces blend professional functionality with a tranquil atmosphere.'
-        },
-        {
-            id: 'library',
-            label: 'Library',
-            image: '/gallery/photo_album4.webp',
-            description: 'Our library houses an extensive collection of yogic literature, ancient scriptures, and contemporary wellness books. It is a quiet sanctuary for deep study and intellectual exploration.'
-        },
-        {
-            id: 'bookstore',
-            label: 'Book Store',
-            image: '/gallery/photo_album3.webp',
-            description: 'The Book Store offers a curated selection of publications by The Yoga Institute, as well as yoga mats, props, and other spiritual merchandise to support your practice.'
-        },
-        {
-            id: 'halls',
-            label: 'Yoga Halls',
-            image: '/gallery/hero3.webp',
-            description: 'Our spacious and airy yoga halls are the heart of the institute. They provide the perfect environment for both group classes and personal practice, filled with positive energy and natural light.'
-        },
-        {
-            id: 'photo',
-            label: 'Photo editing',
-            image: '/gallery/photo_album6.webp',
-            description: 'Explore our specialized facilities for digital media and archival work, where we preserve the rich history and teachings of classical yoga for future generations.'
-        },
-        {
-            id: 'websites',
-            label: 'Websites',
-            image: '/gallery/photo_album10.webp',
-            description: 'Discover our digital platforms and resources designed to bring the traditional wisdom of yoga to a global audience, making it accessible to everyone, everywhere.'
+    // Hero images autoscroll — manual interval, mobile only
+    useEffect(() => {
+        const isMobile = windowWidth > 0 && windowWidth < 1024;
+        if (isMobile && heroSwiperInstance && !heroSwiperInstance.destroyed) {
+            if (heroAutoScrollRef.current) clearInterval(heroAutoScrollRef.current);
+            heroAutoScrollRef.current = setInterval(() => {
+                if (heroSwiperInstance && !heroSwiperInstance.destroyed) {
+                    heroSwiperInstance.slideNext();
+                }
+            }, 2500);
+        } else {
+            if (heroAutoScrollRef.current) {
+                clearInterval(heroAutoScrollRef.current);
+                heroAutoScrollRef.current = null;
+            }
         }
-    ];
+        return () => {
+            if (heroAutoScrollRef.current) {
+                clearInterval(heroAutoScrollRef.current);
+                heroAutoScrollRef.current = null;
+            }
+        };
+    }, [windowWidth, heroSwiperInstance]);
+
+    // Cleanup on unmount
+    useEffect(() => {
+        return () => {
+            if (heroAutoScrollRef.current) clearInterval(heroAutoScrollRef.current);
+        };
+    }, []);
+
 
     const activeTab = tabsData.find(tab => tab.id === activeTabId) || tabsData[0];
 
@@ -210,7 +247,26 @@ const GalleryPage = () => {
                                 centeredSlides={true}
                                 slidesPerView={'auto'}
                                 initialSlide={2}
+                                loop={true}
+                                onSwiper={(swiper) => {
+                                    heroSwiperRef.current = swiper;
+                                    setHeroSwiperInstance(swiper);
+                                }}
                                 onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+                                onTouchStart={() => {
+                                    if (heroAutoScrollRef.current) {
+                                        clearInterval(heroAutoScrollRef.current);
+                                        heroAutoScrollRef.current = null;
+                                    }
+                                }}
+                                onTouchEnd={() => {
+                                    if (heroAutoScrollRef.current) clearInterval(heroAutoScrollRef.current);
+                                    heroAutoScrollRef.current = setInterval(() => {
+                                        if (heroSwiperRef.current && !heroSwiperRef.current.destroyed) {
+                                            heroSwiperRef.current.slideNext();
+                                        }
+                                    }, 2500);
+                                }}
                                 coverflowEffect={{
                                     rotate: 0,
                                     stretch: -20,
@@ -256,6 +312,8 @@ const GalleryPage = () => {
                 </div>
             </section>
 
+
+
             {/* Experience Our Facilities Section */}
             <section className={styles.contentSection}>
                 <div className={styles.contentContainer}>
@@ -268,7 +326,6 @@ const GalleryPage = () => {
                         </p>
                     </div>
                 </div>
-                <div className={styles.backgroundText}>अष्टांग</div>
             </section>
 
             {/* Facilities Tabs Section */}
@@ -321,6 +378,7 @@ const GalleryPage = () => {
                             )}
                         </div>
                         <p className={styles.imageDescription}>{activeTab.description}</p>
+                        <div className={styles.backgroundText}>अष्टांग</div>
                     </div>
                 </div>
             </section>
@@ -337,6 +395,7 @@ const GalleryPage = () => {
                             <p className={styles.museumDescription}>
                                 The world's first yoga museum, Shri Yogendra Museum of Classical Yoga, defines classical yoga and its ancient and rich history. Inaugurated in 1987, by Shri Giani Zail Singh, President of India, it presents a historical and balanced view of Yoga, and takes you through a journey of it. The museum has an array of indoor and outdoor displays on the History of Yoga, sections on Raja Yoga (with special reference to Patanjali Yoga Sutra), Bhakti Yoga, Mantra Yoga, Tantra Yoga, Kriyas, ancient versus modern structure of Asanas (specially elaborated – through a long and patient study of the Asana structure of The Yoga Institute), Founder Shri Yogendra Ji's historic personal effects and useful yogic tools.
                             </p>
+                            <div className={styles.museumBgText}>अष्टांग</div>
                         </div>
                         <button className={styles.museumBtn}><span>Take a Virtual Tour</span></button>
                     </div>

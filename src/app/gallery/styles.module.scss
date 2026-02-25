@@ -4,6 +4,7 @@
 .galleryPage {
     width: 100%;
     min-height: 100vh;
+    position: relative;
 }
 
 /* Hero Section */
@@ -501,6 +502,29 @@
     white-space: nowrap;
 }
 
+
+@media (max-width: 1023px) {
+    .backgroundText {
+        display: flex;
+        font-family: 'Joti One', cursive;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: normal;
+        align-items: center;
+        color: #FFE8D7;
+        position: absolute;
+        width: auto;
+        height: auto;
+        left: -15px;
+        top: 100%;
+        margin-top: -10px;
+        opacity: 1;
+        bottom: auto;
+        z-index: 50;
+        pointer-events: none;
+    }
+}
 
 /* Museum Feature Section */
 .museumSection {
@@ -1377,6 +1401,7 @@
         align-items: center;
         display: flex;
         flex-direction: column;
+        position: relative;
     }
 
     .headingContainer,
@@ -1423,14 +1448,15 @@
 
     .tabbedGallerySection {
         padding: 0 16px;
-        margin-bottom: 40px;
+        margin-bottom: 10px;
         position: relative;
         overflow: visible;
 
         .backgroundText {
             display: block;
-            font-size: clamp(40px, 15vw, 80px);
-            left: 0;
+            // font-size: clamp(40px, 15vw, 80px);
+            font-size: 25px;
+            left: -10px;
             bottom: -60px; // Adjusted to sit between sections as per image
             opacity: 0.5;
             color: #FFE8D7;
@@ -1478,32 +1504,26 @@
         }
     }
 
+    .galleryContent {
+        position: relative;
+    }
+
     .imageDescription {
         font-size: 14px;
         line-height: 20px;
         color: #262626;
     }
 
-    .backgroundText {
-        display: block; // Show on mobile/tablet
-        top: 594px;
-        left: 0px;
-    }
+
 
     .museumSection {
-        padding: 40px 16px; // Minimal horizontal padding
-        margin: 40px auto;
+        padding: 40px 16px 20px; // Reduced bottom padding from 40px to 20px
+        margin: 10px auto 10px; // Reduced from 40px auto 10px
         height: auto;
         position: relative;
         overflow: hidden;
 
-        .museumBgText {
-            display: block; // Show on mobile/tablet
-            font-size: 50px; // Reduced from 80px for better proportion
-            left: 0;
-            bottom: 10px;
-            opacity: 0.5; // Slightly more subtle
-        }
+
     }
 
     .museumContainer {
@@ -1570,10 +1590,20 @@
     }
 
     .museumBgText {
-        display: block;
-        font-size: 40px;
-        opacity: 0.3;
-        top: 40px;
+        display: flex;
+        font-family: 'Joti One', cursive;
+        font-size: 20px;
+        line-height: normal;
+        font-weight: 400;
+        color: #FFE8D7;
+        position: absolute;
+        left: -8px;
+        top: 140px; // Moved up from 200px
+        width: auto;
+        opacity: 1;
+        z-index: -1;
+        pointer-events: none;
+        white-space: nowrap;
     }
 
     .museumDescription {
@@ -1605,8 +1635,8 @@
 
     /* Photo Albums Section Mobile - Flexible Staggered Grid (S, M, L) */
     .photoAlbumsSection {
-        padding: 20px 16px; // Reduced top/bottom padding from 40px to 20px
-        margin: 0px auto; // Reduced from 40px to 20px
+        padding: 10px 16px 20px; // Reduced top padding from 20px to 10px
+        margin: 0px auto;
         display: flex;
         flex-direction: column;
         align-items: center;
