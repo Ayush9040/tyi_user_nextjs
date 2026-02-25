@@ -1,10 +1,56 @@
-import React from 'react';
+"use client";
+import React, { useRef, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import styles from './styles.module.scss';
 import { TestimonialCarousel } from './TestimonialCarousel';
 
+const offers = [
+    {
+        title: 'Personalised Wellness Plans',
+        theme: styles.cardWellness,
+        icon: '/corporate/yellow.svg',
+        text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+    },
+    {
+        title: 'Lifestyle and Disease Management',
+        theme: styles.cardLifestyle,
+        icon: '/corporate/purple.svg',
+        text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+    },
+    {
+        title: 'Yoga and Meditation Sessions',
+        theme: styles.cardYoga,
+        icon: '/corporate/green.svg',
+        text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+    },
+    {
+        title: 'Health and Nutrition Workshops',
+        theme: styles.cardNutrition,
+        icon: '/corporate/pink.svg',
+        text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+    }
+];
+
 const CorporatePage = () => {
+    const offerGridRef = useRef<HTMLDivElement>(null);
+    const [activeOffer, setActiveOffer] = useState(0);
+
+    const handleOfferScroll = () => {
+        if (offerGridRef.current) {
+            const { scrollLeft, scrollWidth, clientWidth } = offerGridRef.current;
+            const maxScroll = scrollWidth - clientWidth;
+            if (maxScroll <= 0) return;
+
+            const progress = scrollLeft / maxScroll;
+            const newIndex = Math.round(progress * (offers.length - 1));
+
+            if (newIndex !== activeOffer) {
+                setActiveOffer(newIndex);
+            }
+        }
+    };
+
     return (
         <div className={styles.pageWrapper}>
             <Header />
@@ -121,33 +167,12 @@ const CorporatePage = () => {
                             Powerful, self-serve product and growth analytics to help you convert, engage, and retain more users. Trusted by over 4,000 startups.
                         </p>
                     </div>
-                    <div className={styles.offerGrid}>
-                        {[
-                            {
-                                title: 'Personalised Wellness Plans',
-                                theme: styles.cardWellness,
-                                icon: '/corporate/yellow.svg',
-                                text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
-                            },
-                            {
-                                title: 'Lifestyle and Disease Management',
-                                theme: styles.cardLifestyle,
-                                icon: '/corporate/purple.svg',
-                                text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
-                            },
-                            {
-                                title: 'Yoga and Meditation Sessions',
-                                theme: styles.cardYoga,
-                                icon: '/corporate/green.svg',
-                                text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
-                            },
-                            {
-                                title: 'Health and Nutrition Workshops',
-                                theme: styles.cardNutrition,
-                                icon: '/corporate/pink.svg',
-                                text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
-                            }
-                        ].map((offer, idx) => (
+                    <div
+                        className={styles.offerGrid}
+                        ref={offerGridRef}
+                        onScroll={handleOfferScroll}
+                    >
+                        {offers.map((offer, idx) => (
                             <div key={idx} className={`${styles.offerCard} ${offer.theme}`}>
                                 <img src={offer.icon} alt="" className={styles.cardBgImage} />
                                 <div className={styles.cardContent}>
@@ -162,6 +187,14 @@ const CorporatePage = () => {
                                     </div>
                                 </div>
                             </div>
+                        ))}
+                    </div>
+                    <div className={styles.offerIndicators}>
+                        {offers.map((_, idx) => (
+                            <div
+                                key={idx}
+                                className={`${styles.dotIndicator} ${activeOffer === idx ? styles.active : ''}`}
+                            ></div>
                         ))}
                     </div>
                 </section>
