@@ -1455,7 +1455,7 @@
         .backgroundText {
             display: block;
             // font-size: clamp(40px, 15vw, 80px);
-            font-size: 25px;
+            font-size: 30px;
             left: -10px;
             bottom: -60px; // Adjusted to sit between sections as per image
             opacity: 0.5;
@@ -2013,7 +2013,7 @@
     }
 
     .museumBgText {
-        font-size: 40px;
+        font-size: 30px;
         bottom: 10px; // Keep at bottom as per image
         top: auto;
     }
