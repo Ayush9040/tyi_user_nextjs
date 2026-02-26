@@ -1,6 +1,8 @@
+"use client";
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import './styles.scss'
 import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endpoints'
 import baseDomain, { homeAssets } from '../../../public/assets/images/imageAsset'
@@ -237,16 +239,34 @@ const SmartLink = ({
   </Link>
 )
 
-const QuickLinksRow = ({ className }: { className?: string }) => (
-  <div className={className ? `tyi-header-quick-links ${className}` : 'tyi-header-quick-links'}>
-    {quickLinks.map((item) => (
-      <SmartLink key={item.id} href={item.href} className="tyi-header-quick-link">
-        <span aria-hidden="true">{quickLinkIcons[item.icon]}</span>
-        <span>{item.label}</span>
-      </SmartLink>
-    ))}
-  </div>
-)
+const QuickLinksRow = ({ className }: { className?: string }) => {
+  const pathname = usePathname();
+  const isShop = pathname?.startsWith('/shop') || pathname === '/shop';
+
+  return (
+    <div className={className ? `tyi-header-quick-links ${className}` : 'tyi-header-quick-links'}>
+      {quickLinks.map((item) => (
+        <SmartLink key={item.id} href={item.href} className="tyi-header-quick-link">
+          <span aria-hidden="true">{quickLinkIcons[item.icon]}</span>
+          <span>{item.label}</span>
+        </SmartLink>
+      ))}
+      {isShop && (
+        <Link href="/shop/cart" className="tyi-header-cart-link">
+          <div className="tyi-header-cart-icon-wrapper">
+            <Image
+              src="/shop/icon/blackcart.svg"
+              alt="Cart"
+              width={24}
+              height={24}
+            />
+            <span className="tyi-header-cart-badge">0</span>
+          </div>
+        </Link>
+      )}
+    </div>
+  )
+}
 
 const ActionButtons = ({ className }: { className?: string }) => (
   <div className={className ? `tyi-header-actions ${className}` : 'tyi-header-actions'}>
@@ -396,7 +416,7 @@ const Header = () => {
               ))}
             </ul>
 
-            {/* <QuickLinksRow className="mobile-only" /> */}
+            <QuickLinksRow className="mobile-only" />
             <ActionButtons className="mobile-only" />
           </nav>
 

@@ -260,11 +260,10 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   flex-direction: row;
   justify-content: flex-end;
   align-items: center;
-  gap: 24px; // layout_SZH0OC - exact gap between quick links
-  color: $tyi-brand-secondary; // Light/Color/Brand/secondary
+  gap: 24px;
+  color: $tyi-brand-secondary;
   white-space: nowrap;
   flex-shrink: 0;
-  overflow: hidden; // Prevent scrollbar
   box-sizing: border-box;
 }
 
@@ -300,6 +299,45 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   color: $tyi-ink;
   opacity: 0.8;
 }
+
+.tyi-header-cart-link {
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  text-decoration: none;
+}
+
+.tyi-header-cart-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.tyi-header-cart-badge {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  background: #FF6347;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
 
 .tyi-header-actions {
   display: flex;

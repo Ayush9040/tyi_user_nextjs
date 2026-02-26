@@ -72,7 +72,7 @@ const nextConfig = {
   },
 
   // Optimize production builds
-  swcMinify: true,
+  // swcMinify: true,
   
   // Note: optimizeCss requires 'critters' package - removed to avoid build errors
   // CSS optimization is handled by Next.js by default

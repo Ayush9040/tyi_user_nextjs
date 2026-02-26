@@ -1,0 +1,410 @@
+.pageWrapper {
+  background: #ffffff;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+.cartHero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px 80px;
+  gap: 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+
+  @media (max-width: 1024px) {
+    padding: 30px 40px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 20px 16px;
+    gap: 40px;
+  }
+}
+
+.cartMainLayout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 15px;
+  width: 100%;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    gap: 40px;
+  }
+}
+
+.itemsColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 66px;
+  flex: 1;
+  width: 100%;
+}
+
+.cartItemsTable {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 24px;
+  width: 100%;
+}
+
+.tableHeader {
+  box-sizing: border-box;
+  width: 100%;
+  height: 72px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #D9D9D9;
+  box-shadow: 0px 1px 13px rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  position: relative;
+}
+
+.headerLabels {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-left: 100px; /* Space for the product image/cancel icon space */
+}
+
+.headerLabel {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  flex: 1;
+  text-align: center;
+
+  &:first-child {
+    text-align: left;
+    flex: 2;
+  }
+}
+
+.cartItemRow {
+  box-sizing: border-box;
+  width: 100%;
+  height: 102px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #D9D9D9;
+  box-shadow: 0px 1px 13px rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  position: relative;
+
+  @media (max-width: 768px) {
+    height: auto;
+    padding: 20px;
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+}
+
+.productCell {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  flex: 2;
+}
+
+.productImageWrapper {
+  width: 61px;
+  height: 53px;
+  position: relative;
+}
+
+.productImage {
+  width: 49px;
+  height: 45px;
+  border-radius: 9px;
+  object-fit: cover;
+  margin-left: 12px;
+}
+
+.cancelIcon {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 0;
+  top: 0;
+  background: #FF6347;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 2px;
+    background: #FFFFFF;
+  }
+  &::before { transform: rotate(45deg); }
+  &::after { transform: rotate(-45deg); }
+}
+
+.productName {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.priceCell, .subtotalCell {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  flex: 1;
+  text-align: center;
+}
+
+.quantityCell {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.quantityInput {
+  width: 73px;
+  height: 45px;
+  border: 1.5px solid #D9D9D9;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 16px;
+}
+
+.qtyValue {
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  flex: 1;
+}
+
+.qtyArrows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.arrowBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.arrowUp { transform: rotate(180deg); }
+
+.bottomActions {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 24px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+.btnAction {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 48px;
+  height: 56px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  background: transparent;
+  font-weight: 500;
+  font-size: 16px;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #f5f5f5;
+  }
+}
+
+.summaryColumn {
+  width: 492px;
+  flex-shrink: 0;
+
+  @media (max-width: 1100px) {
+    width: 100%;
+  }
+}
+
+.cartTotalCard {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 32px 24px;
+  border: 1.5px solid #D9D9D9;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.totalTitle {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 28px;
+  color: #000000;
+  margin: 0;
+}
+
+.summaryRows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summaryRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(217, 217, 217, 0.4);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.summaryLabel {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+}
+
+.summaryValue {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  text-align: right;
+}
+
+.totalRow {
+  .summaryLabel, .summaryValue {
+    font-weight: 500;
+  }
+}
+
+.couponSection {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 38px;
+  width: 100%;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+.couponInputWrapper {
+  box-sizing: border-box;
+  flex: 1;
+  height: 56px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+}
+
+.couponInput {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  width: 100%;
+  outline: none;
+
+  &::placeholder {
+    color: rgba(0, 0, 0, 0.5);
+  }
+}
+
+.couponArrow {
+  width: 24px;
+  height: 24px;
+  background: #F0F0F0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnCheckout {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 48px;
+  width: 187px;
+  height: 56px;
+  background: #FF6347;
+  border-radius: 4px;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
