@@ -65,7 +65,7 @@ const CheckoutPage = () => {
                                     <input type="text" placeholder="Enter the region" />
                                 </div>
                                 <div className={styles.formGroup}>
-                                    <label>State/Province</label>
+                                    <label>State / Province</label>
                                     <input type="text" placeholder="Enter the state" />
                                 </div>
                             </div>
@@ -83,17 +83,17 @@ const CheckoutPage = () => {
 
                             <div className={styles.formGroupFull}>
                                 <label>Address Line 1</label>
-                                <textarea placeholder="House number, Building name" rows={3} />
+                                <textarea placeholder="House number, Building name" />
                             </div>
 
                             <div className={styles.formGroupFull}>
                                 <label>Address Line 2 (Optional)</label>
-                                <textarea placeholder="Street name, Area, Landmark" rows={3} />
+                                <textarea placeholder="Street name, Area, Landmark" />
                             </div>
 
                             <div className={styles.formGroupFull}>
                                 <label>Order Notes (Optional)</label>
-                                <textarea placeholder="Notes about your order, e.g. special notes for delivery." rows={3} />
+                                <textarea placeholder="Notes about your order, e.g. special notes for delivery." />
                             </div>
                         </form>
                     </div>
@@ -110,8 +110,8 @@ const CheckoutPage = () => {
                                             <Image
                                                 src={item.image}
                                                 alt={item.name}
-                                                width={110}
-                                                height={100}
+                                                width={80}
+                                                height={72}
                                                 className={styles.itemImage}
                                             />
                                         </div>
@@ -137,7 +137,7 @@ const CheckoutPage = () => {
                                     <span className={styles.costLabel}>Subtotal:</span>
                                     <span className={styles.costValue}>₹{subtotal.toFixed(2)}</span>
                                 </div>
-                                <div className={styles.costRow}>
+                                <div className={`${styles.costRow} ${styles.shippingRow}`}>
                                     <span className={styles.costLabel}>Shipping:</span>
                                     <span className={styles.costValue}>Free</span>
                                 </div>
@@ -156,15 +156,22 @@ const CheckoutPage = () => {
 
                             <div className={styles.trustBadges}>
                                 <div className={styles.trustBadge}>
-                                    <Image src="/shop/checkout/securepayment.svg" alt="" width={18} height={18} />
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                        <path d="M9 1.5C10.5 1.5 12 2.5 12 4.5V6H6V4.5C6 2.5 7.5 1.5 9 1.5ZM13.5 6H15V15H3V6H4.5V4.5C4.5 2 6.5 0 9 0C11.5 0 13.5 2 13.5 4.5V6ZM10.5 10.5C10.5 9.67157 9.82843 9 9 9C8.17157 9 7.5 9.67157 7.5 10.5C7.5 11.3284 8.17157 12 9 12C9.82843 12 10.5 11.3284 10.5 10.5Z" fill="#999999" fillRule="evenodd" clipRule="evenodd" />
+                                    </svg>
                                     <span>Secure Payments</span>
                                 </div>
                                 <div className={styles.trustBadge}>
-                                    <Image src="/shop/checkout/easyreturn.svg" alt="" width={18} height={18} />
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                        <path d="M12.75 6V3C12.75 1.34315 11.4069 0 9.75 0H3.75C2.09315 0 0.75 1.34315 0.75 3V9.75C0.75 11.4069 2.09315 12.75 3.75 12.75H12.75C14.4069 12.75 15.75 11.4069 15.75 9.75V3C15.75 1.34315 14.4069 0 12.75 0M9.75 1.5H12.75C13.5784 1.5 14.25 2.17157 14.25 3V9.75C14.25 10.5784 13.5784 11.25 12.75 11.25H3.75C2.92157 11.25 2.25 10.5784 2.25 9.75V3C2.25 2.17157 2.92157 1.5 3.75 1.5H9.75Z" fill="#999999" />
+                                    </svg>
                                     <span>Easy Returns</span>
                                 </div>
                                 <div className={styles.trustBadge}>
-                                    <Image src="/shop/checkout/trusted.svg" alt="" width={18} height={18} />
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                        <circle cx="9" cy="9" r="7.5" stroke="#999999" strokeWidth="1.5" />
+                                        <path d="M6 9L8.25 11.25L12 6.75" stroke="#999999" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
                                     <span>Trusted by Practitioners</span>
                                 </div>
                             </div>

@@ -36,10 +36,22 @@
         gap: 40px;
     }
 
+    @media (max-width: 768px) {
+        padding: 24px 20px;
+        gap: 30px;
+    }
+
     @media (max-width: 640px) {
-        padding: 24px 16px;
-        gap: 28px;
+        padding: 30px 16px;
+        gap: 24px;
         align-items: center;
+        min-height: 755px;
+        /* Frame 2147225386 */
+        background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 48.86%);
+    }
+
+    @media (max-width: 375px) {
+        min-height: 755px;
     }
 }
 
@@ -135,12 +147,15 @@
     @media (max-width: 768px) {
         width: 100%;
         max-width: 100%;
-        gap: 28px;
+        gap: 32px;
+        align-items: center;
     }
 
     @media (max-width: 640px) {
         align-items: center;
         gap: 24px;
+        width: 343px;
+        height: auto;
     }
 }
 
@@ -160,6 +175,17 @@
 
     @media (max-width: 1024px) {
         min-height: unset;
+    }
+
+    @media (max-width: 640px) {
+        width: 343px;
+        height: 225px;
+        /* Container height from Figma */
+        gap: 24px;
+        flex: none;
+        order: 0;
+        align-self: stretch;
+        flex-grow: 0;
     }
 }
 
@@ -189,19 +215,26 @@
     }
 
     @media (max-width: 768px) {
-        font-size: 30px;
-        line-height: 42px;
-    }
-
-    @media (max-width: 640px) {
-        font-size: 26px;
-        line-height: 36px;
+        font-size: 34px;
+        line-height: 44px;
         text-align: center;
     }
 
-    @media (max-width: 400px) {
-        font-size: 22px;
-        line-height: 32px;
+    @media (max-width: 640px) {
+        width: 343px;
+        height: 120px;
+        font-size: 32px;
+        line-height: 40px;
+        text-align: center;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+    }
+
+    @media (max-width: 320px) {
+        width: 290px;
+        font-size: 28px;
+        line-height: 36px;
     }
 }
 
@@ -226,9 +259,23 @@
     }
 
     @media (max-width: 640px) {
+        width: 343px;
+        height: 60px;
+        font-weight: 400;
         font-size: 14px;
-        line-height: 21px;
+        line-height: 20px;
+        display: flex;
+        align-items: center;
         text-align: center;
+        color: #404040;
+        flex: none;
+        order: 1;
+        align-self: stretch;
+        flex-grow: 0;
+    }
+
+    @media (max-width: 320px) {
+        width: 290px;
     }
 }
 
@@ -246,10 +293,25 @@
 
     width: 100%;
 
+    @media (max-width: 768px) {
+        justify-content: center;
+        gap: 20px;
+    }
+
     @media (max-width: 640px) {
-        flex-direction: column;
-        gap: 14px;
+        flex-direction: row;
+        gap: 13px;
         align-items: center;
+        width: 343px;
+        height: 40px;
+        flex: none;
+        order: 2;
+        flex-grow: 0;
+    }
+
+    @media (max-width: 320px) {
+        width: 290px;
+        gap: 8px;
     }
 }
 
@@ -286,10 +348,23 @@
         padding: 14px;
     }
 
+    @media (max-width: 768px) {
+        width: 180px;
+    }
+
     @media (max-width: 640px) {
-        width: 100%;
-        max-width: 329px;
-        height: 50px;
+        width: 165px;
+        height: 40px;
+        border-radius: 4px;
+        padding: 8px;
+        gap: 8px;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+    }
+
+    @media (max-width: 320px) {
+        width: 140px;
     }
 }
 
@@ -353,10 +428,23 @@
         padding: 14px;
     }
 
+    @media (max-width: 768px) {
+        width: 180px;
+    }
+
     @media (max-width: 640px) {
-        width: 100%;
-        max-width: 329px;
-        height: 50px;
+        width: 165px;
+        height: 40px;
+        border-radius: 4px;
+        padding: 18px;
+        gap: 16px;
+        flex: none;
+        order: 1;
+        flex-grow: 0;
+    }
+
+    @media (max-width: 320px) {
+        width: 140px;
     }
 }
 
@@ -375,6 +463,10 @@
 
     @media (max-width: 1024px) {
         font-size: 16px;
+    }
+
+    @media (max-width: 640px) {
+        font-size: 18px;
     }
 }
 
@@ -399,20 +491,28 @@
     }
 
     @media (max-width: 1024px) {
-        width: 360px;
-        height: 320px;
+        width: 380px;
+        height: 340px;
     }
 
     @media (max-width: 768px) {
-        width: 100%;
-        height: 300px;
-        border-radius: 12px;
+        width: 343px;
+        height: 332px;
+        margin-top: 20px;
     }
 
     @media (max-width: 640px) {
-        width: 100%;
-        height: 260px;
-        border-radius: 10px;
+        width: 343px;
+        height: 332px;
+        flex: none;
+        order: 1;
+        flex-grow: 0;
+        margin: 0;
+    }
+
+    @media (max-width: 320px) {
+        width: 290px;
+        height: 280px;
     }
 }
 
@@ -442,12 +542,20 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    padding: 0px;
-    gap: 4px;
+    padding: 8px;
+    gap: 6px;
 
     /* centered horizontally under the carousel */
     align-self: center;
-    width: 100%;
+    width: 50px;
+    height: 26px;
+    flex: none;
+    order: 3;
+    flex-grow: 0;
+
+    @media (max-width: 640px) {
+        margin-top: 10px;
+    }
 }
 
 .dot {
@@ -463,14 +571,17 @@
 .dotActive {
     width: 10px;
     height: 10px;
-    background: #FF6347;
+    background: #BC4F31;
+    /* Figma active dot color */
     border-radius: 50%;
+    position: relative;
 }
 
 .dotInactive {
     width: 6px;
     height: 6px;
-    background: #BEBEBE;
+    background: #C7C7C7;
+    /* Figma inactive dot color */
     border-radius: 50%;
 
     &:hover {
@@ -527,7 +638,8 @@
     }
 
     @media (max-width: 640px) {
-        padding: 24px 16px;
+        /* Figma: left: 16px, top: 30px */
+        padding: 30px 16px;
     }
 }
 
@@ -541,6 +653,13 @@
     width: 100%;
     max-width: 1280px;
     margin: 0 auto;
+
+    @media (max-width: 640px) {
+        /* Figma: 343px content column, gap: 16px */
+        gap: 16px;
+        width: 100%;
+        align-items: center;
+    }
 }
 
 /* ============================================
@@ -554,6 +673,11 @@
     align-items: flex-start;
     gap: 12px;
     width: 100%;
+
+    @media (max-width: 640px) {
+        gap: 16px;
+        align-items: stretch;
+    }
 }
 
 /* Row: search + pills + filter icon */
@@ -569,6 +693,14 @@
         flex-wrap: wrap;
         height: auto;
         gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+        /* On mobile: filterBar only shows pills (search+filter are in mobileSearchRow below) */
+        flex-direction: row;
+        height: 40px;
+        gap: 0;
+        align-items: center;
     }
 }
 
@@ -603,6 +735,11 @@
         width: 100%;
         min-width: unset;
     }
+
+    @media (max-width: 640px) {
+        /* Figma: Frame 2147225354 — 277px w, 40px h, border:1px D9D9D9, radius:4px */
+        display: none;
+    }
 }
 
 .searchPlaceholder {
@@ -636,14 +773,34 @@
         height: auto;
         overflow-x: auto;
     }
+
+    @media (max-width: 640px) {
+        background: #FFFFFF;
+        border: 1px solid #D9D9D9;
+        border-radius: 12px;
+        padding: 6px;
+        height: 54px;
+        overflow-x: auto;
+        flex: none;
+        width: 100%;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        display: flex;
+        align-items: center;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
 }
 
 .categoryPills {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     width: max-content;
+    padding: 0 4px;
 }
 
 .categoryPill {
@@ -674,6 +831,23 @@
         border-color: #FF6347;
         color: #FF6347;
     }
+
+    @media (max-width: 640px) {
+        /* Figma: pills 40px tall, radius:20px, font:14px bg:#fff border:#D9D9D9 */
+        height: 36px;
+        min-height: 36px;
+        padding: 0 16px;
+        font-size: 14px;
+        line-height: 17px;
+        background: #FFFFFF;
+        border-radius: 20px;
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 360px) {
+        padding: 0 12px;
+        font-size: 13px;
+    }
 }
 
 .categoryPillActive {
@@ -685,6 +859,18 @@
         background: #e8533a;
         border-color: #e8533a;
         color: #FFFFFF;
+    }
+
+    @media (max-width: 640px) {
+        /* Figma: Active pill bg:#FDEAD8 color:#FF6347 */
+        background: #FDEAD8;
+        border-color: #FDEAD8;
+        color: #FF6347;
+        font-weight: 600;
+
+        &:hover {
+            background: #FDEAD8;
+        }
     }
 }
 
@@ -711,6 +897,57 @@
     &:hover {
         background: #f5f5f5;
     }
+
+    @media (max-width: 640px) {
+        /* Figma: 50×40, radius:4px */
+        width: 50px;
+        height: 40px;
+        border-radius: 4px;
+    }
+}
+
+/* Desktop-only filter button inside filterBar — hide on mobile */
+.desktopFilterBtn {
+    @media (max-width: 640px) {
+        display: none;
+    }
+}
+
+/* Mobile-only search row (hidden on desktop, shown on mobile) */
+.mobileSearchRow {
+    display: none;
+
+    @media (max-width: 640px) {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        height: 40px;
+    }
+}
+
+.mobileSearchInput {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 10px 10px 16px;
+    gap: 6px;
+    flex: 1;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 4px;
+    cursor: text;
+
+    span {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 19px;
+        color: #AAAAAA;
+    }
 }
 
 /* "Showing all items" */
@@ -722,6 +959,10 @@
     color: #C3C3C3;
     margin: 0;
     width: 100%;
+
+    @media (max-width: 640px) {
+        display: none;
+    }
 }
 
 /* ============================================
@@ -757,8 +998,11 @@
     margin: 0;
 
     @media (max-width: 640px) {
-        font-size: 22px;
-        line-height: 28px;
+        /* Figma: "Best Seller Books" 24px 600 color:#1D2026 */
+        font-size: 24px;
+        line-height: 31px;
+        letter-spacing: -0.01em;
+        color: #1D2026;
     }
 }
 
@@ -804,21 +1048,75 @@
 
     @media (max-width: 768px) {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 24px;
     }
 
     @media (max-width: 640px) {
+        /* Horizontal snap scroll — 1 card per view */
         display: flex;
         flex-direction: row;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
         gap: 16px;
-        padding-bottom: 8px;
+        padding-bottom: 4px;
+        width: 100%;
 
         &::-webkit-scrollbar {
             display: none;
         }
+    }
+}
+
+/* Carousel wrapper — allows dots to show below the grid */
+.carouselWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+/* Carousel dots — hidden on desktop, visible on mobile */
+.carouselDots {
+    display: none;
+
+    @media (max-width: 640px) {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+        gap: 8px;
+        width: 100%;
+        height: 30px;
+        margin-top: 10px;
+    }
+}
+
+.carouselDot {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.carouselDotActive {
+    width: 12px;
+    height: 12px;
+    background: #FF6347;
+}
+
+.carouselDotInactive {
+    width: 8px;
+    height: 8px;
+    background: #D9D9D9;
+
+    &:hover {
+        background: #a0a0a0;
     }
 }
 
@@ -848,11 +1146,31 @@
         transform: translateY(-2px);
     }
 
+    @media (max-width: 768px) {
+        width: 100%;
+        height: auto;
+        min-height: 420px;
+    }
+
     @media (max-width: 640px) {
-        min-width: 300px;
-        height: 500px;
-        scroll-snap-align: start;
+        /* Figma: 343×576, snap scrolling card */
+        width: 100vw;
+        max-width: 343px;
+        min-width: 0;
         flex-shrink: 0;
+        min-height: 576px;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid #D9D9D9;
+        padding: 0px;
+        gap: 0px;
+        scroll-snap-align: center;
+        overflow: hidden;
+    }
+
+    @media (max-width: 375px) {
+        width: calc(100vw - 32px);
+        max-width: 343px;
     }
 }
 
@@ -871,9 +1189,17 @@
     border-radius: 12px;
     overflow: hidden;
 
+    @media (max-width: 768px) {
+        height: 220px;
+        flex: 0 0 220px;
+    }
+
     @media (max-width: 640px) {
-        height: 260px;
-        flex: 0 0 260px;
+        /* Figma: Rectangle 34625659·23·63 => 341×375 image area */
+        width: 100%;
+        height: 375px;
+        flex: 0 0 375px;
+        border-radius: 10px 10px 0 0;
     }
 }
 
@@ -888,13 +1214,18 @@
     object-fit: contain;
     object-position: center;
     padding: 21px 27px;
+
+    @media (max-width: 640px) {
+        /* Figma inner image with padding ~ 20px each side */
+        padding: 20px;
+    }
 }
 
 /* Best Selling badge */
 .bestSellingBadge {
     position: absolute;
     top: 10px;
-    right: 10px;
+    left: 10px;
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -921,6 +1252,27 @@
     font-feature-settings: 'pnum' on, 'lnum' on;
 }
 
+.ratingBadge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 8px;
+    gap: 4px;
+    background: #FDEAD8;
+    border-radius: 4px;
+    z-index: 2;
+
+    span {
+        font-family: 'Inter', sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        color: #000000;
+    }
+}
+
 /* ── Info block ── */
 .productInfo {
     display: flex;
@@ -929,6 +1281,11 @@
     gap: 16px;
     width: 100%;
     flex: 1;
+
+    @media (max-width: 640px) {
+        padding: 14px 14px 14px 14px;
+        gap: 16px;
+    }
 }
 
 .productMeta {
@@ -951,6 +1308,19 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    @media (max-width: 640px) {
+        /* Figma: 18px 600 */
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 24px;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
 
 .productDesc {
@@ -999,6 +1369,16 @@
     @media (max-width: 1280px) {
         gap: 10px;
     }
+
+    @media (max-width: 640px) {
+        gap: 8px;
+        height: 40px;
+        justify-content: space-between;
+    }
+
+    @media (max-width: 360px) {
+        gap: 6px;
+    }
 }
 
 /* Add Cart — grey outlined (default) */
@@ -1021,6 +1401,17 @@
 
     &:hover {
         background: rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 640px) {
+        /* flex:1 so both buttons split equally on any card width */
+        flex: 1;
+        width: auto;
+        height: 40px;
+        padding: 8px;
+        gap: 6px;
+        border-radius: 4px;
+        border: 1px solid #000000;
     }
 }
 
@@ -1045,6 +1436,17 @@
     font-feature-settings: 'pnum' on, 'lnum' on;
     color: #9B9B9B;
     white-space: nowrap;
+
+    @media (max-width: 640px) {
+        /* Figma: cta text 14px 500 color:#000 */
+        font-size: 13px;
+        font-weight: 500;
+        color: #000000;
+    }
+
+    @media (max-width: 360px) {
+        font-size: 12px;
+    }
 }
 
 .cardCartTextFeatured {
@@ -1075,6 +1477,33 @@
             color: #FFFFFF;
         }
     }
+
+    @media (max-width: 640px) {
+        /* flex:1 so both buttons split equally on any card width */
+        flex: 1;
+        width: auto;
+        height: 40px;
+        padding: 4px;
+        /* Reduced to avoid text cut */
+        gap: 4px;
+        border-radius: 4px;
+        background: #FF6347;
+        border: none;
+
+        &:hover {
+            background: #e8533a;
+        }
+
+        .cardBuyText {
+            font-size: 13px;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .cardBuyText {
+            font-size: 12px;
+        }
+    }
 }
 
 /* Buy Now — orange filled (featured card) */
@@ -1101,6 +1530,12 @@
     color: #000000;
     white-space: nowrap;
     transition: color 0.15s ease;
+
+    @media (max-width: 640px) {
+        /* Figma: cta text 16px 600 color:#FFFFFF (on orange button) */
+        font-size: 16px;
+        color: #FFFFFF;
+    }
 }
 
 .cardBuyTextFeatured {
@@ -1206,9 +1641,28 @@
     margin: 40px 0;
     box-sizing: border-box;
 
-    @media (max-width: 1024px) {
+    .desktopOnly {
+        display: block;
+
+        @media (max-width: 640px) {
+            display: none;
+        }
+    }
+
+    .mobileOnly {
+        display: none;
+
+        @media (max-width: 640px) {
+            display: block;
+        }
+    }
+
+    @media (max-width: 640px) {
         height: auto;
-        padding: 40px 24px;
+        padding: 30px 16px;
+        background: #FFE0BD;
+        /* Figma mobile bg */
+        margin: 24px 0;
     }
 }
 
@@ -1223,10 +1677,11 @@
     max-width: 1280px;
     height: 410px;
 
-    @media (max-width: 768px) {
+    @media (max-width: 640px) {
         flex-direction: column;
         height: auto;
-        gap: 32px;
+        gap: 0;
+        /* use children margins/gap */
     }
 }
 
@@ -1237,8 +1692,16 @@
     position: relative;
 
     @media (max-width: 640px) {
-        width: 250px;
-        height: 300px;
+        width: 100%;
+        max-width: 343px;
+        height: 274px;
+        /* Figma: 274px height */
+        order: 3;
+        /* Move below text and stats */
+        margin-top: 32px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 }
 
@@ -1255,6 +1718,75 @@
     gap: 24px;
     flex: 1;
     max-width: 880px;
+
+    @media (max-width: 640px) {
+        align-items: center;
+        text-align: center;
+        order: 1;
+        gap: 16px;
+    }
+}
+
+.bannerStatsRow {
+    display: none;
+
+    @media (max-width: 640px) {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        height: 68px;
+        order: 2;
+        margin-top: 24px;
+    }
+}
+
+.bannerStatItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.bannerStatNumber {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 34px;
+    color: #FF6347;
+}
+
+.bannerStatLabel {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 24px;
+    color: #141414;
+    letter-spacing: -0.02em;
+}
+
+.bannerDivider {
+    width: 1px;
+    height: 68px;
+    background: #404040;
+    opacity: 0.3;
+}
+
+.mobileDescription {
+    display: none;
+
+    @media (max-width: 640px) {
+        display: block;
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+        color: #52525B;
+        width: 100%;
+    }
 }
 
 .bannerTags {
@@ -1263,6 +1795,11 @@
     align-items: flex-start;
     padding: 0px;
     gap: 8px;
+
+    @media (max-width: 640px) {
+        align-items: center;
+        width: 100%;
+    }
 }
 
 .bannerTagTitle {
@@ -1275,7 +1812,9 @@
 
     @media (max-width: 640px) {
         font-size: 24px;
-        line-height: 32px;
+        line-height: 29px;
+        text-align: center;
+        width: 100%;
     }
 }
 
@@ -1299,6 +1838,11 @@
     padding: 0px;
     gap: 24px;
     align-self: stretch;
+
+    @media (max-width: 640px) {
+        display: none;
+        /* Hide desktop description/title subject on mobile */
+    }
 }
 
 .bannerBookTitle {
@@ -1473,7 +2017,7 @@
     margin: 0 auto;
     background: #FFFFFF;
     position: relative;
-    padding: 40px 80px;
+    padding: 20px 80px 10px 80px;
 
     @media (max-width: 1024px) {
         padding: 30px 48px;
@@ -1720,10 +2264,18 @@
     gap: 18px;
     width: 100%;
     min-height: 570px;
+    height: auto;
     border: 1px solid #D9D9D9;
     border-radius: 16px;
     background: #FFFFFF;
     transition: all 0.3s ease;
+    overflow: hidden;
+
+    @media (max-width: 640px) {
+        min-height: 576px;
+        padding: 0;
+        gap: 0;
+    }
 
     &.cardSpecial {
         border-color: #FF6347;
@@ -1758,6 +2310,12 @@
     padding: 0px;
     gap: 16px;
     width: 100%;
+    flex: 1;
+
+    @media (max-width: 640px) {
+        padding: 14px;
+        gap: 16px;
+    }
 }
 
 .cardTextContent {
@@ -1814,6 +2372,13 @@
     white-space: nowrap;
     gap: 8px;
     transition: all 0.2s ease;
+
+    @media (max-width: 640px) {
+        height: 40px;
+        font-size: 14px;
+        padding: 8px;
+        border-radius: 4px;
+    }
 }
 
 .btnCart {
@@ -1822,6 +2387,12 @@
     color: #9B9B9B;
 
     .cardSpecial & {
+        border-color: #000000;
+        color: #000000;
+    }
+
+    @media (max-width: 640px) {
+        /* Figma: mobile add button always black border */
         border-color: #000000;
         color: #000000;
     }
@@ -1838,6 +2409,14 @@
         border-color: #FF6347;
         color: #FFFFFF;
     }
+
+    @media (max-width: 640px) {
+        /* Figma: mobile buy now always orange */
+        background: #FF6347;
+        border-color: #FF6347;
+        color: #FFFFFF;
+        font-size: 16px;
+    }
 }
 
 /* ============================================
@@ -1849,7 +2428,7 @@
     flex-direction: row;
     align-items: flex-start;
     justify-content: center;
-    padding: 30px 80px 0px 80px;
+    padding: 10px 80px 0px 80px;
     gap: 60px;
     width: 100%;
     max-width: 1440px;
@@ -1971,7 +2550,8 @@
     padding: 0px;
     gap: 24px;
     width: 556px;
-    height: 622px;
+    height: auto;
+    min-height: 622px;
     flex-shrink: 0;
 
     @media (max-width: 1280px) {
@@ -1983,10 +2563,8 @@
 .tShirtHeaderRow {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start; // Align with the top of Title
-    width: 556px;
-    height: 72px;
+    height: auto;
+    min-height: 72px;
     align-self: stretch;
 
     @media (max-width: 640px) {
@@ -2095,7 +2673,8 @@
 
 .tShirtLongDesc {
     width: 556px;
-    height: 126px;
+    height: auto;
+    min-height: 126px;
     font-family: 'Inter';
     font-style: normal;
     font-weight: 400;
@@ -2299,7 +2878,8 @@
     align-items: flex-start;
     padding: 0px;
     width: 556px;
-    height: 44px;
+    height: auto;
+    min-height: 44px;
     align-self: stretch;
 }
 
@@ -2317,6 +2897,7 @@
 
     &.minus {
         border-radius: 4px 0px 0px 4px;
+        color: #000000;
     }
 
     &.plus {
@@ -2354,7 +2935,8 @@
     gap: 16px;
     width: 100%;
     max-width: 556px;
-    height: 50px;
+    height: auto;
+    min-height: 50px;
     align-self: stretch;
 
     @media (max-width: 640px) {
@@ -2457,6 +3039,7 @@
     max-width: 1440px;
     min-height: auto;
     margin: 0 auto;
+    margin-top: 35px;
     background: #FFFFFF;
     position: relative;
     overflow: hidden;
@@ -2495,6 +3078,23 @@
     margin: 0;
 }
 
+.relatedScrollWrapper {
+    width: 100%;
+    overflow: hidden;
+
+    @media (max-width: 640px) {
+        width: calc(100% + 32px);
+        margin: 0 -16px;
+        padding: 0 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+}
+
 .relatedGrid {
     display: flex;
     flex-direction: row;
@@ -2502,21 +3102,14 @@
     padding: 0px;
     gap: 23px;
     width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-
-    &::-webkit-scrollbar {
-        display: none;
-    }
-
-    padding-bottom: 20px;
-    justify-content: flex-start;
 
     @media (max-width: 1024px) {
-        flex-wrap: wrap;
-        justify-content: center;
-        height: auto;
+        justify-content: flex-start;
+        padding-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+        gap: 0;
     }
 }
 
@@ -2526,23 +3119,19 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 16px;
-    gap: 18px;
+    gap: 16px;
     width: 411px;
-    height: 570px;
+    height: 600px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
-    border-radius: 16px;
+    border-radius: 10px;
     flex: none;
     transition: transform 0.2s;
 
-    &:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-    }
-
     @media (max-width: 640px) {
-        width: 100%;
-        height: auto;
+        width: 343px;
+        height: 600px;
+        margin-right: 16px;
     }
 }
 
@@ -2569,31 +3158,30 @@
     object-fit: contain;
 }
 
-.tagBestSeller {
+.tagRating {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    background: #FFF9F3;
-    padding: 4px 12px;
-    border-radius: 20px;
+    top: 15px;
+    right: 15px;
+    background: #FFE7D1;
+    padding: 3px 6px;
+    border-radius: 2px;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
 }
 
-.tagIcon {
-    width: 14px;
-    height: 14px;
-    background: linear-gradient(213.32deg, #EF3E3D 17.87%, #FFC828 88.48%);
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/%3E%3C/svg%3E");
-    mask-size: contain;
+.tagStar {
+    color: #FF7A00;
+    font-size: 14px;
+    line-height: 1;
 }
 
-.tagText {
+.tagRatingVal {
     font-family: 'Inter';
-    font-weight: 500;
-    font-size: 12px;
-    color: #FF6347;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: #000000;
 }
 
 .relatedInfo {
@@ -2605,9 +3193,9 @@
 
 .relatedTitle {
     font-family: 'Inter';
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 22px;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
     color: #000000;
     margin: 0;
 }
@@ -2620,18 +3208,13 @@
     color: #4E5566;
     margin: 0;
     height: 40px;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
 }
 
 .relatedPriceGroup {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
     width: 100%;
 }
 
@@ -2646,9 +3229,12 @@
 .relatedBtnRow {
     display: flex;
     flex-direction: row;
-    gap: 15px;
+    gap: 8px;
     width: 100%;
-    margin-top: 8px;
+
+    @media (max-width: 360px) {
+        gap: 6px;
+    }
 }
 
 .btnRelated {
@@ -2656,41 +3242,71 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 54px;
-    width: 182px;
-    border-radius: 6px;
+    height: 40px;
+    width: 150px;
+    border-radius: 4px;
     font-family: 'Inter';
-    font-weight: 400;
-    font-size: 18px;
     cursor: pointer;
     gap: 8px;
     transition: all 0.2s;
 
     @media (max-width: 640px) {
+        width: 100%;
         flex: 1;
         font-size: 14px;
     }
 }
 
-.btnRelatedAdd {
-    border: 1px solid #9B9B9B;
-    background: #FFFFFF;
-    color: #9B9B9B;
+.btnRelatedRow {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    width: 100%;
 
-    &:hover {
-        border-color: #000000;
-        color: #000000;
+    @media (max-width: 360px) {
+        gap: 8px;
     }
 }
 
-.btnRelatedBuy {
+.btnRelatedAdd {
     border: 1px solid #000000;
     background: #FFFFFF;
     color: #000000;
-    font-weight: 600;
+    font-weight: 500;
+    font-size: 14px;
+}
 
-    &:hover {
-        background: #F5F5F5;
+.btnRelatedBuy {
+    border: none;
+    background: #FF6347;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.relatedPagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    gap: 8px;
+    width: 100%;
+    margin-top: 15px;
+
+    .dot {
+        width: 8px;
+        height: 8px;
+        background: #D9D9D9;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        cursor: pointer;
+
+        &.active {
+            width: 12px;
+            height: 12px;
+            background: #FF6347;
+        }
     }
 }
 
@@ -2831,8 +3447,8 @@
 .bookDetailedHero {
     display: flex;
     flex-direction: row;
-    align-items: center;
-    padding: 30px 80px;
+    align-items: flex-start;
+    padding: 10px 80px;
     gap: 24px;
     width: 100%;
     max-width: 1440px;
@@ -2945,7 +3561,8 @@
     padding: 0px;
     gap: 24px;
     width: 556px;
-    height: 614px;
+    height: auto;
+    min-height: 614px;
     flex-shrink: 0;
 
     @media (max-width: 1024px) {
@@ -3220,7 +3837,7 @@
     width: 100%;
     max-width: 1440px;
     margin: 0 auto;
-    padding: 20px 80px 0;
+    padding: 10px 80px 0;
     background: #FFFFFF;
 
     @media (max-width: 1280px) {
@@ -3237,6 +3854,7 @@
     flex-direction: row;
     align-items: center;
     padding: 0;
+    min-height: 32px;
     gap: 8px;
     background: none;
     border: none;
