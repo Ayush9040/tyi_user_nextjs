@@ -1,6 +1,6 @@
-import baseDomain,{ mediaAssets,csrBmc } from '../imageAsset'
+import baseDomain, { mediaAssets, csrBmc } from '../imageAsset'
 
-export const harmonyImagesData=[
+export const harmonyImagesData = [
   `${baseDomain}${mediaAssets.mediaAsset1}`,
   `${baseDomain}${mediaAssets.mediaAsset2}`,
   `${baseDomain}${mediaAssets.mediaAsset3}`,
@@ -13,7 +13,7 @@ export const harmonyImagesData=[
 
 ]
 
-export const fondationDayImagesData=[
+export const fondationDayImagesData = [
   `${baseDomain}${mediaAssets.mediaAsset10}`,
   `${baseDomain}${mediaAssets.mediaAsset11}`,
   `${baseDomain}${mediaAssets.mediaAsset12}`,
@@ -21,6 +21,6 @@ export const fondationDayImagesData=[
   `${baseDomain}${mediaAssets.mediaAsset14}`,
 ]
 
-export const csrBmcImages =[
-  "`${baseDomain}${csrBmc.bmc1}`"
+export const csrBmcImages = [
+  `${baseDomain}${csrBmc.bmc16}`
 ]

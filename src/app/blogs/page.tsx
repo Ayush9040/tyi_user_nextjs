@@ -1,7 +1,8 @@
+import { Suspense } from 'react';
 import BlogLandingWrapper from './BlogLandingWrapper';
 
 // Allow static generation for better performance
-import { domains } from '@/lib/endpoints';
+import { domains } from '@/lib/endpoints'
 
 // Base API domain (env-driven with sensible default)
 // Try the test domain first for test builds
@@ -309,17 +310,19 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
 
   return (
     <main>
-      <BlogLandingWrapper
-        categories={categories}
-        recentBlogs={recentBlogsData.blogs}
-        recentBlogsTotal={recentBlogsData.total}
-        featuredStories={featuredStories}
-        popularArticles={popularArticles}
-        allBlogs={allBlogs}
-        cmsBaseDomain={cmsBaseDomain}
-        initialCategoryId={categoryId}
-        searchParams={resolvedSearchParams}
-      />
+      <Suspense fallback={<div>Loading blogs...</div>}>
+        <BlogLandingWrapper
+          categories={categories}
+          recentBlogs={recentBlogsData.blogs}
+          recentBlogsTotal={recentBlogsData.total}
+          featuredStories={featuredStories}
+          popularArticles={popularArticles}
+          allBlogs={allBlogs}
+          cmsBaseDomain={cmsBaseDomain}
+          initialCategoryId={categoryId}
+          searchParams={resolvedSearchParams}
+        />
+      </Suspense>
     </main>
   );
 }

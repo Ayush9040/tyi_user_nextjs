@@ -1,20 +1,22 @@
-import { Geist, Geist_Mono, Open_Sans, Urbanist, Merriweather, Poppins, Inter, Joti_One } from "next/font/google";
+import { Urbanist, Merriweather, Poppins, Inter, Joti_One } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.scss";
 import { ReactNode } from "react";
- 
-// Only load fonts that are actually used - reduce render blocking
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-  preload: false, // Don't preload unused fonts
-});
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Open Sans local font (using files in public/assets/font/Open_Sans/)
+const openSansLocal = localFont({
+  src: [
+    {
+      path: "../assets/font/Open_Sans/OpenSans-VariableFont_wdth,wght.ttf",
+      style: "normal",
+    },
+    {
+      path: "../assets/font/Open_Sans/OpenSans-Italic-VariableFont_wdth,wght.ttf",
+      style: "italic",
+    },
+  ],
+  variable: "--font-open-sans",
   display: "swap",
-  preload: false, // Don't preload unused fonts
 });
 
 // Inter font - exact font from Figma design (CRITICAL - preload only this)
@@ -27,17 +29,6 @@ const inter = Inter({
   adjustFontFallback: true,
 });
 
-// Open Sans font - load on demand (not preloaded)
-const openSans = Open_Sans({
-  variable: "--font-open-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-  preload: false, // Load on demand to reduce initial load
-  adjustFontFallback: true,
-});
-
-// Urbanist font - load on demand
 const urbanist = Urbanist({
   variable: "--font-urbanist",
   subsets: ["latin"],
@@ -77,7 +68,14 @@ const jotiOne = Joti_One({
   preload: false, // Load on demand
   adjustFontFallback: true,
 });
- 
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#FF6347',
+};
+
 export const metadata = {
   title: "World's Oldest Yoga Institute - The Yoga Institute",
   description: "Founded in 1918 by Shri Yogendra Ji, The Yoga Institute is the world's first yoga center, transforming lives and training 100,000+ teachers worldwide. Explore our signature offerings, publications, and wellness programs.",
@@ -121,29 +119,23 @@ export const metadata = {
   // Favicon is automatically handled by Next.js from public/favicon.ico
   // No need to specify icons metadata to avoid conflicts
   manifest: '/site.webmanifest',
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 5,
-  },
-  themeColor: '#FF6347',
   category: 'wellness',
 };
- 
+
 interface RootLayoutProps {
   children: ReactNode;
 }
- 
+
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <head>
         {/* Favicon is automatically served from public/favicon.ico by Next.js */}
-        
+
         {/* Resource hints trimmed to avoid render-blocking on mobile */}
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-       
+
         {/* Critical CSS inline to avoid render blocking */}
         <style dangerouslySetInnerHTML={{
           __html: `
@@ -212,7 +204,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           `
         }} />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${openSans.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
+      <body className={`${openSansLocal.variable} ${inter.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
         {children}
       </body>
     </html>

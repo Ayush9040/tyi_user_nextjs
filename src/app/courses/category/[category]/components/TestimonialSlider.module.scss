@@ -1,0 +1,159 @@
+.testimonialSection {
+    padding: 20px 0;
+    margin: 10px 0;
+    background: #ffffff;
+
+    .container {
+        max-width: 1216px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .topDots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 40px;
+
+        .dot {
+            &.active {
+                background: #ff6347;
+                width: 20px;
+            }
+        }
+    }
+
+    .testimonialSlider {
+        margin: 0 -20px;
+        position: relative;
+    }
+
+    .slideItem {
+        padding: 0 20px;
+    }
+
+    .testimonialCard {
+        background: #ffffff;
+        border: 1px solid #f0f0f0;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        height: 100%;
+
+        &:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-color: #ffe7d1;
+
+            .thumbnail {
+                transform: scale(1.05);
+            }
+        }
+
+        .videoWrapper {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            margin: 20px;
+            width: calc(100% - 40px);
+            border-radius: 12px;
+
+            .thumbnail {
+                object-fit: cover;
+                transition: transform 0.6s ease;
+            }
+
+            .playOverlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.2);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2;
+            }
+
+            .playButton {
+                width: 56px;
+                height: 56px;
+                background: rgba(255, 255, 255, 0.3);
+                backdrop-filter: blur(4px);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+
+                svg {
+                    width: 28px;
+                    height: 28px;
+                    margin-left: 4px;
+                }
+
+                &:hover {
+                    transform: scale(1.1);
+                    background: rgba(255, 255, 255, 0.5);
+                }
+            }
+        }
+
+        .cardContent {
+            padding: 0 40px 40px;
+            text-align: center;
+
+            .studentName {
+                font-family: var(--font-urbanist), sans-serif;
+                font-size: 20px;
+                font-weight: 700;
+                color: #1a1a1a;
+                margin-bottom: 12px;
+            }
+
+            .testimonialText {
+                font-family: var(--font-inter), sans-serif;
+                font-size: 15px;
+                color: #666;
+                line-height: 1.6;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .customDots {
+        position: relative;
+        bottom: auto;
+        margin-top: 40px;
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        list-style: none;
+        padding: 0;
+
+        li {
+            margin: 0 4px;
+            display: inline-block;
+
+            button {
+                display: none;
+            }
+
+            &.slick-active {
+                .dot {
+                    background: #ff6347;
+                    width: 20px;
+                }
+            }
+        }
+    }
+
+    .dot {
+        width: 10px;
+        height: 10px;
+        background: #ddd;
+        border-radius: 100px;
+        transition: all 0.3s ease;
+    }
+}

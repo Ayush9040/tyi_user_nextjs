@@ -1,7 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import './styles.scss'
-import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endpoints'
+import { BASE_URL_LOGO } from '@/lib/endpoints'
 import {
   email2,
   location1,
@@ -15,9 +15,9 @@ import {
   linkedin,
   publication,
   mobile,
-} from '../../../public/assets/icons/icon'
+} from '@/assets/icons/icon'
 import Link from 'next/link'
-import baseDomain, { homeAssets } from '../../../public/assets/images/imageAsset'
+import baseDomain, { homeAssets } from '@/assets/images/imageAsset'
 
 const Footer = () => {
   return (

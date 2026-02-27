@@ -3,10 +3,10 @@ import type { CMSBlogResponse } from '@/types';
 import endpoints from '@/lib/endpoints';
 import BlogDetailClient from './BlogDetailClient';
 
-interface BlogDetailPageProps { params: Promise<{ slug: string }>; }
+interface BlogDetailPageProps { params: { slug: string }; }
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
-    const { slug } = await params;
+    const { slug } = params;
 
     const res = await fetch(endpoints.blogBySlug(slug), {
         method: 'GET',

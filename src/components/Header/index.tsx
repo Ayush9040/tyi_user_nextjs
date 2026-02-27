@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import './styles.scss'
 import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endpoints'
-import baseDomain, { homeAssets } from '../../../public/assets/images/imageAsset'
+import baseDomain, { homeAssets } from '@/assets/images/imageAsset'
 
 type NavSubLink = {
   id: string

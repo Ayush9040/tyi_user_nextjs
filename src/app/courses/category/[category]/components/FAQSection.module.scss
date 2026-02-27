@@ -1,0 +1,120 @@
+.faqSection {
+    padding: 20px 0;
+    margin: 10px 0;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hindiDecor {
+        position: absolute;
+        top: -5px;
+        left: 0;
+        z-index: 1;
+        pointer-events: none;
+        display: block;
+
+        img {
+            width: 110px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            display: none;
+        }
+    }
+
+    .sectionHeader {
+        text-align: center;
+        margin-bottom: 60px;
+
+        .sectionTitle {
+            font-family: var(--font-inter), sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .sectionSubtitle {
+            font-family: var(--font-inter), sans-serif;
+            font-size: 24px;
+            font-weight: 400;
+            color: #666;
+        }
+    }
+
+    .faqList {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .faqItem {
+        background: #ffffff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+            border-color: #ffe7d1;
+        }
+
+        &.active {
+            border-color: #ffe7d1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+            .itemContent {
+                max-height: 200px;
+                padding: 0 24px 24px;
+                opacity: 1;
+            }
+
+            .chevron {
+                transform: rotate(180deg);
+            }
+        }
+
+        .itemHeader {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            h3 {
+                font-family: var(--font-inter), sans-serif;
+                font-size: 16px;
+                font-weight: 400;
+                color: #1a1a1a;
+            }
+
+            .chevron {
+                transition: transform 0.3s ease;
+            }
+        }
+
+        .itemContent {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.4s ease;
+            padding: 0 24px;
+
+            p {
+                font-family: var(--font-inter), sans-serif;
+                font-size: 15px;
+                color: #555;
+                line-height: 1.6;
+            }
+        }
+    }
+}
