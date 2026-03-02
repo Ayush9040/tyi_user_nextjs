@@ -220,11 +220,13 @@ const ProductCarousel = ({ products, onSelect }: { products: any[]; onSelect: (p
         const el = scrollRef.current;
         if (!el) return;
 
-        // On mobile cards are mostly full-screen or snap-aligned center.
-        // Let's find index based on current scroll position
-        const cardWidth = el.querySelector(`.${styles.productCard}`)?.getBoundingClientRect().width || el.offsetWidth;
+        const firstCard = el.firstElementChild as HTMLElement;
+        if (!firstCard) return;
+
+        // card width + gap on mobile is ~ 343 + 16 or calc(100vw - 32px) + 16
+        const cardWidth = firstCard.offsetWidth + 16;
         const idx = Math.round(el.scrollLeft / cardWidth);
-        const newIdx = Math.min(idx, products.length - 1);
+        const newIdx = Math.max(0, Math.min(idx, products.length - 1));
         if (newIdx !== activeIdx) setActiveIdx(newIdx);
     }, [products.length, activeIdx]);
 
@@ -238,7 +240,10 @@ const ProductCarousel = ({ products, onSelect }: { products: any[]; onSelect: (p
     const goTo = (idx: number) => {
         const el = scrollRef.current;
         if (!el) return;
-        const cardWidth = el.scrollWidth / products.length;
+        const firstCard = el.firstElementChild as HTMLElement;
+        if (!firstCard) return;
+
+        const cardWidth = firstCard.offsetWidth + 16;
         el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
         setActiveIdx(idx);
     };
@@ -254,17 +259,90 @@ const ProductCarousel = ({ products, onSelect }: { products: any[]; onSelect: (p
                     />
                 ))}
             </div>
-            {/* Dots — only visible on mobile via CSS */}
-            <div className={styles.carouselDots}>
-                {products.map((_, idx) => (
-                    <button
-                        key={idx}
-                        className={`${styles.carouselDot} ${activeIdx === idx ? styles.carouselDotActive : styles.carouselDotInactive}`}
-                        onClick={() => goTo(idx)}
-                        aria-label={`Go to product ${idx + 1}`}
-                    />
+            {/* Dots — only visible on mobile via CSS, and only if multiple products */}
+            {products.length > 1 && (
+                <div className={styles.carouselDots}>
+                    {products.map((_, idx) => (
+                        <button
+                            key={idx}
+                            className={`${styles.carouselDot} ${activeIdx === idx ? styles.carouselDotActive : styles.carouselDotInactive}`}
+                            onClick={() => goTo(idx)}
+                            aria-label={`Go to product ${idx + 1}`}
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+};
+
+/* ============================================================
+   CATEGORY PRODUCT GRID (with mobile carousel dots)
+   ============================================================ */
+const CategoryProductGrid = ({ products, isTShirt, onSelect }: { products: any[]; isTShirt: boolean; onSelect: (p: any) => void }) => {
+    const scrollRef = useRef<HTMLDivElement>(null);
+    const [activeIdx, setActiveIdx] = useState(0);
+
+    const handleScroll = useCallback(() => {
+        const el = scrollRef.current;
+        if (!el) return;
+        const firstCard = el.firstElementChild as HTMLElement;
+        if (!firstCard) return;
+        const cardWidth = firstCard.offsetWidth + 16; // card width + gap
+        const idx = Math.round(el.scrollLeft / cardWidth);
+        const newIdx = Math.max(0, Math.min(idx, products.length - 1));
+        if (newIdx !== activeIdx) setActiveIdx(newIdx);
+    }, [products.length, activeIdx]);
+
+    useEffect(() => {
+        const el = scrollRef.current;
+        if (!el) return;
+        el.addEventListener('scroll', handleScroll, { passive: true });
+        return () => el.removeEventListener('scroll', handleScroll);
+    }, [handleScroll]);
+
+    const goTo = (idx: number) => {
+        const el = scrollRef.current;
+        if (!el) return;
+        const firstCard = el.firstElementChild as HTMLElement;
+        if (!firstCard) return;
+        const cardWidth = firstCard.offsetWidth + 16;
+        el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
+        setActiveIdx(idx);
+    };
+
+    return (
+        <div className={styles.carouselWrapper}>
+            <div className={isTShirt ? styles.tShirtGrid : styles.productGrid} ref={scrollRef}>
+                {products.map((p) => (
+                    isTShirt ? (
+                        <TShirtCard
+                            key={p.id}
+                            {...p}
+                            onSelect={onSelect}
+                        />
+                    ) : (
+                        <ProductCard
+                            key={`${p.id}-${p.title}`}
+                            {...p}
+                            onSelect={onSelect}
+                        />
+                    )
                 ))}
             </div>
+            {/* Pagination dots — only visible on mobile, and only if multiple products */}
+            {products.length > 1 && (
+                <div className={styles.carouselDots}>
+                    {products.map((_, idx) => (
+                        <button
+                            key={idx}
+                            className={`${styles.carouselDot} ${activeIdx === idx ? styles.carouselDotActive : styles.carouselDotInactive}`}
+                            onClick={() => goTo(idx)}
+                            aria-label={`Go to product ${idx + 1}`}
+                        />
+                    ))}
+                </div>
+            )}
         </div>
     );
 };
@@ -278,8 +356,8 @@ interface ProductCardProps {
     desc: string;
     price: string;
     image: string;
-    featured: boolean;
-    bestSelling: boolean;
+    featured?: boolean;
+    bestSelling?: boolean;
     category?: string;
     type?: string;
     onSelect?: (product: any) => void;
@@ -307,8 +385,8 @@ const ProductCard = ({ id, title, desc, price, image, featured, bestSelling, typ
                 </div>
             )}
             <div className={styles.ratingBadge}>
-                <Image src="/shop/icon/star.svg" alt="" width={12} height={12} />
-                <span>4.3</span>
+                <span className={styles.tagStarSmall}>★</span>
+                <span className={styles.ratingValueText}>4.3</span>
             </div>
         </div>
 
@@ -366,6 +444,10 @@ const TShirtCard = ({ id, title, desc, price, image, special, onSelect }: any) =
                 height={297}
                 className={styles.cardImage}
             />
+            <div className={styles.ratingBadge}>
+                <span className={styles.tagStarSmall}>★</span>
+                <span className={styles.ratingValueText}>4.3</span>
+            </div>
         </div>
         <div className={styles.cardInfo}>
             <div className={styles.cardTextContent}>
@@ -410,13 +492,23 @@ const TShirtDetailedView = ({ product, onBack, onSelect }: any) => {
     const [relatedActiveIdx, setRelatedActiveIdx] = useState(0);
     const relatedScrollRef = useRef<HTMLDivElement>(null);
 
+    const relatedProducts = [
+        { id: 101, title: 'Stylish, Functional, Affordable Tricota Bag', desc: 'A serene rooftop space connecting practice with nature, light, and stillness.', price: '₹ 99.00', image: '/shop/bag.webp', special: false, category: 'T-Shirts', type: 'tshirt' },
+        { id: 102, title: 'Stylish, Functional, Affordable Tricota Bag', desc: 'A serene rooftop space connecting practice with nature, light, and stillness.', price: '₹ 50.00', image: '/shop/red-girl.webp', special: true, category: 'T-Shirts', type: 'tshirt' },
+        { id: 103, title: 'Stylish, Functional, Affordable Tricota Bag', desc: 'A serene rooftop space connecting practice with nature, light, and stillness.', price: '₹ 50.00', image: '/shop/green-girl.webp', special: false, category: 'T-Shirts', type: 'tshirt' },
+        { id: 104, title: 'Stylish, Functional, Affordable Tricota Bag', desc: 'A serene rooftop space connecting practice with nature, light, and stillness.', price: '₹ 50.00', image: '/shop/bag.webp', special: false, category: 'T-Shirts', type: 'tshirt' },
+    ];
+
     const handleRelatedScroll = useCallback(() => {
         const el = relatedScrollRef.current;
         if (!el) return;
-        const cardWidth = 343 + 16;
+        const firstCard = el.firstElementChild as HTMLElement;
+        if (!firstCard) return;
+        const cardWidth = firstCard.offsetWidth + 12; // card width + margin/gap on mobile
         const idx = Math.round(el.scrollLeft / cardWidth);
-        setRelatedActiveIdx(idx);
-    }, []);
+        const newIdx = Math.max(0, Math.min(idx, relatedProducts.length - 1));
+        setRelatedActiveIdx(newIdx);
+    }, [relatedProducts.length]);
 
     const handleSwapImage = (index: number) => {
         if (index === 0) return;
@@ -437,12 +529,6 @@ const TShirtDetailedView = ({ product, onBack, onSelect }: any) => {
         { id: 5, color: 'Purple', img: '/shop/tshirt/detailedcart/purple.webp' },
     ];
 
-    const relatedProducts = [
-        { id: 101, title: 'Stylish, Functional, Affordable Tricota Bag', desc: 'A serene rooftop space connecting practice with nature, light, and stillness.', price: '₹ 50.00', image: '/shop/bag.webp', special: false, category: 'T-Shirts', type: 'tshirt' },
-        { id: 102, title: 'Stylish, Functional, Affordable Tricota Bag', desc: 'A serene rooftop space connecting practice with nature, light, and stillness.', price: '₹ 50.00', image: '/shop/red-girl.webp', special: true, category: 'T-Shirts', type: 'tshirt' },
-        { id: 103, title: 'Stylish, Functional, Affordable Tricota Bag', desc: 'A serene rooftop space connecting practice with nature, light, and stillness.', price: '₹ 50.00', image: '/shop/green-girl.webp', special: false, category: 'T-Shirts', type: 'tshirt' },
-        { id: 104, title: 'Stylish, Functional, Affordable Tricota Bag', desc: 'A serene rooftop space connecting practice with nature, light, and stillness.', price: '₹ 50.00', image: '/shop/bag.webp', special: false, category: 'T-Shirts', type: 'tshirt' },
-    ];
 
     return (
         <div className={styles.detailedViewContainer}>
@@ -569,6 +655,12 @@ const TShirtDetailedView = ({ product, onBack, onSelect }: any) => {
                             <div key={rp.id} className={styles.relatedCard} onClick={() => onSelect(rp)}>
                                 <div className={styles.relatedImgArea}>
                                     <Image src={rp.image} alt={rp.title} width={326} height={297} className={styles.relatedProductImg} />
+                                    {rp.special && (
+                                        <div className={styles.bestSellingBadge}>
+                                            <span className={styles.badgeFireIcon}>🔥</span>
+                                            <span className={styles.badgeText}>Best Selling</span>
+                                        </div>
+                                    )}
                                     <div className={styles.tagRating}>
                                         <div className={styles.tagStar}>★</div>
                                         <span className={styles.tagRatingVal}>4.3</span>
@@ -596,9 +688,12 @@ const TShirtDetailedView = ({ product, onBack, onSelect }: any) => {
                 </div>
 
                 {/* Mobile-only Pagination Dots */}
-                <div className={`${styles.mobileOnly} ${styles.relatedPagination}`}>
-                    {relatedProducts.map((_, idx) => (
-                        <div key={idx} className={`${styles.dot} ${relatedActiveIdx === idx ? styles.active : ''}`} />
+                <div className={styles.relatedPagination}>
+                    {relatedProducts.length > 1 && relatedProducts.map((_, idx) => (
+                        <div
+                            key={idx}
+                            className={`${styles.relatedDot} ${relatedActiveIdx === idx ? styles.relatedDotActive : styles.relatedDotInactive}`}
+                        />
                     ))}
                 </div>
             </div>
@@ -663,13 +758,23 @@ const GenericProductDetailedView = ({ product, onBack, onSelect }: any) => {
     const [relatedActiveIdx, setRelatedActiveIdx] = useState(0);
     const relatedScrollRef = useRef<HTMLDivElement>(null);
 
+    const relatedProducts = [
+        { id: 201, title: 'Yoga Cyclopedia Volume', desc: 'An encyclopaedic reference covering all major asanas.', price: '₹ 50.00', image: '/shop/yoga-cyclopedia-volume.webp', special: false, category: 'Books', type: 'book' },
+        { id: 202, title: 'Sattvik Kitchen', desc: 'Wholesome recipes rooted in yogic principles.', price: '₹ 50.00', image: '/shop/sattvik-kitchen.webp', special: true, category: 'Books', type: 'book' },
+        { id: 203, title: 'Values of Life', desc: 'Deepen your understanding with literature.', price: '₹ 50.00', image: '/shop/values-of-life.webp', special: false, category: 'Books', type: 'book' },
+        { id: 204, title: 'Stylish Tricota Bag', desc: 'Functional & Eco-Friendly carry bag.', price: '₹ 50.00', image: '/shop/bag.webp', special: false, category: 'Bags', type: 'bag' },
+    ];
+
     const handleRelatedScroll = useCallback(() => {
         const el = relatedScrollRef.current;
         if (!el) return;
-        const cardWidth = 343 + 16; // width + gap/margin
+        const firstCard = el.firstElementChild as HTMLElement;
+        if (!firstCard) return;
+        const cardWidth = firstCard.offsetWidth + 12;
         const idx = Math.round(el.scrollLeft / cardWidth);
-        setRelatedActiveIdx(idx);
-    }, []);
+        const newIdx = Math.max(0, Math.min(idx, relatedProducts.length - 1));
+        setRelatedActiveIdx(newIdx);
+    }, [relatedProducts.length]);
 
     const thumbnails = [
         product.image,
@@ -685,12 +790,6 @@ const GenericProductDetailedView = ({ product, onBack, onSelect }: any) => {
         { label: 'Publisher', value: 'The Yoga Institute', icon: '/assets/header/donate-icon.svg' },
     ];
 
-    const relatedProducts = [
-        { id: 201, title: 'Yoga Cyclopedia Volume', desc: 'An encyclopaedic reference covering all major asanas.', price: '₹ 50.00', image: '/shop/yoga-cyclopedia-volume.webp', special: false, category: 'Books', type: 'book' },
-        { id: 202, title: 'Sattvik Kitchen', desc: 'Wholesome recipes rooted in yogic principles.', price: '₹ 50.00', image: '/shop/sattvik-kitchen.webp', special: true, category: 'Books', type: 'book' },
-        { id: 203, title: 'Values of Life', desc: 'Deepen your understanding with literature.', price: '₹ 50.00', image: '/shop/values-of-life.webp', special: false, category: 'Books', type: 'book' },
-        { id: 204, title: 'Stylish Tricota Bag', desc: 'Functional & Eco-Friendly carry bag.', price: '₹ 50.00', image: '/shop/bag.webp', special: false, category: 'Bags', type: 'bag' },
-    ];
 
     const isBook = product.type === 'book';
 
@@ -816,6 +915,12 @@ const GenericProductDetailedView = ({ product, onBack, onSelect }: any) => {
                                 <div className={styles.relatedImgArea}>
                                     <div className={styles.relatedCardBg} />
                                     <Image src={p.image} alt={p.title} width={326} height={297} className={styles.relatedProductImg} />
+                                    {p.special && (
+                                        <div className={styles.bestSellingBadge}>
+                                            <span className={styles.badgeFireIcon}>🔥</span>
+                                            <span className={styles.badgeText}>Best Selling</span>
+                                        </div>
+                                    )}
                                     <div className={styles.tagRating}>
                                         <div className={styles.tagStar}>★</div>
                                         <span className={styles.tagRatingVal}>4.3</span>
@@ -845,9 +950,12 @@ const GenericProductDetailedView = ({ product, onBack, onSelect }: any) => {
                 </div>
 
                 {/* Mobile-only Pagination Dots */}
-                <div className={`${styles.mobileOnly} ${styles.relatedPagination}`}>
-                    {relatedProducts.map((_, idx) => (
-                        <div key={idx} className={`${styles.dot} ${relatedActiveIdx === idx ? styles.active : ''}`} />
+                <div className={styles.relatedPagination}>
+                    {relatedProducts.length > 1 && relatedProducts.map((_, idx) => (
+                        <div
+                            key={idx}
+                            className={`${styles.relatedDot} ${relatedActiveIdx === idx ? styles.relatedDotActive : styles.relatedDotInactive}`}
+                        />
                     ))}
                 </div>
             </div>
@@ -1051,144 +1159,10 @@ const ShopPage = () => {
                             />
                         )}
                     </section>
-                ) : activeCategory === 'All' ? (
-                    <div id="landing-page-view">
-                        <section className={styles.productsSection}>
-                            <div className={styles.productsInner}>
-                                <div className={styles.filterBarWrapper}>
-                                    <div className={styles.filterBar}>
-                                        {/* Desktop search bar — hidden on mobile */}
-                                        <div className={styles.searchBar}>
-                                            <Image src="/shop/icon/search.svg" alt="" width={20} height={20} />
-                                            <span>Search here</span>
-                                        </div>
-                                        {/* Pills scrollable row */}
-                                        <div className={styles.categoryPillsBox}>
-                                            <div className={styles.categoryPills}>
-                                                {CATEGORIES.map((cat) => (
-                                                    <button
-                                                        key={cat}
-                                                        className={`${styles.categoryPill} ${activeCategory === cat ? styles.categoryPillActive : ''}`}
-                                                        onClick={() => {
-                                                            setActiveCategory(cat);
-                                                        }}
-                                                    >
-                                                        {cat}
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </div>
-                                        {/* Desktop filter icon — hidden on mobile */}
-                                        <button className={`${styles.filterIconBtn} ${styles.desktopFilterBtn}`}>
-                                            <Image src="/shop/icon/filter.svg" alt="" width={24} height={24} />
-                                        </button>
-                                    </div>
-                                    {/* Mobile-only search + filter row */}
-                                    <div className={styles.mobileSearchRow}>
-                                        <div className={styles.mobileSearchInput}>
-                                            <Image src="/shop/icon/search.svg" alt="" width={18} height={18} />
-                                            <span>Search</span>
-                                        </div>
-                                        <button className={styles.filterIconBtn}>
-                                            <Image src="/shop/icon/filter.svg" alt="" width={18} height={18} />
-                                        </button>
-                                    </div>
-                                    <p className={styles.showingText}>Showing all items</p>
-                                </div>
-
-                                {bestSellerBooks.length > 0 && (
-                                    <div className={styles.productGroup}>
-                                        <h2 className={styles.groupTitle}>Best Seller Books</h2>
-                                        <ProductCarousel
-                                            products={bestSellerBooks}
-                                            onSelect={(product: any) => setSelectedProduct(product)}
-                                        />
-                                    </div>
-                                )}
-                                {newReleases.length > 0 && (
-                                    <div className={styles.productGroup}>
-                                        <h2 className={styles.groupTitle}>New Releases</h2>
-                                        <ProductCarousel
-                                            products={newReleases}
-                                            onSelect={(product: any) => setSelectedProduct(product)}
-                                        />
-                                    </div>
-                                )}
-                            </div>
-                        </section>
-
-                        <section className={styles.bestSellingBanner}>
-                            <div className={styles.bannerInner}>
-                                <div className={styles.bannerImageWrapper}>
-                                    {/* Desktop Image */}
-                                    <Image src="/shop/values-of-life.webp" alt="Best Selling Book" fill className={`${styles.bannerImage} ${styles.desktopOnly}`} />
-                                    {/* Mobile Image (Marathi Book) - Using heart.webp as placeholder for the Marathi heart care book */}
-                                    <Image src="/shop/heart.webp" alt="Best Selling Book" fill className={`${styles.bannerImage} ${styles.mobileOnly}`} />
-                                </div>
-                                <div className={styles.bannerContent}>
-                                    <div className={styles.bannerTags}>
-                                        <h2 className={styles.bannerTagTitle}>
-                                            <span className={styles.desktopOnly}>Best Selling Book</span>
-                                            <span className={styles.mobileOnly}>Find You Favorite <span className={styles.authorHighlight}>Book Here!</span></span>
-                                        </h2>
-                                        <p className={styles.bannerAuthor}>By <span className={styles.authorHighlight}>The Yoga Institute</span></p>
-                                        <p className={styles.mobileDescription}>
-                                            Explore thoughtfully curated books designed to support your learning and deepen your practice. Each title is carefully selected to guide, inspire, and enhance your understanding.
-                                        </p>
-                                    </div>
-
-                                    <div className={styles.bannerStatsRow}>
-                                        <div className={styles.bannerStatItem}>
-                                            <span className={styles.bannerStatNumber}>10K+</span>
-                                            <span className={styles.bannerStatLabel}>Book Listing</span>
-                                        </div>
-                                        <div className={styles.bannerDivider} />
-                                        <div className={styles.bannerStatItem}>
-                                            <span className={styles.bannerStatNumber}>1K+</span>
-                                            <span className={styles.bannerStatLabel}>Register User</span>
-                                        </div>
-                                        <div className={styles.bannerDivider} />
-                                        <div className={styles.bannerStatItem}>
-                                            <span className={styles.bannerStatNumber}>1200+</span>
-                                            <span className={styles.bannerStatLabel}>Publications</span>
-                                        </div>
-                                    </div>
-
-                                    <div className={styles.bannerSubject}>
-                                        <h3 className={styles.bannerBookTitle}>Yoga - Values of Life</h3>
-                                        <p className={styles.bannerDescription}>Deepen your understanding of yoga with authentic literature handpicked by The Yoga Institute to support your spiritual journey.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section className={styles.productsSection}>
-                            <div className={styles.productsInner}>
-                                <div className={styles.productGroup}>
-                                    <h2 className={styles.groupTitle}>Popular Products</h2>
-                                    <ProductCarousel
-                                        products={popularProducts}
-                                        onSelect={(product: any) => setSelectedProduct(product)}
-                                    />
-                                </div>
-                                <div className={styles.productGroup}>
-                                    <h2 className={styles.groupTitle}>Institute Recommended</h2>
-                                    <ProductCarousel
-                                        products={instituteRecommended}
-                                        onSelect={(product: any) => setSelectedProduct(product)}
-                                    />
-                                </div>
-                            </div>
-                        </section>
-                    </div>
                 ) : (
-                    <section className={styles.tShirtViewWrapper} id="category-products-section">
+                    <section className={styles.tShirtViewWrapper}>
                         <div className={styles.tShirtContent}>
-                            <div className={styles.tShirtFilterRow}>
-                                <div className={styles.tShirtSearchBox}>
-                                    <Image src="/shop/icon/search.svg" alt="" width={20} height={20} />
-                                    <span>Search here</span>
-                                </div>
+                            <div className={styles.categoryPillsRow}>
                                 <div className={styles.tShirtPillScroll}>
                                     <div className={styles.tShirtPills}>
                                         {CATEGORIES.map((cat) => (
@@ -1204,35 +1178,121 @@ const ShopPage = () => {
                                         ))}
                                     </div>
                                 </div>
+                            </div>
+
+                            <div className={styles.shopSearchFilterRow}>
+                                <div className={styles.shopSearchBox}>
+                                    <Image src="/shop/icon/search.svg" alt="" width={20} height={20} />
+                                    <input type="text" placeholder="Search" />
+                                </div>
+                                <button className={styles.shopFilterBtn}>
+                                    <Image src="/shop/icon/filter.svg" alt="" width={20} height={20} />
+                                </button>
                                 <Link href="/shop/cart" className={styles.cartIconBox}>
                                     <Image src="/shop/icon/orangecart.svg" alt="" width={24} height={24} />
                                     <div className={styles.cartBadge}>1</div>
                                 </Link>
                             </div>
 
-                            <h1 className={styles.tShirtMainHeading}>All {activeCategory}</h1>
+                            {activeCategory === 'All' ? (
+                                <div id="landing-page-view" style={{ width: '100%' }}>
+                                    <p className={styles.showingText} style={{ marginBottom: '24px' }}>Showing all items</p>
 
-                            {!hasItems ? (
-                                <div className={styles.noItemsMessage}>
-                                    <p>No items found in {activeCategory} category.</p>
+                                    {bestSellerBooks.length > 0 && (
+                                        <div className={styles.productGroup}>
+                                            <h2 className={styles.groupTitle}>Best Seller Books</h2>
+                                            <ProductCarousel
+                                                products={bestSellerBooks}
+                                                onSelect={(product: any) => setSelectedProduct(product)}
+                                            />
+                                        </div>
+                                    )}
+                                    {newReleases.length > 0 && (
+                                        <div className={styles.productGroup}>
+                                            <h2 className={styles.groupTitle}>New Releases</h2>
+                                            <ProductCarousel
+                                                products={newReleases}
+                                                onSelect={(product: any) => setSelectedProduct(product)}
+                                            />
+                                        </div>
+                                    )}
+
+                                    <section className={styles.bestSellingBanner} style={{ margin: '40px 0' }}>
+                                        <div className={styles.bannerInner}>
+                                            <div className={styles.bannerImageWrapper}>
+                                                <Image src="/shop/values-of-life.webp" alt="Best Selling Book" fill className={`${styles.bannerImage} ${styles.desktopOnly}`} />
+                                                <Image src="/shop/heart.webp" alt="Best Selling Book" fill className={`${styles.bannerImage} ${styles.mobileOnly}`} />
+                                            </div>
+                                            <div className={styles.bannerContent}>
+                                                <div className={styles.bannerTags}>
+                                                    <h2 className={styles.bannerTagTitle}>
+                                                        <span className={styles.desktopOnly}>Best Selling Book</span>
+                                                        <span className={styles.mobileOnly}>Find You Favorite <span className={styles.authorHighlight}>Book Here!</span></span>
+                                                    </h2>
+                                                    <p className={styles.bannerAuthor}>By <span className={styles.authorHighlight}>The Yoga Institute</span></p>
+                                                    <p className={styles.mobileDescription}>
+                                                        Explore thoughtfully curated books designed to support your learning and deepen your practice. Each title is carefully selected to guide, inspire, and enhance your understanding.
+                                                    </p>
+                                                </div>
+
+                                                <div className={styles.bannerStatsRow}>
+                                                    <div className={styles.bannerStatItem}>
+                                                        <span className={styles.bannerStatNumber}>10K+</span>
+                                                        <span className={styles.bannerStatLabel}>Book Listing</span>
+                                                    </div>
+                                                    <div className={styles.bannerDivider} />
+                                                    <div className={styles.bannerStatItem}>
+                                                        <span className={styles.bannerStatNumber}>1K+</span>
+                                                        <span className={styles.bannerStatLabel}>Register User</span>
+                                                    </div>
+                                                    <div className={styles.bannerDivider} />
+                                                    <div className={styles.bannerStatItem}>
+                                                        <span className={styles.bannerStatNumber}>1200+</span>
+                                                        <span className={styles.bannerStatLabel}>Publications</span>
+                                                    </div>
+                                                </div>
+
+                                                <div className={styles.bannerSubject}>
+                                                    <h3 className={styles.bannerBookTitle}>Yoga - Values of Life</h3>
+                                                    <p className={styles.bannerDescription}>Deepen your understanding of yoga with authentic literature handpicked by The Yoga Institute to support your spiritual journey.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                                    {popularProducts.length > 0 && (
+                                        <div className={styles.productGroup}>
+                                            <h2 className={styles.groupTitle}>Popular Products</h2>
+                                            <ProductCarousel
+                                                products={popularProducts}
+                                                onSelect={(product: any) => setSelectedProduct(product)}
+                                            />
+                                        </div>
+                                    )}
+                                    {instituteRecommended.length > 0 && (
+                                        <div className={styles.productGroup}>
+                                            <h2 className={styles.groupTitle}>Institute Recommended</h2>
+                                            <ProductCarousel
+                                                products={instituteRecommended}
+                                                onSelect={(product: any) => setSelectedProduct(product)}
+                                            />
+                                        </div>
+                                    )}
                                 </div>
                             ) : (
-                                <div className={activeCategory === 'T-Shirts' ? styles.tShirtGrid : styles.productGrid}>
-                                    {uniqueDisplayProducts.map((p) => (
-                                        activeCategory === 'T-Shirts' ? (
-                                            <TShirtCard
-                                                key={p.id}
-                                                {...p}
-                                                onSelect={(product: any) => setSelectedProduct(product)}
-                                            />
-                                        ) : (
-                                            <ProductCard
-                                                key={`${p.id}-${p.title}`}
-                                                {...p}
-                                                onSelect={(product: any) => setSelectedProduct(product)}
-                                            />
-                                        )
-                                    ))}
+                                <div style={{ width: '100%' }}>
+                                    <h1 className={styles.tShirtMainHeading}>All {activeCategory}</h1>
+                                    {!hasItems ? (
+                                        <div className={styles.noItemsMessage}>
+                                            <p>No items found in {activeCategory} category.</p>
+                                        </div>
+                                    ) : (
+                                        <CategoryProductGrid
+                                            products={uniqueDisplayProducts}
+                                            isTShirt={activeCategory === 'T-Shirts'}
+                                            onSelect={(product: any) => setSelectedProduct(product)}
+                                        />
+                                    )}
                                 </div>
                             )}
                         </div>
@@ -1243,5 +1303,6 @@ const ShopPage = () => {
         </div>
     );
 };
+
 
 export default ShopPage;

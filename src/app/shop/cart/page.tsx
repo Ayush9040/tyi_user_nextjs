@@ -140,7 +140,7 @@ const CartPage = () => {
                                     </div>
                                 </div>
                                 <Link href="/shop/checkout">
-                                    <button className={styles.btnCheckout}>Procees to checkout</button>
+                                    <button className={styles.btnCheckout}>Proceed to checkout</button>
                                 </Link>
                             </div>
                         </div>
