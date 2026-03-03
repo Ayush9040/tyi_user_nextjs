@@ -199,8 +199,10 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ id, title, desc, price, image, featured, bestSelling, type, category, onSelect, isSelected }: ProductCardProps) => {
-    const { addToCart } = useCart();
+    const { addToCart, cartItems } = useCart();
     const router = useRouter();
+
+    const isInCart = cartItems.some(item => item.id === id);
 
     const handleAddToCart = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -256,18 +258,18 @@ const ProductCard = ({ id, title, desc, price, image, featured, bestSelling, typ
 
                 <div className={styles.productActions}>
                     <button
-                        className={`${styles.cardBtnCart} ${featured ? styles.cardBtnCartFeatured : ''}`}
+                        className={`${styles.cardBtnCart} ${featured || isInCart ? styles.cardBtnCartActive : ''}`}
                         onClick={handleAddToCart}
                     >
                         <span className={styles.cardCartIcon}>
                             <Image
-                                src={featured ? '/shop/icon/blackcart.svg' : '/shop/icon/greycart.svg'}
+                                src={featured || isInCart ? '/shop/icon/blackcart.svg' : '/shop/icon/greycart.svg'}
                                 alt=""
                                 width={18}
                                 height={18}
                             />
                         </span>
-                        <span className={`${styles.cardCartText} ${featured ? styles.cardCartTextFeatured : ''}`}>
+                        <span className={`${styles.cardCartText} ${featured || isInCart ? styles.cardCartTextActive : ''}`}>
                             Add Cart
                         </span>
                     </button>
@@ -290,8 +292,10 @@ const ProductCard = ({ id, title, desc, price, image, featured, bestSelling, typ
    T-SHIRT CARD COMPONENT
    ============================================================ */
 const TShirtCard = ({ id, title, desc, price, image, special, onSelect, isSelected }: any) => {
-    const { addToCart } = useCart();
+    const { addToCart, cartItems } = useCart();
     const router = useRouter();
+
+    const isInCart = cartItems.some(item => item.id === id);
 
     const handleAddToCart = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -333,11 +337,11 @@ const TShirtCard = ({ id, title, desc, price, image, special, onSelect, isSelect
                 <span className={styles.cardPrice}>{price}</span>
                 <div className={styles.cardActions}>
                     <button
-                        className={`${styles.cardBtn} ${styles.btnCart}`}
+                        className={`${styles.cardBtn} ${styles.btnCart} ${special || isInCart ? styles.btnCartActive : ''}`}
                         onClick={handleAddToCart}
                     >
-                        <Image src={special ? "/shop/icon/blackcart.svg" : "/shop/icon/greycart.svg"} alt="" width={18} height={18} />
-                        <span>Add Cart</span>
+                        <Image src={special || isInCart ? "/shop/icon/blackcart.svg" : "/shop/icon/greycart.svg"} alt="" width={18} height={18} />
+                        <span className={special || isInCart ? styles.btnCartTextActive : ''}>Add Cart</span>
                     </button>
                     <button
                         className={`${styles.cardBtn} ${styles.btnBuy}`}
@@ -1185,18 +1189,36 @@ const ShopPage = () => {
                         <div className={styles.tShirtContent}>
                             <div className={styles.shopFilterSection}>
                                 <div className={styles.shopUnifiedFilterRow}>
+                                    {/* Search bar — left */}
                                     <div className={styles.shopSearchContainer}>
                                         <div className={styles.shopSearchBox}>
-                                            <Image src="/shop/icon/search.svg" alt="" width={20} height={20} className={styles.searchIcon} />
+                                            <svg className={styles.searchIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                <circle cx="11" cy="11" r="8" stroke="#474D6A" strokeWidth="2" />
+                                                <path d="M21 21l-4.35-4.35" stroke="#474D6A" strokeWidth="2" strokeLinecap="round" />
+                                            </svg>
                                             <input
                                                 type="text"
                                                 placeholder="Search here"
                                                 value={searchTerm}
                                                 onChange={(e) => setSearchTerm(e.target.value)}
                                             />
+                                            {searchTerm && (
+                                                <button
+                                                    className={styles.clearSearchBtn}
+                                                    onClick={() => setSearchTerm('')}
+                                                    aria-label="Clear search"
+                                                >
+                                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                                        <path d="M18 6L6 18M6 6L18 18" stroke="#474D6A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                                    </svg>
+                                                </button>
+                                            )}
                                         </div>
                                     </div>
 
+
+
+                                    {/* Category pills — middle */}
                                     <div className={styles.categoryNavigationWrapper}>
                                         <div className={styles.categoryPillsBox}>
                                             {CATEGORIES.map((cat) => (
@@ -1211,17 +1233,28 @@ const ShopPage = () => {
                                         </div>
                                     </div>
 
-                                    <button className={styles.filterIconButton}>
-                                        <Image src="/shop/icon/filter.svg" alt="" width={22} height={22} />
-                                        <div className={styles.filterBadge}>1</div>
+                                    {/* Cart icon — rigth */}
+                                    <button
+                                        className={styles.filterIconButton}
+                                        onClick={() => router.push('/shop/cart')}
+                                        aria-label="View cart"
+                                    >
+                                        <Image src="/shop/icon/filter.svg" alt="Cart" width={24} height={24} />
+                                        <div className={styles.filterBadge}>{cartCount}</div>
                                     </button>
                                 </div>
+
                                 <p className={styles.showingText}>
-                                    {searchTerm ? `Found ${uniqueDisplayProducts.length} items` : 'Showing all items'}
+                                    {searchTerm
+                                        ? `Found ${uniqueDisplayProducts.length} items for "${searchTerm}"${activeCategory !== 'All' ? ` in ${activeCategory}` : ''}`
+                                        : activeCategory === 'All'
+                                            ? 'Showing all items'
+                                            : `Showing all items in ${activeCategory}`
+                                    }
                                 </p>
                             </div>
 
-                            {activeCategory === 'All' ? (
+                            {activeCategory === 'All' && !searchTerm.trim() ? (
                                 <div id="landing-page-view" style={{ width: '100%' }}>
                                     <div style={{ marginBottom: '24px' }}></div>
 
@@ -1312,7 +1345,9 @@ const ShopPage = () => {
                                 </div>
                             ) : (
                                 <div style={{ width: '100%' }}>
-                                    <h1 className={styles.tShirtMainHeading}>All {activeCategory}</h1>
+                                    <h1 className={styles.tShirtMainHeading}>
+                                        {searchTerm ? `Search Results for "${searchTerm}"` : `All ${activeCategory}`}
+                                    </h1>
                                     {!hasItems ? (
                                         <div className={styles.noItemsMessage}>
                                             <p>No items found in {activeCategory} category.</p>

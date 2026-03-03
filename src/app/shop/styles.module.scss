@@ -399,7 +399,7 @@
     transition: background 0.2s ease, transform 0.15s ease;
 
     &:hover {
-        background: #e8533a;
+        background: #FF6347;
         transform: translateY(-1px);
     }
 
@@ -755,8 +755,8 @@
     overflow: hidden;
 
     background: #FFFFFF;
-    border: 1px solid #D9D9D9;
-    border-radius: 12px;
+    // border: 1px solid #D9D9D9;
+    // border-radius: 12px;
 
     @media (max-width: 768px) {
         width: 100%;
@@ -1199,14 +1199,43 @@
 
 /* Featured card — card 2 in Best Seller */
 .productCardFeatured {
-    background: #FFF9F3;
+    // background: #FFF9F3;
 }
 
 .productCardSelected {
     background: #FFF9F3;
-    border: 2px solid;
-    border-image-source: linear-gradient(180deg, #FF6347 0%, #E9735E 100%);
-    border-image-slice: 1;
+    border: 2px solid #FF6347;
+    border-radius: 12px;
+
+    .cardBtnBuy,
+    .cardBtnBuyFeatured {
+        background: #FF6347 !important;
+        border-color: #FF6347 !important;
+        border-radius: 10px;
+
+        .cardBuyText,
+        .cardBuyTextFeatured {
+            color: #FFFFFF !important;
+        }
+    }
+}
+
+.productCard:hover {
+    background: #FFF9F3;
+    border: 2px solid #FF6347;
+    border-radius: 12px;
+
+    .cardBtnBuy,
+    .cardBtnBuyFeatured {
+        background: #FF6347 !important;
+        border-color: #FF6347 !important;
+        border-radius: 10px;
+
+        .cardBuyText,
+        .cardBuyTextFeatured {
+            color: #FFFFFF !important;
+        }
+    }
 }
 
 /* ── Image Box ── */
@@ -1463,7 +1492,7 @@
 
 /* Add Cart — black outlined (featured card) */
 .cardBtnCartFeatured {
-    border-color: #000000;
+    // border-color: #000000;
 }
 
 .cardCartIcon {
@@ -1482,6 +1511,7 @@
     font-feature-settings: 'pnum' on, 'lnum' on;
     color: #9B9B9B;
     white-space: nowrap;
+    transition: color 0.15s ease;
 
     @media (max-width: 768px) {
         /* Figma: cta text 14px 500 color:#000 */
@@ -1495,8 +1525,16 @@
     }
 }
 
+.cardBtnCartActive {
+    border-color: #000000 !important;
+}
+
+.cardCartTextActive {
+    color: #000000 !important;
+}
+
 .cardCartTextFeatured {
-    color: #000000;
+    // color: #000000;
 }
 
 /* Buy Now — black outlined (default) */
@@ -1514,10 +1552,11 @@
     border: 1px solid #000000;
     border-radius: 6px;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition: all 0.15s ease;
 
     &:hover {
         background: #000000;
+        border-color: #000000;
 
         .cardBuyText {
             color: #FFFFFF;
@@ -1533,15 +1572,21 @@
         /* Reduced to avoid text cut */
         gap: 4px;
         border-radius: 4px;
-        background: #FF6347;
-        border: none;
+        background: #FFFFFF;
+        border: 1px solid #000000;
 
         &:hover {
-            background: #e8533a;
+            background: #FF6347;
+            border-color: #FF6347;
+
+            .cardBuyText {
+                color: #FFFFFF;
+            }
         }
 
         .cardBuyText {
             font-size: 13px;
+            color: #181818;
         }
     }
 
@@ -1554,11 +1599,23 @@
 
 /* Buy Now — orange filled (featured card) */
 .cardBtnBuyFeatured {
-    background: #FF6347;
-    border: none;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    flex: 1;
+    height: 54px;
+    background: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
 
     &:hover {
-        background: #e8533a;
+        background: #FF6347;
+        border-color: #FF6347;
 
         .cardBuyTextFeatured {
             color: #FFFFFF;
@@ -1585,7 +1642,7 @@
 }
 
 .cardBuyTextFeatured {
-    color: #FFFFFF;
+    color: #000000;
 }
 
 /* ============================================
@@ -2039,7 +2096,7 @@
     transition: transform 0.2s ease, background 0.2s ease;
 
     &:hover {
-        background: #e55940;
+        background: #FF6347;
     }
 
     @media (max-width: 1024px) {
@@ -2159,7 +2216,7 @@
     background: #F9FFFF;
     border: 1px solid #D9D9D9;
     border-radius: 20px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -2169,11 +2226,19 @@
     white-space: nowrap;
     transition: all 0.2s ease;
 
+    /* Many pills in Figma use #D3CFCF border */
+    /* border-color: #D3CFCF; */
+
     &.pillActive {
         background: #FF6347;
         border: 1px solid #FF6347;
         color: #FFFFFF;
         font-weight: 600;
+    }
+
+    &:hover:not(.pillActive) {
+        border-color: #FF6347;
+        color: #FF6347;
     }
 
     @media (max-width: 860px) {
@@ -2216,28 +2281,31 @@
 
     @media (max-width: 860px) {
         display: grid;
-        grid-template-columns: 1fr auto auto auto; // Space for cart icon too
-        gap: 12px;
-        align-items: center;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 10px;
+        height: auto;
     }
 }
 
 .shopSearchContainer {
-    width: 460px;
+    width: 420px;
     height: 60px;
-    flex: none;
-    order: 0;
-    flex-grow: 0;
+    flex-shrink: 0;
 
     @media (max-width: 1200px) {
-        width: 220px;
+        width: 320px;
+    }
+
+    @media (max-width: 1024px) {
+        width: 280px;
     }
 
     @media (max-width: 860px) {
         grid-column: 1;
         grid-row: 2;
         width: 100%;
-        order: unset;
+        height: 48px;
     }
 }
 
@@ -2251,7 +2319,8 @@
     width: 100%;
     height: 60px;
     background: #FFFFFF;
-    box-shadow: 0px 0px 8.95786px rgba(0, 0, 0, 0.08);
+    border: 1px solid #EBEBEE;
+    box-shadow: 0px 0px 8.95786px rgba(0, 0, 0, 0.04);
     border-radius: 35.83px;
     transition: all 0.2s;
 
@@ -2259,7 +2328,7 @@
         flex: 1;
         border: none;
         outline: none;
-        font-family: 'Inter';
+        font-family: var(--font-inter), sans-serif;
         font-style: normal;
         font-weight: 400;
         font-size: 14.3px;
@@ -2289,10 +2358,27 @@
     opacity: 0.6;
 }
 
+.clearSearchBtn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
 .showingText {
     width: 100%;
     height: 19px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -2311,22 +2397,24 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px;
+    padding: 10px 0;
     gap: 10px;
-    width: 723px;
-    height: 60px;
-    background: #FFFFFF;
+    flex: 1;
+    min-width: 0;
+    max-width: 730px;
     border: 1px solid #D9D9D9;
     border-radius: 12px;
-    flex: none;
-    order: 1;
-    flex-grow: 0;
+    height: 60px;
     overflow: hidden;
 
     @media (max-width: 860px) {
-        grid-column: 1 / span 3;
+        grid-column: 1 / span 2;
         grid-row: 1;
         width: 100%;
+        max-width: 100%;
+        border: none;
+        ;
+        overflow: hidden;
     }
 }
 
@@ -2334,7 +2422,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    padding: 0px;
+    padding: 2px 2px;
     gap: 16px;
     width: 100%;
     height: 36px;
@@ -2347,12 +2435,12 @@
 
     @media (max-width: 860px) {
         border: none;
-        padding: 4px 0;
+        padding: 2px 4px;
         gap: 10px;
     }
 
     @media (max-width: 768px) {
-        padding: 6px;
+        padding: 2px 4px;
         gap: 6px;
     }
 }
@@ -2362,7 +2450,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 61px;
+    width: 60px;
     height: 60px;
     background: #FDF5EE;
     border: 1px solid #FF6347;
@@ -2371,13 +2459,10 @@
     transition: all 0.2s;
     flex-shrink: 0;
     position: relative;
-    flex: none;
-    order: 2;
-    flex-grow: 0;
+    overflow: visible;
 
     &:hover {
-        background: #F9F9FB;
-        border-color: #D3CFCF;
+        background: rgba(255, 99, 71, 0.1);
     }
 
     @media (max-width: 860px) {
@@ -2385,7 +2470,9 @@
         grid-row: 2;
         width: 48px;
         height: 48px;
-        border-radius: 4px;
+        background: #FFFFFF;
+        border: 1px solid #EBEBEE;
+        border-radius: 8px;
     }
 }
 
@@ -2395,7 +2482,7 @@
     height: 60px;
     background: #FDF5EE;
     border: 1px solid #FF6347;
-    border-radius: 12px;
+    border-radius: 30px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -2407,6 +2494,7 @@
         border-radius: 4px;
         grid-column: 3;
         grid-row: 2;
+        display: none; // Hide original cart in this row if needed, but we removed it from JSX
     }
 }
 
@@ -2423,7 +2511,7 @@
     justify-content: center;
     align-items: center;
     color: #FFFFFF;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-size: 12px;
     font-weight: 600;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -2432,7 +2520,7 @@
 .showingTextSmall {
     width: 100%;
     height: 19px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -2443,7 +2531,7 @@
 
 /* HEADING */
 .tShirtMainHeading {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 28px;
     line-height: 34px;
@@ -2579,11 +2667,17 @@
     &.tShirtCardSelected,
     &.cardSpecial {
         background: #FFF9F3;
-        border: 2px solid;
-        border-image-source: linear-gradient(180deg, #FF6347 0%, #E9735E 100%);
-        border-image-slice: 1;
+        border: 2px solid #FF6347;
+        border-radius: 12px;
         transform: translateY(-2px);
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+        .btnBuy {
+            background: #FF6347 !important;
+            border-color: #FF6347 !important;
+            border-radius: 10px;
+            color: #FFFFFF !important;
+        }
     }
 }
 
@@ -2629,7 +2723,7 @@
 }
 
 .cardTitle {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 500;
     font-size: 16px;
     line-height: 22px;
@@ -2637,7 +2731,7 @@
 }
 
 .cardDesc {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
@@ -2646,7 +2740,7 @@
 }
 
 .cardPrice {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 24px;
     line-height: 24px;
@@ -2670,7 +2764,7 @@
     flex: 1;
     height: 54px;
     border-radius: 6px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-size: 18px;
     cursor: pointer;
     white-space: nowrap;
@@ -2695,6 +2789,10 @@
         color: #000000;
     }
 
+    &:hover {
+        background: rgba(0, 0, 0, 0.04);
+    }
+
     @media (max-width: 768px) {
         /* Figma: mobile add button always black border */
         border-color: #000000;
@@ -2702,24 +2800,44 @@
     }
 }
 
+.btnCartActive {
+    border-color: #000000 !important;
+}
+
+.btnCartTextActive {
+    color: #000000 !important;
+}
+
 .btnBuy {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    flex: 1;
+    height: 54px;
     border: 1px solid #000000;
-    background: transparent;
-    color: #000000;
+    background: #FFFFFF;
+    border-radius: 6px;
+    color: #181818;
     font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
 
     .cardSpecial & {
-        background: #FF6347;
-        border-color: #FF6347;
-        color: #FFFFFF;
+        background: #FFFFFF;
+        border-color: #000000;
+        color: #181818;
     }
 
     @media (max-width: 768px) {
-        /* Figma: mobile buy now always orange */
-        background: #FF6347;
-        border-color: #FF6347;
-        color: #FFFFFF;
+        background: #FFFFFF;
+        border: 1px solid #000000;
+        color: #181818;
         font-size: 16px;
+        height: 40px;
+        padding: 4px;
     }
 }
 
@@ -2939,7 +3057,7 @@
 }
 
 .tShirtName {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 700;
     font-size: 24px;
@@ -2954,7 +3072,7 @@
 }
 
 .tShirtPriceLarge {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 26px;
@@ -3007,7 +3125,7 @@
 }
 
 .ratingValue {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 16px;
@@ -3026,7 +3144,7 @@
 }
 
 .inStockText {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 13px;
@@ -3038,7 +3156,7 @@
     width: 100%;
     max-width: 556px;
     height: auto;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -3108,7 +3226,7 @@
 .selectorTitle {
     width: 252px;
     height: 24px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 20px;
@@ -3122,7 +3240,7 @@
     align-items: center;
     padding: 4px 0px;
     gap: 4px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 14px;
@@ -3161,7 +3279,7 @@
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 8px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 18px;
@@ -3307,7 +3425,7 @@
     border-width: 1px 0px;
     border-style: solid;
     border-color: #D9D9D9;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 500;
     font-size: 20px;
@@ -3355,7 +3473,7 @@
     min-width: 140px;
     max-width: 270px;
     border-radius: 6px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 500;
     font-size: 16px;
@@ -3391,7 +3509,7 @@
     font-weight: 600;
 
     &:hover {
-        background: #e8533a;
+        background: #FF6347;
     }
 }
 
@@ -3422,7 +3540,7 @@
     gap: 8px;
 
     span {
-        font-family: 'Inter';
+        font-family: var(--font-inter), sans-serif;
         font-size: 14px;
         font-weight: 500;
         color: #4E5566;
@@ -3490,7 +3608,7 @@
 }
 
 .relatedHeading {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 28px;
@@ -3648,7 +3766,7 @@
 }
 
 .tagRatingVal {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 700;
     font-size: 12px;
     line-height: 1;
@@ -3664,7 +3782,7 @@
 }
 
 .relatedTitle {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 18px;
     line-height: 24px;
@@ -3678,7 +3796,7 @@
 }
 
 .relatedSubtitle {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
@@ -3698,7 +3816,7 @@
 }
 
 .relatedPrice {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 700;
     font-size: 28px;
     line-height: 1.2;
@@ -3734,7 +3852,7 @@
     height: 48px;
     flex: 1;
     border-radius: 8px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
@@ -3881,7 +3999,7 @@
 }
 
 .modalTitle {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 24px;
     line-height: 32px;
@@ -3935,7 +4053,7 @@
 
 .tableCellHead {
     flex: 1;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 18px;
     line-height: 22px;
@@ -3973,7 +4091,7 @@
 
 .tableCellBrand {
     flex: 1;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 18px;
     line-height: 22px;
@@ -3987,7 +4105,7 @@
 
 .tableCellVal {
     flex: 1;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 500;
     font-size: 18px;
     line-height: 22px;
@@ -4170,7 +4288,7 @@
 }
 
 .bookName {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 24px;
     line-height: 24px;
@@ -4180,7 +4298,7 @@
 }
 
 .bookPriceLarge {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 500;
     font-size: 24px;
     line-height: 24px;
@@ -4189,7 +4307,7 @@
 }
 
 .bookInStock {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
@@ -4201,7 +4319,7 @@
 
 .bookLongDesc {
     width: 100%;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
@@ -4240,7 +4358,7 @@
 }
 
 .productDetailsTitle {
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 18px;
     line-height: 20px;
@@ -4293,7 +4411,7 @@
 
 .detailLabel {
     width: 100%;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
@@ -4320,7 +4438,7 @@
 
 .detailValue {
     width: 100%;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 14px;
     line-height: 20px;
@@ -4370,7 +4488,7 @@
     height: 50px;
     width: 270px;
     border-radius: 6px;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-size: 16px;
     line-height: 24px;
     cursor: pointer;
@@ -4406,7 +4524,7 @@
     font-size: 18px;
 
     &:hover {
-        background: #e8533a;
+        background: #FF6347;
         transform: translateY(-1px);
     }
 }
@@ -4419,7 +4537,7 @@
     align-items: center;
 
     p {
-        font-family: 'Inter';
+        font-family: var(--font-inter), sans-serif;
         font-size: 18px;
         color: #9B9B9B;
     }
@@ -4456,7 +4574,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    font-family: 'Inter';
+    font-family: var(--font-inter), sans-serif;
     font-weight: 500;
     font-size: 16px;
     color: #4E5566;
