@@ -42,16 +42,16 @@
     }
 
     @media (max-width: 768px) {
-        padding: 30px 16px;
-        gap: 24px;
+        padding: 20px 16px;
+        gap: 16px;
         align-items: center;
-        min-height: 755px;
+        min-height: auto;
         /* Frame 2147225386 */
         background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 48.86%);
     }
 
     @media (max-width: 375px) {
-        min-height: 755px;
+        min-height: auto;
     }
 }
 
@@ -107,7 +107,7 @@
 
     @media (max-width: 768px) {
         flex-direction: column;
-        gap: 28px;
+        gap: 20px;
         align-items: flex-start;
     }
 
@@ -141,7 +141,7 @@
 
     @media (max-width: 1024px) {
         max-width: 480px;
-        gap: 36px;
+        gap: 24px;
     }
 
     @media (max-width: 768px) {
@@ -152,10 +152,7 @@
     }
 
     @media (max-width: 768px) {
-        align-items: center;
-        gap: 24px;
-        width: 343px;
-        height: auto;
+        display: contents;
     }
 }
 
@@ -178,14 +175,15 @@
     }
 
     @media (max-width: 768px) {
-        width: 343px;
-        height: 225px;
-        /* Container height from Figma */
-        gap: 24px;
+        width: 100%;
+        max-width: 343px;
+        height: auto;
+        gap: 16px;
         flex: none;
-        order: 0;
-        align-self: stretch;
+        order: 1;
+        align-self: center;
         flex-grow: 0;
+        text-align: center;
     }
 }
 
@@ -215,26 +213,17 @@
     }
 
     @media (max-width: 768px) {
-        font-size: 34px;
-        line-height: 44px;
+        font-size: 28px;
+        line-height: 36px;
         text-align: center;
-    }
-
-    @media (max-width: 768px) {
-        width: 343px;
-        height: 120px;
-        font-size: 32px;
-        line-height: 40px;
-        text-align: center;
-        flex: none;
-        order: 0;
-        flex-grow: 0;
+        margin-bottom: 4px;
     }
 
     @media (max-width: 320px) {
-        width: 290px;
-        font-size: 28px;
-        line-height: 36px;
+        width: 100%;
+        max-width: 290px;
+        font-size: 24px;
+        line-height: 32px;
     }
 }
 
@@ -259,19 +248,15 @@
     }
 
     @media (max-width: 768px) {
-        width: 343px;
-        height: 60px;
+        width: 100%;
+        max-width: 343px;
+        height: auto;
         font-weight: 400;
         font-size: 14px;
         line-height: 20px;
-        display: flex;
-        align-items: center;
         text-align: center;
         color: #404040;
-        flex: none;
-        order: 1;
-        align-self: stretch;
-        flex-grow: 0;
+        margin: 0 auto;
     }
 
     @media (max-width: 320px) {
@@ -302,15 +287,19 @@
         flex-direction: row;
         gap: 13px;
         align-items: center;
-        width: 343px;
+        width: 100%;
+        max-width: 343px;
         height: 40px;
         flex: none;
-        order: 2;
+        order: 3;
+        /* Buttons after image */
         flex-grow: 0;
+        justify-content: center;
     }
 
     @media (max-width: 320px) {
-        width: 290px;
+        width: 100%;
+        max-width: 290px;
         gap: 8px;
     }
 }
@@ -505,7 +494,8 @@
         width: 343px;
         height: 332px;
         flex: none;
-        order: 1;
+        order: 2;
+        /* Image between text and buttons */
         flex-grow: 0;
         margin: 0;
     }
@@ -571,7 +561,7 @@
 .dotActive {
     width: 10px;
     height: 10px;
-    background: #BC4F31;
+    background: #FF6347;
     border-radius: 50%;
     position: relative;
     transition: all 0.3s ease;
@@ -862,14 +852,14 @@
     }
 
     @media (max-width: 768px) {
-        /* Figma: Active pill bg:#FDEAD8 color:#FF6347 */
-        background: #FDEAD8;
-        border-color: #FDEAD8;
-        color: #FF6347;
+        /* Figma: Active pill bg:#FF6347 color:#FFFFFF */
+        background: #FF6347;
+        border-color: #FF6347;
+        color: #FFFFFF;
         font-weight: 600;
 
         &:hover {
-            background: #FDEAD8;
+            background: #e8533a;
         }
     }
 }
@@ -973,9 +963,20 @@
 .productGroup {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 24px;
     width: 100%;
+    margin-bottom: 64px;
+
+    @media (max-width: 1024px) {
+        align-items: flex-start;
+    }
+
+    @media (max-width: 768px) {
+        align-items: center;
+        margin-bottom: 48px;
+        gap: 20px;
+    }
 }
 
 /* Section header: title + View all */
@@ -1003,6 +1004,7 @@
         line-height: 31px;
         letter-spacing: -0.01em;
         color: #1D2026;
+        text-align: center;
     }
 }
 
@@ -1055,11 +1057,14 @@
         /* Horizontal snap scroll — 1 card per view */
         display: flex;
         flex-direction: row;
+        align-items: stretch;
+        /* Ensures all cards match the height of the tallest one */
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
         gap: 16px;
-        padding-bottom: 4px;
+        padding-bottom: 8px;
+        /* Extra breathing room below carousel cards */
         width: 100%;
 
         &::-webkit-scrollbar {
@@ -1070,6 +1075,9 @@
             flex: 0 0 calc(100vw - 32px);
             max-width: 343px;
             scroll-snap-align: center;
+            display: flex;
+            flex-direction: column;
+            /* Ensure child card stretches vertically */
         }
     }
 }
@@ -1120,7 +1128,7 @@
 .carouselDotActive {
     width: 10px;
     height: 10px;
-    background: #BC4F31;
+    background: #FF6347;
 }
 
 .carouselDotInactive {
@@ -1141,22 +1149,26 @@
     gap: 18px;
 
     width: 100%;
-    height: 570px;
+    min-height: 570px;
+    height: auto;
 
     background: #FFFFFF;
-    border: 1px solid #D9D9D9;
+    border: 2px solid #D9D9D9;
     border-radius: 16px;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    transition: all 0.3s ease;
 
-    &:hover {
+    &:hover,
+    &.productCardSelected {
+        background: #FFF9F3;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
         transform: translateY(-2px);
+        border: 2px solid;
+        border-image-source: linear-gradient(180deg, #FF6347 0%, #E9735E 100%);
+        border-image-slice: 1;
     }
 
-    @media (max-width: 768px) {
-        width: 100%;
-        height: auto;
-        min-height: 420px;
+    @media (max-width: 1024px) {
+        height: 100%;
     }
 
     @media (max-width: 768px) {
@@ -1167,8 +1179,12 @@
         flex-shrink: 0;
         min-height: 576px;
         height: auto;
+        align-self: stretch;
+        /* Explicitly stretch to match tallest sibling */
+        flex: 1;
         border-radius: 10px;
-        border: 1px solid #D9D9D9;
+        border-width: 2px;
+        border-color: transparent;
         padding: 0px;
         gap: 0px;
         scroll-snap-align: center;
@@ -1184,7 +1200,13 @@
 /* Featured card — card 2 in Best Seller */
 .productCardFeatured {
     background: #FFF9F3;
-    border: none;
+}
+
+.productCardSelected {
+    background: #FFF9F3;
+    border: 2px solid;
+    border-image-source: linear-gradient(180deg, #FF6347 0%, #E9735E 100%);
+    border-image-slice: 1;
 }
 
 /* ── Image Box ── */
@@ -1233,6 +1255,22 @@
     position: absolute;
     top: 10px;
     left: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 8px;
+    gap: 6px;
+
+    background: #FFF9F3;
+    border-radius: 20px;
+    z-index: 2;
+}
+
+.bestSellingBadgeRight {
+    position: absolute;
+    top: 10px;
+    right: 10px;
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -1297,7 +1335,8 @@
     flex: 1;
 
     @media (max-width: 768px) {
-        padding: 14px 14px 14px 14px;
+        padding: 14px 14px 20px 14px;
+        /* Increased bottom padding */
         gap: 16px;
     }
 }
@@ -1319,9 +1358,8 @@
     font-feature-settings: 'pnum' on, 'lnum' on;
     color: #000000;
     margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow: visible;
 
     @media (max-width: 768px) {
         /* Figma: 18px 600 */
@@ -1329,11 +1367,8 @@
         font-size: 18px;
         line-height: 24px;
         white-space: normal;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        display: block;
+        overflow: visible;
     }
 }
 
@@ -1347,11 +1382,8 @@
     font-feature-settings: 'pnum' on, 'lnum' on;
     color: #4E5566;
     margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: block;
+    overflow: visible;
 }
 
 .productPriceRow {
@@ -2057,7 +2089,8 @@
     }
 
     @media (max-width: 768px) {
-        padding: 24px 16px;
+        padding: 20px 16px;
+        height: auto;
     }
 }
 
@@ -2114,91 +2147,137 @@
     padding: 4px 0;
 }
 
-.tShirtPill {
+.categoryPill {
     box-sizing: border-box;
     display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 10px 24px;
-    height: 44px;
-    background: #FFFFFF;
-    border: 1px solid #EBEBEE;
-    border-radius: 22px;
+    padding: 16px 18px;
+    gap: 2px;
+    height: 36px;
+    background: #F9FFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 20px;
     font-family: 'Inter';
-    font-weight: 500;
+    font-style: normal;
+    font-weight: 400;
     font-size: 16px;
+    line-height: 19px;
     color: #4A5565;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.2s ease;
 
-    &:hover {
-        background: #F9FDFD;
-        border-color: #D9D9D9;
-    }
-
     &.pillActive {
-        background: #FFF0E5;
-        color: #FF6347;
-        border-color: #FFF0E5;
+        background: #FF6347;
+        border: 1px solid #FF6347;
+        color: #FFFFFF;
         font-weight: 600;
     }
 
+    @media (max-width: 860px) {
+        border-radius: 20px;
+        height: 40px;
+        padding: 0 24px;
+        font-size: 16px;
+    }
+
     @media (max-width: 768px) {
-        padding: 8px 18px;
-        height: 38px;
+        padding: 6px 18px;
+        height: 36px;
         font-size: 14px;
     }
 }
 
 /* SEARCH & FILTER ROW */
-.shopSearchFilterRow {
+.shopFilterSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 42px;
+}
+
+.shopUnifiedFilterRow {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 12px;
+    padding: 0px;
+    gap: 18px;
     width: 100%;
-    max-width: 1280px;
-    margin-bottom: 32px;
+    height: 60px;
 
-    @media (max-width: 768px) {
-        gap: 8px;
+    @media (max-width: 1024px) {
+        gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+        display: grid;
+        grid-template-columns: 1fr auto auto auto; // Space for cart icon too
+        gap: 12px;
+        align-items: center;
+    }
+}
+
+.shopSearchContainer {
+    width: 460px;
+    height: 60px;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+
+    @media (max-width: 1200px) {
+        width: 220px;
+    }
+
+    @media (max-width: 860px) {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        order: unset;
     }
 }
 
 .shopSearchBox {
-    position: relative;
-    flex: 1;
-    height: 52px;
-    background: #FFFFFF;
-    border: 1px solid #EBEBEE;
-    border-radius: 8px;
+    box-sizing: border-box;
     display: flex;
+    flex-direction: row;
     align-items: center;
-    padding: 0 16px;
-    gap: 12px;
-    transition: border-color 0.2s;
-
-    &:focus-within {
-        border-color: #FF6347;
-    }
+    padding: 0 27px;
+    gap: 6px;
+    width: 100%;
+    height: 60px;
+    background: #FFFFFF;
+    box-shadow: 0px 0px 8.95786px rgba(0, 0, 0, 0.08);
+    border-radius: 35.83px;
+    transition: all 0.2s;
 
     input {
         flex: 1;
         border: none;
         outline: none;
         font-family: 'Inter';
-        font-size: 16px;
-        color: #181818;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14.3px;
+        line-height: 17px;
+        color: #474D6A;
         background: transparent;
 
         &::placeholder {
-            color: #C3C3C3;
+            color: #474D6A;
+            opacity: 0.5;
         }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
         height: 48px;
+        border-radius: 4px;
+        width: 100%;
+        padding: 0 12px;
 
         input {
             font-size: 14px;
@@ -2206,27 +2285,107 @@
     }
 }
 
-.shopFilterBtn {
+.searchIcon {
+    opacity: 0.6;
+}
+
+.showingText {
+    width: 100%;
+    height: 19px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: #C3C3C3;
+    padding-left: 20px;
+    margin: 0;
+
+    @media (max-width: 860px) {
+        display: none;
+    }
+}
+
+.categoryNavigationWrapper {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+    gap: 10px;
+    width: 723px;
+    height: 60px;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 12px;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+    overflow: hidden;
+
+    @media (max-width: 860px) {
+        grid-column: 1 / span 3;
+        grid-row: 1;
+        width: 100%;
+    }
+}
+
+.categoryPillsBox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0px;
+    gap: 16px;
+    width: 100%;
+    height: 36px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @media (max-width: 860px) {
+        border: none;
+        padding: 4px 0;
+        gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+        padding: 6px;
+        gap: 6px;
+    }
+}
+
+.filterIconButton {
     box-sizing: border-box;
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 52px;
-    height: 52px;
-    background: #FFFFFF;
-    border: 1px solid #EBEBEE;
-    border-radius: 8px;
+    width: 61px;
+    height: 60px;
+    background: #FDF5EE;
+    border: 1px solid #FF6347;
+    border-radius: 12px;
     cursor: pointer;
     transition: all 0.2s;
+    flex-shrink: 0;
+    position: relative;
+    flex: none;
+    order: 2;
+    flex-grow: 0;
 
     &:hover {
         background: #F9F9FB;
-        border-color: #D9D9D9;
+        border-color: #D3CFCF;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
+        grid-column: 2;
+        grid-row: 2;
         width: 48px;
         height: 48px;
+        border-radius: 4px;
     }
 }
 
@@ -2242,25 +2401,32 @@
     align-items: center;
     cursor: pointer;
 
-    @media (max-width: 1024px) {
-        display: none;
+    @media (max-width: 860px) {
+        width: 48px;
+        height: 48px;
+        border-radius: 4px;
+        grid-column: 3;
+        grid-row: 2;
     }
 }
 
-.cartBadge {
+.cartBadge,
+.filterBadge {
     position: absolute;
     width: 16px;
     height: 16px;
-    left: 40px;
-    top: 10px;
+    right: -4px;
+    top: -4px;
     background: #FF6347;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     color: #FFFFFF;
-    font-size: 10px;
+    font-family: 'Inter';
+    font-size: 12px;
     font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .showingTextSmall {
@@ -2348,10 +2514,12 @@
     @media (max-width: 768px) {
         display: flex;
         flex-direction: row;
+        align-items: stretch;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         gap: 16px;
-        padding-bottom: 4px;
+        padding-bottom: 8px;
+        margin-bottom: 32px;
 
         /* Hide scrollbar */
         -ms-overflow-style: none;
@@ -2362,9 +2530,11 @@
         }
 
         &>div {
-            flex: 0 0 calc(100vw - 32px);
+            flex: 0 0 calc(100vw - 40px);
             max-width: 343px;
             scroll-snap-align: center;
+            display: flex;
+            flex-direction: column;
         }
     }
 
@@ -2385,21 +2555,35 @@
     width: 100%;
     min-height: 570px;
     height: auto;
-    border: 1px solid #D9D9D9;
+    border: 2px solid transparent;
     border-radius: 16px;
     background: #FFFFFF;
     transition: all 0.3s ease;
     overflow: hidden;
 
+    @media (max-width: 1024px) {
+        align-self: stretch;
+        height: auto;
+    }
+
     @media (max-width: 768px) {
         min-height: 576px;
+        height: auto;
+        align-self: stretch;
+        flex: 1;
         padding: 0;
         gap: 0;
     }
 
+    &:hover,
+    &.tShirtCardSelected,
     &.cardSpecial {
-        border-color: #FF6347;
         background: #FFF9F3;
+        border: 2px solid;
+        border-image-source: linear-gradient(180deg, #FF6347 0%, #E9735E 100%);
+        border-image-slice: 1;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     }
 }
 
@@ -2548,13 +2732,11 @@
     flex-direction: row;
     align-items: flex-start;
     justify-content: center;
-    padding: 10px 80px 0px 80px;
+    padding: 30px 80px;
     gap: 60px;
     width: 100%;
     max-width: 1440px;
-    height: auto;
     margin: 0 auto;
-    position: relative;
     background: #FFFFFF;
 
     @media (max-width: 1280px) {
@@ -2609,7 +2791,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    width: 170px;
+    width: 154px;
     height: auto;
 
     @media (max-width: 1200px) {
@@ -2625,8 +2807,8 @@
 
 .tShirtThumb {
     box-sizing: border-box;
-    width: 170px;
-    height: 196px;
+    width: 154px;
+    height: 178px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 4px;
@@ -2734,7 +2916,7 @@
 .tShirtMainInfo {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0;
     width: 100%;
 
     @media (max-width: 768px) {
@@ -2759,9 +2941,9 @@
 .tShirtName {
     font-family: 'Inter';
     font-style: normal;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 24px;
-    line-height: 1.25;
+    line-height: normal;
     color: #000000;
     margin: 0;
 
@@ -2775,9 +2957,11 @@
     font-family: 'Inter';
     font-style: normal;
     font-weight: 600;
-    font-size: 32px;
-    line-height: 44px;
+    font-size: 26px;
+    line-height: 1;
     color: #FF6347;
+    margin-top: 4px;
+    display: block;
 
     @media (max-width: 768px) {
         font-size: 24px;
@@ -2792,8 +2976,8 @@
     align-items: center;
     gap: 12px;
     width: auto;
-    height: 24px;
-    padding-top: 4px;
+    height: auto;
+    padding-top: 2px;
     flex-shrink: 0;
 
     @media (max-width: 768px) {
@@ -2836,32 +3020,32 @@
 
 .stockDivider {
     width: 1px;
-    height: 16px;
+    height: 12px;
     background: #D9D9D9;
+    opacity: 0.6;
 }
 
 .inStockText {
     font-family: 'Inter';
     font-style: normal;
     font-weight: 400;
-    font-size: 14px;
-    line-height: 21px;
-    color: #000000;
-    opacity: 0.6;
+    font-size: 13px;
+    line-height: 1;
+    color: #717171;
 }
 
 .tShirtLongDesc {
-    width: 556px;
+    width: 100%;
+    max-width: 556px;
     height: auto;
-    min-height: 126px;
     font-family: 'Inter';
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
-    text-align: justify;
+    text-align: left;
     color: #4E5566;
-    margin: 0;
+    margin: 16px 0 0 0;
     align-self: stretch;
 
     @media (max-width: 768px) {
@@ -2875,7 +3059,8 @@
 }
 
 .detailsDivider {
-    width: 556px;
+    width: 100%;
+    max-width: 556px;
     height: 1px;
     background: #D9D9D9;
     align-self: stretch;
@@ -2894,7 +3079,8 @@
     align-items: flex-start;
     padding: 0px;
     gap: 16px;
-    width: 556px;
+    width: 100%;
+    max-width: 556px;
     height: auto;
 
     @media (max-width: 768px) {
@@ -2909,8 +3095,8 @@
     justify-content: space-between;
     align-items: center;
     padding: 0px;
-    // gap: 955px; // Figma gap
-    width: 556px;
+    width: 100%;
+    max-width: 556px;
     height: 24px;
     align-self: stretch;
 
@@ -2949,8 +3135,9 @@
 .sizeOptions {
     display: flex;
     flex-direction: row;
-    gap: 14.5px; // Precise gap to fit 5 items in 556px width
-    width: 556px;
+    gap: 12px;
+    width: 100%;
+    max-width: 556px;
     height: 36px;
 
     @media (max-width: 768px) {
@@ -2989,9 +3176,9 @@
     }
 
     &.sizeActive {
-        background: #FFF8F2;
+        background: #FF6347;
         border: 1px solid #FF6347;
-        color: #FF6347;
+        color: #FFFFFF;
     }
 
     @media (max-width: 768px) {
@@ -3005,7 +3192,8 @@
     display: flex;
     flex-direction: row;
     gap: 7px;
-    width: 556px;
+    width: 100%;
+    max-width: 556px;
     height: auto;
     min-height: 70px;
 
@@ -3034,7 +3222,7 @@
     transition: all 0.2s;
 
     &.colorActive {
-        background: #FFF8F2;
+        background: #FF6347;
         border: 1px solid #FF6347;
     }
 
@@ -3252,11 +3440,10 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    // padding: 24px 80px 40px 80px;
-    gap: 24px;
+    padding: 24px 80px 40px 80px;
+    gap: 32px;
     width: 100%;
     max-width: 1440px;
-    min-height: auto;
     margin: 0 auto;
     margin-top: 35px;
     background: #FFFFFF;
@@ -3278,16 +3465,21 @@
     align-items: center;
     padding: 0px;
     gap: 10px;
-    width: 176px;
-    height: 40px;
+    width: 100%;
+    height: auto;
+    justify-content: flex-start;
+
+    @media (max-width: 768px) {
+        justify-content: center;
+    }
 }
 
 .orangeIndicator {
     position: relative;
-    width: 16px;
-    height: 44px;
+    width: 6px;
+    height: 32px;
     background: #FF6347;
-    border-radius: 6px;
+    border-radius: 4px;
     flex: none;
 
     @media (max-width: 768px) {
@@ -3302,9 +3494,10 @@
     font-style: normal;
     font-weight: 600;
     font-size: 28px;
-    line-height: 1;
+    line-height: normal;
     color: #FF6347;
     margin: 0;
+    white-space: nowrap;
 
     @media (max-width: 768px) {
         font-size: 22px !important;
@@ -3315,26 +3508,30 @@
     width: 100%;
     overflow: hidden;
 
-    @media (max-width: 768px) {
-        width: calc(100% + 32px);
-        margin: 0 -16px;
-        padding: 0 16px;
+    @media (max-width: 1024px) {
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
+        -ms-overflow-style: none;
 
         &::-webkit-scrollbar {
             display: none;
         }
+    }
+
+    @media (max-width: 768px) {
+        width: calc(100% + 32px);
+        margin: 0 -16px;
+        padding: 0 16px;
     }
 }
 
 .relatedGrid {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
     padding: 0px;
-    gap: 23px;
+    gap: 24px;
     width: 100%;
 
     @media (max-width: 1200px) {
@@ -3342,9 +3539,13 @@
         justify-content: center;
     }
 
+    @media (max-width: 1024px) {
+        justify-content: flex-start;
+        padding-bottom: 8px;
+    }
+
     @media (max-width: 768px) {
         gap: 0;
-        justify-content: flex-start;
     }
 }
 
@@ -3355,12 +3556,12 @@
     align-items: flex-start;
     padding: 16px;
     gap: 16px;
-    width: 411px;
+    width: 410px;
     height: auto;
     background: #FFFFFF;
     border: 1px solid #EBEBEE;
     border-radius: 12px;
-    flex: none;
+    flex: 1;
     transition: all 0.2s;
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.03);
 
@@ -3372,8 +3573,17 @@
         gap: 12px;
     }
 
+    @media (max-width: 1024px) {
+        width: 310px;
+        flex: none;
+        align-self: stretch;
+        scroll-snap-align: center;
+    }
+
     @media (max-width: 768px) {
         width: calc(100vw - 40px);
+        height: auto;
+        align-self: stretch;
         max-width: 327px;
         margin-right: 12px;
         padding: 12px;
@@ -3381,7 +3591,12 @@
         scroll-snap-align: center;
     }
 
-    &:hover {
+    &:hover,
+    &.relatedCardSelected {
+        background: #FFF9F3;
+        border: 2px solid;
+        border-image-source: linear-gradient(180deg, #FF6347 0%, #E9735E 100%);
+        border-image-slice: 1;
         transform: translateY(-2px);
         box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.06);
     }
@@ -3397,6 +3612,10 @@
     align-items: center;
     position: relative;
     overflow: hidden;
+
+    @media (max-width: 1024px) {
+        height: 280px;
+    }
 
     @media (max-width: 768px) {
         height: 280px;
@@ -3441,6 +3660,7 @@
     flex-direction: column;
     gap: 16px;
     width: 100%;
+    flex: 1;
 }
 
 .relatedTitle {
@@ -3450,6 +3670,11 @@
     line-height: 24px;
     color: #000000;
     margin: 0;
+
+    @media (max-width: 1024px) {
+        font-size: 16px;
+        line-height: 20px;
+    }
 }
 
 .relatedSubtitle {
@@ -3460,12 +3685,8 @@
     color: #4E5566;
     margin: 0;
     height: auto;
-    min-height: 40px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: block;
+    overflow: visible;
 }
 
 .relatedPriceGroup {
@@ -3482,6 +3703,10 @@
     font-size: 28px;
     line-height: 1.2;
     color: #FF6347;
+
+    @media (max-width: 1024px) {
+        font-size: 24px;
+    }
 
     @media (max-width: 768px) {
         font-size: 24px !important;
@@ -3516,6 +3741,12 @@
     gap: 8px;
     transition: all 0.2s;
 
+    @media (max-width: 1024px) {
+        height: 42px;
+        font-size: 14px;
+        padding: 0 8px;
+    }
+
     @media (max-width: 768px) {
         font-size: 15px;
         height: 42px;
@@ -3528,14 +3759,14 @@
 }
 
 .btnRelatedAdd {
-    border: 1px solid #0D0D0D;
+    border: 1px solid #D9D9D9;
     background: #FFFFFF;
-    color: #0D0D0D;
+    color: #B2B2B2;
     font-weight: 500;
 
     &:hover {
-        background: #e0e0e0;
-        border-color: #999999;
+        background: #F9F9FB;
+        border-color: #BEBEBE;
     }
 }
 
@@ -3546,8 +3777,9 @@
     font-weight: 500;
 
     &:hover {
-        background: #F5F5F5;
-        border-color: #000000;
+        background: #FFFFFF;
+        border-color: #FF6347;
+        color: #FF6347;
     }
 }
 
@@ -3619,10 +3851,24 @@
     padding: 24px;
     gap: 24px;
     width: 968px;
-    height: 578px;
+    max-width: 95vw;
+    height: auto;
+    max-height: 90vh;
     background: #FFFFFF;
     box-shadow: 0px 27px 38px rgba(0, 0, 0, 0.01), 0px 16px 32px rgba(0, 0, 0, 0.03), 0px 11.58px 23px rgba(0, 0, 0, 0.05), 0px 0px 13px rgba(0, 0, 0, 0.06);
     border-radius: 12px;
+    overflow: hidden;
+
+    @media (max-width: 1024px) {
+        width: 90%;
+        padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+        width: 95%;
+        padding: 16px;
+        gap: 16px;
+    }
 }
 
 .modalHeaderRow {
@@ -3651,14 +3897,24 @@
 }
 
 .sizeChartTableArea {
-    width: 928px;
-    height: 440px;
+    width: 100%;
+    height: auto;
+    max-height: 440px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 10px;
-    overflow: hidden;
+    overflow-x: auto;
     display: flex;
     flex-direction: column;
+
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #D9D9D9;
+        border-radius: 3px;
+    }
 }
 
 .tableHeadRow {
@@ -3666,9 +3922,15 @@
     flex-direction: row;
     background: #FFE7D1;
     height: 70px;
+    min-width: 600px;
     align-items: center;
     padding: 0 24px;
     border-bottom: 1px solid #D9D9D9;
+
+    @media (max-width: 768px) {
+        height: 50px;
+        padding: 0 12px;
+    }
 }
 
 .tableCellHead {
@@ -3678,6 +3940,11 @@
     font-size: 18px;
     line-height: 22px;
     color: #181818;
+
+    @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 18px;
+    }
 }
 
 .tableBody {
@@ -3689,12 +3956,18 @@
     display: flex;
     flex-direction: row;
     height: 60px;
+    min-width: 600px;
     align-items: center;
     padding: 0 24px;
     border-bottom: 1px solid #D9D9D9;
 
     &:last-child {
         border-bottom: none;
+    }
+
+    @media (max-width: 768px) {
+        height: 50px;
+        padding: 0 12px;
     }
 }
 
@@ -3705,6 +3978,11 @@
     font-size: 18px;
     line-height: 22px;
     color: #181818;
+
+    @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 18px;
+    }
 }
 
 .tableCellVal {
@@ -3714,6 +3992,11 @@
     font-size: 18px;
     line-height: 22px;
     color: #4E5566;
+
+    @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 18px;
+    }
 }
 
 /* ============================================

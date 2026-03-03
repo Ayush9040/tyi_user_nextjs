@@ -239,9 +239,12 @@ const SmartLink = ({
   </Link>
 )
 
+import { useCart } from '@/context/CartContext';
+
 const QuickLinksRow = ({ className }: { className?: string }) => {
   const pathname = usePathname();
   const isShop = pathname?.startsWith('/shop') || pathname === '/shop';
+  const { cartCount } = useCart();
 
   return (
     <div className={className ? `tyi-header-quick-links ${className}` : 'tyi-header-quick-links'}>
@@ -260,7 +263,7 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
               width={24}
               height={24}
             />
-            <span className="tyi-header-cart-badge">0</span>
+            <span className="tyi-header-cart-badge">{cartCount}</span>
           </div>
         </Link>
       )}

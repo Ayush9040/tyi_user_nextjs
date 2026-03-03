@@ -122,6 +122,9 @@ export const metadata = {
   category: 'wellness',
 };
 
+import { CartProvider } from "@/context/CartContext";
+import { ToasterProvider } from "@/components/ToasterProvider";
+
 interface RootLayoutProps {
   children: ReactNode;
 }
@@ -205,7 +208,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
         }} />
       </head>
       <body className={`${openSansLocal.variable} ${inter.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
-        {children}
+        <CartProvider>
+          {children}
+          <ToasterProvider />
+        </CartProvider>
       </body>
     </html>
   );
