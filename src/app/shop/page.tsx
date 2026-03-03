@@ -258,19 +258,19 @@ const ProductCard = ({ id, title, desc, price, image, featured, bestSelling, typ
 
                 <div className={styles.productActions}>
                     <button
-                        className={`${styles.cardBtnCart} ${featured || isInCart ? styles.cardBtnCartActive : ''}`}
+                        className={`${styles.cardBtnCart} ${isInCart ? styles.cardBtnCartActive : ''}`}
                         onClick={handleAddToCart}
                     >
                         <span className={styles.cardCartIcon}>
                             <Image
-                                src={featured || isInCart ? '/shop/icon/blackcart.svg' : '/shop/icon/greycart.svg'}
+                                src={isInCart ? '/shop/icon/blackcart.svg' : '/shop/icon/greycart.svg'}
                                 alt=""
                                 width={18}
                                 height={18}
                             />
                         </span>
-                        <span className={`${styles.cardCartText} ${featured || isInCart ? styles.cardCartTextActive : ''}`}>
-                            Add Cart
+                        <span className={`${styles.cardCartText} ${isInCart ? styles.cardCartTextActive : ''}`}>
+                            {isInCart ? 'In Add Cart' : 'Add Cart'}
                         </span>
                     </button>
 
@@ -334,14 +334,16 @@ const TShirtCard = ({ id, title, desc, price, image, special, onSelect, isSelect
                     <h3 className={styles.cardTitle}>{title}</h3>
                     <p className={styles.cardDesc}>{desc}</p>
                 </div>
-                <span className={styles.cardPrice}>{price}</span>
+                <span className={styles.cardPrice}>{typeof price === 'number' ? `₹${price.toFixed(2)}` : price}</span>
                 <div className={styles.cardActions}>
                     <button
-                        className={`${styles.cardBtn} ${styles.btnCart} ${special || isInCart ? styles.btnCartActive : ''}`}
+                        className={`${styles.cardBtn} ${styles.btnCart} ${isInCart ? styles.btnCartActive : ''}`}
                         onClick={handleAddToCart}
                     >
-                        <Image src={special || isInCart ? "/shop/icon/blackcart.svg" : "/shop/icon/greycart.svg"} alt="" width={18} height={18} />
-                        <span className={special || isInCart ? styles.btnCartTextActive : ''}>Add Cart</span>
+                        <Image src={isInCart ? "/shop/icon/blackcart.svg" : "/shop/icon/greycart.svg"} alt="" width={18} height={18} />
+                        <span className={isInCart ? styles.btnCartTextActive : ''}>
+                            {isInCart ? 'In Add Cart' : 'Add Cart'}
+                        </span>
                     </button>
                     <button
                         className={`${styles.cardBtn} ${styles.btnBuy}`}
@@ -359,7 +361,7 @@ const TShirtCard = ({ id, title, desc, price, image, special, onSelect, isSelect
    T-SHIRT DETAILED VIEW
    ============================================================ */
 const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any) => {
-    const { addToCart } = useCart();
+    const { addToCart, cartItems } = useCart();
     const router = useRouter();
     const [images, setImages] = useState<string[]>(() => {
         if (product && Array.isArray(product.gallery) && product.gallery.length > 0) {
@@ -387,7 +389,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
         const cardWidth = firstCard.offsetWidth + 12; // card width + margin/gap on mobile
         const idx = Math.round(el.scrollLeft / cardWidth);
         const newIdx = Math.max(0, Math.min(idx, relatedProducts.length - 1));
-        setRelatedActiveIdx(newIdx);
+        // setRelatedActiveIdx(newIdx); // Fix: this was causing a re-render loop if not careful
     }, [relatedProducts.length]);
 
     const handleSwapImage = (index: number) => {
@@ -534,7 +536,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                 }}
                             >
                                 <Image src="/shop/icon/blackcart.svg" alt="" width={18} height={18} />
-                                Add
+                                Add Cart
                             </button>
                             <button
                                 className={`${styles.btnTShirtAction} ${styles.btnTShirtBuy}`}
@@ -568,41 +570,53 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
 
                 <div className={styles.relatedScrollWrapper} ref={relatedScrollRef} onScroll={handleRelatedScroll}>
                     <div className={styles.relatedGrid}>
-                        {relatedProducts.map((rp: any) => (
-                            <div key={rp.id} className={styles.relatedCard} onClick={() => onSelect(rp)}>
-                                <div className={styles.relatedImgArea}>
-                                    <Image src={rp.image} alt={rp.title} width={326} height={297} className={styles.relatedProductImg} />
-                                    {rp.special && (
-                                        <div className={styles.bestSellingBadgeRight}>
-                                            <span className={styles.badgeFireIcon}>🔥</span>
-                                            <span className={styles.badgeText}>Best Selling</span>
-                                        </div>
-                                    )}
-                                </div>
-                                <div className={styles.relatedInfo}>
-                                    <h3 className={styles.relatedTitle}>{rp.title}</h3>
-                                    <p className={styles.relatedSubtitle}>{rp.desc}</p>
-                                    <div className={styles.relatedPriceGroup}>
-                                        <span className={styles.relatedPrice}>{rp.price}</span>
-                                        <div className={styles.relatedBtnRow}>
-                                            <button
-                                                className={`${styles.btnRelated} ${styles.btnRelatedAdd}`}
-                                                onClick={(e) => { e.stopPropagation(); addToCart(rp); }}
-                                            >
-                                                <Image src="/shop/icon/blackcart.svg" alt="" width={18} height={18} />
-                                                <span>Add Cart</span>
-                                            </button>
-                                            <button
-                                                className={`${styles.btnRelated} ${styles.btnRelatedBuy}`}
-                                                onClick={(e) => { e.stopPropagation(); addToCart(rp); router.push('/shop/cart'); }}
-                                            >
-                                                <span>Buy Now</span>
-                                            </button>
+                        {relatedProducts.map((rp: any) => {
+                            const isRpInCart = cartItems.some(item => item.id === rp.id);
+                            return (
+                                <div key={rp.id} className={styles.relatedCard} onClick={() => onSelect(rp)}>
+                                    <div className={styles.relatedImgArea}>
+                                        <Image src={rp.image} alt={rp.title} width={326} height={297} className={styles.relatedProductImg} />
+                                        {rp.special && (
+                                            <div className={styles.bestSellingBadgeRight}>
+                                                <span className={styles.badgeFireIcon}>🔥</span>
+                                                <span className={styles.badgeText}>Best Selling</span>
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div className={styles.relatedInfo}>
+                                        <h3 className={styles.relatedTitle}>{rp.title}</h3>
+                                        <p className={styles.relatedSubtitle}>{rp.desc}</p>
+                                        <div className={styles.relatedPriceGroup}>
+                                            <span className={styles.relatedPrice}>
+                                                {typeof rp.price === 'number' ? `₹ ${rp.price.toFixed(2)}` : rp.price}
+                                            </span>
+                                            <div className={styles.relatedBtnRow}>
+                                                <button
+                                                    className={`${styles.btnRelated} ${styles.btnRelatedAdd} ${isRpInCart ? styles.btnRelatedAddActive : ''}`}
+                                                    onClick={(e) => { e.stopPropagation(); addToCart(rp); }}
+                                                >
+                                                    <Image
+                                                        src={isRpInCart ? "/shop/icon/blackcart.svg" : "/shop/icon/greycart.svg"}
+                                                        alt=""
+                                                        width={18}
+                                                        height={18}
+                                                    />
+                                                    <span className={isRpInCart ? styles.btnRelatedAddTextActive : ''}>
+                                                        {isRpInCart ? 'In Add Cart' : 'Add Cart'}
+                                                    </span>
+                                                </button>
+                                                <button
+                                                    className={`${styles.btnRelated} ${styles.btnRelatedBuy}`}
+                                                    onClick={(e) => { e.stopPropagation(); addToCart(rp); router.push('/shop/cart'); }}
+                                                >
+                                                    <span>Buy Now</span>
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 </div>
 
@@ -1168,7 +1182,7 @@ const ShopPage = () => {
                         {selectedProduct.type === 'tshirt' ? (
                             <TShirtDetailedView
                                 product={selectedProduct}
-                                relatedProducts={allDefaultProducts.filter(p => p.category === 'T-Shirts' && p.id !== selectedProduct.id).slice(0, 4)}
+                                relatedProducts={allDefaultProducts.filter(p => p.category === 'T-Shirts' && p.id !== selectedProduct.id).slice(0, 3)}
                                 onBack={() => setSelectedProduct(null)}
                                 onSelect={(p: any) => {
                                     setSelectedProduct(p);
@@ -1178,7 +1192,7 @@ const ShopPage = () => {
                         ) : (
                             <GenericProductDetailedView
                                 product={selectedProduct}
-                                relatedProducts={allDefaultProducts.filter(p => p.category === selectedProduct.category && p.id !== selectedProduct.id).slice(0, 4)}
+                                relatedProducts={allDefaultProducts.filter(p => p.category === selectedProduct.category && p.id !== selectedProduct.id).slice(0, 3)}
                                 onBack={() => setSelectedProduct(null)}
                                 onSelect={(p: any) => setSelectedProduct(p)}
                             />
@@ -1260,7 +1274,12 @@ const ShopPage = () => {
 
                                     {bestSellerBooksList.length > 0 && (
                                         <div className={styles.productGroup}>
-                                            <h2 className={styles.groupTitle}>Best Seller Books</h2>
+                                            <div className={styles.groupHeader}>
+                                                <h2 className={styles.groupTitle}>Best Seller Books</h2>
+                                                <button className={styles.viewAllBtn} onClick={() => setActiveCategory('Books')}>
+                                                    <span className={styles.viewAllText}>View all ›</span>
+                                                </button>
+                                            </div>
                                             <ProductCarousel
                                                 products={bestSellerBooksList}
                                                 selectedProductId={selectedProduct?.id}
@@ -1270,7 +1289,12 @@ const ShopPage = () => {
                                     )}
                                     {newReleasesList.length > 0 && (
                                         <div className={styles.productGroup}>
-                                            <h2 className={styles.groupTitle}>New Releases</h2>
+                                            <div className={styles.groupHeader}>
+                                                <h2 className={styles.groupTitle}>New Release</h2>
+                                                <button className={styles.viewAllBtn} onClick={() => setActiveCategory('Bags')}>
+                                                    <span className={styles.viewAllText}>View All ›</span>
+                                                </button>
+                                            </div>
                                             <ProductCarousel
                                                 products={newReleasesList}
                                                 selectedProductId={selectedProduct?.id}
@@ -1292,31 +1316,28 @@ const ShopPage = () => {
                                                         <span className={styles.mobileOnly}>Find You Favorite <span className={styles.authorHighlight}>Book Here!</span></span>
                                                     </h2>
                                                     <p className={styles.bannerAuthor}>By <span className={styles.authorHighlight}>The Yoga Institute</span></p>
-                                                    <p className={styles.mobileDescription}>
-                                                        Explore thoughtfully curated books designed to support your learning and deepen your practice. Each title is carefully selected to guide, inspire, and enhance your understanding.
-                                                    </p>
+                                                </div>
+
+                                                <div className={styles.bannerSubject}>
+                                                    <h3 className={styles.bannerBookTitle}>Yoga - Values of Life</h3>
+                                                    <p className={styles.bannerDescription}>Lorem ipsum dolor sit amet consectetur. Aliquam enim nibh sed cursus ultrices at, ac elementum nisi at curabitur lacus nisl. Cum vel eros in nulla id vulputate viverra mattis lacus. In quam tristique rutrum tellus et egestas non sagittis.</p>
                                                 </div>
 
                                                 <div className={styles.bannerStatsRow}>
                                                     <div className={styles.bannerStatItem}>
                                                         <span className={styles.bannerStatNumber}>10K+</span>
-                                                        <span className={styles.bannerStatLabel}>Book Listing</span>
+                                                        <span className={styles.bannerStatLabel}>Book listing</span>
                                                     </div>
                                                     <div className={styles.bannerDivider} />
                                                     <div className={styles.bannerStatItem}>
                                                         <span className={styles.bannerStatNumber}>1K+</span>
-                                                        <span className={styles.bannerStatLabel}>Register User</span>
+                                                        <span className={styles.bannerStatLabel}>Register user</span>
                                                     </div>
                                                     <div className={styles.bannerDivider} />
                                                     <div className={styles.bannerStatItem}>
                                                         <span className={styles.bannerStatNumber}>1200+</span>
-                                                        <span className={styles.bannerStatLabel}>Publications</span>
+                                                        <span className={styles.bannerStatLabel}>applications</span>
                                                     </div>
-                                                </div>
-
-                                                <div className={styles.bannerSubject}>
-                                                    <h3 className={styles.bannerBookTitle}>Yoga - Values of Life</h3>
-                                                    <p className={styles.bannerDescription}>Deepen your understanding of yoga with authentic literature handpicked by The Yoga Institute to support your spiritual journey.</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -1324,7 +1345,12 @@ const ShopPage = () => {
 
                                     {popularProductsList.length > 0 && (
                                         <div className={styles.productGroup}>
-                                            <h2 className={styles.groupTitle}>Popular Products</h2>
+                                            <div className={styles.groupHeader}>
+                                                <h2 className={styles.groupTitle}>Popular Products</h2>
+                                                <button className={styles.viewAllBtn} onClick={() => setActiveCategory('All')}>
+                                                    <span className={styles.viewAllText}>View all ›</span>
+                                                </button>
+                                            </div>
                                             <ProductCarousel
                                                 products={popularProductsList}
                                                 selectedProductId={selectedProduct?.id}
@@ -1334,7 +1360,12 @@ const ShopPage = () => {
                                     )}
                                     {instituteRecommendedList.length > 0 && (
                                         <div className={styles.productGroup}>
-                                            <h2 className={styles.groupTitle}>Institute Recommended</h2>
+                                            <div className={styles.groupHeader}>
+                                                <h2 className={styles.groupTitle}>Institute Recommended</h2>
+                                                <button className={styles.viewAllBtn} onClick={() => setActiveCategory('Books')}>
+                                                    <span className={styles.viewAllText}>View all ›</span>
+                                                </button>
+                                            </div>
                                             <ProductCarousel
                                                 products={instituteRecommendedList}
                                                 selectedProductId={selectedProduct?.id}
