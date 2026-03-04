@@ -81,7 +81,7 @@ const GalleryPage = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // Hero images autoscroll — manual interval, mobile only
+    // Hero images autoscroll â€” manual interval, mobile only
     useEffect(() => {
         const isMobile = windowWidth > 0 && windowWidth < 1024;
         if (isMobile && heroSwiperInstance && !heroSwiperInstance.destroyed) {
@@ -164,50 +164,17 @@ const GalleryPage = () => {
               }
               .hero-mobile-slider .swiper {
                 overflow: visible !important;
-                width: 100%;
               }
               .hero-mobile-slider .swiper-slide {
-                width: 210px !important;
-                height: 267px !important;
+                width: 173px !important;
+                height: 220px !important;
                 transition: all 0.3s ease;
                 display: flex;
                 justify-content: center;
                 align-items: center;
               }
-              
-              @media (min-width: 640px) {
-                .hero-mobile-slider .swiper-slide {
-                  width: 260px !important;
-                  height: 330px !important;
-                }
-              }
-
-              @media (min-width: 768px) {
-                .hero-mobile-slider .swiper-slide {
-                  width: 320px !important;
-                  height: 405px !important;
-                }
-              }
-
-              @media (min-width: 900px) {
-                .hero-mobile-slider .swiper-slide {
-                  width: 360px !important;
-                  height: 457px !important;
-                }
-              }
-
-              @media (min-width: 1024px) {
-                .hero-mobile-slider .swiper-slide {
-                   width: 320px !important;
-                   height: 400px !important;
-                }
-              }
-
               .hero-mobile-slider .swiper-pagination {
                 bottom: 0px !important;
-                left: 50% !important;
-                transform: translateX(-50%) !important;
-                width: auto !important;
               }
               .hero-mobile-slider .swiper-pagination-bullet {
                 background: #FF6347 !important;
@@ -281,7 +248,6 @@ const GalleryPage = () => {
                                 slidesPerView={'auto'}
                                 initialSlide={2}
                                 loop={true}
-                                loopAdditionalSlides={2}
                                 onSwiper={(swiper) => {
                                     heroSwiperRef.current = swiper;
                                     setHeroSwiperInstance(swiper);
@@ -303,8 +269,8 @@ const GalleryPage = () => {
                                 }}
                                 coverflowEffect={{
                                     rotate: 0,
-                                    stretch: 50,
-                                    depth: 100,
+                                    stretch: -20,
+                                    depth: 50,
                                     modifier: 1,
                                     slideShadows: false,
                                 }}
@@ -316,8 +282,8 @@ const GalleryPage = () => {
                                         <div
                                             className={`${styles.imageCardContainer} ${activeIndex === index ? 'active-hero-card' : 'inactive-hero-card'}`}
                                             style={{
-                                                width: '100%',
-                                                height: '100%',
+                                                width: '173px',
+                                                height: '220px',
                                                 position: 'relative',
                                                 left: 'auto',
                                                 top: 'auto',
@@ -406,13 +372,13 @@ const GalleryPage = () => {
                                         Your browser does not support the video tag.
                                     </video>
                                     <button className={styles.closeVideoButton} onClick={closeVideo}>
-                                        ✕
+                                        âœ•
                                     </button>
                                 </div>
                             )}
                         </div>
                         <p className={styles.imageDescription}>{activeTab.description}</p>
-                        <div className={styles.backgroundText}>अष्टांग</div>
+                        <div className={styles.backgroundText}>à¤…à¤·à¥à¤Ÿà¤¾à¤‚à¤—</div>
                     </div>
                 </div>
             </section>
@@ -427,9 +393,9 @@ const GalleryPage = () => {
                         <h3 className={styles.museumTitle}>Museum of Classical Yoga</h3>
                         <div className={styles.museumTextContainer}>
                             <p className={styles.museumDescription}>
-                                The world's first yoga museum, Shri Yogendra Museum of Classical Yoga, defines classical yoga and its ancient and rich history. Inaugurated in 1987, by Shri Giani Zail Singh, President of India, it presents a historical and balanced view of Yoga, and takes you through a journey of it. The museum has an array of indoor and outdoor displays on the History of Yoga, sections on Raja Yoga (with special reference to Patanjali Yoga Sutra), Bhakti Yoga, Mantra Yoga, Tantra Yoga, Kriyas, ancient versus modern structure of Asanas (specially elaborated – through a long and patient study of the Asana structure of The Yoga Institute), Founder Shri Yogendra Ji's historic personal effects and useful yogic tools.
+                                The world's first yoga museum, Shri Yogendra Museum of Classical Yoga, defines classical yoga and its ancient and rich history. Inaugurated in 1987, by Shri Giani Zail Singh, President of India, it presents a historical and balanced view of Yoga, and takes you through a journey of it. The museum has an array of indoor and outdoor displays on the History of Yoga, sections on Raja Yoga (with special reference to Patanjali Yoga Sutra), Bhakti Yoga, Mantra Yoga, Tantra Yoga, Kriyas, ancient versus modern structure of Asanas (specially elaborated â€“ through a long and patient study of the Asana structure of The Yoga Institute), Founder Shri Yogendra Ji's historic personal effects and useful yogic tools.
                             </p>
-                            <div className={styles.museumBgText}>अष्टांग</div>
+                            <div className={styles.museumBgText}>à¤…à¤·à¥à¤Ÿà¤¾à¤‚à¤—</div>
                         </div>
                         <button className={styles.museumBtn}><span>Take a Virtual Tour</span></button>
                     </div>
