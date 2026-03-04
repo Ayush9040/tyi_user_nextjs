@@ -25,11 +25,13 @@ $font-family-primary:
   overflow: hidden; // Restored
   width: 100%;
 
-  // Variant for Corporate/Locate-Us
+  // Variant for Corporate/Locate-Us - ONLY on Desktop
   &.variant-two-tone {
-    background: $tyi-white;
-    box-shadow: none;
-    backdrop-filter: none;
+    @media (min-width: 1024px) {
+      background: $tyi-white;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
   }
 
   // Ensure mobile nav can break out
@@ -99,8 +101,10 @@ $font-family-primary:
   position: relative;
 
   .variant-two-tone & {
-    padding: 12px 60px 12px 24px;
-    background: $tyi-white;
+    @media (min-width: 1024px) {
+      padding: 12px 60px 12px 24px;
+      background: $tyi-white;
+    }
 
     @media (max-width: 1023px) {
       padding: 12px 20px;
@@ -710,6 +714,12 @@ $font-family-primary:
     height: 2px;
     background: $tyi-ink;
     border-radius: 999px;
+
+    .variant-two-tone & {
+      @media (max-width: 1023px) {
+        background: $tyi-highlight;
+      }
+    }
   }
 
   .tyi-header-mobile-scrim {
