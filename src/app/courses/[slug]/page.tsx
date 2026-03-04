@@ -61,6 +61,8 @@ interface CourseData {
     duration?: string
 }
 
+const TESTIMONIAL_CHAR_LIMIT = 150
+
 export default function CourseDetailPage() {
     const params = useParams()
     const slug = params?.slug as string
@@ -72,6 +74,19 @@ export default function CourseDetailPage() {
     const [isCurriculumExpanded, setIsCurriculumExpanded] = useState(false)
     const [isScheduleExpanded, setIsScheduleExpanded] = useState(false)
     const [testimonialPage, setTestimonialPage] = useState(1)
+    const [expandedTestimonials, setExpandedTestimonials] = useState<Set<number>>(new Set())
+
+    const toggleTestimonial = (index: number) => {
+        setExpandedTestimonials(prev => {
+            const next = new Set(prev)
+            if (next.has(index)) {
+                next.delete(index)
+            } else {
+                next.add(index)
+            }
+            return next
+        })
+    }
     const [touchStart, setTouchStart] = useState<number | null>(null)
     const [touchEnd, setTouchEnd] = useState<number | null>(null)
     const [isDragging, setIsDragging] = useState(false)
@@ -89,6 +104,11 @@ export default function CourseDetailPage() {
     const [facilitiesActiveIndex, setFacilitiesActiveIndex] = useState(0)
     const [mentorsActiveIndex, setMentorsActiveIndex] = useState(0)
     const uniqueOfferingsScrollRef = useRef<HTMLDivElement | null>(null)
+    const summaryScrollRef = useRef<HTMLDivElement | null>(null)
+    const journeyScrollRef = useRef<HTMLDivElement | null>(null)
+    const facilitiesScrollRef = useRef<HTMLDivElement | null>(null)
+    const mentorsScrollRef = useRef<HTMLDivElement | null>(null)
+    const testimonialsScrollRef = useRef<HTMLDivElement | null>(null)
     const uniqueOfferingsCardRefs = useRef<HTMLDivElement[]>([])
 
     useEffect(() => {
@@ -391,6 +411,66 @@ export default function CourseDetailPage() {
         setTouchEnd(null)
     }
 
+    const handleUniqueOfferingsScroll = () => {
+        if (uniqueOfferingsScrollRef.current) {
+            const { scrollLeft, clientWidth } = uniqueOfferingsScrollRef.current;
+            const newIndex = Math.round(scrollLeft / clientWidth);
+            if (newIndex !== uniqueOfferingsActiveIndex) {
+                setUniqueOfferingsActiveIndex(newIndex);
+            }
+        }
+    };
+
+    const handleSummaryScroll = () => {
+        if (summaryScrollRef.current) {
+            const { scrollLeft, clientWidth } = summaryScrollRef.current;
+            const newIndex = Math.round(scrollLeft / clientWidth);
+            if (newIndex !== summaryActiveIndex) {
+                setSummaryActiveIndex(newIndex);
+            }
+        }
+    };
+
+    const handleJourneyScroll = () => {
+        if (journeyScrollRef.current) {
+            const { scrollLeft, clientWidth } = journeyScrollRef.current;
+            const newIndex = Math.round(scrollLeft / clientWidth);
+            if (newIndex !== journeyActiveIndex) {
+                setJourneyActiveIndex(newIndex);
+            }
+        }
+    };
+
+    const handleFacilitiesScroll = () => {
+        if (facilitiesScrollRef.current) {
+            const { scrollLeft, clientWidth } = facilitiesScrollRef.current;
+            const newIndex = Math.round(scrollLeft / clientWidth);
+            if (newIndex !== facilitiesActiveIndex) {
+                setFacilitiesActiveIndex(newIndex);
+            }
+        }
+    };
+
+    const handleMentorsScroll = () => {
+        if (mentorsScrollRef.current) {
+            const { scrollLeft, clientWidth } = mentorsScrollRef.current;
+            const newIndex = Math.round(scrollLeft / clientWidth);
+            if (newIndex !== mentorsActiveIndex) {
+                setMentorsActiveIndex(newIndex);
+            }
+        }
+    };
+
+    const handleTestimonialsScroll = () => {
+        if (testimonialsScrollRef.current) {
+            const { scrollLeft, clientWidth } = testimonialsScrollRef.current;
+            const newIndex = Math.round(scrollLeft / clientWidth);
+            if (newIndex !== testimonialPage) {
+                setTestimonialPage(newIndex);
+            }
+        }
+    };
+
     const onWheel = (e: React.WheelEvent) => {
         if (Math.abs(e.deltaY) > 50) {
             if (e.deltaY > 0 && testimonialPage < 2) {
@@ -636,21 +716,13 @@ export default function CourseDetailPage() {
                                 </div>
 
                                 {/* Course Overview Box - Slider for mobile */}
-                                <div
-                                    className={styles.summaryBoxMobileWrapper}
-                                    onTouchStart={(e) => onTouchStart(e, 'summary')}
-                                    onTouchMove={onTouchMove}
-                                    onTouchEnd={onTouchEnd}
-                                    onMouseDown={(e) => onMouseDown(e, 'summary')}
-                                    onMouseMove={onMouseMove}
-                                    onMouseUp={onMouseUp}
-                                    onMouseLeave={onMouseLeave}
-                                >
-                                    <div className={styles.summaryBoxMobileSlider}>
-                                        <div
-                                            className={styles.summaryBoxMobileTrack}
-                                            style={{ transform: `translateX(-${summaryActiveIndex * 50}%)` }}
-                                        >
+                                <div className={styles.summaryBoxMobileWrapper}>
+                                    <div
+                                        className={styles.summaryBoxMobileSlider}
+                                        ref={summaryScrollRef}
+                                        onScroll={handleSummaryScroll}
+                                    >
+                                        <div className={styles.summaryBoxMobileTrack}>
                                             {/* Page 1 (Duration & Teaching Method) */}
                                             <div className={styles.summaryBoxMobilePage}>
                                                 <div className={styles.summaryItemMobile}>
@@ -682,10 +754,20 @@ export default function CourseDetailPage() {
                                     {/* Pagination Dots at bottom right */}
                                     <div className={styles.summaryPaginationDots}>
                                         {[0, 1].map((dot: number) => (
-                                            <div
-                                                key={dot}
+                                            <button
+                                                key={`summary-dot-${dot}`}
                                                 className={`${styles.summaryPaginationDot} ${summaryActiveIndex === dot ? styles.summaryPaginationDotActive : ''}`}
-                                                onClick={() => setSummaryActiveIndex(dot)}
+                                                onClick={() => {
+                                                    if (summaryScrollRef.current) {
+                                                        const container = summaryScrollRef.current;
+                                                        container.scrollTo({
+                                                            left: dot * container.clientWidth,
+                                                            behavior: 'smooth'
+                                                        });
+                                                    }
+                                                }}
+                                                aria-label={`Go to slide ${dot + 1}`}
+                                                aria-current={summaryActiveIndex === dot ? 'true' : 'false'}
                                             />
                                         ))}
                                     </div>
@@ -768,163 +850,178 @@ export default function CourseDetailPage() {
                             </div>
                         ) : (
                             <>
-                                {/* Left Column */}
-                                <div className={styles.leftColumn}>
-                                    {/* Breadcrumbs */}
-                                    <nav className={styles.breadcrumbs}>
-                                        <Link href="/courses">Courses</Link>
-                                        <span className={styles.breadcrumbSeparator}>/</span>
-                                        <Link href="/courses/yoga">Yoga Courses</Link>
-                                        <span className={styles.breadcrumbSeparator}>/</span>
-                                        <span className={styles.breadcrumbActive}>Course Details</span>
-                                    </nav>
+                                {/* Hero Top Row: Text and Video */}
+                                <div className={styles.heroContentRow}>
+                                    <div className={styles.heroTopLeft}>
+                                        {/* Breadcrumbs */}
+                                        <nav className={styles.breadcrumbs}>
+                                            <Link href="/courses">Courses</Link>
+                                            <span className={styles.breadcrumbSeparator}>/</span>
+                                            <Link href="/courses/yoga">Yoga Courses</Link>
+                                            <span className={styles.breadcrumbSeparator}>/</span>
+                                            <span className={styles.breadcrumbActive}>Course Details</span>
+                                        </nav>
 
-                                    {/* Course Title and Description Section */}
-                                    <div className={styles.courseTitleSection}>
-                                        <h1 className={styles.courseTitle}>
-                                            {courseData.title}
-                                        </h1>
-
-                                        {/* Short Description */}
-                                        <p className={styles.shortDescription}>
-                                            {courseData.desc}
-                                        </p>
-                                    </div>
-
-                                    {/* Next Batch Information */}
-                                    <div className={styles.nextBatch}>
-                                        <span className={styles.nextBatchText}>Next Batch: {nextBatchDate}</span>
-                                        <span className={styles.nextBatchSeparator}></span>
-                                        <button
-                                            className={styles.viewAllLink}
-                                            onClick={() => setShowUpcomingDatesModal(true)}
-                                        >
-                                            View all
-                                            <Image
-                                                src="/icons/arrow_tilt.svg"
-                                                alt=""
-                                                width={16}
-                                                height={16}
-                                                className={styles.arrowIcon}
-                                                unoptimized
-                                            />
-                                        </button>
-                                    </div>
-
-                                    {/* Enroll Now Button */}
-                                    <button className={styles.enrollButton}>
-                                        Enroll Now
-                                    </button>
-
-                                    {/* Course Overview Box */}
-                                    <div className={styles.summaryBox}>
-                                        <div className={styles.summaryItem}>
-                                            <div className={styles.summaryLabel}>Duration</div>
-                                            <div className={styles.summaryValue}>{courseDuration}</div>
-                                        </div>
-                                        <div className={styles.summaryDivider}></div>
-                                        <div className={styles.summaryItem}>
-                                            <div className={styles.summaryLabel}>Teaching Method</div>
-                                            <div className={styles.summaryValue}>{teachingMethod}</div>
-                                        </div>
-                                        <div className={styles.summaryDivider}></div>
-                                        <div className={styles.summaryItem}>
-                                            <div className={styles.summaryLabel}>Language</div>
-                                            <div className={styles.summaryValue}>{mainLanguage}</div>
-                                        </div>
-                                        <div className={styles.summaryDivider}></div>
-                                        <div className={styles.summaryItem}>
-                                            <div className={styles.summaryLabel}>Starts from</div>
-                                            <div className={styles.summaryValue}>₹{minFees}</div>
-                                        </div>
-                                    </div>
-
-                                    {/* Navigation Tabs */}
-                                    <div className={styles.tabsContainer}>
-                                        {tabs.map((tab: string) => (
-                                            <button
-                                                key={tab}
-                                                className={`${styles.tab} ${activeTab === tab ? styles.activeTab : ''}`}
-                                                onClick={() => handleTabClick(tab)}
-                                            >
-                                                {tab}
-                                            </button>
-                                        ))}
-                                    </div>
-
-                                    {programDetails && (
-                                        <div id="overview" className={styles.programDetails}>
-                                            <h2 className={styles.programDetailsTitle}>{programDetails?.title || 'Program Details'}</h2>
-                                            <div
-                                                className={styles.programDescription}
-                                                dangerouslySetInnerHTML={{ __html: programDetails?.desc || '' }}
-                                            />
-                                        </div>
-                                    )}
-                                </div>
-
-                                {/* Right Column */}
-                                <div className={styles.rightColumn}>
-                                    {/* Main Image/Video Player */}
-                                    <div className={styles.videoPlayer}>
-                                        <Image
-                                            src={mainBanner}
-                                            alt={courseData.title}
-                                            fill
-                                            className={styles.videoImage}
-                                            priority
-                                        />
-                                    </div>
-
-                                    {/* Sticky Summary Card */}
-                                    <div className={styles.stickyCard}>
-                                        <div className={styles.stickyCardContent}>
-                                            <h2 className={styles.stickyCardTitle}>
+                                        {/* Course Title and Description Section */}
+                                        <div className={styles.courseTitleSection}>
+                                            <h1 className={styles.courseTitle}>
                                                 {courseData.title}
-                                            </h2>
+                                            </h1>
 
-                                            <div className={styles.stickyCardSection}>
-                                                <h3 className={styles.stickyCardSectionTitle}>Course Details:</h3>
-                                                <div className={styles.stickyCardDetails}>
-                                                    <div className={styles.stickyCardItem}>
-                                                        <span className={styles.checkmark}>✔</span>
-                                                        <span>Schedule: {formatScheduleDays(courseData.schedule?.days)} ({courseData.schedule?.timings})</span>
-                                                    </div>
-                                                    <div className={styles.stickyCardItem}>
-                                                        <span className={styles.checkmark}>✔</span>
-                                                        <span>Prerequisites: {courseData.preRequisite || 'None'}</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div className={styles.stickyCardSection}>
-                                                <h3 className={styles.stickyCardSectionTitle}>Fees Details:</h3>
-                                                <div className={styles.feesDetails}>
-                                                    {courseData.fees?.map((fee: any, idx: number) => (
-                                                        <div key={idx} className={styles.feeItem}>
-                                                            <span className={styles.checkmark}>✔</span>
-                                                            <div className={styles.feeItemContent}>
-                                                                <span>{fee.mode}: <span className={styles.feeAmount}>{fee.currency} {fee.amount}/-</span></span>
-                                                                {fee.description && <span className={styles.feeItemSubtext}>{fee.description}</span>}
-                                                            </div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
+                                            {/* Short Description */}
+                                            <p className={styles.shortDescription}>
+                                                {courseData.desc}
+                                            </p>
                                         </div>
 
-                                        <button className={styles.enrolButton}>
-                                            Enrol Now
-                                            <span className={styles.arrowContainer}>
+                                        {/* Next Batch Information */}
+                                        <div className={styles.nextBatch}>
+                                            <span className={styles.nextBatchText}>Next Batch: {nextBatchDate}</span>
+                                            <span className={styles.nextBatchSeparator}>|</span>
+                                            <button
+                                                className={styles.viewAllLink}
+                                                onClick={() => setShowUpcomingDatesModal(true)}
+                                            >
+                                                View all
                                                 <Image
-                                                    src="/icons/arrow-right.svg"
+                                                    src="/icons/arrow_tilt.svg"
                                                     alt=""
                                                     width={16}
                                                     height={16}
-                                                    className={styles.enrolArrow}
+                                                    className={styles.arrowIcon}
+                                                    unoptimized
                                                 />
-                                            </span>
+                                            </button>
+                                        </div>
+
+                                        {/* Enroll Now Button (Top) */}
+                                        <button className={styles.enrollButton}>
+                                            Enroll Now
                                         </button>
+                                    </div>
+
+                                    <div className={styles.heroTopRight}>
+                                        {/* Main Image/Video Player */}
+                                        <div className={styles.videoPlayer}>
+                                            <Image
+                                                src={mainBanner}
+                                                alt={courseData.title}
+                                                fill
+                                                className={styles.videoImage}
+                                                priority
+                                            />
+                                            {/* Play Button Overlay */}
+                                            <div className={styles.playButtonIcon}>
+                                                <svg width="73" height="73" viewBox="0 0 73 73" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <circle cx="36.5" cy="36.5" r="36.5" fill="white" />
+                                                    <path d="M48 36.5L31 46.5V26.5L48 36.5Z" fill="#FF6636" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Hero Bottom Row: Summary/Tabs and Sticky Card */}
+                                <div className={styles.heroContentRow}>
+                                    <div className={styles.heroBottomLeft}>
+                                        {/* Course Overview Box */}
+                                        <div className={styles.summaryBox}>
+                                            <div className={styles.summaryItem}>
+                                                <div className={styles.summaryLabel}>Duration</div>
+                                                <div className={styles.summaryValue}>{courseDuration}</div>
+                                            </div>
+                                            <div className={styles.summaryDivider}></div>
+                                            <div className={styles.summaryItem}>
+                                                <div className={styles.summaryLabel}>Teaching Method</div>
+                                                <div className={styles.summaryValue}>{teachingMethod}</div>
+                                            </div>
+                                            <div className={styles.summaryDivider}></div>
+                                            <div className={styles.summaryItem}>
+                                                <div className={styles.summaryLabel}>Language</div>
+                                                <div className={styles.summaryValue}>{mainLanguage}</div>
+                                            </div>
+                                            <div className={styles.summaryDivider}></div>
+                                            <div className={styles.summaryItem}>
+                                                <div className={styles.summaryLabel}>Starts from</div>
+                                                <div className={styles.summaryValue}>₹{minFees}</div>
+                                            </div>
+                                        </div>
+
+                                        {/* Navigation Tabs */}
+                                        <div className={styles.tabsContainer}>
+                                            {tabs.map((tab: string) => (
+                                                <button
+                                                    key={tab}
+                                                    className={`${styles.tab} ${activeTab === tab ? styles.activeTab : ''}`}
+                                                    onClick={() => handleTabClick(tab)}
+                                                >
+                                                    {tab}
+                                                </button>
+                                            ))}
+                                        </div>
+
+                                        {programDetails && (
+                                            <div id="overview" className={styles.programDetails}>
+                                                <h2 className={styles.programDetailsTitle}>{programDetails?.title || 'Program Details'}</h2>
+                                                <div
+                                                    className={styles.programDescription}
+                                                    dangerouslySetInnerHTML={{ __html: programDetails?.desc || '' }}
+                                                />
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className={styles.heroBottomRight}>
+                                        {/* Sticky Summary Card */}
+                                        <div className={styles.stickyCard}>
+                                            <div className={styles.stickyCardContent}>
+                                                <h2 className={styles.stickyCardTitle}>
+                                                    {courseData.title}
+                                                </h2>
+
+                                                <div className={styles.stickyCardSection}>
+                                                    <h3 className={styles.stickyCardSectionTitle}>Course Details:</h3>
+                                                    <div className={styles.stickyCardDetails}>
+                                                        <div className={styles.stickyCardItem}>
+                                                            <span className={styles.checkmark}>✔</span>
+                                                            <span>Schedule: {formatScheduleDays(courseData.schedule?.days)} ({courseData.schedule?.timings})</span>
+                                                        </div>
+                                                        <div className={styles.stickyCardItem}>
+                                                            <span className={styles.checkmark}>✔</span>
+                                                            <span>Prerequisites: {courseData.preRequisite || 'None'}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div className={styles.stickyCardSection}>
+                                                    <h3 className={styles.stickyCardSectionTitle}>Fees Details:</h3>
+                                                    <div className={styles.feesDetails}>
+                                                        {courseData.fees?.map((fee: any, idx: number) => (
+                                                            <div key={idx} className={styles.feeItem}>
+                                                                <span className={styles.checkmark}>✔</span>
+                                                                <div className={styles.feeItemContent}>
+                                                                    <span>{fee.mode}: <span className={styles.feeAmount}>{fee.currency} {fee.amount}/-</span></span>
+                                                                    {fee.description && <span className={styles.feeItemSubtext}>{fee.description}</span>}
+                                                                </div>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <button className={styles.enrolButton}>
+                                                Enrol Now
+                                                <span className={styles.arrowContainer}>
+                                                    <Image
+                                                        src="/icons/arrow-right.svg"
+                                                        alt=""
+                                                        width={16}
+                                                        height={16}
+                                                        className={styles.enrolArrow}
+                                                    />
+                                                </span>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </>
@@ -942,21 +1039,13 @@ export default function CourseDetailPage() {
                             </p>
 
                             {isMobileUniqueOfferings ? (
-                                <div
-                                    className={styles.uniqueOffersMobileSliderWrapper}
-                                    onTouchStart={(e) => onTouchStart(e, 'unique-offerings')}
-                                    onTouchMove={onTouchMove}
-                                    onTouchEnd={onTouchEnd}
-                                    onMouseDown={(e) => onMouseDown(e, 'unique-offerings')}
-                                    onMouseMove={onMouseMove}
-                                    onMouseUp={onMouseUp}
-                                    onMouseLeave={onMouseLeave}
-                                >
-                                    <div className={styles.uniqueOffersCardsSlider}>
-                                        <div
-                                            className={styles.uniqueOffersSliderTrack}
-                                            style={{ transform: `translateX(-${uniqueOfferingsActiveIndex * 100}%)` }}
-                                        >
+                                <div className={styles.uniqueOffersMobileSliderWrapper}>
+                                    <div
+                                        className={styles.uniqueOffersCardsSlider}
+                                        ref={uniqueOfferingsScrollRef}
+                                        onScroll={handleUniqueOfferingsScroll}
+                                    >
+                                        <div className={styles.uniqueOffersSliderTrack}>
                                             {uniqueOfferings.map((offer: { icon: string; title: string; description: string }, index: number) => (
                                                 <div
                                                     key={`uo-${index}`}
@@ -989,7 +1078,15 @@ export default function CourseDetailPage() {
                                                 key={`uod-${index}`}
                                                 className={`${styles.uniqueOffersIndicator} ${uniqueOfferingsActiveIndex === index ? styles.uniqueOffersIndicatorActive : ''
                                                     }`}
-                                                onClick={() => setUniqueOfferingsActiveIndex(index)}
+                                                onClick={() => {
+                                                    if (uniqueOfferingsScrollRef.current) {
+                                                        const container = uniqueOfferingsScrollRef.current;
+                                                        container.scrollTo({
+                                                            left: index * container.clientWidth,
+                                                            behavior: 'smooth'
+                                                        });
+                                                    }
+                                                }}
                                                 aria-label={`Slide ${index + 1}`}
                                                 aria-current={uniqueOfferingsActiveIndex === index ? 'true' : 'false'}
                                             />
@@ -1332,21 +1429,13 @@ export default function CourseDetailPage() {
                             {/* Three Benefit Cards */}
                             {/* Three Benefit Cards */}
                             {isMobile ? (
-                                <div
-                                    className={styles.journeyMobileSliderWrapper}
-                                    onTouchStart={(e) => onTouchStart(e, 'journey')}
-                                    onTouchMove={onTouchMove}
-                                    onTouchEnd={onTouchEnd}
-                                    onMouseDown={(e) => onMouseDown(e, 'journey')}
-                                    onMouseMove={onMouseMove}
-                                    onMouseUp={onMouseUp}
-                                    onMouseLeave={onMouseLeave}
-                                >
-                                    <div className={styles.journeyMobileSlider}>
-                                        <div
-                                            className={styles.journeyMobileTrack}
-                                            style={{ transform: `translateX(-${journeyActiveIndex * 100}%)` }}
-                                        >
+                                <div className={styles.journeyMobileSliderWrapper}>
+                                    <div
+                                        className={styles.journeyMobileSlider}
+                                        ref={journeyScrollRef}
+                                        onScroll={handleJourneyScroll}
+                                    >
+                                        <div className={styles.journeyMobileTrack}>
                                             {journeyCardsData.map((card: { icon: string; title: string; description: string }, index: number) => (
                                                 <div key={index} className={styles.journeyMobileCard}>
                                                     <div className={styles.journeyMobileCardHeader}>
@@ -1373,7 +1462,15 @@ export default function CourseDetailPage() {
                                             <button
                                                 key={index}
                                                 className={`${styles.journeyDot} ${journeyActiveIndex === index ? styles.activeJourneyDot : ''}`}
-                                                onClick={() => setJourneyActiveIndex(index)}
+                                                onClick={() => {
+                                                    if (journeyScrollRef.current) {
+                                                        const container = journeyScrollRef.current;
+                                                        container.scrollTo({
+                                                            left: index * container.clientWidth,
+                                                            behavior: 'smooth'
+                                                        });
+                                                    }
+                                                }}
                                                 aria-label={`Go to slide ${index + 1}`}
                                             />
                                         ))}
@@ -1508,21 +1605,13 @@ export default function CourseDetailPage() {
                             </div>
                         </div>
                         {isMobile ? (
-                            <div
-                                className={styles.facilitiesMobileSliderWrapper}
-                                onTouchStart={(e) => onTouchStart(e, 'facilities')}
-                                onTouchMove={onTouchMove}
-                                onTouchEnd={onTouchEnd}
-                                onMouseDown={(e) => onMouseDown(e, 'facilities')}
-                                onMouseMove={onMouseMove}
-                                onMouseUp={onMouseUp}
-                                onMouseLeave={onMouseLeave}
-                            >
-                                <div className={styles.facilitiesMobileSlider}>
-                                    <div
-                                        className={styles.facilitiesMobileTrack}
-                                        style={{ transform: `translateX(-${facilitiesActiveIndex * 100}%)` }}
-                                    >
+                            <div className={styles.facilitiesMobileSliderWrapper}>
+                                <div
+                                    className={styles.facilitiesMobileSlider}
+                                    ref={facilitiesScrollRef}
+                                    onScroll={handleFacilitiesScroll}
+                                >
+                                    <div className={styles.facilitiesMobileTrack}>
                                         {facilitiesData.map((facility: any, index: number) => (
                                             <div key={index} className={styles.facilitiesMobileCard}>
                                                 <div className={styles.facilityImageWrapper}>
@@ -1549,7 +1638,15 @@ export default function CourseDetailPage() {
                                         <button
                                             key={index}
                                             className={`${styles.paginationDot} ${facilitiesActiveIndex === index ? styles.activeDot : ''}`}
-                                            onClick={() => setFacilitiesActiveIndex(index)}
+                                            onClick={() => {
+                                                if (facilitiesScrollRef.current) {
+                                                    const container = facilitiesScrollRef.current;
+                                                    container.scrollTo({
+                                                        left: index * container.clientWidth,
+                                                        behavior: 'smooth'
+                                                    });
+                                                }
+                                            }}
                                             aria-label={`Go to slide ${index + 1}`}
                                         />
                                     ))}
@@ -1575,16 +1672,6 @@ export default function CourseDetailPage() {
                                                 <p className={styles.facilityCardDescription}>{facility.description}</p>
                                             </div>
                                         </div>
-                                    ))}
-                                </div>
-                                <div className={styles.facilitiesPagination}>
-                                    {facilitiesData.map((_: any, index: number) => (
-                                        <button
-                                            key={index}
-                                            className={`${styles.paginationDot} ${facilitiesActiveIndex === index ? styles.activeDot : ''}`}
-                                            onClick={() => setFacilitiesActiveIndex(index)}
-                                            aria-label={`Go to slide ${index + 1}`}
-                                        />
                                     ))}
                                 </div>
                             </div>
@@ -1625,21 +1712,13 @@ export default function CourseDetailPage() {
 
                                                 {/* Other Mentors Thumbnails - Moved inside content container */}
                                                 {isMobile ? (
-                                                    <div
-                                                        className={styles.otherMentorsMobileSliderWrapper}
-                                                        onTouchStart={(e) => onTouchStart(e, 'mentors')}
-                                                        onTouchMove={onTouchMove}
-                                                        onTouchEnd={onTouchEnd}
-                                                        onMouseDown={(e) => onMouseDown(e, 'mentors')}
-                                                        onMouseMove={onMouseMove}
-                                                        onMouseUp={onMouseUp}
-                                                        onMouseLeave={onMouseLeave}
-                                                    >
-                                                        <div className={styles.otherMentorsMobileSlider}>
-                                                            <div
-                                                                className={styles.otherMentorsMobileTrack}
-                                                                style={{ transform: `translateX(-${mentorsActiveIndex * 100}%)` }}
-                                                            >
+                                                    <div className={styles.otherMentorsMobileSliderWrapper}>
+                                                        <div
+                                                            className={styles.otherMentorsMobileSlider}
+                                                            ref={mentorsScrollRef}
+                                                            onScroll={handleMentorsScroll}
+                                                        >
+                                                            <div className={styles.otherMentorsMobileTrack}>
                                                                 {mentors.filter((_: any, i: number) => i !== selectedMentor).map((mentor: any, index: number, array: any[]) => {
                                                                     if (index % 2 === 0) {
                                                                         const nextMentor = array[index + 1]
@@ -1686,7 +1765,15 @@ export default function CourseDetailPage() {
                                                                 <button
                                                                     key={index}
                                                                     className={`${styles.paginationDot} ${mentorsActiveIndex === index ? styles.activeDot : ''}`}
-                                                                    onClick={() => setMentorsActiveIndex(index)}
+                                                                    onClick={() => {
+                                                                        if (mentorsScrollRef.current) {
+                                                                            const container = mentorsScrollRef.current;
+                                                                            container.scrollTo({
+                                                                                left: index * container.clientWidth,
+                                                                                behavior: 'smooth'
+                                                                            });
+                                                                        }
+                                                                    }}
                                                                     aria-label={`Go to page ${index + 1}`}
                                                                 />
                                                             ))}
@@ -1736,21 +1823,13 @@ export default function CourseDetailPage() {
                             </p>
 
                             {isMobile ? (
-                                <div
-                                    className={styles.testimonialsMobileSliderWrapper}
-                                    onTouchStart={(e) => onTouchStart(e, 'testimonials')}
-                                    onTouchMove={onTouchMove}
-                                    onTouchEnd={onTouchEnd}
-                                    onMouseDown={(e) => onMouseDown(e, 'testimonials')}
-                                    onMouseMove={onMouseMove}
-                                    onMouseUp={onMouseUp}
-                                    onMouseLeave={onMouseLeave}
-                                >
-                                    <div className={styles.testimonialsMobileSlider}>
-                                        <div
-                                            className={styles.testimonialsMobileTrack}
-                                            style={{ transform: `translateX(-${testimonialPage * 100}%)` }}
-                                        >
+                                <div className={styles.testimonialsMobileSliderWrapper}>
+                                    <div
+                                        className={styles.testimonialsMobileSlider}
+                                        ref={testimonialsScrollRef}
+                                        onScroll={handleTestimonialsScroll}
+                                    >
+                                        <div className={styles.testimonialsMobileTrack}>
                                             {testimonialsData.map((testimonial: any, index: number) => (
                                                 <div key={index} className={styles.testimonialsMobileCard}>
                                                     <div className={styles.testimonialMobileCardInner} style={{ border: '1px solid #FFBE9D', background: '#FDF6F1' }}>
@@ -1767,7 +1846,12 @@ export default function CourseDetailPage() {
                                                         </div>
                                                         <h3 className={styles.testimonialNameMobile}>{testimonial.name}</h3>
                                                         <p className={styles.testimonialTextMobile}>
-                                                            {testimonial.text} <Link href="#" onClick={(e) => e.preventDefault()} className={styles.readMoreLink}>Read More</Link>
+                                                            {testimonial.text.length > TESTIMONIAL_CHAR_LIMIT
+                                                                ? expandedTestimonials.has(index)
+                                                                    ? <>{testimonial.text}{' '}<button onClick={(e) => { e.stopPropagation(); toggleTestimonial(index) }} className={styles.readMoreLink}>Read Less</button></>
+                                                                    : <>{testimonial.text.slice(0, TESTIMONIAL_CHAR_LIMIT)}...{' '}<button onClick={(e) => { e.stopPropagation(); toggleTestimonial(index) }} className={styles.readMoreLink}>Read More</button></>
+                                                                : testimonial.text
+                                                            }
                                                         </p>
                                                     </div>
                                                 </div>
@@ -1779,7 +1863,15 @@ export default function CourseDetailPage() {
                                             <button
                                                 key={index}
                                                 className={`${styles.testimonialDot} ${testimonialPage === index ? styles.activeTestimonialDot : ''}`}
-                                                onClick={() => setTestimonialPage(index)}
+                                                onClick={() => {
+                                                    if (testimonialsScrollRef.current) {
+                                                        const container = testimonialsScrollRef.current;
+                                                        container.scrollTo({
+                                                            left: index * container.clientWidth,
+                                                            behavior: 'smooth'
+                                                        });
+                                                    }
+                                                }}
                                                 aria-label={`Go to testimonial ${index + 1}`}
                                             />
                                         ))}
@@ -1823,7 +1915,12 @@ export default function CourseDetailPage() {
                                                     </div>
                                                     <h3 className={styles.testimonialName}>{testimonial.name}</h3>
                                                     <p className={styles.testimonialText}>
-                                                        {testimonial.text} <Link href="#" onClick={(e) => e.preventDefault()} className={styles.readMoreLink}>Read More</Link>
+                                                        {testimonial.text.length > TESTIMONIAL_CHAR_LIMIT
+                                                            ? expandedTestimonials.has(index)
+                                                                ? <>{testimonial.text}{' '}<button onClick={(e) => { e.stopPropagation(); toggleTestimonial(index) }} className={styles.readMoreLink}>Read Less</button></>
+                                                                : <>{testimonial.text.slice(0, TESTIMONIAL_CHAR_LIMIT)}...{' '}<button onClick={(e) => { e.stopPropagation(); toggleTestimonial(index) }} className={styles.readMoreLink}>Read More</button></>
+                                                            : testimonial.text
+                                                        }
                                                     </p>
                                                 </div>
                                             </div>

@@ -319,14 +319,15 @@
     height: 39px;
     overflow-x: auto;
     overflow-y: hidden;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
 
     &::-webkit-scrollbar {
-        height: 4px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-        background: rgba(0, 0, 0, 0.2);
-        border-radius: 2px;
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
     }
 }
 
@@ -370,7 +371,7 @@
 /* Tab Active */
 .tabActive {
     color: #FF6347;
-    border-bottom: 2px solid #FF6347;
+    // border-bottom: 2px solid #FF6347;
 }
 
 /* Gallery Content */
@@ -1010,8 +1011,9 @@
 
     /* Content Section - Experience Our Facilities */
     .contentSection {
-        padding: 0 24px;
+        padding: 0 16px;
         margin: 40px auto 24px;
+        width: 100%;
     }
 
     .contentContainer {
@@ -1022,24 +1024,38 @@
 
     .headingContainer {
         width: 100%;
-        padding: 0 16px;
+        padding: 0;
     }
 
     .headline {
-        font-size: 32px;
-        line-height: 40px;
-        max-width: 100%;
+        font-size: 36px;
+        line-height: 44px;
+        max-width: 900px;
+        margin: 0 auto;
     }
 
     .descriptionContainer {
         width: 100%;
-        padding: 0 16px;
+        padding: 0;
     }
 
     .contentDescription {
-        font-size: 16px;
-        line-height: 24px;
+        font-size: 18px;
+        line-height: 28px;
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .tabbedGallerySection {
+        padding: 0 16px;
+        margin-bottom: 60px;
+        width: 100%;
+    }
+
+    .tabbedContainer {
+        width: 100%;
         max-width: 100%;
+        gap: 32px;
     }
 
     .tabList {
@@ -1048,57 +1064,62 @@
 
     .tabContainer {
         min-width: 100%;
-        padding: 0 20px;
-        gap: 20px;
+        padding: 0;
+        gap: 24px;
         justify-content: center;
     }
 
     .imageContainer {
         height: auto;
-        height: auto;
-        aspect-ratio: 1236 / 735;
+        aspect-ratio: 16 / 9;
+        margin-bottom: 12px;
     }
 
     /* Museum Section Tablet/Small Desktop Adjustments */
+    .museumSection {
+        padding: 0 16px;
+        margin: 60px auto;
+        width: 100%;
+    }
+
     .museumContainer {
         width: 100%;
-        gap: 30px;
+        gap: 32px;
         align-items: center;
     }
 
     .imageSide {
-        width: 50%;
+        width: 45%;
         height: auto;
         aspect-ratio: 620 / 464;
-        flex: 1;
+        flex: none;
     }
 
     .museumContent {
-        width: 50%;
-        flex: 1;
+        width: 55%;
+        flex: none;
+        gap: 20px;
     }
 
     .museumTitle {
         width: 100%;
-        font-size: 28px;
-        /* Slightly smaller for better fit */
+        font-size: 32px;
         line-height: 1.2;
-        text-align: center;
-        justify-content: center;
+        text-align: left;
+        justify-content: flex-start;
     }
 
     .museumDescription {
         width: 100%;
-        font-size: 16px;
-        /* Optimized readability */
-        line-height: 1.5;
+        font-size: 17px;
+        line-height: 1.6;
     }
 
     .museumBgText {
-        font-size: 80px;
-        left: 0;
-        bottom: 10px;
-        opacity: 0.6;
+        font-size: 90px;
+        left: -10px;
+        bottom: 0px;
+        opacity: 0.5;
     }
 
     /* Photo Albums Section Tablet Adjustments */

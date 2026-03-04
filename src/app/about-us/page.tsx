@@ -796,7 +796,7 @@ export default function AboutUsPage() {
             <div className={styles.instituteImageArea}>
               <div className={styles.instituteImageWrapper}>
                 <Image
-                  src="/about-us/the_yoga_institute.svg"
+                  src="/about-us/the_yoga_institute1.webp"
                   alt="The Yoga Institute outdoor event"
                   fill
                   unoptimized

@@ -164,17 +164,50 @@ const GalleryPage = () => {
               }
               .hero-mobile-slider .swiper {
                 overflow: visible !important;
+                width: 100%;
               }
               .hero-mobile-slider .swiper-slide {
-                width: 173px !important;
-                height: 220px !important;
+                width: 210px !important;
+                height: 267px !important;
                 transition: all 0.3s ease;
                 display: flex;
                 justify-content: center;
                 align-items: center;
               }
+              
+              @media (min-width: 640px) {
+                .hero-mobile-slider .swiper-slide {
+                  width: 260px !important;
+                  height: 330px !important;
+                }
+              }
+
+              @media (min-width: 768px) {
+                .hero-mobile-slider .swiper-slide {
+                  width: 320px !important;
+                  height: 405px !important;
+                }
+              }
+
+              @media (min-width: 900px) {
+                .hero-mobile-slider .swiper-slide {
+                  width: 360px !important;
+                  height: 457px !important;
+                }
+              }
+
+              @media (min-width: 1024px) {
+                .hero-mobile-slider .swiper-slide {
+                   width: 320px !important;
+                   height: 400px !important;
+                }
+              }
+
               .hero-mobile-slider .swiper-pagination {
                 bottom: 0px !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                width: auto !important;
               }
               .hero-mobile-slider .swiper-pagination-bullet {
                 background: #FF6347 !important;
@@ -248,6 +281,7 @@ const GalleryPage = () => {
                                 slidesPerView={'auto'}
                                 initialSlide={2}
                                 loop={true}
+                                loopAdditionalSlides={2}
                                 onSwiper={(swiper) => {
                                     heroSwiperRef.current = swiper;
                                     setHeroSwiperInstance(swiper);
@@ -269,8 +303,8 @@ const GalleryPage = () => {
                                 }}
                                 coverflowEffect={{
                                     rotate: 0,
-                                    stretch: -20,
-                                    depth: 50,
+                                    stretch: 50,
+                                    depth: 100,
                                     modifier: 1,
                                     slideShadows: false,
                                 }}
@@ -282,8 +316,8 @@ const GalleryPage = () => {
                                         <div
                                             className={`${styles.imageCardContainer} ${activeIndex === index ? 'active-hero-card' : 'inactive-hero-card'}`}
                                             style={{
-                                                width: '173px',
-                                                height: '220px',
+                                                width: '100%',
+                                                height: '100%',
                                                 position: 'relative',
                                                 left: 'auto',
                                                 top: 'auto',
