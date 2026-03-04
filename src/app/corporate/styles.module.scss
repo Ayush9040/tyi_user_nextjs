@@ -358,15 +358,24 @@
     flex-direction: row;
     align-items: center;
     padding: 0px;
-    gap: 48px;
+    /* Gap moved to .logoGroup for seamless loop */
     width: max-content;
-    /* Important for marquee */
-    animation: marquee 30s linear infinite;
+    /* Faster 20s for better engagement */
+    animation: marquee 20s linear infinite;
 
     /* Inside auto layout */
     flex: none;
     order: 1;
     flex-grow: 0;
+}
+
+.logoGroup {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+    padding-right: 48px;
+    /* Same as gap to ensure seamless loop */
 }
 
 .logoRow:hover {
@@ -379,8 +388,8 @@
     }
 
     100% {
-        transform: translateX(-50%);
-        /* Slide half the width (the original set) */
+        transform: translateX(-25%);
+        /* Slide one set width (1/4 of total) */
     }
 }
 
@@ -395,9 +404,15 @@
 }
 
 .companyLogo {
-    max-width: 100%;
-    max-height: 100%;
+    height: 48px;
+    width: auto;
+    max-width: 160px;
     object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.companyLogo:hover {
+    transform: scale(1.1);
 }
 
 /* Features Section */
