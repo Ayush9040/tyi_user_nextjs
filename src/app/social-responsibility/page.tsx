@@ -26,7 +26,10 @@ export default function SocialResponsibilityPage() {
               </button>
               <div className={styles.statsContainer}>
                 <div className={styles.statItem}>
-                  <div className={styles.statNumber}>40+</div>
+                  <div className={styles.statNumber}>
+                    <span className={styles.desktopStats}>40L+</span>
+                    <span className={styles.mobileStats}>40+</span>
+                  </div>
                   <div className={styles.statLabel}>Meals Served</div>
                 </div>
                 <div className={styles.statDivider} aria-hidden="true" />
@@ -49,7 +52,7 @@ export default function SocialResponsibilityPage() {
                   fill
                   priority
                   className={styles.heroImage}
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
                 <div className={styles.imageGradient} aria-hidden="true" />
               </div>
@@ -67,14 +70,16 @@ export default function SocialResponsibilityPage() {
                   alt="Annam Brahma initiative - serving meals to communities"
                   fill
                   className={styles.annamBrahmaImage}
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 528px"
                 />
               </div>
             </div>
             <div className={styles.annamBrahmaContent}>
               <h2 className={styles.annamBrahmaHeading}>Annam Brahma</h2>
               <p className={styles.annamBrahmaDescription}>
-                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. Every meal we serve carries the intention to uplift lives and restore hope. Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
+                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit.<br />
+                Every meal we serve carries the intention to uplift lives and restore hope.<br />
+                Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
               </p>
               <div className={styles.annamBrahmaStats}>
                 <div className={styles.annamBrahmaStatItem}>
@@ -94,23 +99,23 @@ export default function SocialResponsibilityPage() {
               </div>
               <div className={styles.annamBrahmaCTAs}>
                 <Link href="#" className={styles.annamBrahmaDonateLink}>
-                  Donate
+                  <span>Donate</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.annamBrahmaArrowIcon}
                     aria-hidden="true"
                   />
                 </Link>
                 <Link href="#" className={styles.annamBrahmaLearnLink}>
-                  Learn more
+                  <span>Learn more</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.annamBrahmaArrowIcon}
                     aria-hidden="true"
                   />
@@ -126,7 +131,7 @@ export default function SocialResponsibilityPage() {
             <div className={styles.policeContent}>
               <h2 className={styles.policeHeading}>Police</h2>
               <p className={styles.policeDescription}>
-                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. Every meal we serve carries the intention to uplift lives and restore hope. Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
+                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. <br /> Every meal we serve carries the intention to uplift lives and restore hope. <br /> Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
               </p>
               <div className={styles.policeStats}>
                 <div className={styles.policeStatItem}>
@@ -146,23 +151,23 @@ export default function SocialResponsibilityPage() {
               </div>
               <div className={styles.policeCTAs}>
                 <Link href="#" className={styles.policeDonateLink}>
-                  Donate
+                  <span>Donate</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.policeArrowIcon}
                     aria-hidden="true"
                   />
                 </Link>
                 <Link href="#" className={styles.policeLearnLink}>
-                  Learn more
+                  <span>Learn more</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.policeArrowIcon}
                     aria-hidden="true"
                   />
@@ -176,7 +181,7 @@ export default function SocialResponsibilityPage() {
                   alt="Police officers participating in wellness programs"
                   fill
                   className={styles.policeImage}
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 528px"
                 />
               </div>
             </div>
@@ -193,14 +198,14 @@ export default function SocialResponsibilityPage() {
                   alt="Truckasana - outdoor fitness and yoga sessions"
                   fill
                   className={styles.truckasanaImage}
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 528px"
                 />
               </div>
             </div>
             <div className={styles.truckasanaContent}>
               <h2 className={styles.truckasanaHeading}>Truckasana</h2>
               <p className={styles.truckasanaDescription}>
-                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. Every meal we serve carries the intention to uplift lives and restore hope. Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
+                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. <br /> Every meal we serve carries the intention to uplift lives and restore hope. <br /> Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
               </p>
               <div className={styles.truckasanaStats}>
                 <div className={styles.truckasanaStatItem}>
@@ -220,23 +225,23 @@ export default function SocialResponsibilityPage() {
               </div>
               <div className={styles.truckasanaCTAs}>
                 <Link href="#" className={styles.truckasanaDonateLink}>
-                  Donate
+                  <span>Donate</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.truckasanaArrowIcon}
                     aria-hidden="true"
                   />
                 </Link>
                 <Link href="#" className={styles.truckasanaLearnLink}>
-                  Learn more
+                  <span>Learn more</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.truckasanaArrowIcon}
                     aria-hidden="true"
                   />
@@ -252,7 +257,7 @@ export default function SocialResponsibilityPage() {
             <div className={styles.transgenderContent}>
               <h2 className={styles.transgenderHeading}>Yoga for Transgender Community</h2>
               <p className={styles.transgenderDescription}>
-                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. Every meal we serve carries the intention to uplift lives and restore hope. Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
+                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. <br /> Every meal we serve carries the intention to uplift lives and restore hope. <br /> Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
               </p>
               <div className={styles.transgenderStats}>
                 <div className={styles.transgenderStatItem}>
@@ -272,23 +277,23 @@ export default function SocialResponsibilityPage() {
               </div>
               <div className={styles.transgenderCTAs}>
                 <Link href="#" className={styles.transgenderDonateLink}>
-                  Donate
+                  <span>Donate</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.transgenderArrowIcon}
                     aria-hidden="true"
                   />
                 </Link>
                 <Link href="#" className={styles.transgenderLearnLink}>
-                  Learn more
+                  <span>Learn more</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.transgenderArrowIcon}
                     aria-hidden="true"
                   />
@@ -302,7 +307,7 @@ export default function SocialResponsibilityPage() {
                   alt="Yoga for Transgender Community - wellness and empowerment"
                   fill
                   className={styles.transgenderImage}
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 528px"
                   priority
                 />
               </div>
@@ -320,15 +325,14 @@ export default function SocialResponsibilityPage() {
                   alt="Yoga for Special need kids - inclusive wellness programs"
                   fill
                   className={styles.specialKidsImage}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  priority
+                  sizes="(max-width: 1024px) 100vw, 528px"
                 />
               </div>
             </div>
             <div className={styles.specialKidsContent}>
               <h2 className={styles.specialKidsHeading}>Yoga for Special need kids</h2>
               <p className={styles.specialKidsDescription}>
-                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. Every meal we serve carries the intention to uplift lives and restore hope. Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
+                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. <br /> Every meal we serve carries the intention to uplift lives and restore hope. <br /> Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
               </p>
               <div className={styles.specialKidsStats}>
                 <div className={styles.specialKidsStatItem}>
@@ -348,23 +352,23 @@ export default function SocialResponsibilityPage() {
               </div>
               <div className={styles.specialKidsCTAs}>
                 <Link href="#" className={styles.specialKidsDonateLink}>
-                  Donate
+                  <span>Donate</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.specialKidsArrowIcon}
                     aria-hidden="true"
                   />
                 </Link>
                 <Link href="#" className={styles.specialKidsLearnLink}>
-                  Learn more
+                  <span>Learn more</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.specialKidsArrowIcon}
                     aria-hidden="true"
                   />
@@ -380,7 +384,7 @@ export default function SocialResponsibilityPage() {
             <div className={styles.treesPlantationContent}>
               <h2 className={styles.treesPlantationHeading}>Trees Plantation</h2>
               <p className={styles.treesPlantationDescription}>
-                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. Every meal we serve carries the intention to uplift lives and restore hope. Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
+                Annambramha is more than an initiative — it is a movement rooted in compassion, service, and the belief that food is a fundamental right, not a privilege. Since 2018, we have been committed to ensuring that sattvik, wholesome meals reach those who need them the most. With over 40 lakh meals served to date, our journey continues with dignity, care, and an unwavering resolve to nourish both body and spirit. <br /> Every meal we serve carries the intention to uplift lives and restore hope. <br /> Our mission is driven by the simple yet powerful belief that nourishment can transform communities.
               </p>
               <div className={styles.treesPlantationStats}>
                 <div className={styles.treesPlantationStatItem}>
@@ -400,23 +404,23 @@ export default function SocialResponsibilityPage() {
               </div>
               <div className={styles.treesPlantationCTAs}>
                 <Link href="#" className={styles.treesPlantationDonateLink}>
-                  Donate
+                  <span>Donate</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.treesPlantationArrowIcon}
                     aria-hidden="true"
                   />
                 </Link>
                 <Link href="#" className={styles.treesPlantationLearnLink}>
-                  Learn more
+                  <span>Learn more</span>
                   <Image
                     src="/icons/arrow_tilt.svg"
                     alt=""
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     className={styles.treesPlantationArrowIcon}
                     aria-hidden="true"
                   />
@@ -430,7 +434,7 @@ export default function SocialResponsibilityPage() {
                   alt="Trees Plantation - environmental sustainability and community growth"
                   fill
                   className={styles.treesPlantationImage}
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 528px"
                 />
               </div>
             </div>

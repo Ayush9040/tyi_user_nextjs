@@ -54,7 +54,8 @@
     gap: 60px;
     width: 1240px;
     max-width: 1440px;
-    height: 723px;
+    height: auto;
+    min-height: 723px;
     flex: none;
     order: 0;
     flex-grow: 0;
@@ -88,7 +89,8 @@
     gap: 24px;
     width: 1144px;
     max-width: 1200px;
-    height: 326.89px;
+    height: auto;
+    min-height: 326.89px;
     flex: none;
     order: 0;
     flex-grow: 0;
@@ -119,7 +121,7 @@
     align-items: center;
     padding: 0px 36.06px 0.89px 36.05px;
     width: 1144px;
-    height: 68.89px;
+    height: auto;
     flex: none;
     order: 0;
     align-self: stretch;
@@ -140,7 +142,8 @@
 
 .mainHeading {
     width: 1071.89px;
-    height: 68px;
+    height: auto;
+    min-height: 68px;
     font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 700;
@@ -206,7 +209,7 @@
     align-items: center;
     padding: 0px 7.3px 0px 7.28px;
     width: 1008.58px;
-    height: 96px;
+    height: auto;
     flex: none;
     order: 0;
     flex-grow: 0;
@@ -227,7 +230,8 @@
 
 .description {
     width: 994px;
-    height: 96px;
+    height: auto;
+    min-height: 96px;
     font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 400;
@@ -321,9 +325,11 @@
     order: 3;
     flex-grow: 0;
     transition: background 0.2s;
+    text-decoration: none;
 
     &:hover {
         background: darken(#FF6347, 5%);
+        text-decoration: none;
     }
 
     @media (max-width: 1023px) {
@@ -379,6 +385,27 @@
     flex: none;
     order: 1;
     flex-grow: 0;
+
+    &.interactiveHeader {
+        cursor: pointer;
+        transition: opacity 0.2s;
+
+        &:hover {
+            opacity: 0.8;
+
+            .addressText {
+                color: #FF6347;
+            }
+
+            .hqIconFrame {
+
+                img,
+                svg {
+                    opacity: 1;
+                }
+            }
+        }
+    }
 }
 
 .ctaText {
@@ -950,7 +977,8 @@
 
 .phoneText {
     width: 476px;
-    height: 28px;
+    height: auto;
+    // height: 28px;
     font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 400;
@@ -964,6 +992,16 @@
     align-self: stretch;
     flex-grow: 0;
     margin: 0;
+
+    a {
+        color: #404040;
+        text-decoration: none;
+        transition: color 0.2s;
+
+        &:hover {
+            color: #FF6347;
+        }
+    }
 
     @media (min-width: 1024px) and (max-width: 1240px) {
         width: 100%;
@@ -992,7 +1030,7 @@
 
 .emailText {
     width: 476px;
-    height: 28px;
+    height: auto;
     font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 400;
@@ -1000,12 +1038,21 @@
     line-height: 28px;
     display: flex;
     align-items: center;
-    color: #FF6347;
-    text-decoration: none;
     flex: none;
     order: 2;
     align-self: stretch;
     flex-grow: 0;
+
+    a {
+        color: #FF6347;
+        text-decoration: none;
+        transition: opacity 0.2s;
+
+        &:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+    }
 
     @media (min-width: 1024px) and (max-width: 1240px) {
         width: 100%;
@@ -1678,6 +1725,16 @@
     word-break: break-all;
     overflow-wrap: break-word;
 
+    a {
+        color: #404040;
+        text-decoration: none;
+        transition: color 0.2s;
+
+        &:hover {
+            color: #FF6347;
+        }
+    }
+
     @media (max-width: 768px) {
         font-size: 14px;
         line-height: 22px;
@@ -1699,6 +1756,12 @@
     margin: 0;
     word-break: break-all;
     overflow-wrap: break-word;
+    transition: opacity 0.2s;
+
+    &:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+    }
 
     @media (max-width: 768px) {
         font-size: 14px;
@@ -2051,6 +2114,11 @@
 
                     &:hover {
                         background: #FF4D31;
+                    }
+
+                    &:disabled {
+                        opacity: 0.6;
+                        cursor: not-allowed;
                     }
                 }
             }

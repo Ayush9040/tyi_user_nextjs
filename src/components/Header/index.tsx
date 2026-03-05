@@ -289,8 +289,11 @@ const ActionButtons = ({ className }: { className?: string }) => (
 )
 
 const Header = () => {
+  const pathname = usePathname();
+  const isSpecialPage = pathname?.startsWith('/corporate') || pathname?.startsWith('/locate-us');
+
   return (
-    <header className="tyi-header" role="banner">
+    <header className={`tyi-header ${isSpecialPage ? 'variant-two-tone' : ''}`} role="banner">
       <div className="tyi-header-inner">
         {/* First Row: Quick Links Only */}
         <div className="tyi-header-quick-links-row">

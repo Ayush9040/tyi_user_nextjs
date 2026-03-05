@@ -83,8 +83,8 @@ const CorporatePage = () => {
                         <h2 className={styles.trustedTitle}>Trusted by the best</h2>
                     </div>
                     <div className={styles.logoRow}>
-                        {[...Array(2)].map((_, listIdx) => (
-                            <React.Fragment key={listIdx}>
+                        {[...Array(4)].map((_, listIdx) => (
+                            <div key={listIdx} className={styles.logoGroup}>
                                 {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
                                     <div key={`${listIdx}-${i}`} className={styles.logoContainer}>
                                         <img
@@ -94,7 +94,7 @@ const CorporatePage = () => {
                                         />
                                     </div>
                                 ))}
-                            </React.Fragment>
+                            </div>
                         ))}
                     </div>
                 </section>

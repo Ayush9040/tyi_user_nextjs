@@ -39,9 +39,65 @@ const branchesData = {
 
 export default function LocateUs() {
     const [activeTab, setActiveTab] = useState('India');
+    const [email, setEmail] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
 
-    const handleGetDirections = () => {
-        window.open('https://www.google.com/maps/dir/?api=1&destination=The+Yoga+Institute+Santacruz+East+Mumbai', '_blank');
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const handleNewsletterSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        const trimmedEmail = email.trim();
+
+        if (!trimmedEmail) {
+            setError('Please enter your email address.');
+            setSuccessMessage('');
+            return;
+        }
+
+        if (!emailPattern.test(trimmedEmail)) {
+            setError('Your email address is not correct.');
+            setSuccessMessage('');
+            return;
+        }
+
+        setError('');
+        setSuccessMessage('');
+        setIsSubmitting(true);
+
+        try {
+            const response = await fetch(
+                'https://tyi-test.theyogainstitute.org/auth-api/v2/ali/newslettermail',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: trimmedEmail }),
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error('Request failed');
+            }
+
+            setEmail('');
+            setSuccessMessage('Thanks for subscribing!');
+        } catch (err) {
+            setError('Something went wrong. Please try again.');
+            setSuccessMessage('');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+
+
+    const handleMapSearch = (address: string) => {
+        window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, '_blank');
     };
 
     return (
@@ -69,7 +125,12 @@ export default function LocateUs() {
                                 Visiting Hours: <span>Mon - Fri | 8:00 AM - 06:00 PM</span>
                             </p>
 
-                            <button className={styles.ctaButton}>
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&destination=The+Yoga+Institute+Santacruz+East+Mumbai"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.ctaButton}
+                            >
                                 <div className={styles.buttonContentWrapper}>
                                     <div className={styles.buttonIcon}>
                                         <Image
@@ -84,7 +145,7 @@ export default function LocateUs() {
                                         <span className={styles.ctaText}>Get Directions</span>
                                     </div>
                                 </div>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
@@ -119,7 +180,7 @@ export default function LocateUs() {
                                         </div>
 
                                         <div className={styles.addressDetailWrapper}>
-                                            <div className={styles.hqInfoRow}>
+                                            <div className={`${styles.hqInfoRow} ${styles.interactiveHeader}`} onClick={() => handleMapSearch('The Yoga Institute Santacruz East Mumbai')}>
                                                 <div className={styles.hqIconFrame}>
                                                     <Image
                                                         src="/locate-us/icon/navigationarrow.svg"
@@ -145,9 +206,9 @@ export default function LocateUs() {
                                                     />
                                                 </div>
                                                 <div className={styles.hqInfoTextContainer}>
-                                                    <p className={styles.phoneText}>
-                                                        011-35009463, +91-9599904455
-                                                    </p>
+                                                    <div className={styles.phoneText}>
+                                                        <a href="tel:011-35009463">011-35009463</a>, <a href="tel:+91-9599904455">+91-9599904455</a>
+                                                    </div>
                                                 </div>
                                             </div>
 
@@ -161,9 +222,9 @@ export default function LocateUs() {
                                                     />
                                                 </div>
                                                 <div className={styles.hqInfoTextContainer}>
-                                                    <a href="#" className={styles.emailText}>
-                                                        hello@theyogainstitute.org
-                                                    </a>
+                                                    <div className={styles.emailText}>
+                                                        <a href="mailto:hello@theyogainstitute.org">hello@theyogainstitute.org</a>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -209,7 +270,7 @@ export default function LocateUs() {
                     <div className={styles.officeGridFrame}>
                         <div className={styles.officeGridWrapper}>
                             {branchesData[activeTab as keyof typeof branchesData]?.map((branch, index) => (
-                                <div key={index} className={styles.officeCard}>
+                                <div key={index} className={styles.officeCard} onClick={() => handleMapSearch(`${branch.city} ${branch.address}`)}>
                                     <div className={styles.cardHeadingFrame}>
                                         <h3 className={styles.cardCityName}>{branch.city}</h3>
                                         <div className={styles.hoverArrowIcon}>
@@ -246,7 +307,14 @@ export default function LocateUs() {
                                             />
                                         </div>
                                         <div className={styles.cardInfoTextContainer}>
-                                            <p className={styles.cardPhoneText}>{branch.phone}</p>
+                                            <div className={styles.cardPhoneText} onClick={(e) => e.stopPropagation()}>
+                                                {branch.phone.split(',').map((phone, idx) => (
+                                                    <React.Fragment key={idx}>
+                                                        <a href={`tel:${phone.trim()}`} className={styles.phoneLink}>{phone.trim()}</a>
+                                                        {idx < branch.phone.split(',').length - 1 && ', '}
+                                                    </React.Fragment>
+                                                ))}
+                                            </div>
                                         </div>
                                     </div>
 
@@ -260,7 +328,13 @@ export default function LocateUs() {
                                             />
                                         </div>
                                         <div className={styles.cardInfoTextContainer}>
-                                            <a href={`#`} className={styles.cardEmailLink}>{branch.email}</a>
+                                            <a
+                                                href={`mailto:${branch.email}`}
+                                                className={styles.cardEmailLink}
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                {branch.email}
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
@@ -277,13 +351,36 @@ export default function LocateUs() {
                         <div className={styles.formContent}>
                             <h2 className={styles.newsletterTitle}>Subscribe to our Free Monthly e-newsletter</h2>
                             <p className={styles.newsletterSubtext}>Sign up today Writing copy is time-consuming and difficult. Headlime&apos;s artificial intelligence can take your thoughts.</p>
-                            <div className={styles.formGroup}>
+                            <form onSubmit={handleNewsletterSubmit} className={styles.formGroup}>
                                 <div className={styles.inputWrapper}>
-                                    <input type="email" placeholder="Enter your email" className={styles.emailInput} />
+                                    <input
+                                        type="email"
+                                        placeholder="Enter your email"
+                                        className={styles.emailInput}
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        aria-label="Email address"
+                                    />
+                                    {error && (
+                                        <p className={styles.errorMessage} style={{ color: '#FF6347', fontSize: '12px', marginTop: '4px' }}>
+                                            {error}
+                                        </p>
+                                    )}
+                                    {successMessage && (
+                                        <p className={styles.successMessage} style={{ color: '#28a745', fontSize: '12px', marginTop: '4px' }}>
+                                            {successMessage}
+                                        </p>
+                                    )}
                                     <p className={styles.formDescription}>Weekly newsletter only. No spam, unsubscribe at any time.</p>
                                 </div>
-                                <button className={styles.subscribeBtn}>Subscribe Now</button>
-                            </div>
+                                <button
+                                    type="submit"
+                                    className={styles.subscribeBtn}
+                                    disabled={isSubmitting}
+                                >
+                                    {isSubmitting ? 'Subscribing...' : 'Subscribe Now'}
+                                </button>
+                            </form>
                         </div>
                         <div className={styles.newsletterImageWrapper}>
                             <Image

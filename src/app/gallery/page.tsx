@@ -64,6 +64,60 @@ const tabsData = [
 
 const GalleryPage = () => {
     const [activeTabId, setActiveTabId] = useState('hostels');
+    const [email, setEmail] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const handleNewsletterSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        const trimmedEmail = email.trim();
+
+        if (!trimmedEmail) {
+            setError('Please enter your email address.');
+            setSuccessMessage('');
+            return;
+        }
+
+        if (!emailPattern.test(trimmedEmail)) {
+            setError('Your email address is not correct.');
+            setSuccessMessage('');
+            return;
+        }
+
+        setError('');
+        setSuccessMessage('');
+        setIsSubmitting(true);
+
+        try {
+            const response = await fetch(
+                'https://tyi-test.theyogainstitute.org/auth-api/v2/ali/newslettermail',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: trimmedEmail }),
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error('Request failed');
+            }
+
+            setEmail('');
+            setSuccessMessage('Thanks for subscribing!');
+        } catch (err) {
+            setError('Something went wrong. Please try again.');
+            setSuccessMessage('');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
     const [isVideoVisible, setIsVideoVisible] = useState(false);
     const [isMounted, setIsMounted] = useState(false);
     const [windowWidth, setWindowWidth] = useState(0);
@@ -81,7 +135,7 @@ const GalleryPage = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // Hero images autoscroll — manual interval, mobile only
+    // Hero images autoscroll â€” manual interval, mobile only
     useEffect(() => {
         const isMobile = windowWidth > 0 && windowWidth < 1024;
         if (isMobile && heroSwiperInstance && !heroSwiperInstance.destroyed) {
@@ -372,13 +426,13 @@ const GalleryPage = () => {
                                         Your browser does not support the video tag.
                                     </video>
                                     <button className={styles.closeVideoButton} onClick={closeVideo}>
-                                        ✕
+                                        âœ•
                                     </button>
                                 </div>
                             )}
                         </div>
                         <p className={styles.imageDescription}>{activeTab.description}</p>
-                        <div className={styles.backgroundText}>अष्टांग</div>
+                        <div className={styles.backgroundText}>à¤…à¤·à¥à¤Ÿà¤¾à¤‚à¤—</div>
                     </div>
                 </div>
             </section>
@@ -393,9 +447,9 @@ const GalleryPage = () => {
                         <h3 className={styles.museumTitle}>Museum of Classical Yoga</h3>
                         <div className={styles.museumTextContainer}>
                             <p className={styles.museumDescription}>
-                                The world's first yoga museum, Shri Yogendra Museum of Classical Yoga, defines classical yoga and its ancient and rich history. Inaugurated in 1987, by Shri Giani Zail Singh, President of India, it presents a historical and balanced view of Yoga, and takes you through a journey of it. The museum has an array of indoor and outdoor displays on the History of Yoga, sections on Raja Yoga (with special reference to Patanjali Yoga Sutra), Bhakti Yoga, Mantra Yoga, Tantra Yoga, Kriyas, ancient versus modern structure of Asanas (specially elaborated – through a long and patient study of the Asana structure of The Yoga Institute), Founder Shri Yogendra Ji's historic personal effects and useful yogic tools.
+                                The world's first yoga museum, Shri Yogendra Museum of Classical Yoga, defines classical yoga and its ancient and rich history. Inaugurated in 1987, by Shri Giani Zail Singh, President of India, it presents a historical and balanced view of Yoga, and takes you through a journey of it. The museum has an array of indoor and outdoor displays on the History of Yoga, sections on Raja Yoga (with special reference to Patanjali Yoga Sutra), Bhakti Yoga, Mantra Yoga, Tantra Yoga, Kriyas, ancient versus modern structure of Asanas (specially elaborated â€“ through a long and patient study of the Asana structure of The Yoga Institute), Founder Shri Yogendra Ji's historic personal effects and useful yogic tools.
                             </p>
-                            <div className={styles.museumBgText}>अष्टांग</div>
+                            <div className={styles.museumBgText}>à¤…à¤·à¥à¤Ÿà¤¾à¤‚à¤—</div>
                         </div>
                         <button className={styles.museumBtn}><span>Take a Virtual Tour</span></button>
                     </div>
@@ -444,13 +498,36 @@ const GalleryPage = () => {
                         <div className={styles.formContent}>
                             <h2 className={styles.newsletterTitle}>Subscribe to our Free Monthly e-newsletter</h2>
                             <p className={styles.newsletterSubtext}>Sign up today Writing copy is time-consuming and difficult. Headlime's artificial intelligence can take your thoughts.</p>
-                            <div className={styles.formGroup}>
+                            <form onSubmit={handleNewsletterSubmit} className={styles.formGroup}>
                                 <div className={styles.inputWrapper}>
-                                    <input type="email" placeholder="Enter your email" className={styles.emailInput} />
+                                    <input
+                                        type="email"
+                                        placeholder="Enter your email"
+                                        className={styles.emailInput}
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        aria-label="Email address"
+                                    />
+                                    {error && (
+                                        <p className={styles.errorMessage} style={{ color: '#FF6347', fontSize: '12px', marginTop: '4px' }}>
+                                            {error}
+                                        </p>
+                                    )}
+                                    {successMessage && (
+                                        <p className={styles.successMessage} style={{ color: '#28a745', fontSize: '12px', marginTop: '4px' }}>
+                                            {successMessage}
+                                        </p>
+                                    )}
                                     <p className={styles.formDescription}>Weekly newsletter only. No spam, unsubscribe at any time.</p>
                                 </div>
-                                <button className={styles.subscribeBtn}>Subscribe Now</button>
-                            </div>
+                                <button
+                                    type="submit"
+                                    className={styles.subscribeBtn}
+                                    disabled={isSubmitting}
+                                >
+                                    {isSubmitting ? 'Subscribing...' : 'Subscribe Now'}
+                                </button>
+                            </form>
                         </div>
                         <div className={styles.newsletterImageWrapper}>
                             <Image

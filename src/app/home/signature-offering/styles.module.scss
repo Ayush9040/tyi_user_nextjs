@@ -107,6 +107,88 @@ $font-family-decorative: 'Joti One', serif;
   gap: 23px;
 }
 
+// Tabs Styles
+.tabsContainer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+  width: 100%;
+}
+
+.tabButton {
+  padding: 8px 20px;
+  border: 1px solid #E0E0E0;
+  border-radius: 24px;
+  background: #FFFFFF;
+  color: #666666;
+  font-family: $font-family;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #F5F5F5;
+  }
+
+  &.activeTab {
+    background: #BC4F31; // Using the rust color from corporate style
+    color: #FFFFFF;
+    border-color: #BC4F31;
+  }
+}
+
+// Mobile Content Container
+.mobileContentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.mobileHeadersList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.mobileHeaderItem {
+  width: 100%;
+  padding: 0;
+  background: #FFFFFF;
+  border: 1px solid #F0F0F0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &.mobileHeaderActive {
+    background: #FFF4E6;
+    border-color: #DEB887;
+  }
+}
+
+.mobileActiveContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  animation: signatureFadeIn 0.4s ease-out;
+}
+
+@keyframes signatureFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 // Mobile Accordion Container (< 768px)
 .mobileAccordionContainer {
   width: 100%;
@@ -519,7 +601,7 @@ $font-family-decorative: 'Joti One', serif;
   color: $signature-decorative-text;
   pointer-events: none;
   z-index: 10;
-   // Hide on mobile
+  // Hide on mobile
   opacity: 0.9; // Make it visible but not too strong
 }
 
@@ -702,9 +784,11 @@ $font-family-decorative: 'Joti One', serif;
     padding: 60px 80px;
     padding-bottom: 0px;
   }
+
   .content {
     gap: 64px;
   }
+
   .imageWrapper {
     width: 100%;
     max-width: 100%; // layout_P3RXTE width (exact)

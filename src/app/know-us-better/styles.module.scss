@@ -36,7 +36,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   width: 100%;
   background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 50%);
   // padding-top: 40px;
-  padding-bottom: 50px;
+  // padding-bottom: 50px;
   padding-left: 24px;
   padding-right: 24px;
   display: flex;
@@ -132,7 +132,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .taglineText {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -146,7 +146,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .heading {
-  font-family: 'Inter', $font-family;
+  // font-family: 'Inter', $font-family;
   font-weight: 700;
   font-style: normal;
   font-size: 48px;
@@ -163,30 +163,42 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
   @media (max-width: 1023px) {
-    font-family: 'Inter', $font-family;
+    // font-family: 'Inter', $font-family;
     font-weight: 700;
-    font-style: normal; // Bold is achieved through font-weight: 700
+    font-style: normal;
     font-size: 32px;
-    line-height: 100%;
+    line-height: 39px;
     letter-spacing: 0%;
     text-align: center;
     vertical-align: middle;
-    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: 'pnum' on, 'lnum' on;
     width: 100%;
     max-width: 100%;
     height: auto;
-    padding: 0 24px;
+    padding: 0 16px;
     opacity: 1;
   }
 
   @media (max-width: 767px) {
     font-size: 32px;
-    line-height: 100%;
+    line-height: 39px;
+  }
+
+  @media (max-width: 375px) {
+    font-size: 28px;
+    line-height: 34px;
+    padding: 0 12px;
+  }
+
+  @media (max-width: 320px) {
+    font-size: 24px;
+    line-height: 30px;
+    padding: 0 8px;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
     font-size: 32px;
-    line-height: 100%;
+    line-height: 39px;
   }
 
   @media (min-width: 1024px) {
@@ -580,7 +592,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .instituteHeading {
-  font-family: 'Inter', $font-family;
+  // font-family: 'Inter', $font-family;
   font-weight: 700;
   font-style: normal;
   font-size: 45.75px;
@@ -766,7 +778,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .legacyTitle {
-  font-family: 'Inter', $font-family;
+  // font-family: 'Inter', $font-family;
   font-size: 32px;
   font-weight: 700;
   font-style: normal;
@@ -1062,7 +1074,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .legacyName {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-size: 32px;
   font-weight: 700;
   line-height: 1.2;
@@ -1077,7 +1089,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .legacyRole {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1129,7 +1141,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
 // Mobile Name - Only visible on responsive breakpoints
 .legacyNameMobile {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-weight: 700;
   line-height: 1.2;
   color: $about-text-primary;
@@ -1161,7 +1173,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
 // Mobile Role - Only visible on responsive breakpoints
 .legacyRoleMobile {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1176,7 +1188,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .legacyParagraph {
-  font-family: 'Inter', $font-family;
+  // font-family: 'Inter', $font-family;
   font-size: 16px;
   line-height: 1.7;
   color: #0D0D0D;
@@ -1622,12 +1634,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    line-height: 1.2;
-    font-family: Inter;
-    font-weight: 700;
-    font-size: 32px;
-    leading-trim: NONE;
     line-height: 100%;
+    font-size: 32px;
     letter-spacing: 0%;
     text-align: center;
     vertical-align: middle;
@@ -1637,7 +1645,10 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (min-width: 1024px) {
-    font-size: 40px;
+    font-size: 45.7461px;
+    line-height: 125.5%;
+    letter-spacing: 0.03em;
+    text-align: center;
     flex-direction: row;
   }
 }
@@ -3562,7 +3573,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .factHeading {
-  font-family: 'Inter', $font-family;
+  // font-family: 'Inter', $font-family;
   font-size: 24px;
   font-weight: 700;
   color: #000000;
@@ -4014,7 +4025,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   width: 100%;
   background: linear-gradient(180deg, #FFE7D1 0%, #FFFFFF 50%);
   // padding-top: 40px;
-  padding-bottom: 50px;
+  // padding-bottom: 50px;
   padding-left: 24px;
   padding-right: 24px;
   display: flex;
@@ -4099,7 +4110,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .taglineText {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -4113,7 +4124,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .heading {
-  font-family: 'Inter', $font-family;
+  // font-family: 'Inter', $font-family;
   font-weight: 700;
   font-style: normal;
   font-size: 48px;
@@ -4130,30 +4141,42 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   // Responsive breakpoints (s, m, l mobile) - max-width: 1023px
   @media (max-width: 1023px) {
-    font-family: 'Inter', $font-family;
+    // font-family: 'Inter', $font-family;
     font-weight: 700;
-    font-style: normal; // Bold is achieved through font-weight: 700
+    font-style: normal;
     font-size: 32px;
-    line-height: 100%;
+    line-height: 39px;
     letter-spacing: 0%;
     text-align: center;
     vertical-align: middle;
-    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: 'pnum' on, 'lnum' on;
     width: 100%;
     max-width: 100%;
     height: auto;
-    padding: 0 24px;
+    padding: 0 16px;
     opacity: 1;
   }
 
   @media (max-width: 767px) {
     font-size: 32px;
-    line-height: 100%;
+    line-height: 39px;
+  }
+
+  @media (max-width: 375px) {
+    font-size: 28px;
+    line-height: 34px;
+    padding: 0 12px;
+  }
+
+  @media (max-width: 320px) {
+    font-size: 24px;
+    line-height: 30px;
+    padding: 0 8px;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
     font-size: 32px;
-    line-height: 100%;
+    line-height: 39px;
   }
 
   @media (min-width: 1024px) {
@@ -4302,12 +4325,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   background-color: #FFFFFF;
   display: flex;
   flex-direction: column;
-  padding: 0 24px 60px 24px;
-  gap: 30px; // Gap 30px as requested
+  padding: 30px 16px 20px 16px;
+  gap: 30px;
   opacity: 1;
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    padding: 0 24px 70px 24px;
+    padding: 40px 24px 30px 24px;
   }
 
   @media (min-width: 1024px) {
@@ -4326,7 +4349,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 24px;
   align-items: stretch;
 
   @media (min-width: 1024px) {
@@ -4463,9 +4486,10 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   // Small breakpoint (mobile)
   @media (max-width: 767px) {
-    height: 250px;
-    min-height: 250px;
+    height: 333px;
+    min-height: 333px;
     max-width: 100%;
+    border-radius: 16px;
   }
 
   // Medium breakpoint (tablet)
@@ -4506,7 +4530,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .instituteHeading {
-  font-family: 'Inter', $font-family;
+  // font-family: 'Inter', $font-family;
   font-weight: 700;
   font-style: normal;
   font-size: 45.75px;
@@ -4523,9 +4547,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 767px) {
     width: 100%;
     height: auto;
-    font-size: 28px; // Reduced to fit on one line
-    line-height: 125%;
-    white-space: nowrap;
+    font-size: 28px;
+    line-height: 34px;
+    text-align: center;
+    color: #141414;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -4563,9 +4591,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 767px) {
     width: 100%;
     height: auto;
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 14px;
+    line-height: 20px;
     text-align: justify;
+    font-weight: 400;
+    color: #404040;
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -4602,7 +4632,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   transform: rotate(0deg);
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    gap: 30px;
+    gap: 24px;
   }
 
   @media (min-width: 1024px) {
@@ -4625,6 +4655,16 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   letter-spacing: 0%;
   text-align: justify;
 
+  @media (max-width: 767px) {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: #404040;
+    display: flex;
+    align-items: center;
+    text-align: justify;
+  }
+
   @media (min-width: 768px) and (max-width: 1023px) {
     font-size: 18px;
     line-height: 28px;
@@ -4642,17 +4682,17 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 .legacySection {
   width: 100%;
   background: linear-gradient(180deg, #FFF4E9 0%, #FFF4E9 100%);
-  padding: 40px 24px 60px 24px;
+  padding: 30px 16px;
   min-height: 728px;
   display: flex;
   flex-direction: column;
-  gap: 35px;
+  gap: 60px;
   opacity: 1;
   transform: rotate(0deg);
   overflow: hidden;
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    padding: 50px 24px 70px 24px;
+    padding: 40px 24px 70px 24px;
     gap: 35px;
   }
 
@@ -4667,12 +4707,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
 .legacyHeader {
   width: 100%;
-  max-width: 1280px; // Width 1280 as requested
+  max-width: 1280px;
   margin: 0 auto;
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 16px;
   align-items: center;
 
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -4685,12 +4725,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .legacyTitle {
-  font-family: 'Inter', $font-family;
+  // font-family: 'Inter', $font-family;
   font-size: 32px;
   font-weight: 700;
   font-style: normal;
-  line-height: 100%;
-  color: #1A1A1A;
+  line-height: 39px;
+  color: #0D0D0D;
   margin: 0;
   text-align: center;
   vertical-align: middle;
@@ -4717,8 +4757,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
 .legacySubtitle {
   font-family: 'Inter', $font-family;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 24px;
   color: #262626;
   margin: 0;
   max-width: 800px;
@@ -4745,12 +4785,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 .exploreMoreLink {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: $font-family;
-  font-size: 16px;
-  font-weight: 500;
+  gap: 4px;
+  font-family: 'Inter', $font-family;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17px;
   color: #FF6347;
-  text-decoration: none;
+  text-decoration: underline;
   transition: opacity 0.2s;
 
   &:hover {
@@ -4810,7 +4851,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 24px;
   position: absolute;
   top: 0;
   left: 0;
@@ -4894,11 +4935,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   display: block;
   opacity: 1;
   transform: rotate(0deg);
-  border-radius: 20px;
+  border-radius: 8px;
 
   // Responsive breakpoints (s, m, l) - Handle image sizing
   @media (max-width: 767px) {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 343 / 374;
     height: auto;
     max-width: 100%;
   }
@@ -4955,7 +4996,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
   opacity: 1;
   transform: rotate(0deg);
 
@@ -4981,7 +5022,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .legacyName {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-size: 32px;
   font-weight: 700;
   line-height: 1.2;
@@ -4996,22 +5037,21 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 }
 
 .legacyRole {
-  font-family: $font-family;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  // font-family: 'Inter', $font-family;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
   text-transform: uppercase;
+  font-feature-settings: 'pnum' on, 'lnum' on;
   color: #FF6347;
   margin: 0;
 
-  @media (min-width: 768px) {
-    font-size: 13px;
-  }
-
   @media (min-width: 1024px) {
     grid-area: role;
-    font-size: 14px;
-    align-self: flex-start; // Ensure role aligns to top
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 22px;
+    align-self: flex-start;
   }
 }
 
@@ -5041,6 +5081,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     padding: 0 16px;
   }
 
+  @media (max-width: 767px) {
+    margin-top: 0;
+    gap: 6px;
+  }
+
   @media (min-width: 1024px) {
     display: none;
   }
@@ -5048,64 +5093,67 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
 // Mobile Name - Only visible on responsive breakpoints
 .legacyNameMobile {
-  font-family: $font-family;
+  // font-family: 'Inter', $font-family;
   font-weight: 700;
-  line-height: 1.2;
-  color: $about-text-primary;
+  line-height: 29px;
+  color: #1C1C1C;
   margin: 0;
   text-align: center;
-  white-space: nowrap !important; // Force single line - higher specificity
   display: inline-block;
   width: auto;
   min-width: 0;
-  max-width: calc(100% - 16px); // Account for container padding
-  overflow: visible;
-  font-size: 20px; // Smaller base font for small mobile
+  max-width: 100%;
+  font-size: 24px;
 
-  // Small mobile (max-width: 767px)
-  @media (max-width: 480px) {
-    font-size: 18px; // Very small screens
-  }
-
-  @media (min-width: 481px) and (max-width: 767px) {
-    font-size: 22px; // Small mobile
-  }
-
-  // Medium breakpoint (tablet)
   @media (min-width: 768px) and (max-width: 1023px) {
     font-size: 36px;
     max-width: 100%;
+    line-height: 1.2;
   }
 }
 
 // Mobile Role - Only visible on responsive breakpoints
 .legacyRoleMobile {
-  font-family: $font-family;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  // font-family: 'Inter', $font-family;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
   text-transform: uppercase;
+  font-feature-settings: 'pnum' on, 'lnum' on;
   color: #FF6347;
   margin: 0;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  white-space: nowrap;
 
-  @media (min-width: 768px) and (max-width: 1023px) {
+  @media (max-width: 480px) {
     font-size: 13px;
+  }
+
+  @media (max-width: 375px) {
+    font-size: 12px;
+  }
+
+  @media (max-width: 320px) {
+    font-size: 11px;
   }
 }
 
 .legacyParagraph {
-  font-family: 'Inter', $font-family;
+  // font-family: 'Inter', $font-family;
   font-size: 16px;
-  line-height: 1.7;
-  color: #0D0D0D;
+  line-height: 24px;
+  color: #676767;
   margin: 0;
   font-weight: 400;
   letter-spacing: 0%;
   opacity: 1;
   transform: rotate(0deg);
   width: 100%;
-  text-align: justify;
+  text-align: center;
 
   @media (min-width: 768px) and (max-width: 1023px) {
     font-size: 18px;
@@ -5131,12 +5179,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 .readMoreLink {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: $font-family;
-  font-size: 16px;
+  gap: 4px;
+  font-family: 'Inter', $font-family;
+  font-size: 12px;
   font-weight: 700;
-  color: #1A1A1A;
-  text-decoration: none;
+  line-height: 15px;
+  color: #0D0D0D;
+  text-decoration: underline;
   margin-top: 8px;
   transition: opacity 0.2s;
   width: fit-content;
@@ -5177,30 +5226,43 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   // }
 }
 
+.legacyPagination {
+  width: 100%;
+  max-width: 1440px;
+  margin: 30px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+
+  @media (min-width: 1024px) {
+    margin: 30px auto 0;
+    gap: 12px;
+    padding-top: 20px;
+  }
+}
+
 .paginationDot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  background-color: rgba(255, 255, 255, 0.5);
-  cursor: pointer;
+  width: 6px;
+  height: 6px;
   padding: 0;
-  transition: all 0.2s;
+  border: none;
+  border-radius: 50%;
+  background-color: #C7C7C7;
+  cursor: pointer;
+  transition: all 0.3s ease;
 
   &[aria-pressed="true"] {
-    background-color: #FF6347;
-    border-color: #FF6347;
-    width: 12px;
-    height: 12px;
-  }
-
-  &:hover {
-    opacity: 0.7;
+    width: 10px;
+    height: 10px;
+    background-color: #BC4F31;
+    border-color: #BC4F31;
   }
 
   @media (min-width: 768px) {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
 
     &[aria-pressed="true"] {
       width: 14px;
