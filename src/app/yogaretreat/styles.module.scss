@@ -579,12 +579,16 @@
 }
 
 .paginationDots {
-    display: flex;
+    display: none; // Hidden on desktop
     flex-direction: row;
     justify-content: center;
     align-items: center;
     gap: 6px;
     margin-top: 10px;
+
+    @media (max-width: 768px) {
+        display: flex;
+    }
 }
 
 .dot {
@@ -806,33 +810,27 @@
 /* Facilities Section */
 .facilitiesSection {
     width: 100%;
-    padding: 60px 80px;
+    padding: 40px 80px; // Figma: 40px 80px
     background: #FFFFFF;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 32px;
-
-    @media (max-width: 1024px) {
-        padding: 40px 32px;
-    }
+    align-items: flex-start;
+    gap: 24px; // Corrected to Figma gap spec
 
     @media (max-width: 768px) {
         padding: 30px 16px;
-        gap: 32px;
+        align-items: center;
+        gap: 24px;
     }
 }
 
 .facilitiesGrid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr); // 3 cols on desktop
     gap: 30px;
     width: 100%;
     max-width: 1281px;
-
-    @media (max-width: 1024px) {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    align-self: center;
 
     @media (max-width: 768px) {
         display: flex;
@@ -847,10 +845,6 @@
         &::-webkit-scrollbar {
             display: none;
         }
-    }
-
-    @media (max-width: 640px) {
-        // Handled by 768px flex layout for mobile
     }
 }
 
@@ -876,42 +870,18 @@
 }
 
 .facilityContent {
+    flex: 1;
     padding: 16px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
     text-align: center;
-    gap: 12px;
+    gap: 8px;
     position: relative;
 
-    &::before,
-    &::after {
-        content: '';
-        position: absolute;
-        width: 43.82px;
-        height: 27px;
-        background-image: url('/yoga-retreat/icon/lotusicon.svg');
-        background-size: contain;
-        background-repeat: no-repeat;
-        top: 8px; // Flanking the title in web view (adjusted up)
-        opacity: 0.6;
-    }
-
-    &::before {
-        left: 0;
-    }
-
-    &::after {
-        right: 0;
-    }
-
     @media (max-width: 768px) {
-        padding: 16px;
-
-        &::before,
-        &::after {
-            top: 20px; // Adjustment for mobile view
-        }
+        padding: 12px 16px;
     }
 }
 
@@ -922,11 +892,36 @@
     line-height: 24px;
     color: #000000;
     margin: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+        content: '';
+        width: 52px;
+        height: 27px;
+        background-image: url('/yoga-retreat/icon/lotusicon.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        opacity: 0.6;
+        flex-shrink: 0;
+    }
 
     @media (max-width: 768px) {
-        font-size: 20px;
-        line-height: 24px;
+        font-size: 16px;
+        line-height: 20px;
         text-align: center;
+        white-space: nowrap;
+
+        &::before,
+        &::after {
+            width: 36px;
+            height: 20px;
+        }
     }
 }
 
@@ -946,10 +941,49 @@
     }
 }
 
+/* Shared section header used by Facilities and Retreats sections */
+.sectionHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 1281px;
+    text-align: center;
+    align-self: center;
+}
+
+.sectionTitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 28px; // Figma Heading 2
+    line-height: 34px;
+    text-align: center;
+    color: #000000;
+    margin: 0;
+    width: 100%;
+}
+
+.sectionDesc {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 26px;
+    text-align: center;
+    color: #333333;
+    margin: 0;
+    width: 100%;
+
+    @media (max-width: 768px) {
+        font-size: 16px;
+        line-height: 22px;
+    }
+}
+
 /* What Makes Us Special Section */
 .specialSectionOuter {
     width: 100%;
-    padding: 100px 80px;
+    padding: 40px 80px; // Corrected to Figma spec
     background: #FFFFFF;
     user-select: text;
 
@@ -958,65 +992,104 @@
     }
 
     @media (max-width: 768px) {
-        padding: 40px 16px;
+        padding: 30px 16px;
     }
 }
 
 .specialSection {
+    box-sizing: border-box;
     width: 100%;
-    max-width: 1280px;
+    max-width: 1281px;
     margin: 0 auto;
+    background: #FFFAF4;
+    border: 1px solid #D9D9D9;
+    border-radius: 16px;
+    padding: 32px 30px;
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    justify-content: center;
+    align-items: center;
+    gap: 24px; // Figma: 24px gap between heading and content
+
+    @media (max-width: 768px) {
+        padding: 0px;
+        background: transparent;
+        border: none;
+        gap: 24px;
+    }
 }
 
 .specialSectionHeader {
     width: 100%;
-    text-align: left;
+    text-align: center;
 }
 
 .specialTitle {
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    font-size: 32px;
-    line-height: 38px;
+    font-size: 28px; // Figma Heading 3
+    line-height: 34px;
     color: #000000;
     margin: 0;
 
     @media (max-width: 768px) {
         font-size: 24px;
         line-height: 29px;
+        color: #1D2026;
+        text-align: center;
     }
 }
 
 .specialMainContainer {
     display: flex;
     flex-direction: row;
-    gap: 48px;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 65px; // Figma Section gap
     width: 100%;
+    max-width: 1280px;
 
-    @media (max-width: 1024px) {
+    @media (max-width: 768px) {
         flex-direction: column;
-        gap: 32px;
+        gap: 24px;
     }
 }
 
 .specialMainContent {
-    flex: 1;
+    width: 471px; // Figma Container Width
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    justify-content: center;
+
+    @media (max-width: 768px) {
+        width: 100%;
+    }
 }
 
 .mobileFeaturedWrapper {
     display: none;
 
-    @media (max-width: 1024px) {
+    @media (max-width: 768px) {
         display: block;
         width: 100%;
-        height: 300px;
+        height: 297px;
         position: relative;
+        background: #ECF0F3;
+        border: 1px solid #D0DFE6;
+        border-bottom: none;
+        border-radius: 16px 16px 0px 0px;
+        overflow: hidden;
+
+        .featuredImage {
+            object-fit: cover;
+            width: 138% !important;
+            height: 104% !important;
+            max-width: none !important;
+            position: absolute;
+            left: -12.61%;
+            top: -4.38%;
+        }
     }
 }
 
@@ -1040,68 +1113,104 @@
 .highlightsList {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 0; // Figma: items stack with no gap
     width: 100%;
 }
 
 .highlightItem {
-    padding: 20px;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid transparent;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    border: 1px solid transparent;
-    border-radius: 12px;
+    align-items: flex-start;
+    height: 84px; // Figma: inactive item height
     cursor: pointer;
     transition: all 0.3s ease;
-    background: #FFFFFF;
+    background: transparent;
+    width: 100%;
 
     &:hover {
-        background: #F9F9F9;
+        background: rgba(0, 0, 0, 0.02);
     }
 
     &.active {
-        background: #FFF9F3;
-        border-color: #FF6347;
+        background: #FFF4E6; // Figma: Light/Color/Background/04
+        border: 1px solid #DEB887; // Figma: Light/Color/Brand/accent
+        padding: 24px;
+        gap: 12px; // Figma: 12px gap between title row and description
+        height: auto; // Allow growth
+        min-height: 156px;
 
         .highlightTitle {
-            color: #FF6347;
+            color: #0D0D0D; // Figma: Light/Color/Text/02
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 22px;
         }
 
         .highlightDesc {
-            display: block;
+            display: flex;
+            padding-left: 52px; // Figma: 0px 0px 0px 52px (icon width 36 + gap 16)
+            color: #1A1A1A;
+            font-size: 14px;
+            line-height: 20px;
         }
     }
 
-    @media (max-width: 1024px) {
-        border: none; // Completely remove vertical list borders
-        border-radius: 20px;
+    @media (max-width: 768px) {
+        border-radius: 16px;
         overflow: hidden;
         padding: 0;
         background: transparent;
         gap: 0;
+        height: auto;
+        min-height: 72px;
+        border: none;
 
         &.active {
-            border: none;
+            padding: 0;
+            background: #FFF4E6;
+            border: 1px solid #DEB887;
+            border-radius: 16px;
+            margin-bottom: 24px;
 
             .highlightTextWrapper {
-                background: #FFF3E5;
                 padding: 24px;
+                gap: 12px;
+                background: #FFF4E6;
+                border-radius: 0 0 16px 16px;
             }
-
-            .highlightTitle {
-                color: #000000;
-                font-weight: 700;
-                font-size: 16px; // Slightly smaller to help fit 1 line
-                white-space: nowrap; // Force single line
-            }
-        }
-
-        &:not(.active) {
-            padding: 12px 0;
 
             .highlightTitle {
                 font-size: 16px;
-                white-space: nowrap; // Force single line
+                line-height: 22px;
+                font-weight: 600;
+                color: #0D0D0D;
+            }
+
+            .highlightDesc {
+                font-size: 14px;
+                line-height: 20px;
+                display: block;
+                padding-left: 52px;
+                color: #1A1A1A;
+            }
+
+        }
+
+        &:not(.active) {
+            padding: 0;
+            margin-bottom: 8px;
+
+            .highlightTextWrapper {
+                padding: 12px 0;
+            }
+
+            .highlightTitle {
+                font-size: 14px;
+                line-height: 28px;
+                color: #1A1A1A;
             }
 
             .highlightDesc {
@@ -1114,9 +1223,10 @@
 .highlightTextWrapper {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 0; // No gap; spacing handled by parent gap in active state
+    width: 100%;
 
-    @media (max-width: 1024px) {
+    @media (max-width: 768px) {
         padding: 12px 16px;
     }
 }
@@ -1125,51 +1235,54 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 12px; // Slightly smaller gap for mobile
+    gap: 16px; // Figma: 16px gap between icon and title
     width: 100%;
-    overflow: hidden; // Ensure no bleed from nowrap
+    overflow: hidden;
 }
 
 .iconCircle {
-    width: 38px; // Slightly smaller icon to save space
-    height: 38px;
-    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #ECF0F3; // Default Figma background for icon
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .highlightTitle {
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    font-size: 18px;
-    line-height: 22px;
-    color: #000000;
+    font-size: 14px; // Figma: Headline/H 2, Semibold (inactive default)
+    line-height: 28px; // Figma: 28px for inactive items
+    color: #1A1A1A; // Figma: inactive text color
     margin: 0;
-    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    font-feature-settings: 'pnum' on, 'lnum' on;
 }
 
 .highlightDesc {
     font-family: 'Inter', sans-serif;
     font-weight: 400;
-    font-size: 14px;
-    line-height: 22px;
-    color: #333333;
+    font-size: 16px; // Figma: Body/B 1, Regular - Large-16px
+    line-height: 24px; // Figma: or 150%
+    color: #1A1A1A;
     margin: 0;
-    padding-left: 60px;
-    display: none;
+    padding-left: 52px; // Figma: aligned with text after icon (36px icon + 16px gap)
+    display: none; // Hidden by default; shown in active state
+    align-items: center;
+    font-feature-settings: 'pnum' on, 'lnum' on;
 
-    @media (max-width: 1024px) {
+    @media (max-width: 768px) {
         padding-left: 0;
-        color: #262626;
-        line-height: 24px;
+        display: block; // Toggled by parent active state
     }
 
-    @media (min-width: 1025px) {
+    @media (min-width: 769px) {
         .active & {
-            display: block;
+            display: flex;
         }
     }
 }
@@ -1180,7 +1293,7 @@
     @media (max-width: 1024px) {
         display: flex;
         justify-content: center;
-        width: 100%;
+        padding-left: 0;
         margin-top: 24px;
     }
 }
@@ -1189,45 +1302,60 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
     font-family: 'Inter', sans-serif;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 16px;
-    line-height: 19px;
-    color: #FF6347;
+    line-height: 16px;
+    color: #111827;
     text-decoration: underline;
     cursor: pointer;
 
     svg {
-        width: 20px;
-        height: 20px;
+        width: 24px;
+        height: 24px;
+        color: #111827;
+    }
+
+    @media (max-width: 768px) {
+        justify-content: center;
     }
 }
 
 
 .desktopImageContainer {
-    flex: 1;
+    width: 683px; // Figma Specification
+    height: 564px; // Figma Specification
+    background: #ECF0F3;
+    border: 1px solid #D0DFE6; // Figma Border
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
     display: flex;
+    align-items: center;
+    justify-content: center;
 
-    @media (max-width: 1024px) {
+    @media (max-width: 768px) {
         display: none;
     }
 }
 
 .desktopImageWrapper {
     width: 100%;
-    height: 600px;
+    height: 100%;
     position: relative;
-    border-radius: 24px;
     overflow: hidden;
-    border: 1px solid #D9D9D9;
 }
 
 .specialImage {
-    object-fit: cover;
-    user-select: auto;
-    -webkit-user-drag: auto;
-    pointer-events: auto;
+    object-fit: cover !important;
+    height: 637px !important; // Figma: image 7 height
+    width: 140% !important; // Figma: left -19.97%, right -20.12% (~140% total)
+    max-width: none !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
 }
 
 /* FAQ Section */
