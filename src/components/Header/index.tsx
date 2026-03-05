@@ -243,7 +243,7 @@ import { useCart } from '@/context/CartContext';
 
 const QuickLinksRow = ({ className }: { className?: string }) => {
   const pathname = usePathname();
-  const isShop = pathname?.startsWith('/shop') || pathname === '/shop';
+  const isShop = pathname?.startsWith('/shop') || pathname === '/shop' || pathname?.startsWith('/yogaretreat');
   const { cartCount } = useCart();
 
   return (

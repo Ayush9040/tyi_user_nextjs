@@ -70,8 +70,17 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
+    width: 100%;
     height: auto;
-    padding: 30px 16px;
+    padding: 32px 16px;
+    gap: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    max-width: 100%;
+    margin: 0 auto;
   }
 }
 
@@ -92,6 +101,10 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     flex-direction: column;
     height: auto;
     padding: 0;
+    width: 100%;
+    max-width: 343px;
+    gap: 24px;
+    align-items: flex-start;
   }
 }
 
@@ -119,16 +132,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    position: relative;
-    width: 100%;
-    max-width: 95%;
-    left: 0;
-    top: 0;
-    height: auto;
-    gap: 24px;
-    align-items: center;
-    text-align: center;
-    padding: 0;
+    display: contents;
   }
 }
 
@@ -174,12 +178,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: auto;
-    justify-content: center;
     font-size: 32px;
     line-height: 39px;
     text-align: center;
+    justify-content: center;
+    align-self: center;
+    order: 1;
   }
 }
 
@@ -203,12 +209,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: auto;
-    justify-content: center;
     font-size: 14px;
     line-height: 20px;
     text-align: center;
+    justify-content: center;
+    align-self: center;
+    order: 3;
   }
 }
 
@@ -255,11 +263,15 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 68px;
+    height: auto;
+    gap: 8px;
+    display: flex;
+    flex-direction: row;
     justify-content: center;
-    flex-wrap: nowrap;
-    gap: 9px;
+    align-items: center;
+    padding: 0;
+    order: 1;
+    margin-top: 8px;
   }
 }
 
@@ -310,6 +322,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 32px;
     line-height: 39px;
+    font-weight: 700;
   }
 }
 
@@ -326,6 +339,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     font-size: 15px;
     line-height: 24px;
     color: #141414;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -338,15 +353,19 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   margin: 0;
 
   @media (max-width: 1023px) {
-    height: 67.69px;
-    width: 0.38px;
+    width: 1px;
+    height: 48px;
+    background-color: #404040;
     display: block;
+    transform: none;
+    flex: none;
+    border: none;
   }
 }
 
 .imageArea {
   position: absolute;
-  width: 720.23px;
+  width: 730px;
   height: 658px;
   left: 719.77px;
   top: 0px;
@@ -362,10 +381,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     position: relative;
     width: 100%;
-    max-width: 95%;
-    height: 480px;
+    max-width: 343px;
+    height: 260px;
     left: 0;
-    margin: 0;
+    margin: 32px auto 0;
+    padding: 0;
+    order: 2;
   }
 }
 
@@ -393,7 +414,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   height: 100%;
   left: 0;
   top: 0;
-  background: linear-gradient(270deg, rgba(255, 255, 255, 0) 65.03%, #FFFFFF 98.1%);
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0) 75%, #FFFFFF 100%);
   pointer-events: none;
   z-index: 1;
 
@@ -417,7 +438,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    padding: 60px 24px;
+    padding: 60px 16px;
     height: auto;
   }
 }
@@ -434,11 +455,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     flex-direction: column;
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: auto;
     gap: 24px;
     align-items: center;
     padding: 0;
+    margin: 0 auto;
   }
 }
 
@@ -450,9 +472,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 480px;
-    order: 1;
+    max-width: 343px;
+    height: 333px;
+    order: 2;
   }
 }
 
@@ -486,13 +508,6 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    width: 100%;
-    max-width: 95%;
-    height: auto;
-    align-items: center;
-    text-align: center;
-    gap: 24px;
-    order: 2;
     display: contents;
   }
 }
@@ -512,7 +527,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     font-size: 28px;
     line-height: 34px;
     text-align: center;
-    order: 0;
+    order: 1;
+    width: 100%;
+    max-width: 343px;
   }
 }
 
@@ -532,7 +549,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     line-height: 20px;
     text-align: justify;
     height: auto;
-    order: 2;
+    order: 3;
   }
 }
 
@@ -606,6 +623,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 32px;
     line-height: 39px;
+    font-weight: 700;
     justify-content: center;
   }
 }
@@ -622,6 +640,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 15px;
     line-height: 24px;
+    white-space: nowrap;
   }
 }
 
@@ -631,9 +650,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   background-color: #404040;
 
   @media (max-width: 1023px) {
-    height: 67.69px;
-    width: 0.38px;
+    height: 48px;
+    width: 1px;
     display: block;
+    background-color: #404040;
+    flex: none;
+    border: none;
+    transform: none;
   }
 }
 
@@ -650,11 +673,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: 24px;
     justify-content: center;
-    order: 3;
+    order: 5;
     margin: 0;
+    gap: 24px;
   }
 }
 
@@ -729,7 +753,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    padding: 60px 24px;
+    padding: 60px 16px;
     height: auto;
   }
 }
@@ -746,11 +770,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     flex-direction: column;
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: auto;
     gap: 24px;
     align-items: center;
     padding: 0;
+    margin: 0 auto;
   }
 }
 
@@ -769,13 +794,6 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    width: 100%;
-    max-width: 95%;
-    height: auto;
-    align-items: center;
-    text-align: center;
-    gap: 24px;
-    order: 2;
     display: contents;
   }
 }
@@ -790,7 +808,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     width: 100%;
     max-width: 95%;
     height: 480px;
-    order: 1;
+    order: 2;
   }
 }
 
@@ -827,7 +845,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     font-size: 28px;
     line-height: 34px;
     text-align: center;
-    order: 0;
+    order: 1;
+    width: 100%;
+    max-width: 343px;
   }
 }
 
@@ -847,7 +867,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     line-height: 20px;
     text-align: justify;
     height: auto;
-    order: 2;
+    order: 3;
+    width: 100%;
+    max-width: 343px;
   }
 }
 
@@ -866,12 +888,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 68.03px;
+    max-width: 343px;
+    height: auto;
     justify-content: center;
     flex-wrap: nowrap;
     gap: 9px;
     order: 4;
+    margin-top: 6px;
   }
 }
 
@@ -920,7 +943,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     font-size: 32px;
-    line-height: 40px;
+    line-height: 39px;
+    font-weight: 700;
   }
 }
 
@@ -936,6 +960,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 16px;
     line-height: 24px;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -945,9 +971,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   background-color: #404040;
 
   @media (max-width: 1023px) {
-    height: 67.69px;
-    width: 0.38px;
+    height: 48px;
+    width: 1px;
     display: block;
+    background-color: #404040;
+    flex: none;
+    border: none;
+    transform: none;
   }
 }
 
@@ -964,11 +994,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: 24px;
     justify-content: center;
-    order: 3;
+    order: 5;
     margin: 0;
+    gap: 24px;
   }
 }
 
@@ -1039,7 +1070,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   justify-content: center;
 
   @media (max-width: 1023px) {
-    padding: 60px 24px;
+    padding: 60px 16px;
     height: auto;
   }
 }
@@ -1056,11 +1087,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     flex-direction: column;
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: auto;
     gap: 24px;
     align-items: center;
     padding: 0;
+    margin: 0 auto;
   }
 }
 
@@ -1074,7 +1106,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     width: 100%;
     max-width: 95%;
     height: 480px;
-    order: 1;
+    order: 2;
   }
 }
 
@@ -1111,13 +1143,6 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    width: 100%;
-    max-width: 95%;
-    height: auto;
-    align-items: center;
-    text-align: center;
-    gap: 24px;
-    order: 2;
     display: contents;
   }
 }
@@ -1134,10 +1159,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   font-feature-settings: 'pnum' on, 'lnum' on;
 
   @media (max-width: 1023px) {
-    font-size: 32px;
-    line-height: 39px;
+    font-size: 28px;
+    line-height: 34px;
     text-align: center;
-    order: 0;
+    order: 1;
+    width: 100%;
+    max-width: 343px;
   }
 }
 
@@ -1157,7 +1184,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     line-height: 20px;
     text-align: justify;
     height: auto;
-    order: 2;
+    order: 3;
+    width: 100%;
+    max-width: 343px;
   }
 }
 
@@ -1176,12 +1205,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 68.03px;
+    max-width: 343px;
+    height: auto;
     justify-content: center;
     flex-wrap: nowrap;
     gap: 9px;
     order: 4;
+    margin-top: 6px;
   }
 }
 
@@ -1231,6 +1261,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 32px;
     line-height: 39px;
+    font-weight: 700;
     justify-content: center;
   }
 }
@@ -1247,6 +1278,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 15px;
     line-height: 24px;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -1256,9 +1289,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   background-color: #404040;
 
   @media (max-width: 1023px) {
-    height: 67.69px;
-    width: 0.38px;
+    height: 48px;
+    width: 1px;
     display: block;
+    background-color: #404040;
+    flex: none;
+    border: none;
+    transform: none;
   }
 }
 
@@ -1275,11 +1312,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: 24px;
     justify-content: center;
-    order: 3;
+    order: 5;
     margin: 0;
+    gap: 24px;
   }
 }
 
@@ -1350,7 +1388,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   justify-content: center;
 
   @media (max-width: 1023px) {
-    padding: 60px 24px;
+    padding: 60px 16px;
     height: auto;
   }
 }
@@ -1367,11 +1405,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     flex-direction: column;
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: auto;
     gap: 24px;
     align-items: center;
     padding: 0;
+    margin: 0 auto;
   }
 }
 
@@ -1390,13 +1429,6 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    width: 100%;
-    max-width: 95%;
-    height: auto;
-    align-items: center;
-    text-align: center;
-    gap: 24px;
-    order: 2;
     display: contents;
   }
 }
@@ -1409,9 +1441,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 480px;
-    order: 1;
+    max-width: 343px;
+    height: 333px;
+    order: 2;
   }
 }
 
@@ -1448,7 +1480,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     font-size: 28px;
     line-height: 34px;
     text-align: center;
-    order: 0;
+    order: 1;
     height: 70px;
     display: flex;
     align-items: center;
@@ -1472,7 +1504,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     line-height: 20px;
     text-align: justify;
     height: auto;
-    order: 2;
+    order: 3;
   }
 }
 
@@ -1491,12 +1523,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 68.03px;
+    max-width: 343px;
+    height: auto;
     justify-content: center;
     flex-wrap: nowrap;
     gap: 9px;
     order: 4;
+    margin-top: 6px;
   }
 }
 
@@ -1545,7 +1578,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     font-size: 32px;
-    line-height: 40px;
+    line-height: 39px;
+    font-weight: 700;
   }
 }
 
@@ -1561,6 +1595,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 16px;
     line-height: 24px;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -1570,9 +1606,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   background-color: #404040;
 
   @media (max-width: 1023px) {
-    height: 67.69px;
-    width: 0.38px;
+    height: 48px;
+    width: 1px;
     display: block;
+    background-color: #404040;
+    flex: none;
+    border: none;
+    transform: none;
   }
 }
 
@@ -1589,11 +1629,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: 24px;
     justify-content: center;
-    order: 3;
+    order: 5;
     margin: 0;
+    gap: 24px;
   }
 }
 
@@ -1668,7 +1709,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    padding: 60px 24px;
+    padding: 60px 16px;
     height: auto;
   }
 }
@@ -1685,11 +1726,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     flex-direction: column;
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: auto;
     gap: 24px;
     align-items: center;
     padding: 0;
+    margin: 0 auto;
   }
 }
 
@@ -1701,9 +1743,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 480px;
-    order: 1;
+    max-width: 343px;
+    height: 333px;
+    order: 2;
   }
 }
 
@@ -1737,13 +1779,6 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    width: 100%;
-    max-width: 95%;
-    height: auto;
-    align-items: center;
-    text-align: center;
-    gap: 24px;
-    order: 2;
     display: contents;
   }
 }
@@ -1763,7 +1798,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     font-size: 28px;
     line-height: 34px;
     text-align: center;
-    order: 0;
+    order: 1;
     height: 70px;
     display: flex;
     align-items: center;
@@ -1787,7 +1822,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     line-height: 20px;
     text-align: justify;
     height: auto;
-    order: 2;
+    order: 3;
   }
 }
 
@@ -1806,12 +1841,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 68.03px;
+    max-width: 343px;
+    height: auto;
     justify-content: center;
     flex-wrap: nowrap;
     gap: 9px;
     order: 4;
+    margin-top: 6px;
   }
 }
 
@@ -1861,6 +1897,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 32px;
     line-height: 39px;
+    font-weight: 700;
     justify-content: center;
   }
 }
@@ -1877,6 +1914,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 15px;
     line-height: 24px;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -1886,9 +1925,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   background-color: #404040;
 
   @media (max-width: 1023px) {
-    height: 67.69px;
-    width: 0.38px;
+    height: 48px;
+    width: 1px;
     display: block;
+    background-color: #404040;
+    flex: none;
+    border: none;
+    transform: none;
   }
 }
 
@@ -1905,11 +1948,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: 24px;
     justify-content: center;
-    order: 3;
+    order: 5;
     margin: 0;
+    gap: 24px;
   }
 }
 
@@ -1989,7 +2033,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    padding: 60px 24px;
+    padding: 60px 16px;
     height: auto;
   }
 }
@@ -2006,11 +2050,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     flex-direction: column;
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: auto;
     gap: 24px;
     align-items: center;
     padding: 0;
+    margin: 0 auto;
   }
 }
 
@@ -2029,13 +2074,6 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   }
 
   @media (max-width: 1023px) {
-    width: 100%;
-    max-width: 95%;
-    height: auto;
-    align-items: center;
-    text-align: center;
-    gap: 24px;
-    order: 2;
     display: contents;
   }
 }
@@ -2048,9 +2086,9 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 480px;
-    order: 1;
+    max-width: 343px;
+    height: 333px;
+    order: 2;
   }
 }
 
@@ -2084,7 +2122,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     font-size: 28px;
     line-height: 35px;
     text-align: center;
-    order: 0;
+    order: 1;
     height: auto;
   }
 }
@@ -2105,7 +2143,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     line-height: 20px;
     text-align: justify;
     height: auto;
-    order: 2;
+    order: 3;
   }
 }
 
@@ -2124,12 +2162,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
-    height: 68.03px;
+    max-width: 343px;
+    height: auto;
     justify-content: center;
     flex-wrap: nowrap;
     gap: 9px;
     order: 4;
+    margin-top: 6px;
   }
 }
 
@@ -2179,6 +2218,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 32px;
     line-height: 39px;
+    font-weight: 700;
     justify-content: center;
   }
 }
@@ -2195,6 +2235,8 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   @media (max-width: 1023px) {
     font-size: 15px;
     line-height: 24px;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -2204,9 +2246,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   background-color: #404040;
 
   @media (max-width: 1023px) {
-    height: 67.69px;
-    width: 0.38px;
+    height: 48px;
+    width: 1px;
     display: block;
+    background-color: #404040;
+    flex: none;
+    border: none;
+    transform: none;
   }
 }
 
@@ -2223,11 +2269,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
   @media (max-width: 1023px) {
     width: 100%;
-    max-width: 95%;
+    max-width: 343px;
     height: 24px;
     justify-content: center;
-    order: 3;
+    order: 5;
     margin: 0;
+    gap: 24px;
   }
 }
 
@@ -2300,8 +2347,14 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   overflow: hidden;
 
   @media (max-width: 1023px) {
-    height: auto;
-    margin-top: 60px;
+    height: 655px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1280px;
+    border-radius: 0;
+    padding: 0;
+    gap: 24px;
+    background: #FFFFFF;
   }
 }
 
@@ -2313,6 +2366,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   height: 100%;
   z-index: 0;
 
+  @media (max-width: 1023px) {
+    width: 100%;
+    height: 655px;
+    border-radius: 0;
+  }
+
   &::after {
     content: '';
     position: absolute;
@@ -2320,7 +2379,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(0deg, rgba(255, 241, 228, 0.5), rgba(255, 241, 228, 0.5));
+    // background: linear-gradient(90deg, #FFF1E480 30%, transparent 50%);
+    // background: linear-gradient(00deg, #FFF1E480 30%, transparent);
+
+    // background: linear-gradient(90deg, #FFF1E480 30%, transparent 50%);
+    @media (max-width: 1023px) {
+      // background: linear-gradient(0deg, rgba(255, 241, 228, 0.5), rgba(255, 241, 228, 0.5));
+    }
   }
 }
 
@@ -2342,8 +2407,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   height: auto;
 
   @media (max-width: 1023px) {
-    padding: 80px 24px;
-    gap: 32px;
+    width: 311px;
+    height: 179px;
+    padding: 0;
+    gap: 24px;
+    justify-content: center;
   }
 }
 
@@ -2358,8 +2426,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
   margin: 0;
 
   @media (max-width: 1023px) {
-    font-size: 28px;
-    line-height: 38px;
+    width: 311px;
+    height: 116px;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 29px;
+    color: #141414;
+    text-align: center;
   }
 }
 
@@ -2395,10 +2468,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
     transform: translateY(1px);
   }
 
-  @media (max-width: 768px) {
-    width: 159px;
-    height: 48px;
-    padding: 14px 24px;
-    font-size: 16px;
+  @media (max-width: 1023px) {
+    width: 130px;
+    height: 37px;
+    padding: 10px 24px;
+    font-size: 14px;
+    border-radius: 6px;
+    line-height: 17px;
+    font-weight: 600;
   }
 }

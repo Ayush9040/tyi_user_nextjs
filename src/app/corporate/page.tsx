@@ -1,5 +1,6 @@
 "use client";
 import React, { useRef, useState } from 'react';
+import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import styles from './styles.module.scss';
@@ -112,32 +113,32 @@ const CorporatePage = () => {
                         <div className={styles.featuresGrid}>
                             {[
                                 {
-                                    icon: 'inbox.svg',
+                                    icon: 'mail.svg',
                                     title: 'Share team inboxes',
                                     desc: 'Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.'
                                 },
                                 {
-                                    icon: 'instantanswer.svg',
+                                    icon: 'zap.svg',
                                     title: 'Deliver instant answers',
                                     desc: 'An all-in-one customer service platform that helps you balance everything your customers need to be happy.'
                                 },
                                 {
-                                    icon: 'teamreports.svg',
+                                    icon: 'bar-chart-2.svg',
                                     title: 'Manage your team with reports',
                                     desc: "Measure what matters with Untitled's easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks."
                                 },
                                 {
-                                    icon: 'chat.svg',
+                                    icon: 'smile.svg',
                                     title: 'Connect with customers',
                                     desc: 'Solve a problem or close a sale in real-time with chat. If no one is available, customers are seamlessly routed to email without confusion.'
                                 },
                                 {
-                                    icon: 'connecttools.svg',
+                                    icon: 'command.svg',
                                     title: 'Connect the tools you already use',
                                     desc: 'Explore 100+ integrations that make your day-to-day workflow more efficient and familiar. Plus, our extensive developer tools.'
                                 },
                                 {
-                                    icon: 'connectpeople.svg',
+                                    icon: 'message-circle.svg',
                                     title: 'Our people make the difference',
                                     desc: "We're an extension of your customer service team, and all of our resources are free. Chat to our friendly team 24/7 when you need help."
                                 }
@@ -237,7 +238,8 @@ const CorporatePage = () => {
                             These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
                         </p>
                         <a href="/corporate/details" className={styles.exploreLink}>
-                            Explore more <span>&gt;&gt;</span>
+                            Explore more <span><Image src="/icons/arrow_tilt.svg" alt="" width={16} height={16} />
+                            </span>
                         </a>
                     </div>
                     <TestimonialCarousel styles={styles} />

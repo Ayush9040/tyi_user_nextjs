@@ -23,11 +23,11 @@
     flex-grow: 0;
 
     @media (max-width: 1024px) {
-        padding: 32px 0px;
+        padding: 48px 0px;
     }
 
     @media (max-width: 640px) {
-        padding: 40px 16px;
+        padding: 32px 16px;
     }
 }
 
@@ -394,20 +394,28 @@
 }
 
 .logoContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    /* Container */
+    width: 160px;
+    height: 80px;
 
     /* Inside auto layout */
     flex: none;
+    order: 2;
     flex-grow: 0;
+
+    /* Auto layout */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    position: relative;
 }
 
 .companyLogo {
-    height: 48px;
-    width: auto;
-    max-width: 160px;
-    object-fit: contain;
+    width: 160px;
+    height: 100%;
+    // object-fit: contain;
     transition: transform 0.3s ease;
 }
 
@@ -425,13 +433,13 @@
     margin-top: 100px;
 
     @media (max-width: 1024px) {
-        padding: 64px 0px;
-        gap: 48px;
+        padding: 48px 0px;
+        gap: 32px;
     }
 
     @media (max-width: 640px) {
-        padding: 40px 16px;
-        gap: 32px;
+        padding: 32px 16px;
+        gap: 24px;
     }
 
     width: 100%;
@@ -528,10 +536,12 @@
 
     @media (max-width: 1024px) {
         grid-template-columns: repeat(2, 1fr);
+        gap: 40px 24px;
     }
 
     @media (max-width: 640px) {
         grid-template-columns: 1fr;
+        gap: 24px;
     }
 }
 
@@ -542,6 +552,10 @@
     padding: 0px;
     gap: 20px;
     width: 100%;
+
+    @media (max-width: 640px) {
+        gap: 12px;
+    }
 
     @media (max-width: 350px) {
         position: relative;
@@ -628,13 +642,13 @@
     }
 
     @media (max-width: 1024px) {
-        padding: 32px 0;
-        gap: 32px;
+        padding: 40px 0;
+        gap: 24px;
     }
 
     @media (max-width: 640px) {
-        padding: 40px 0;
-        gap: 24px;
+        padding: 24px 0;
+        gap: 12px;
     }
 }
 
@@ -818,17 +832,20 @@
 
     @media (max-width: 640px) {
         position: absolute;
-        width: calc(100% - 64px);
+        width: 279px;
         height: 198px;
         left: 32px;
-        right: 32px;
         top: 32px;
         padding: 0;
         gap: 8px;
+        display: flex;
+        flex-direction: column;
+        opacity: 1;
+        transform: rotate(0deg);
 
         @media (max-width: 350px) {
-            left: 20px;
-            right: 20px;
+            left: 50%;
+            transform: translateX(-50%);
             width: calc(100% - 40px);
         }
     }
@@ -1015,7 +1032,7 @@
         padding: 8px;
         gap: 6px;
         width: 100%;
-        margin: 20px auto 0;
+        margin: 12px auto 0;
     }
 }
 
@@ -1131,11 +1148,11 @@
     }
 
     @media (max-width: 1024px) {
-        padding: 60px 16px;
+        padding: 40px 16px;
     }
 
     @media (max-width: 640px) {
-        padding: 48px 16px;
+        padding: 24px 16px;
     }
 }
 
@@ -1814,11 +1831,11 @@
 
     @media (max-width: 1024px) {
         height: auto;
-        padding: 60px 20px;
+        padding: 48px 20px;
     }
 
     @media (max-width: 640px) {
-        padding: 40px 16px;
+        padding: 32px 16px;
     }
 }
 
