@@ -207,7 +207,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           `
         }} />
       </head>
-      <body className={`${openSansLocal.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
+      <body className={`${inter.variable} ${openSansLocal.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
         <CartProvider>
           {children}
           <ToasterProvider />
