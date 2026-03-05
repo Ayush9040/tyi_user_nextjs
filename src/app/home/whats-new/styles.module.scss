@@ -86,7 +86,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   gap: 4px;
   color: $whatsnew-brand-primary;
   text-decoration: none;
-  font-family: 'Inter';
+  // font-family: 'Inter';
   font-weight: 700; // style_HUWWIW
   font-size: 18px;
   // border-bottom: 1px solid #FF6347;
@@ -177,7 +177,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 
     .cardCta {
       border: 1px solid #FF6347;
-      
+
       color: #FF6347;
     }
 
@@ -266,7 +266,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   width: fit-content;
   transition: all 0.3s ease;
   margin-top: auto;
- 
+
 
   // &:hover {
   //   background-color: $whatsnew-brand-primary; // Red background on hover
@@ -395,7 +395,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   .cardImageWrapper {
     height: 250px;
   }
-  
+
   .cardsContainer {
     padding: 20px 0; // Reduced padding on tablet
   }
@@ -462,12 +462,12 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
     width: max-content; // Take width of contained cards
     margin-right: 48px; // Gap between slide containers (spacing between slides)
     scroll-snap-align: start; // Snap to each slide container
-    
+
     // Ensure first slide starts at position 0
     &:first-child {
       margin-left: 0;
     }
-    
+
     // Ensure last slide doesn't have extra margin
     &:last-child {
       margin-right: 0;
@@ -547,4 +547,3 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   position: relative;
   margin-top: 32px !important;
 }
-

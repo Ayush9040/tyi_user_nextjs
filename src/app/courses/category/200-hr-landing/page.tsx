@@ -10,8 +10,8 @@ import CertificationSection from './components/CertificationSection';
 import FAQSection from './components/FAQSection';
 import styles from './styles.module.scss';
 
-export default function SubcategoryLandingPage({ params }: { params: { category: string } }) {
-    const { category } = params;
+export default function SubcategoryLandingPage() {
+    const category = '200 Hr Landing';
 
     return (
         <main className={styles.subcategoryPage}>
@@ -49,7 +49,7 @@ export default function SubcategoryLandingPage({ params }: { params: { category:
             <section className={styles.whyChooseSection}>
                 <div className={styles.container}>
                     <header className={styles.sectionHeader}>
-                        <h2 className={styles.sectionTitle}>Why Choose {category.replace('-', ' ')}</h2>
+                        <h2 className={styles.sectionTitle}>Why Choose {category}</h2>
                         <p className={styles.sectionSubtitle}>
                             A carefully designed foundation that blends tradition, discipline, and authentic yogic learning.
                         </p>

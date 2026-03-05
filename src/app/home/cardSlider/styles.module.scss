@@ -1,52 +1,52 @@
 @use 'sass:color';
 
 .swiperWrapper {
+  width: 100%;
+  // padding: 40px 20px 60px;
+  // padding-left: 80px;
+  // padding-right: 80px;
+  // max-width: 1280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+
+  :global(.swiper) {
+    padding-bottom: 40px;
     width: 100%;
-    // padding: 40px 20px 60px;
-    // padding-left: 80px;
-    // padding-right: 80px;
-    // max-width: 1280px;
+  }
+
+  :global(.swiper-wrapper) {
     display: flex;
-    justify-content: center;
-    align-items: center;
-   
-    
-    :global(.swiper) {
-        padding-bottom: 40px;
-        width: 100%;
-    }
-    
-    :global(.swiper-wrapper) {
-        display: flex;
-        align-items: stretch; // Stretch slides to same height
-    }
-    
-    :global(.swiper-slide) {
-        height: auto; // Auto height
-        display: flex;
-        align-items: stretch;
-    }
-    
-    :global(.swiper-pagination) {
-        bottom: 0 !important;
-        position: relative;
-        margin-top: 32px;
-    }
-    
-    :global(.swiper-pagination-bullet) {
-        width: 12px;
-        height: 12px;
-        background: #C7C7C7;
-        opacity: 1;
-        margin: 0 4px;
-    }
-    
-    :global(.swiper-pagination-bullet-active) {
-        background: #BC4F31;
-        // transform: scale(1.2);
-        width: 14px;
-        height: 14px;
-    }
+    align-items: stretch; // Stretch slides to same height
+  }
+
+  :global(.swiper-slide) {
+    height: auto; // Auto height
+    display: flex;
+    align-items: stretch;
+  }
+
+  :global(.swiper-pagination) {
+    bottom: 0 !important;
+    position: relative;
+    margin-top: 32px;
+  }
+
+  :global(.swiper-pagination-bullet) {
+    width: 12px;
+    height: 12px;
+    background: #C7C7C7;
+    opacity: 1;
+    margin: 0 4px;
+  }
+
+  :global(.swiper-pagination-bullet-active) {
+    background: #BC4F31;
+    // transform: scale(1.2);
+    width: 14px;
+    height: 14px;
+  }
 }
 
 // .cardItem {
@@ -286,7 +286,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 
     .cardCta {
       border: 1px solid #FF6347;
-      
+
       color: #FF6347;
     }
 
@@ -370,13 +370,13 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   border-radius: $card-button-border-radius; // 102.19354248046875px
   text-decoration: none;
   font-family: $font-family;
-  font-weight: 600; // style_V4KAXT
-  font-size: 14px;
+  font-weight: 700; // style_V4KAXT
+  font-size: 16px;
   color: $whatsnew-text-primary; // Black text
-  width: fit-content;
+  width: 95%;
   transition: all 0.3s ease;
   margin-top: auto;
- 
+
 
   // &:hover {
   //   background-color: $whatsnew-brand-primary; // Red background on hover
@@ -393,8 +393,8 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 }
 
 .cardCtaIcon {
-  width: 20px;
-  height: 20px;
+  width: 11px;
+  height: 11px;
   flex-shrink: 0;
 }
 
@@ -494,7 +494,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   .cardImageWrapper {
     height: 340px;
   }
-  
+
   .cardsContainer {
     padding: 20px 0; // Reduced padding on tablet
   }
@@ -555,12 +555,12 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
     width: max-content; // Take width of contained cards
     margin-right: 48px; // Gap between slide containers (spacing between slides)
     scroll-snap-align: start; // Snap to each slide container
-    
+
     // Ensure first slide starts at position 0
     &:first-child {
       margin-left: 0;
     }
-    
+
     // Ensure last slide doesn't have extra margin
     &:last-child {
       margin-right: 0;
@@ -631,11 +631,9 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 }
 
 .styles_swiperWrapper__ggiVn .swiper-pagination {
-    margin-bottom: 32px !important;
+  margin-bottom: 32px !important;
 }
 
 .swiper-pagination {
-    margin-bottom: 32px !important;
+  margin-bottom: 32px !important;
 }
-
-

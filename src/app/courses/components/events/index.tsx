@@ -78,13 +78,13 @@ const CardItem = ({ item, course, imageSrc, title, desc, type, id, upcomingDates
 
                     <div className={styles.cardActions}>
                         <Link
-                            href={`/courses/${course?.courseSlug || '#'}`}
+                            href={`#`}
                             className={styles.enquireBtn}
                         >
                             Enquire
                         </Link>
                         <Link
-                            href={`/courses/${course?.courseSlug || '#'}`}
+                            href={`#`}
                             className={styles.applyBtn}
                         >
                             Apply Now

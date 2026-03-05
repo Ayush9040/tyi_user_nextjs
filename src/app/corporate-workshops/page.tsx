@@ -181,7 +181,7 @@ const CorporatePage = () => {
                                     </div>
                                     <div className={styles.cardBottom}>
                                         <p className={styles.cardText}>{offer.text}</p>
-                                        <a href="/corporate/brochure.pdf" download className={styles.ctaLink}>
+                                        <a href="#" download className={styles.ctaLink}>
                                             Download Brochure
                                         </a>
                                     </div>
@@ -236,7 +236,7 @@ const CorporatePage = () => {
                         <p className={styles.experienceDescription}>
                             These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
                         </p>
-                        <a href="/corporate/details" className={styles.exploreLink}>
+                        <a href="#" className={styles.exploreLink}>
                             Explore more <span>&gt;&gt;</span>
                         </a>
                     </div>

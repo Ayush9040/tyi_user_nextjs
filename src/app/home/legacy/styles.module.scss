@@ -42,7 +42,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 }
 
 .title {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-weight: 700;
   font-size: 32px; // Mobile
   line-height: 1.2102272510528564em; // Hero/H 2, Bold
@@ -54,7 +54,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 }
 
 .description {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-weight: 400;
   font-size: 15px; // Mobile
   line-height: 1.5555555555555556em; // style_KO9OJ0
@@ -71,7 +71,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   gap: 4px;
   color: $legacy-brand-primary;
   text-decoration: none;
-  font-family: $font-family;
+  // font-family: $font-family;
   font-weight: 600;
   font-size: 14px;
   padding: 4px 0;
@@ -88,7 +88,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 }
 
 .ctaText {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-weight: 600;
   line-height: 0.8888888888888888em; // style_HDR3XJ
   color: #FF6347;
@@ -136,15 +136,15 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   :global(.slick-slide) {
     padding: 0;
     width: auto; // Let card width control slide width
-    
-    > div {
+
+    >div {
       display: flex;
       justify-content: flex-start;
       height: 100%;
       padding-right: 12px; // Gap between slides
     }
   }
-  
+
   // All slides same styling
   :global(.slick-slide) {
     opacity: 1;
@@ -257,7 +257,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 }
 
 .cardName {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-weight: 500; // style_B5LFCM
   font-size: 15px; // style_B5LFCM
   line-height: 1.047619070325579em; // style_B5LFCM
@@ -269,7 +269,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 }
 
 .cardRole {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-weight: 700; // style_O3MQ5R
   font-size: 12px; // style_O3MQ5R
   line-height: 1.2222222487131755em; // style_O3MQ5R
@@ -280,7 +280,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
 }
 
 .cardYears {
-  font-family: $font-family;
+  // font-family: $font-family;
   font-weight: 400; // style_ZEBI5S
   font-size: 12px; // style_ZEBI5S
   line-height: 1.2222222487131755em; // style_ZEBI5S
@@ -298,6 +298,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   .title {
     font-size: 32px;
   }
+
   .description {
     font-size: 18px;
   }
@@ -311,7 +312,7 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     padding: 40px 32px;
   }
 
-  
+
 
   .container {
     gap: 48px;
@@ -521,20 +522,20 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     align-items: flex-start;
     margin: 0 auto; // Center the grid container
   }
-  
+
   .card {
     width: 200px; // layout_NMIFAD width (exact from Figma)
     height: 309.98px; // layout_NMIFAD height (exact from Figma)
     flex-shrink: 0; // Prevent shrinking
     gap: 10px; // layout_NMIFAD gap
   }
-  
+
   .cardImageWrapper {
     width: 200px; // Exact from Figma
     height: 237.48px; // layout_J2AJ9D height (exact from Figma)
     flex-shrink: 0;
   }
-  
+
   .cardContent {
     width: 200px;
     height: 62px; // layout_JBHGR8 height
@@ -545,5 +546,3 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
     display: none;
   }
 }
-
-

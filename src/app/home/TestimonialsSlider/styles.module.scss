@@ -1,360 +1,428 @@
 /* styles.module.scss - mobile fixes included */
 
 /* component-scoped variables on .carousel */
-  .carousel {
-    --carousel-max-width: 1200px;
-    --carousel-height-desktop: 315px;
-    --carousel-height-mobile: 50vw;
-    --avatar-size-center: 180px;
-    --avatar-size-side: 120px;
-    --gap: 2vw;
-  
-    width: 100%;
-    max-width: var(--carousel-max-width);
-    margin: 0 auto;
-    outline: none;
-    position: relative;
-    overflow: hidden; // Prevent items from overflowing container
+.carousel {
+  --carousel-max-width: 1200px;
+  --carousel-height-desktop: 315px;
+  --carousel-height-mobile: 50vw;
+  --avatar-size-center: 180px;
+  --avatar-size-side: 120px;
+  --gap: 2vw;
+
+  width: 100%;
+  max-width: var(--carousel-max-width);
+  margin: 0 auto;
+  outline: none;
+  position: relative;
+  overflow: hidden; // Prevent items from overflowing container
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden; // Ensure wrapper respects container boundaries
+}
+
+.viewport {
+  position: relative;
+  height: var(--carousel-height-desktop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  overflow: hidden; // Clip items that extend beyond container
+  width: 100%;
+  max-width: 100%;
+}
+
+.card {
+  position: absolute;
+  top: 6%;
+  // width: 100%;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 700ms cubic-bezier(.2, .9, .2, 1), opacity 500ms ease;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: auto; // Disable on card itself
+}
+
+// Enable pointer events on ALL avatarWrap elements for clicking (including side images)
+.card .avatarWrap {
+  pointer-events: auto !important; // Force enable for all cards
+  cursor: pointer;
+  z-index: 200; // Ensure clickable area is above other elements
+}
+
+.avatarWrap {
+  width: var(--avatar-size-side);
+  height: var(--avatar-size-side);
+  border-radius: 50%;
+  overflow: hidden;
+  // box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  // border: 6px solid rgba(255,255,255,0.95);
+  background: #fff;
+  transition: width 700ms cubic-bezier(.2, .9, .2, 1), height 700ms cubic-bezier(.2, .9, .2, 1), transform 700ms;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &:hover {
+    transform: scale(1.05);
   }
-  
-  .wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 100%;
-    overflow: hidden; // Ensure wrapper respects container boundaries
-  }
-  
-  .viewport {
-    position: relative;
-    height: var(--carousel-height-desktop);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 1200px;
-    overflow: hidden; // Clip items that extend beyond container
-    width: 100%;
-    max-width: 100%;
-  }
-  
-  .card {
-    position: absolute;
-    top: 6%;
-    // width: 100%;
-    width: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: transform 700ms cubic-bezier(.2,.9,.2,1), opacity 500ms ease;
-    transform-origin: center center;
-    will-change: transform, opacity;
-    pointer-events: auto; // Disable on card itself
-  }
-  
-  // Enable pointer events on ALL avatarWrap elements for clicking (including side images)
-  .card .avatarWrap {
-    pointer-events: auto !important; // Force enable for all cards
-    cursor: pointer;
-    z-index: 200; // Ensure clickable area is above other elements
-  }
-  
-  .avatarWrap {
-    width: var(--avatar-size-side);
-    height: var(--avatar-size-side);
+
+  &:focus {
+    outline: 2px solid rgba(188, 79, 49, 0.5);
+    outline-offset: 4px;
     border-radius: 50%;
-    overflow: hidden;
-    // box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-    // border: 6px solid rgba(255,255,255,0.95);
-    background: #fff;
-    transition: width 700ms cubic-bezier(.2,.9,.2,1), height 700ms cubic-bezier(.2,.9,.2,1), transform 700ms;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    
-    &:hover {
-      transform: scale(1.05);
-    }
-    
-    &:focus {
-      outline: 2px solid rgba(188, 79, 49, 0.5);
-      outline-offset: 4px;
-      border-radius: 50%;
-    }
-    
-    &:focus:not(:focus-visible) {
-      outline: none;
-    }
   }
-  
-  .avatar {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+
+  &:focus:not(:focus-visible) {
+    outline: none;
   }
-  
-  /* small content under center avatar (we keep it but render only for center in JSX) */
-  .cardContent {
-    width: 100%;
-    max-width: 70vw;
-    text-align: center;
-    margin-top: 24px;
-    color: #111;
-    pointer-events: auto;
-  }
-  
-  .cardContent h3 { margin: 0 0 6px; font-size: 16px; font-family: 'Inter'; font-weight: 500; color: #FF6347; margin-top: 10px;}
-  .cardContent p { margin: 0; color: #000000; font-size: 28px; font-family: 'Inter'; font-weight: 600; }
-  
-  .center { pointer-events: auto; }
-  
-  /* Desktop: five slot positions (slot0..slot4 map to -2..2) */
-  /* Using viewport units for responsive scaling */
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* small content under center avatar (we keep it but render only for center in JSX) */
+.cardContent {
+  width: 100%;
+  max-width: 70vw;
+  text-align: center;
+  margin-top: 24px;
+  color: #111;
+  pointer-events: auto;
+}
+
+.cardContent h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  // font-family: 'Inter';
+  font-weight: 500;
+  color: #FF6347;
+  margin-top: 10px;
+}
+
+.cardContent p {
+  margin: 0;
+  color: #000000;
+  font-size: 28px;
+  // font-family: 'Inter';
+  font-weight: 600;
+}
+
+.center {
+  pointer-events: auto;
+}
+
+/* Desktop: five slot positions (slot0..slot4 map to -2..2) */
+/* Using viewport units for responsive scaling */
+.slot0 {
+  transform: translateX(-42vw) translateZ(-220px) scale(0.72) rotateY(18deg);
+  opacity: 0.45;
+  z-index: 10;
+}
+
+.slot1 {
+  transform: translateX(-18vw) translateZ(-80px) scale(0.88) rotateY(10deg);
+  opacity: 0.75;
+  z-index: 20;
+}
+
+.slot2 {
+  transform: translateX(0vw) translateZ(0px) scale(1) rotateY(0deg);
+  opacity: 1;
+  z-index: 30;
+}
+
+.slot3 {
+  transform: translateX(18vw) translateZ(-80px) scale(0.88) rotateY(-10deg);
+  opacity: 0.75;
+  z-index: 20;
+}
+
+.slot4 {
+  transform: translateX(42vw) translateZ(-220px) scale(0.72) rotateY(-18deg);
+  opacity: 0.45;
+  z-index: 10;
+}
+
+/* For screens wider than 1440px, use fixed pixel values to respect container max-width */
+/* 42% of 1440px = 604.8px, 18% of 1440px = 259.2px */
+@media (min-width: 1440px) {
   .slot0 {
-    transform: translateX(-42vw) translateZ(-220px) scale(0.72) rotateY(18deg);
-    opacity: 0.45;
-    z-index: 10;
+    transform: translateX(-604px) translateZ(-220px) scale(0.72) rotateY(18deg);
   }
+
   .slot1 {
-    transform: translateX(-18vw) translateZ(-80px) scale(0.88) rotateY(10deg);
-    opacity: 0.75;
-    z-index: 20;
+    transform: translateX(-259px) translateZ(-80px) scale(0.88) rotateY(10deg);
   }
+
   .slot2 {
-    transform: translateX(0vw) translateZ(0px) scale(1) rotateY(0deg);
-    opacity: 1;
-    z-index: 30;
+    transform: translateX(0px) translateZ(0px) scale(1) rotateY(0deg);
   }
+
   .slot3 {
-    transform: translateX(18vw) translateZ(-80px) scale(0.88) rotateY(-10deg);
-    opacity: 0.75;
-    z-index: 20;
+    transform: translateX(259px) translateZ(-80px) scale(0.88) rotateY(-10deg);
   }
+
   .slot4 {
-    transform: translateX(42vw) translateZ(-220px) scale(0.72) rotateY(-18deg);
-    opacity: 0.45;
-    z-index: 10;
+    transform: translateX(604px) translateZ(-220px) scale(0.72) rotateY(-18deg);
   }
-  
-  /* For screens wider than 1440px, use fixed pixel values to respect container max-width */
-  /* 42% of 1440px = 604.8px, 18% of 1440px = 259.2px */
-  @media (min-width: 1440px) {
-    .slot0 {
-      transform: translateX(-604px) translateZ(-220px) scale(0.72) rotateY(18deg);
-    }
-    .slot1 {
-      transform: translateX(-259px) translateZ(-80px) scale(0.88) rotateY(10deg);
-    }
-    .slot2 {
-      transform: translateX(0px) translateZ(0px) scale(1) rotateY(0deg);
-    }
-    .slot3 {
-      transform: translateX(259px) translateZ(-80px) scale(0.88) rotateY(-10deg);
-    }
-    .slot4 {
-      transform: translateX(604px) translateZ(-220px) scale(0.72) rotateY(-18deg);
-    }
+}
+
+/* center avatar larger */
+.center .avatarWrap {
+  width: var(--avatar-size-center);
+  height: var(--avatar-size-center);
+  // box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  // border-width: 8px;
+  transform: translateY(-6%);
+  z-index: 300;
+
+  &:hover {
+    transform: translateY(-6%) scale(1.05);
   }
-  
-  /* center avatar larger */
+}
+
+/* nav hit areas (invisible) */
+.navLeft,
+.navRight {
+  position: absolute;
+  top: 50%;
+  width: 8vw;
+  height: 100%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1; // sit below cards so avatar clicks are never intercepted
+}
+
+.navLeft {
+  left: 0;
+}
+
+.navRight {
+  right: 0;
+}
+
+/* dots */
+.dots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #C7C7C7;
+  border: none;
+  cursor: pointer;
+  transition: transform 200ms, background 200ms;
+}
+
+.dot:hover {
+  transform: scale(1.2);
+}
+
+.activeDot {
+  background: #BC4F31;
+  // transform: scale(1.4);
+  width: 12px;
+  height: 12px;
+}
+
+/* hero area (big title + description for active item) */
+.hero {
+  width: 100%;
+  max-width: var(--carousel-max-width);
+  height: 150px;
+  margin-top: 22px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.heroTitle {
+  margin: 0 0 8px;
+  font-size: 2.1rem;
+  line-height: 1.05;
+  color: #111;
+}
+
+.heroDesc {
+  margin: 0;
+  color: #444;
+  font-size: 20px;
+  max-width: 720px;
+  // font-family: 'Inter';
+  font-weight: 400;
+  text-align: center;
+  line-height: 132%;
+  color: #000000;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ------------------ MOBILE ADJUSTMENTS (below 768px) ------------------ */
+/* On mobile we want only 3 visible slots: left extreme, center active, right extreme.
+     We hide the outermost slots (slot0 and slot4) and reposition slot1/slot3 to extremes. */
+
+@media (max-width: 420px) {
+  .carousel {
+    --carousel-height-desktop: var(--carousel-height-mobile);
+    --avatar-size-center: 120px;
+    --avatar-size-side: 90px;
+  }
+
   .center .avatarWrap {
     width: var(--avatar-size-center);
     height: var(--avatar-size-center);
     // box-shadow: 0 30px 60px rgba(0,0,0,0.35);
     // border-width: 8px;
     transform: translateY(-6%);
-    z-index: 300;
-    
-    &:hover {
-      transform: translateY(-6%) scale(1.05);
-    }
   }
-  
-  /* nav hit areas (invisible) */
+}
+
+@media (max-width: 768px) {
+  .carousel {
+    --carousel-height-desktop: var(--carousel-height-mobile);
+    --avatar-size-center: 143px;
+    --avatar-size-side: 100px;
+  }
+
+  .viewport {
+    height: 43vh;
+  }
+
+  /* hide outermost slots so DOM still has 5 slots but visually only 3 appear */
+  .slot0,
+  .slot4 {
+    display: none;
+    pointer-events: none;
+    opacity: 0;
+    transform: none;
+  }
+
+  /* push the near-left to extreme left */
+  .slot1 {
+    transform: translateX(-44vw) translateZ(-120px) scale(0.78) rotateY(8deg);
+    opacity: 0.7;
+    z-index: 15;
+  }
+
+  /* center remains centered and largest */
+  .slot2 {
+    transform: translateX(0vw) translateZ(0px) scale(1) rotateY(0deg);
+    opacity: 1;
+    z-index: 30;
+  }
+
+  /* push the near-right to extreme right */
+  .slot3 {
+    transform: translateX(44vw) translateZ(-120px) scale(0.78) rotateY(-8deg);
+    opacity: 0.7;
+    z-index: 15;
+  }
+
+  /* reduce top offset so it fits better on small screens */
+  .card {
+    top: 4%;
+  }
+
+  .cardContent h3 {
+    font-size: 12px;
+    // font-family: 'Inter'; 
+    font-weight: 500;
+    color: #FF6347;
+    margin-top: 10px;
+  }
+
+  .cardContent p {
+    font-size: 20px;
+    // font-family: 'Inter'; 
+    font-weight: 600;
+  }
+
+  .heroTitle {
+    font-size: 1.6rem;
+  }
+
+  .heroDesc {
+    font-size: 14px;
+    // font-family: 'Inter'; 
+    font-weight: 400;
+    color: #262626;
+  }
+
+  /* make nav hit areas slightly larger on mobile for easier tapping */
   .navLeft,
   .navRight {
-    position: absolute;
-    top: 50%;
-    width: 8vw;
-    height: 100%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    z-index: 1; // sit below cards so avatar clicks are never intercepted
+    width: 18vw;
   }
-  .navLeft { left: 0; }
-  .navRight { right: 0; }
-  
-  /* dots */
-  .dots {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 32px;
-  }
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #C7C7C7;
-    border: none;
-    cursor: pointer;
-    transition: transform 200ms, background 200ms;
-  }
-  .dot:hover { transform: scale(1.2); }
-  .activeDot {
-    background: #BC4F31;
-    // transform: scale(1.4);
-    width: 12px;
-    height: 12px;
-  }
-  
-  /* hero area (big title + description for active item) */
+
+  /* ensure hero spacing is comfortable */
   .hero {
-    width: 100%;
-    max-width: var(--carousel-max-width);
-    height: 150px;
     margin-top: 22px;
-    text-align: center;
-    padding: 0 16px;
+    padding: 0 12px;
+    height: 100%;
   }
-  .heroTitle {
-    margin: 0 0 8px;
-    font-size: 2.1rem;
-    line-height: 1.05;
-    color: #111;
-  }
-  .heroDesc {
-    margin: 0;
-    color: #444;
-    font-size: 20px;
-    max-width: 720px;
-    font-family: 'Inter';
-    font-weight: 400;
-    text-align: center;
-    color: #000000;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  
-  /* ------------------ MOBILE ADJUSTMENTS (below 768px) ------------------ */
-  /* On mobile we want only 3 visible slots: left extreme, center active, right extreme.
-     We hide the outermost slots (slot0 and slot4) and reposition slot1/slot3 to extremes. */
+}
 
-     @media (max-width: 420px) {
-      .carousel {
-        --carousel-height-desktop: var(--carousel-height-mobile);
-        --avatar-size-center: 120px;
-        --avatar-size-side: 90px;
-      }
+@media (max-width: 1020px) {
 
-      .center .avatarWrap {
-        width: var(--avatar-size-center);
-        height: var(--avatar-size-center);
-        // box-shadow: 0 30px 60px rgba(0,0,0,0.35);
-        // border-width: 8px;
-        transform: translateY(-6%);
-      }
-    }
-  @media (max-width: 768px) {
-    .carousel {
-      --carousel-height-desktop: var(--carousel-height-mobile);
-      --avatar-size-center: 143px;
-      --avatar-size-side: 100px;
-    }
-
-    .viewport {
-      height: 43vh;
-    }
-  
-    /* hide outermost slots so DOM still has 5 slots but visually only 3 appear */
-    .slot0, .slot4 {
-      display: none;
-      pointer-events: none;
-      opacity: 0;
-      transform: none;
-    }
-  
-    /* push the near-left to extreme left */
-    .slot1 {
-      transform: translateX(-44vw) translateZ(-120px) scale(0.78) rotateY(8deg);
-      opacity: 0.7;
-      z-index: 15;
-    }
-  
-    /* center remains centered and largest */
-    .slot2 {
-      transform: translateX(0vw) translateZ(0px) scale(1) rotateY(0deg);
-      opacity: 1;
-      z-index: 30;
-    }
-  
-    /* push the near-right to extreme right */
-    .slot3 {
-      transform: translateX(44vw) translateZ(-120px) scale(0.78) rotateY(-8deg);
-      opacity: 0.7;
-      z-index: 15;
-    }
-  
-    /* reduce top offset so it fits better on small screens */
-    .card { top: 4%; }
-  
-    .cardContent h3 { font-size: 12px; font-family: 'Inter'; font-weight: 500; color: #FF6347; margin-top: 10px;}
-    .cardContent p { font-size: 20px; font-family: 'Inter'; font-weight: 600; }
-    .heroTitle { font-size: 1.6rem; }
-    .heroDesc { font-size: 14px; font-family: 'Inter'; font-weight: 400; color: #262626;}
-  
-    /* make nav hit areas slightly larger on mobile for easier tapping */
-    .navLeft, .navRight { width: 18vw; }
-  
-    /* ensure hero spacing is comfortable */
-    .hero { margin-top: 22px; padding: 0 12px; 
-      height: 100%; 
-    }
+  .slot0,
+  .slot4 {
+    display: none;
+    pointer-events: none;
+    opacity: 0;
+    transform: none;
   }
 
-  @media (max-width: 1020px) {
-    .slot0, .slot4 {
-      display: none;
-      pointer-events: none;
-      opacity: 0;
-      transform: none;
-    }
-  
-    /* push the near-left to extreme left */
-    .slot1 {
-      transform: translateX(-44vw) translateZ(-120px) scale(0.78) rotateY(8deg);
-      opacity: 0.7;
-      z-index: 15;
-    }
-  
-    /* center remains centered and largest */
-    .slot2 {
-      transform: translateX(0vw) translateZ(0px) scale(1) rotateY(0deg);
-      opacity: 1;
-      z-index: 30;
-    }
-  
-    /* push the near-right to extreme right */
-    .slot3 {
-      transform: translateX(44vw) translateZ(-120px) scale(0.78) rotateY(-8deg);
-      opacity: 0.7;
-      z-index: 15;
-    }
+  /* push the near-left to extreme left */
+  .slot1 {
+    transform: translateX(-44vw) translateZ(-120px) scale(0.78) rotateY(8deg);
+    opacity: 0.7;
+    z-index: 15;
   }
 
-  @media (min-height: 1500px) {
-    .viewport {
-      height: 12vh;
-    }
+  /* center remains centered and largest */
+  .slot2 {
+    transform: translateX(0vw) translateZ(0px) scale(1) rotateY(0deg);
+    opacity: 1;
+    z-index: 30;
   }
 
-  @media ((max-width: 1380px) and (min-height: 1500px)) {
-    .viewport {
-      height: 12vh;
-    }
+  /* push the near-right to extreme right */
+  .slot3 {
+    transform: translateX(44vw) translateZ(-120px) scale(0.78) rotateY(-8deg);
+    opacity: 0.7;
+    z-index: 15;
   }
-  
+}
+
+@media (min-height: 1500px) {
+  .viewport {
+    height: 12vh;
+  }
+}
+
+@media ((max-width: 1380px) and (min-height: 1500px)) {
+  .viewport {
+    height: 12vh;
+  }
+}

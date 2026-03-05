@@ -415,7 +415,7 @@ export default function TrainingCourseReversed({ block }: { block: TrainingSecti
                                     </div>
 
                                     <div className={styles.trainingHighlightActions}>
-                                        <Link href={course.enrollLink} className={styles.enrollButton}>
+                                        <Link href={`#`} className={styles.enrollButton}>
                                             Enroll Now
                                         </Link>
                                         <Link href={course.detailsLink} className={styles.learnMoreButton}>

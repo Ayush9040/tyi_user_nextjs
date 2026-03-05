@@ -147,13 +147,13 @@ export default function Hero() {
           {/* CTA Buttons */}
           <div className={styles.ctaButtons}>
             <Link
-              href={`${BASE_URL_LOGO}get-started`}
+              href={`#`}
               className={styles.primaryButton}
             >
               Get Started
             </Link>
             <Link
-              href={`${BASE_URL_BOOK_BUTTON}program-finder`}
+              href={`#`}
               className={styles.secondaryButton}
             >
               Program Finder

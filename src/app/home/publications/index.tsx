@@ -48,27 +48,27 @@ export default function Publications() {
         const response = await fetch(
           'https://tyi-test.theyogainstitute.org/ecom-api/v1/product/productsbycategory/626bb3a23916070012713dd1?page=1&limit=12'
         )
-        
+
         if (!response.ok) {
           throw new Error('Failed to fetch books')
         }
 
         const apiData: ApiResponse = await response.json()
-        
+
         // Take first 3 items and transform to PublicationSlide format
         const transformedBooks: PublicationSlide[] = apiData.data.slice(0, 3).map((product, index) => ({
           id: index + 1,
           title: product.name,
           description: product.description || 'No description available.',
-          features: product.keyPoints && product.keyPoints.length > 0 
-            ? product.keyPoints 
+          features: product.keyPoints && product.keyPoints.length > 0
+            ? product.keyPoints
             : [
-                'Comprehensive yoga guide',
-                'Traditional practices included',
-                'Easy to follow instructions'
-              ],
-          image: product.productImage && product.productImage.length > 0 
-            ? product.productImage[0] 
+              'Comprehensive yoga guide',
+              'Traditional practices included',
+              'Easy to follow instructions'
+            ],
+          image: product.productImage && product.productImage.length > 0
+            ? product.productImage[0]
             : product.productThumbnail || '/assets/publications/default-book.svg',
           imageAlt: `${product.name} book cover`,
           buyButtonText: 'Buy Now',
@@ -92,17 +92,17 @@ export default function Publications() {
   }, [])
 
   const currentSlides: PublicationSlide[] =
-    activeTab === 'books' 
+    activeTab === 'books'
       ? (booksFromApi.length > 0 ? booksFromApi : publicationsData.books)
       : publicationsData.magazine
 
   // Manual scroll to slide - ONLY called by dot clicks
   const scrollToSlide = useCallback((index: number, isAutoplay = false) => {
     if (index < 0 || index >= currentSlides.length) return
-    
+
     setActiveSlideIndex(index)
     activeSlideIndexRef.current = index // Keep ref in sync
-    
+
     // Mark as autoplay scrolling if it's from autoplay
     if (isAutoplay) {
       isAutoplayScrollingRef.current = true
@@ -116,17 +116,17 @@ export default function Publications() {
         isUserInteractingRef.current = false
       }, 2500)
     }
-    
+
     // Use setTimeout to ensure DOM is fully updated
     setTimeout(() => {
       const container = scrollContainerRef.current
       const targetSlide = slideRefs.current[index]
-      
+
       if (!container) {
         console.error('Scroll container not found')
         return
       }
-      
+
       if (!targetSlide) {
         console.error(`Slide ${index} not found. Available slides:`, slideRefs.current.map((_, i) => i))
         // Try to find the slide in the DOM
@@ -139,7 +139,7 @@ export default function Publications() {
       const slideLeft = targetSlide.offsetLeft
       const containerPadding = 20 // Match padding in CSS
       const expectedScroll = slideLeft - containerPadding
-      
+
       container.scrollTo({
         left: Math.max(0, expectedScroll),
         behavior: 'smooth'
@@ -214,7 +214,7 @@ export default function Publications() {
       stopAutoplay()
     }
   }, [stopAutoplay])
-  
+
   // Ensure all slides are properly referenced and visible
   useEffect(() => {
     if (isMounted && currentSlides.length > 0) {
@@ -230,7 +230,7 @@ export default function Publications() {
         }
       })
       console.log('Slide refs status:', refsStatus)
-      
+
       // Ensure all slides are in DOM
       const container = scrollContainerRef.current
       if (container) {
@@ -249,7 +249,7 @@ export default function Publications() {
       if (!isAutoplayScrollingRef.current) {
         isUserInteractingRef.current = true
         stopAutoplay()
-        
+
         // Restart autoplay after user stops interacting
         setTimeout(() => {
           isUserInteractingRef.current = false
@@ -302,19 +302,19 @@ export default function Publications() {
     const handleWheel = (e: WheelEvent) => {
       // Check if this is primarily a vertical scroll
       const isVerticalScroll = Math.abs(e.deltaY) > Math.abs(e.deltaX)
-      
+
       if (isVerticalScroll) {
         // Vertical scroll - allow it to pass through to the page
         // Don't prevent default, let the browser handle vertical scrolling naturally
         return
       }
-      
+
       // Horizontal scroll - handle within container only if there's horizontal scroll available
       if (Math.abs(e.deltaX) > 0 && container.scrollWidth > container.clientWidth) {
         // Only prevent default for horizontal scrolling when container can scroll horizontally
         const canScrollLeft = container.scrollLeft > 0
         const canScrollRight = container.scrollLeft < container.scrollWidth - container.clientWidth
-        
+
         if ((e.deltaX < 0 && canScrollLeft) || (e.deltaX > 0 && canScrollRight)) {
           container.scrollLeft += e.deltaX
           e.preventDefault()
@@ -354,7 +354,7 @@ export default function Publications() {
     isUserInteractingRef.current = false // Reset interaction flag
     // Reset slide refs when tab changes
     slideRefs.current = []
-    
+
     // Reset scroll position after a short delay to allow DOM update
     // Only reset horizontal scroll, don't cause page scroll
     setTimeout(() => {
@@ -369,16 +369,16 @@ export default function Publications() {
   return (
     <section className={styles.publicationsSection}>
       <section className={styles.publications}>
-      <div className={styles.container}>
-        {/* Header Section - Center aligned */}
-        <div className={styles.header}>
-          <h2 className={styles.title}>Our Publications</h2>
-          <p className={styles.description}>
-          From foundational texts to modern interpretations. Every publication reflects true yogic essence.
-          </p>
-          <Link href="/publications" className={styles.exploreMoreLink}>
-            <span className={styles.exploreMoreText}>Explore More</span>
-            <Image
+        <div className={styles.container}>
+          {/* Header Section - Center aligned */}
+          <div className={styles.header}>
+            <h2 className={styles.title}>Our Publications</h2>
+            <p className={styles.description}>
+              From foundational texts to modern interpretations. Every publication reflects true yogic essence.
+            </p>
+            <Link href="#" className={styles.exploreMoreLink}>
+              <span className={styles.exploreMoreText}>Explore More</span>
+              <Image
                 src="/icons/arrow_tilt.svg"
                 alt="Arrow Right"
                 width={20}
@@ -386,68 +386,68 @@ export default function Publications() {
                 className={styles.chevronIcon}
                 aria-hidden="true"
               />
-          </Link>
-        </div>
+            </Link>
+          </div>
 
-        {/* Tabs */}
-        <div className={styles.tabs}>
-          <button
-            className={`${styles.tab} ${activeTab === 'books' ? styles.tabActive : styles.tabInactive}`}
-            onClick={() => handleTabChange('books')}
-            aria-label="View books"
-            aria-selected={activeTab === 'books'}
-          >
-            Our Books
-          </button>
-          <button
-            className={`${styles.tab} ${activeTab === 'magazine' ? styles.tabActive : styles.tabInactive}`}
-            onClick={() => handleTabChange('magazine')}
-            aria-label="View magazine"
-            aria-selected={activeTab === 'magazine'}
-          >
-            Yoga And Total Health
-          </button>
-        </div>
+          {/* Tabs */}
+          <div className={styles.tabs}>
+            <button
+              className={`${styles.tab} ${activeTab === 'books' ? styles.tabActive : styles.tabInactive}`}
+              onClick={() => handleTabChange('books')}
+              aria-label="View books"
+              aria-selected={activeTab === 'books'}
+            >
+              Our Books
+            </button>
+            <button
+              className={`${styles.tab} ${activeTab === 'magazine' ? styles.tabActive : styles.tabInactive}`}
+              onClick={() => handleTabChange('magazine')}
+              aria-label="View magazine"
+              aria-selected={activeTab === 'magazine'}
+            >
+              Yoga And Total Health
+            </button>
+          </div>
 
-        {/* Slider Container */}
-        <div className={styles.sliderWrapper}>
-          <div ref={scrollContainerRef} className={styles.slidesContainer}>
-            <div className={styles.slidesInner}>
-              {currentSlides.map((slide, index) => (
-                <div
-                  key={`${slide.id}-${index}`}
-                  className={styles.slide}
-                  ref={(el) => {
-                    slideRefs.current[index] = el
-                  }}
-                  role="group"
-                  aria-label={`Slide ${index + 1} of ${currentSlides.length}`}
-                >
-                  {/* Left Column - Book/Magazine Image */}
-                  <div className={styles.slideImageWrapper}>
-                    <Image
-                      src={slide.image}
-                      alt={slide.imageAlt}
-                      width={400}
-                      height={500}
-                      className={`${styles.slideImage} ${activeTab === 'books' ? styles.slideImageBooks : ''}`}
-                      priority={index === activeSlideIndex}
-                      loading={index === activeSlideIndex ? 'eager' : 'lazy'}
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement
-                        // Fallback will use the SVG we created
-                        console.error('Failed to load image:', slide.image)
-                      }}
-                    />
-                  </div>
+          {/* Slider Container */}
+          <div className={styles.sliderWrapper}>
+            <div ref={scrollContainerRef} className={styles.slidesContainer}>
+              <div className={styles.slidesInner}>
+                {currentSlides.map((slide, index) => (
+                  <div
+                    key={`${slide.id}-${index}`}
+                    className={styles.slide}
+                    ref={(el) => {
+                      slideRefs.current[index] = el
+                    }}
+                    role="group"
+                    aria-label={`Slide ${index + 1} of ${currentSlides.length}`}
+                  >
+                    {/* Left Column - Book/Magazine Image */}
+                    <div className={styles.slideImageWrapper}>
+                      <Image
+                        src={slide.image}
+                        alt={slide.imageAlt}
+                        width={400}
+                        height={500}
+                        className={`${styles.slideImage} ${activeTab === 'books' ? styles.slideImageBooks : ''}`}
+                        priority={index === activeSlideIndex}
+                        loading={index === activeSlideIndex ? 'eager' : 'lazy'}
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement
+                          // Fallback will use the SVG we created
+                          console.error('Failed to load image:', slide.image)
+                        }}
+                      />
+                    </div>
 
-                  {/* Right Column - Content */}
-                  <div className={styles.slideContent}>
-                    <h3 className={styles.slideTitle}>{slide.title}</h3>
-                    <p className={styles.slideDescription}>{slide.description}</p>
+                    {/* Right Column - Content */}
+                    <div className={styles.slideContent}>
+                      <h3 className={styles.slideTitle}>{slide.title}</h3>
+                      <p className={styles.slideDescription}>{slide.description}</p>
 
-                    {/* Features List */}
-                    {/* {slide.features && slide.features.length > 0 && (
+                      {/* Features List */}
+                      {/* {slide.features && slide.features.length > 0 && (
                       <ul className={styles.slideFeatures}>
                         {slide.features.map((feature, idx) => (
                           <li key={idx} className={styles.slideFeature}>
@@ -457,37 +457,63 @@ export default function Publications() {
                       </ul>
                     )} */}
 
-                    {/* Purchase Info */}
-                    {slide.purchaseInfo && (
-                      <p className={styles.purchaseInfo}>{slide.purchaseInfo}</p>
-                    )}
+                      {/* Purchase Info */}
+                      {slide.purchaseInfo && (
+                        <p className={styles.purchaseInfo}>{slide.purchaseInfo}</p>
+                      )}
 
-                    {/* Action Buttons */}
-                    <div className={styles.slideActions}>
-                      <Link href={slide.buyButtonLink} className={styles.buyButton}>
-                        {slide.buyButtonText}
-                      </Link>
-                      <Link href={slide.exploreButtonLink} className={styles.exploreButton}>
-                        <span className={styles.exploreButtonText}>{slide.exploreButtonText}</span>
-                        <Image
-                src="/icons/arrow_tilt.svg"
-                alt="Arrow Right"
-                width={20}
-                height={20}
-                className={styles.chevronIcon}
-                aria-hidden="true"
-              />
-                      </Link>
+                      {/* Action Buttons */}
+                      <div className={styles.slideActions}>
+                        <Link href={slide.buyButtonLink} className={styles.buyButton}>
+                          {slide.buyButtonText}
+                        </Link>
+                        <Link href={slide.exploreButtonLink} className={styles.exploreButton}>
+                          <span className={styles.exploreButtonText}>{slide.exploreButtonText}</span>
+                          <Image
+                            src="/icons/arrow_tilt.svg"
+                            alt="Arrow Right"
+                            width={20}
+                            height={20}
+                            className={styles.chevronIcon}
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
+
+            {/* Mobile: Dots between image and content - Fixed position, outside scrolling container */}
+            {currentSlides.length > 1 && (
+              <div className={styles.dotsMobile}>
+                {currentSlides.map((_, index) => (
+                  <button
+                    key={index}
+                    className={`${styles.dot} ${activeSlideIndex === index ? styles.dotActive : ''}`}
+                    onClick={() => {
+                      isUserInteractingRef.current = true
+                      stopAutoplay()
+                      scrollToSlide(index, false)
+                      setTimeout(() => {
+                        isUserInteractingRef.current = false
+                        if (activeTab === 'books' && currentSlides.length > 1) {
+                          startAutoplay()
+                        }
+                      }, 3000)
+                    }}
+                    aria-label={`Go to slide ${index + 1}`}
+                    aria-current={activeSlideIndex === index ? 'true' : 'false'}
+                  />
+                ))}
+              </div>
+            )}
           </div>
-          
-          {/* Mobile: Dots between image and content - Fixed position, outside scrolling container */}
+
+          {/* Dot Navigation - Desktop only - Only show if more than one slide */}
           {currentSlides.length > 1 && (
-            <div className={styles.dotsMobile}>
+            <div className={styles.dots}>
               {currentSlides.map((_, index) => (
                 <button
                   key={index}
@@ -496,6 +522,7 @@ export default function Publications() {
                     isUserInteractingRef.current = true
                     stopAutoplay()
                     scrollToSlide(index, false)
+                    // Restart autoplay after delay (only for books tab)
                     setTimeout(() => {
                       isUserInteractingRef.current = false
                       if (activeTab === 'books' && currentSlides.length > 1) {
@@ -510,43 +537,16 @@ export default function Publications() {
             </div>
           )}
         </div>
-
-        {/* Dot Navigation - Desktop only - Only show if more than one slide */}
-        {currentSlides.length > 1 && (
-          <div className={styles.dots}>
-            {currentSlides.map((_, index) => (
-              <button
-                key={index}
-                className={`${styles.dot} ${activeSlideIndex === index ? styles.dotActive : ''}`}
-                onClick={() => {
-                  isUserInteractingRef.current = true
-                  stopAutoplay()
-                  scrollToSlide(index, false)
-                  // Restart autoplay after delay (only for books tab)
-                  setTimeout(() => {
-                    isUserInteractingRef.current = false
-                    if (activeTab === 'books' && currentSlides.length > 1) {
-                      startAutoplay()
-                    }
-                  }, 3000)
-                }}
-                aria-label={`Go to slide ${index + 1}`}
-                aria-current={activeSlideIndex === index ? 'true' : 'false'}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
+      </section>
       <div className={styles.experienceBgContainer}>
-      <Image
-        src="/assets/experience/dharna.svg"
-        alt="Experience Background"
-        width={210}
-        height={60}
-        className={styles.experienceBg}
-      />
-    </div>
+        <Image
+          src="/assets/experience/dharna.svg"
+          alt="Experience Background"
+          width={210}
+          height={60}
+          className={styles.experienceBg}
+        />
+      </div>
     </section>
   )
 }

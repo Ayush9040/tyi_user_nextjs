@@ -40,80 +40,80 @@ const navLinks: NavLink[] = [
     label: 'Courses',
     href: `${BASE_URL_LOGO}courses`,
     subLinks: [
-      {
-        id: 'courses-ttc',
-        label: 'Teachers Training',
-        href: `${BASE_URL_LOGO}courses/teacher-training-course`,
-        description: '200H · 500H · 900H certification pathways',
-      },
-      {
-        id: 'courses-better-living',
-        label: '21 Days Better Living',
-        href: `${BASE_URL_LOGO}courses/21-days-better-living-course`,
-        description: 'On-campus immersive foundation in classical yoga',
-      },
-      {
-        id: 'courses-online',
-        label: 'Online Offerings',
-        href: `${BASE_URL_LOGO}courses?format=online`,
-        description: 'Live & on-demand programs for remote learners',
-      },
+      // {
+      //   id: 'courses-ttc',
+      //   label: 'Teachers Training',
+      //   href: `${BASE_URL_LOGO}courses/teacher-training-course`,
+      //   description: '200H · 500H · 900H certification pathways',
+      // },
+      // {
+      //   id: 'courses-better-living',
+      //   label: '21 Days Better Living',
+      //   href: `${BASE_URL_LOGO}courses/21-days-better-living-course`,
+      //   description: 'On-campus immersive foundation in classical yoga',
+      // },
+      // {
+      //   id: 'courses-online',
+      //   label: 'Online Offerings',
+      //   href: `${BASE_URL_LOGO}courses?format=online`,
+      //   description: 'Live & on-demand programs for remote learners',
+      // },
     ],
   },
   {
     id: 'classes',
     label: 'Classes',
-    href: `${BASE_URL_LOGO}regular-classes`,
+    href: `${BASE_URL_LOGO}#`,
     subLinks: [
-      {
-        id: 'classes-samatvam',
-        label: 'Samattvam Wellness Check',
-        href: `${BASE_URL_LOGO}samatvam`,
-        description: 'Holistic diagnostics plus bespoke sadhana',
-      },
-      {
-        id: 'classes-weekend',
-        label: 'Weekend Intensives',
-        href: `${BASE_URL_LOGO}courses/weekend-yoga-asana-classes`,
-        description: 'Men & women specific batches during weekends',
-      },
-      {
-        id: 'classes-personal',
-        label: 'Personal Sessions',
-        href: `${BASE_URL_LOGO}personal-counselling`,
-        description: 'One-to-one practice curation & mentoring',
-      },
+      // {
+      //   id: 'classes-samatvam',
+      //   label: 'Samattvam Wellness Check',
+      //   href: `${BASE_URL_LOGO}samatvam`,
+      //   description: 'Holistic diagnostics plus bespoke sadhana',
+      // },
+      // {
+      //   id: 'classes-weekend',
+      //   label: 'Weekend Intensives',
+      //   href: `${BASE_URL_LOGO}courses/weekend-yoga-asana-classes`,
+      //   description: 'Men & women specific batches during weekends',
+      // },
+      // {
+      //   id: 'classes-personal',
+      //   label: 'Personal Sessions',
+      //   href: `${BASE_URL_LOGO}personal-counselling`,
+      //   description: 'One-to-one practice curation & mentoring',
+      // },
     ],
   },
   {
     id: 'events',
     label: 'Events',
-    href: `${BASE_URL_LOGO}events`,
+    href: `${BASE_URL_LOGO}#`,
     subLinks: [
-      {
-        id: 'events-satsang',
-        label: 'Daily Satsangs',
-        href: `${BASE_URL_LOGO}satsang`,
-        description: 'Free community practice & philosophy circles',
-      },
-      {
-        id: 'events-retreats',
-        label: 'Themed Retreats',
-        href: `${BASE_URL_LOGO}retreats`,
-        description: 'Weekend immersions led by senior teachers',
-      },
-      {
-        id: 'events-special',
-        label: 'Special Celebrations',
-        href: `${BASE_URL_LOGO}events?type=celebration`,
-        description: 'Festivals, legacy days & heritage gatherings',
-      },
+      // {
+      //   id: 'events-satsang',
+      //   label: 'Daily Satsangs',
+      //   href: `${BASE_URL_LOGO}satsang`,
+      //   description: 'Free community practice & philosophy circles',
+      // },
+      // {
+      //   id: 'events-retreats',
+      //   label: 'Themed Retreats',
+      //   href: `${BASE_URL_LOGO}retreats`,
+      //   description: 'Weekend immersions led by senior teachers',
+      // },
+      // {
+      //   id: 'events-special',
+      //   label: 'Special Celebrations',
+      //   href: `${BASE_URL_LOGO}events?type=celebration`,
+      //   description: 'Festivals, legacy days & heritage gatherings',
+      // },
     ],
   },
   {
     id: 'nutri',
     label: 'Nutri Clinic',
-    href: `${BASE_URL_LOGO}naturopathy-and-nutrition-clinic`,
+    href: `#`,
   },
   {
     id: 'blog',
@@ -123,7 +123,7 @@ const navLinks: NavLink[] = [
   {
     id: 'about',
     label: 'About',
-    href: `${BASE_URL_LOGO}about-us`,
+    href: '/know-us-better',
   },
 ]
 
@@ -149,7 +149,7 @@ const quickLinks: QuickLink[] = [
   {
     id: 'corporate',
     label: 'Corporate Workshops',
-    href: `${BASE_URL_LOGO}corporate-events`,
+    href: '/corporate-workshops',
     icon: 'corporate',
   },
   {
@@ -245,12 +245,15 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
 
   return (
     <div className={className ? `tyi-header-quick-links ${className}` : 'tyi-header-quick-links'}>
-      {quickLinks.map((item) => (
-        <SmartLink key={item.id} href={item.href} className="tyi-header-quick-link">
-          <span aria-hidden="true">{quickLinkIcons[item.icon]}</span>
-          <span>{item.label}</span>
-        </SmartLink>
-      ))}
+      {quickLinks.map((item) => {
+        const LinkComponent = item.href.startsWith('/') ? Link : SmartLink;
+        return (
+          <LinkComponent key={item.id} href={item.href} className="tyi-header-quick-link">
+            <span aria-hidden="true">{quickLinkIcons[item.icon]}</span>
+            <span>{item.label}</span>
+          </LinkComponent>
+        );
+      })}
       {isShop && (
         <Link href="/shop/cart" className="tyi-header-cart-link">
           <div className="tyi-header-cart-icon-wrapper">
@@ -270,9 +273,9 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
 
 const ActionButtons = ({ className }: { className?: string }) => (
   <div className={className ? `tyi-header-actions ${className}` : 'tyi-header-actions'}>
-    <SmartLink href={`${BASE_URL_LOGO}login`} className="tyi-header-login-btn">
+    <Link href="/sign-in" className="tyi-header-login-btn">
       Login/Signup
-    </SmartLink>
+    </Link>
     <SmartLink
       href={`${BASE_URL_BOOK_BUTTON}program-finder`}
       className="tyi-header-program-btn"
@@ -364,7 +367,11 @@ const Header = () => {
                     />
                   )}
                   <div className="tyi-header-nav-label">
-                    <SmartLink href={link.href}>{link.label}</SmartLink>
+                    {link.subLinks ? (
+                      <SmartLink href={link.href}>{link.label}</SmartLink>
+                    ) : (
+                      <Link href={link.href}>{link.label}</Link>
+                    )}
                     {link.subLinks && (
                       <label
                         htmlFor={`tyi-submenu-${link.id}`}

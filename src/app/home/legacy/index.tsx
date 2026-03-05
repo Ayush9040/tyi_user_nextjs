@@ -113,7 +113,7 @@ export default function Legacy() {
             </p>
             <Link href="/our-legacy" className={styles.ctaLink}>
               <span className={styles.ctaText}>View Our Legacy</span>
-             <Image src="/icons/arrow_tilt.svg" alt="Arrow Right" width={20} height={20} />
+              <Image src="/icons/arrow_tilt.svg" alt="Arrow Right" width={20} height={20} />
             </Link>
           </div>
         </div>
@@ -124,23 +124,23 @@ export default function Legacy() {
           <div className={styles.cardsGrid}>
             {legacyFigures.map((figure) => (
               <div key={figure.id} className={styles.card}>
-                <Link href="">
-                
-                <div className={styles.cardImageWrapper}>
-                  <Image
-                    src={figure.image}
-                    alt={figure.name}
-                    width={200}
-                    height={238}
-                    className={styles.cardImage}
-                    loading="lazy"
-                  />
-                </div>
-                <div className={styles.cardContent}>
-                  <h3 className={styles.cardName}>{figure.name}</h3>
-                  <p className={styles.cardRole}>{figure.role}</p>
-                  <p className={styles.cardYears}>{figure.years}</p>
-                </div>
+                <Link href="/our-legacy">
+
+                  <div className={styles.cardImageWrapper}>
+                    <Image
+                      src={figure.image}
+                      alt={figure.name}
+                      width={200}
+                      height={238}
+                      className={styles.cardImage}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className={styles.cardContent}>
+                    <h3 className={styles.cardName}>{figure.name}</h3>
+                    <p className={styles.cardRole}>{figure.role}</p>
+                    <p className={styles.cardYears}>{figure.years}</p>
+                  </div>
                 </Link>
               </div>
             ))}
@@ -161,24 +161,24 @@ export default function Legacy() {
             <Slider {...sliderSettings}>
               {legacyFigures.map((figure) => (
                 <div key={figure.id} className={styles.slideItem}>
-                  <Link href="">
-                  <div className={styles.card}>
-                    <div className={styles.cardImageWrapper}>
-                      <Image
-                        src={figure.image}
-                        alt={figure.name}
-                        width={200}
-                        height={238}
-                        className={styles.cardImage}
-                        loading="lazy"
-                      />
+                  <Link href="/our-legacy">
+                    <div className={styles.card}>
+                      <div className={styles.cardImageWrapper}>
+                        <Image
+                          src={figure.image}
+                          alt={figure.name}
+                          width={200}
+                          height={238}
+                          className={styles.cardImage}
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className={styles.cardContent}>
+                        <h3 className={styles.cardName}>{figure.name}</h3>
+                        <p className={styles.cardRole}>{figure.role}</p>
+                        <p className={styles.cardYears}>{figure.years}</p>
+                      </div>
                     </div>
-                    <div className={styles.cardContent}>
-                      <h3 className={styles.cardName}>{figure.name}</h3>
-                      <p className={styles.cardRole}>{figure.role}</p>
-                      <p className={styles.cardYears}>{figure.years}</p>
-                    </div>
-                  </div>
                   </Link>
                 </div>
               ))}

@@ -49,7 +49,7 @@ const BlogSection = async () => {
           {blogs.map((blog) => (
             <Link
               key={blog.id}
-              href={getBlogHref(blog.slug)}
+              href={`/blogs`}
               className={styles.card}
               aria-label={`Read blog ${blog.title}`}
             >

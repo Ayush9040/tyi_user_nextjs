@@ -108,42 +108,42 @@ const Footer = () => {
           <h3 className="footer__section-heading">Quick Links</h3>
           <ul className="footer__links-list">
             <li>
-              <Link href={`${BASE_URL_LOGO}about`} className="footer__link">
+              <Link href="/know-us-better" className="footer__link">
                 About
               </Link>
             </li>
             <li>
-              <Link href={`${BASE_URL_LOGO}recommended-blogs`} className="footer__link">
+              <Link href="/blogs" className="footer__link">
                 Blog
               </Link>
             </li>
             <li>
-              <Link href={`${BASE_URL_LOGO}image-gallery`} className="footer__link">
+              <Link href={`#`} className="footer__link">
                 Press and Media
               </Link>
             </li>
             <li>
-              <Link href={`${BASE_URL_LOGO}#`} className="footer__link">
+              <Link href={`#`} className="footer__link">
                 E-Brochure
               </Link>
             </li>
             <li>
-              <Link href={`${BASE_URL_LOGO}csr`} className="footer__link">
+              <Link href={`#`} className="footer__link">
                 CSR
               </Link>
             </li>
             <li>
-              <Link href={`${BASE_URL_LOGO}our-branches`} className="footer__link">
+              <Link href="/our-branches" className="footer__link">
                 Branches
               </Link>
             </li>
             <li>
-              <Link href={`${BASE_URL_LOGO}terms-and-conditions`} className="footer__link">
+              <Link href={`#`} className="footer__link">
                 Terms and conditions
               </Link>
             </li>
             <li>
-              <Link href={`${BASE_URL_LOGO}privacy-policy`} className="footer__link">
+              <Link href={`#`} className="footer__link">
                 Privacy Policy
               </Link>
             </li>
@@ -155,22 +155,22 @@ const Footer = () => {
             <h3 className="footer__section-heading">Offerings</h3>
             <ul className="footer__links-list">
               <li>
-                <Link href={`${BASE_URL_LOGO}courses`} className="footer__link">
+                <Link href={`/courses`} className="footer__link">
                   Courses
                 </Link>
               </li>
               <li>
-                <Link href={`${BASE_URL_LOGO}nutri-diet`} className="footer__link">
+                <Link href={`#`} className="footer__link">
                   Nutri diet
                 </Link>
               </li>
               <li>
-                <Link href={`${BASE_URL_LOGO}corporate-workshops`} className="footer__link">
+                <Link href="/corporate-workshops" className="footer__link">
                   Corporate workshops
                 </Link>
               </li>
               <li>
-                <Link href={`${BASE_URL_LOGO}nispand`} className="footer__link">
+                <Link href={`#`} className="footer__link">
                   Nispand
                 </Link>
               </li>
@@ -180,12 +180,12 @@ const Footer = () => {
             <h3 className="footer__section-heading">Resources</h3>
             <ul className="footer__links-list">
               <li>
-                <Link href={`${BASE_URL_LOGO}events`} className="footer__link">
+                <Link href={`#`} className="footer__link">
                   Events
                 </Link>
               </li>
               <li>
-                <Link href={`${BASE_URL_LOGO}gallery`} className="footer__link">
+                <Link href={`/gallery`} className="footer__link">
                   Gallery
                 </Link>
               </li>
@@ -370,12 +370,12 @@ const Footer = () => {
             <h3 className="footer-mobile__section-heading">Quick Links</h3>
             <ul className="footer-mobile__links-list">
               <li>
-                <Link href={`${BASE_URL_LOGO}about`} className="footer-mobile__link">
+                <Link href="/know-us-better" className="footer-mobile__link">
                   About
                 </Link>
               </li>
               <li>
-                <Link href={`${BASE_URL_LOGO}recommended-blogs`} className="footer-mobile__link">
+                <Link href="/blogs" className="footer-mobile__link">
                   Blog
                 </Link>
               </li>
@@ -395,7 +395,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href={`${BASE_URL_LOGO}our-branches`} className="footer-mobile__link">
+                <Link href="/our-branches" className="footer-mobile__link">
                   Branches
                 </Link>
               </li>
@@ -427,7 +427,7 @@ const Footer = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href={`${BASE_URL_LOGO}corporate-workshops`} className="footer-mobile__link">
+                  <Link href="/corporate-workshops" className="footer-mobile__link">
                     Corporate workshops
                   </Link>
                 </li>

@@ -56,7 +56,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 }
 
 .title {
-  font-family: 'Inter';
+  // font-family: 'Inter';
   font-weight: 700;
   font-size: 32px;
   line-height: 1.18em;
@@ -68,7 +68,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 }
 
 .description {
-  font-family: 'Inter';
+  // font-family: 'Inter';
   font-weight: 400;
   font-size: 16px;
   line-height: 1.65em;
@@ -117,12 +117,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   overflow: visible;
   margin: 0 auto;
   border: 0.5px solid #D9D9D9;
-  padding:6px;
+  padding: 6px;
 }
 
 .tab {
   padding: 14px 28px;
-  font-family: 'Inter';
+  // font-family: 'Inter';
   font-weight: 400;
   font-size: 14px;
   line-height: 1.5em;
@@ -135,13 +135,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   white-space: nowrap;
   position: relative;
   margin: 0;
-  
+
   &:first-child {
     // border-top-right-radius: 0;
     // border-bottom-right-radius: 0;
     border: none;
   }
-  
+
   &:last-child {
     // border-top-left-radius: 0;
     // border-bottom-left-radius: 0;
@@ -160,11 +160,11 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   font-weight: 500;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   z-index: 1;
-  font-family: 'Inter';
+  // font-family: 'Inter';
   font-size: 16px;
   background: #FFE4CC;
-    color: #FF6347;
-    border-radius: 8px;
+  color: #FF6347;
+  border-radius: 8px;
 }
 
 .tabInactive {
@@ -183,7 +183,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   // Only prevent horizontal scroll propagation, allow vertical scrolling
   overscroll-behavior-x: contain;
   overscroll-behavior-y: auto;
-  
+
   @media (max-width: 767px) {
     // On mobile, ensure dots are positioned correctly between image and content
     gap: 0;
@@ -219,6 +219,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   left: 0;
   width: 95px;
   height: 39px;
+
   @media (min-width: 1023px) {
     display: none;
   }
@@ -265,7 +266,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   isolation: isolate; // Create new stacking context
   scroll-snap-align: start; // Snap to start of each slide
   scroll-snap-stop: always; // Always stop at each slide
-  
+
   // Mobile: Add padding-top to content to account for fixed dots
   @media (max-width: 767px) {
     padding-top: 0;
@@ -299,7 +300,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   display: flex;
   justify-content: center;
   align-items: center;
-  
+
   // Mobile: Fixed image size 250px x 380px
   @media (max-width: 767px) {
     width: 250px;
@@ -319,7 +320,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   object-position: center;
   display: block;
   border-radius: 8px;
-  
+
   // Mobile: Ensure image fits within 250px x 380px
   @media (max-width: 767px) {
     width: 250px;
@@ -330,6 +331,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 
 .slideImageBooks {
   object-fit: cover;
+
   @media (max-width: 767px) {
     object-fit: cover;
   }
@@ -347,7 +349,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   order: 2;
   padding: 0;
   width: 100%;
-  
+
   // Mobile: Reduce spacing and add margin-top for dots
   @media (max-width: 767px) {
     gap: 10px;
@@ -441,7 +443,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   width: 100%;
   margin-top: 16px;
   align-items: center; // Center align buttons
-  
+
   // Mobile: Buttons in one row
   @media (max-width: 1020px) {
     flex-direction: row;
@@ -450,7 +452,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     flex-wrap: wrap;
   }
 
- 
+
 }
 
 .buyButton {
@@ -476,7 +478,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(240, 69, 53, 0.3);
   }
-  
+
   // Mobile: Make buttons smaller and in one row
   @media (max-width: 1020px) {
     width: auto;
@@ -517,7 +519,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     // color: #ffffff;
     gap: 12px;
   }
-  
+
   // Mobile: Make buttons smaller and in one row
   @media (max-width: 1020px) {
     width: auto;
@@ -553,7 +555,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   margin-top: 16px;
   z-index: 10;
   position: relative;
-  
+
   // Hide on mobile - dots will be shown below image instead
   @media (max-width: 767px) {
     display: none;
@@ -563,7 +565,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // Mobile dots between image and content - Fixed position, doesn't scroll
 .dotsMobile {
   display: none;
-  
+
   @media (max-width: 767px) {
     display: flex;
     justify-content: center;
@@ -640,7 +642,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     padding: 14px 32px;
     font-size: 18px;
   }
-  
+
   .tabs {
     display: inline-flex;
     margin-top: 30px;
@@ -709,7 +711,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 
   .title {
     font-size: 48px;
-    font-family: 'Inter';
+    // font-family: 'Inter';
     line-height: 1.18em;
   }
 
@@ -726,7 +728,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     padding: 14px 36px;
     font-size: 18px;
   }
-  
+
   .tabs {
     display: inline-flex;
   }
@@ -764,7 +766,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     height: auto;
     min-height: 500px; // Ensure minimum height on desktop
   }
-  
+
   // Ensure container doesn't exceed max-width
 
   .slideImageWrapper {
@@ -775,7 +777,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     order: 1;
     // box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
     transform: perspective(1000px) rotateY(-8deg) rotateX(2deg);
-    
+
     &:hover {
       transform: perspective(1000px) rotateY(-5deg) rotateX(0deg) scale(1.02);
     }
@@ -791,7 +793,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 
   .slideTitle {
     font-size: 25px;
-    font-family: 'Inter';
+    // font-family: 'Inter';
     font-weight: 600;
     line-height: 1.3em;
     text-align: left;
@@ -799,7 +801,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 
   .slideDescription {
     font-size: 19px;
-    font-family: 'Inter';
+    // font-family: 'Inter';
     font-weight: 400;
     line-height: 1.65em;
     // Limit to 6 lines
@@ -813,13 +815,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 
   .slideFeature {
     font-size: 19px;
-    font-family: 'Inter';
+    // font-family: 'Inter';
     font-weight: 400;
   }
 
   .purchaseInfo {
     font-size: 19px;
-    font-family: 'Inter';
+    // font-family: 'Inter';
     font-weight: 400;
     font-style: normal;
     text-align: left;
@@ -841,7 +843,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     min-width: 140px;
     flex-shrink: 0;
     border-radius: 999px;
-    font-family: 'Inter';
+    // font-family: 'Inter';
     font-weight: 600;
     font-size: 14px;
   }
@@ -853,7 +855,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     min-width: 180px;
     flex-shrink: 0;
     border-radius: 999px;
-    font-family: 'Inter';
+    // font-family: 'Inter';
     font-weight: 600;
     font-size: 14px;
   }
@@ -930,7 +932,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   .tabs {
     display: flex;
     flex-direction: column;
-    
+
   }
 
   .tab {

@@ -36,7 +36,7 @@ const WhatsNew = () => {
         }
 
         const apiData = await response.json();
-        
+
         // Extract items from response
         let items: any[] = [];
         if (Array.isArray(apiData.data)) {
@@ -93,7 +93,7 @@ const WhatsNew = () => {
               These wellness initiatives will harmonize your energies and bring
               that much-needed balance and peace into your life. Explore them now!
             </p>
-            <Link href="/courses" className={styles.exploreMoreLink}>
+            <Link href="#" className={styles.exploreMoreLink}>
               <span className={styles.exploreMoreText}>Explore more</span>
               <Image
                 src="/icons/arrow_tilt.svg"

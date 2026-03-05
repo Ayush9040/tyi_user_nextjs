@@ -38,7 +38,7 @@ const SignatureOffering = () => {
         }
 
         const apiData = await response.json();
-        
+
         // Extract items from response
         let items: any[] = [];
         if (Array.isArray(apiData.data)) {
@@ -179,7 +179,7 @@ const SignatureOffering = () => {
                         <div className={styles.mobileExpandedContent} id={`mobile-accordion-${item.id}`}>
                           <p className={styles.accordionDescription}>{item.description}</p>
                           {(item.buttonText || item.description) && (
-                            <Link href={item.link} className={styles.volunteerLink}>
+                            <Link href={`#`} className={styles.volunteerLink}>
                               <span className={styles.volunteerLinkText}>
                                 {item.buttonText || 'Learn more'}
                               </span>
@@ -238,7 +238,7 @@ const SignatureOffering = () => {
                           {item.description && (
                             <div className={styles.expandedContent}>
                               <p className={styles.accordionDescription}>{item.description}</p>
-                              <Link href={item.link} className={styles.learnMoreLink}>
+                              <Link href={`#`} className={styles.learnMoreLink}>
                                 <span className={styles.learnMoreText}>{item.buttonText || 'Learn more'}</span>
                                 <svg
                                   className={styles.chevronIcon}

@@ -22,7 +22,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   backdrop-filter: blur(10px); // effect_T7W51K
   overflow: hidden; // Prevent scrollbar on desktop
   width: 100%;
-  
+
   // Ensure mobile nav can break out
   @media (max-width: 1023px) {
     overflow: visible !important;
@@ -44,7 +44,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   overflow: hidden; // Prevent scrollbar on desktop
   box-sizing: border-box;
   position: relative;
-  
+
   // Ensure mobile nav can break out
   @media (max-width: 1023px) {
     overflow: visible !important;
@@ -78,7 +78,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   box-sizing: border-box;
   flex-wrap: nowrap;
   position: relative;
-  
+
   // Ensure mobile nav can break out
   @media (max-width: 1023px) {
     overflow: visible !important;
@@ -140,7 +140,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
 
 .tyi-header-nav-item {
   position: relative;
-  font-family: 'Inter';
+  // font-family: 'Inter';
   font-weight: 400; // Body/B 1, Regular
   font-size: 16px; // Body/B 1, Regular - exact size
   line-height: 1.5em; // Body/B 1, Regular - exact line-height
@@ -163,7 +163,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   text-decoration: none;
 }
 
-.tyi-header-nav-item:hover > .tyi-header-nav-label a {
+.tyi-header-nav-item:hover>.tyi-header-nav-label a {
   color: $tyi-highlight;
 }
 
@@ -184,7 +184,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   color: $tyi-highlight;
 }
 
-.tyi-header-nav-item.has-children .tyi-header-submenu-toggle:checked ~ .tyi-header-nav-label .tyi-header-nav-chevron {
+.tyi-header-nav-item.has-children .tyi-header-submenu-toggle:checked~.tyi-header-nav-label .tyi-header-nav-chevron {
   transform: rotate(180deg);
 }
 
@@ -215,7 +215,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   background-image: linear-gradient(180deg, #fffdf9 0%, #fff9f4 100%);
 }
 
-.tyi-header-nav-item.has-children:hover > .tyi-header-submenu {
+.tyi-header-nav-item.has-children:hover>.tyi-header-submenu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -359,7 +359,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   text-align: center;
   display: flex;
   flex-direction: row;
-  font-family: 'Inter';
+  // font-family: 'Inter';
   justify-content: center;
   align-items: center;
   gap: 4px; // layout_8NX1EW, layout_F5CD85 - exact gap
@@ -381,7 +381,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
 .tyi-header-login-btn:hover,
 .tyi-header-program-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 22px 40px rgba(25, 7, 1, 0.25);
+  // box-shadow: 0 22px 40px rgba(25, 7, 1, 0.25);
 }
 
 .tyi-header-mobile-scrim {
@@ -404,6 +404,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   .tyi-header-nav-item {
     font-size: 12px;
   }
+
   .tyi-header-nav-label {
     padding: 8px 5px;
   }
@@ -443,7 +444,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
     width: 100%;
   }
 
-.tyi-header-nav {
+  .tyi-header-nav {
     gap: 0;
     position: fixed !important;
     top: 0 !important;
@@ -501,7 +502,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
     justify-content: center;
     border-radius: 8px;
     transition: background-color 0.2s ease;
-    
+
     &:hover {
       background-color: rgba(43, 31, 25, 0.05);
     }
@@ -586,7 +587,7 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
     transition: transform 0.3s ease;
   }
 
-  .tyi-header-nav-item.has-children .tyi-header-submenu-toggle:checked ~ .tyi-header-nav-label .tyi-header-nav-chevron {
+  .tyi-header-nav-item.has-children .tyi-header-submenu-toggle:checked~.tyi-header-nav-label .tyi-header-nav-chevron {
     transform: rotate(180deg);
   }
 
@@ -608,16 +609,12 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
     width: 100%;
   }
 
-  .tyi-header-submenu-toggle:not(:checked)
-    + .tyi-header-nav-label
-    + .tyi-header-submenu {
+  .tyi-header-submenu-toggle:not(:checked)+.tyi-header-nav-label+.tyi-header-submenu {
     max-height: 0;
     padding: 0;
   }
 
-  .tyi-header-submenu-toggle:checked
-    + .tyi-header-nav-label
-    + .tyi-header-submenu {
+  .tyi-header-submenu-toggle:checked+.tyi-header-nav-label+.tyi-header-submenu {
     max-height: 1000px;
     padding: 8px 0 16px 0;
     margin-top: 0;
@@ -701,12 +698,12 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
   }
 
   // Fix the selector to target nav when toggle is checked
-  #tyi-header-nav-toggle:checked ~ .tyi-header-nav {
+  #tyi-header-nav-toggle:checked~.tyi-header-nav {
     transform: translateX(0);
   }
 
   // Target scrim when toggle is checked (now scrim is sibling of nav)
-  #tyi-header-nav-toggle:checked ~ .tyi-header-mobile-scrim {
+  #tyi-header-nav-toggle:checked~.tyi-header-mobile-scrim {
     display: block; // Show when menu is open
     opacity: 1;
     pointer-events: auto;
@@ -729,13 +726,14 @@ $font-family-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemF
 }
 
 @media (max-width: 1023px) {
+
   /* When closed, no shadow should bleed into viewport */
   .tyi-header-nav {
     box-shadow: none !important;
   }
 
   /* When open, add shadow */
-  #tyi-header-nav-toggle:checked ~ .tyi-header-nav {
+  #tyi-header-nav-toggle:checked~.tyi-header-nav {
     box-shadow: -24px 0 60px rgba(18, 4, 1, 0.25) !important;
   }
 }

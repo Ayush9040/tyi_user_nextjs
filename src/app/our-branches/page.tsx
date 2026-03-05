@@ -69,7 +69,7 @@ export default function LocateUs() {
                                 Visiting Hours: <span>Mon - Fri | 8:00 AM - 06:00 PM</span>
                             </p>
 
-                            <button className={styles.ctaButton} onClick={handleGetDirections}>
+                            <button className={styles.ctaButton}>
                                 <div className={styles.buttonContentWrapper}>
                                     <div className={styles.buttonIcon}>
                                         <Image
@@ -161,7 +161,7 @@ export default function LocateUs() {
                                                     />
                                                 </div>
                                                 <div className={styles.hqInfoTextContainer}>
-                                                    <a href="mailto:hello@theyogainstitute.org" className={styles.emailText}>
+                                                    <a href="#" className={styles.emailText}>
                                                         hello@theyogainstitute.org
                                                     </a>
                                                 </div>
@@ -260,7 +260,7 @@ export default function LocateUs() {
                                             />
                                         </div>
                                         <div className={styles.cardInfoTextContainer}>
-                                            <a href={`mailto:${branch.email}`} className={styles.cardEmailLink}>{branch.email}</a>
+                                            <a href={`#`} className={styles.cardEmailLink}>{branch.email}</a>
                                         </div>
                                     </div>
                                 </div>
