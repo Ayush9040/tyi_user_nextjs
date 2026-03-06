@@ -5,7 +5,7 @@ import styles from './styles.module.scss';
 import ChooseCards from './components/choose/ChooseCard';
 import CourseCertificates from './components/courseCertificates';
 import ExperienceCard from './components/experienceCard';
-
+// import fs from 'fs';
 // ✅ NEW: client renderer that fetches API and alternates TrainingCourse layouts
 import CoursesTrainingSections from './components/training/CoursesTrainingSections';
 import { ApiCourseListResponse } from './types';
@@ -17,6 +17,8 @@ const fetchCourses = async (): Promise<ApiCourseListResponse | undefined> => {
             { cache: 'no-store' }
         );
         const data = await response.json();
+        // fs.writeFileSync('./public/api-response.json', JSON.stringify(data, null, 2));
+        // http://localhost:3000/api-response.json
         return data;
     } catch (error) {
         console.error('Error fetching courses:', error);

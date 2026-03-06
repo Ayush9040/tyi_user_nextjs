@@ -121,7 +121,8 @@ const SliderMobile = ({ courses }: Props) => {
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
-                                                    {course.languagesText}
+                                                    {course.languagesText.split(':')[0]}:&nbsp;
+                                                    <span style={{ fontWeight: 600 }}>{course.languagesText.split(':')[1]}</span>
                                                 </span>
                                             </div>
 
@@ -135,7 +136,8 @@ const SliderMobile = ({ courses }: Props) => {
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
-                                                    {course.courseTypeText}
+                                                    {course.courseTypeText.split(':')[0]}:&nbsp;
+                                                    <span style={{ fontWeight: 600 }}>{course.courseTypeText.split(':')[1]}</span>
                                                 </span>
                                             </div>
 
@@ -149,7 +151,8 @@ const SliderMobile = ({ courses }: Props) => {
                                                     />
                                                 </span>
                                                 <span className={styles.metaSingleLine}>
-                                                    {course.durationText}
+                                                    {course.durationText.split(':')[0]}:&nbsp;
+                                                    <span style={{ fontWeight: 600 }}>{course.durationText.split(/:(.*)/)[1]}</span>
                                                 </span>
                                             </div>
                                         </div>
