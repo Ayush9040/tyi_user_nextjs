@@ -10,9 +10,7 @@ $tyi-white: #FFFFFF; // Light/Color/Background/white
 $tyi-shadow: rgba(41, 20, 11, 0.08);
 
 // Font Families - Inter (from Figma)
-$font-family-primary:
-  /* var(--font-inter), 'Inter', */
-  -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-family-primary: var(--font-inter), 'Inter';
 
 .tyi-header {
   background: $tyi-shell; // Reverted back to peach for global

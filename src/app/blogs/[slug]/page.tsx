@@ -1,14 +1,15 @@
 import React from 'react';
 import type { CMSBlogResponse } from '@/types';
-import endpoints from '@/lib/endpoints';
 import BlogDetailClient from './BlogDetailClient';
+
+const cmsBaseDomain = process.env.NEXT_PUBLIC_CMS_BASE_DOMAIN || 'https://tyi-test.theyogainstitute.org/cms-api/v1';
 
 interface BlogDetailPageProps { params: { slug: string }; }
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     const { slug } = params;
 
-    const res = await fetch(endpoints.blogBySlug(slug), {
+    const res = await fetch(`${cmsBaseDomain}/post/${encodeURIComponent(slug)}`, {
         method: 'GET',
         headers: { accept: 'application/json' },
         cache: 'no-store',

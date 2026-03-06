@@ -161,7 +161,7 @@ const quickLinks: QuickLink[] = [
   {
     id: 'shop',
     label: 'Shop',
-    href: `${BASE_URL_LOGO}shop`,
+    href: '/shop',
     icon: 'shop',
   },
 ]

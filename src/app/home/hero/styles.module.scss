@@ -9,7 +9,7 @@ $hero-brand-primary: #ff6347; // Light/Color/Brand/primary
 $hero-brand-secondary: #111827; // Light/Color/Brand/secondary
 $hero-background-white: #ffffff; // Light/Color/Background/white
 $hero-play-button-bg: rgba(255, 99, 71, 0.6); // fill_QTZVYE
-$font-family: 'Inter', 'Open Sans', sans-serif;
+$font-family: var(--font-inter), 'Inter', 'Open Sans', sans-serif;
 
 // ============================================
 // MOBILE-FIRST BASE STYLES (< 768px)

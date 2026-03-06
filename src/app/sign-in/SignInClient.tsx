@@ -111,7 +111,7 @@ function SignIn() {
 
     // ---- Phone ----
     const handlePhoneChange = (value: any) => {
-        const val = value.target.value;
+        const val = value.target.value.replace(/\D/g, '').slice(0, 10);
         setFormData((prev: any) => ({ ...prev, phoneNumber: val, errorIndex: 0 }));
         setPhoneNumber({ dialCode: selectedCountryList.value, mobile: val });
     };
@@ -120,12 +120,16 @@ function SignIn() {
     };
     const validatePhoneNumber = (pn: string) => {
         const errors: string[] = [];
-        const parsed = parsePhoneNumber(pn);
-        if (!parsed) { errors.push('Invalid phone number format.'); return errors; }
-        const area = parsed.nationalNumber.slice(0, 3);
-        let skip = area === '555' ? 1 : 0;
-        if (!isValidPhoneNumber(pn) && skip === 0) errors.push('Phone number is not valid for the selected country.');
-        if (parsed && /(\d)\1{6,}/.test(parsed.nationalNumber)) errors.push('Phone number contains invalid patterns.');
+        try {
+            const parsed = parsePhoneNumber(pn);
+            if (!parsed) { errors.push('Invalid phone number format.'); return errors; }
+            const area = parsed.nationalNumber.slice(0, 3);
+            let skip = area === '555' ? 1 : 0;
+            if (!isValidPhoneNumber(pn) && skip === 0) errors.push('Phone number is not valid for the selected country.');
+            if (parsed && /(\d)\1{6,}/.test(parsed.nationalNumber)) errors.push('Phone number contains invalid patterns.');
+        } catch (e) {
+            errors.push('Invalid phone number format.');
+        }
         return errors;
     };
 
@@ -153,19 +157,30 @@ function SignIn() {
     // ---- Send OTP (mobile login) ----
     const sendOTP = async (userDetails: any) => {
         setOtp(new Array(4).fill(''));
-        if (userDetails.phoneNumber) {
-            const errors = validatePhoneNumber(`${phoneNumber.dialCode}${userDetails.phoneNumber}`);
-            if (errors.length || userDetails.phoneNumber.length !== 10) {
-                setFormData((prev: any) => ({ ...prev, errorIndex: 1, otp: '' }));
-            } else {
-                setFormData((prev: any) => ({ ...prev, errorIndex: 0, otp: '' }));
-                await authAxios.post(`${authBaseDomain}/authdoor/mobile/generate-otp`, {
-                    contactNo: phoneNumber.mobile,
-                    dialCode: phoneNumber.dialCode.startsWith('+') ? phoneNumber.dialCode.slice(1) : phoneNumber.dialCode,
-                });
-                setPageIndex(2); startTimer(); focusFirstInput();
-            }
-        } else { setFormData((prev: any) => ({ ...prev, errorIndex: 1, otp: '' })); }
+        if (!userDetails.phoneNumber) {
+            setFormData((prev: any) => ({ ...prev, errorIndex: 1, otp: '' }));
+            return;
+        }
+        const phoneStr = String(userDetails.phoneNumber);
+        if (phoneStr.length !== 10) {
+            setFormData((prev: any) => ({ ...prev, errorIndex: 15, otp: '' }));
+            return;
+        }
+        const errors = validatePhoneNumber(`${phoneNumber.dialCode}${phoneStr}`);
+        if (errors.length) {
+            setFormData((prev: any) => ({ ...prev, errorIndex: 1, otp: '' }));
+            return;
+        }
+        setFormData((prev: any) => ({ ...prev, errorIndex: 0, otp: '' }));
+        try {
+            await authAxios.post(`${authBaseDomain}/authdoor/mobile/generate-otp`, {
+                contactNo: phoneNumber.mobile,
+                dialCode: phoneNumber.dialCode.startsWith('+') ? phoneNumber.dialCode.slice(1) : phoneNumber.dialCode,
+            });
+            setPageIndex(2); startTimer(); focusFirstInput();
+        } catch (err) {
+            toast.error('Failed to send OTP. Please try again.', { position: 'top-right' });
+        }
     };
 
     // ---- Verify OTP (mobile login) ----
@@ -595,7 +610,7 @@ function SignIn() {
                             onChange={handlePhoneChange} style={{ flex: 1 }} />
                     </div>
                     {renderCountryDropdown(pageIndex == '3')}
-                    {formData?.errorIndex == 11 && <div style={{ color: '#FF3B30' }}>Enter a valid Mobile number</div>}
+                    {formData?.errorIndex == 11 && <div style={{ color: '#FF3B30', marginTop: '4px' }}>Enter a valid Mobile number</div>}
                 </div>
             </div>
             <div className="inp-group mob-row">
@@ -722,15 +737,16 @@ function SignIn() {
                                         </span>
                                     </div>
                                     <div className="phone-input-box">
-                                        <input type="number" className="input-box" placeholder="Enter Mobile Number" value={formData.phoneNumber} onChange={handlePhoneChange} />
+                                        <input type="tel" className="input-box" placeholder="Enter Mobile Number" value={formData.phoneNumber} onChange={handlePhoneChange} maxLength={10} inputMode="numeric" pattern="[0-9]*" />
                                     </div>
                                 </div>
                                 {renderCountryDropdown()}
-                                {formData?.errorIndex == 1 && <div style={{ color: '#FF3B30' }}>Enter a valid Mobile number</div>}
+                                {formData?.errorIndex == 1 && <div style={{ color: '#FF3B30', marginTop: '4px' }}>Enter a valid Mobile number</div>}
+                                {formData?.errorIndex == 15 && <div style={{ color: '#FF3B30' }}>Mobile number must be exactly 10 digits</div>}
                                 <div className="ftr-btn">
                                     <button type="button" className="primary-btn" onClick={() => sendOTP(formData)}>Continue</button>
                                     <div style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
-                                        <div className="tc-text">By Clicking &quot;Continue with google /mobile&quot; you agree to our <span onClick={() => openLink('https://theyogainstitute.org/terms-and-conditions')}>Terms &amp; Conditions</span> and <span onClick={() => openLink('https://theyogainstitute.org/privacy-policy')}>Privacy Policy</span></div>
+                                        <div className="tc-text">By Clicking &quot;Continue with google /mobile&quot; you agree to our <span>Terms &amp; Conditions</span> and <span>Privacy Policy</span></div>
                                     </div>
                                 </div>
                             </>}
@@ -742,13 +758,13 @@ function SignIn() {
                                 <div className="sub-header otp-sent" style={{ fontWeight: '400', fontSize: '14px', marginTop: '9px' }}>
                                     Enter OTP sent to {phoneNumber.dialCode} {formData.phoneNumber?.toString().slice(0, 3)}{'x'.repeat(Math.max(0, (formData.phoneNumber?.toString().length || 0) - 7))}
                                     {formData.phoneNumber?.toString().slice(-4)}
-                                    <span style={{ color: '#CA4625', fontSize: '12px', fontWeight: 600, cursor: 'pointer', borderBottom: '2px solid #CA4625', marginLeft: '1rem' }} onClick={() => setPageIndex('1')}>
+                                    <span className="change-mobile" style={{ color: '#CA4625', fontSize: '12px', fontWeight: 600, cursor: 'pointer', borderBottom: '2px solid #CA4625' }} onClick={() => setPageIndex('1')}>
                                         <span style={{ whiteSpace: 'nowrap' }}>{renderEditSvg()} Change mobile number</span>
                                     </span>
                                 </div>
                                 {renderOtpInputs(handleOTPChange)}
                                 {formData?.errorIndex == 2 && <div style={{ color: '#FF3B30', margin: '1rem 0' }}>OTP is Invalid!</div>}
-                                <div className="ftr-btn">
+                                <div className="ftr-btn verify_mob">
                                     <button type="button" className="primary-btn" onClick={() => verifyOTP(formData)}>Verify &amp; Continue</button>
                                     <div style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
                                         <div className="tc-text">
@@ -764,12 +780,12 @@ function SignIn() {
                         </> :
                             <>
                                 {pageIndexEmail == '1' && <>
-                                    <div className="back-link" onClick={() => setPageIndex('1')}>
+                                    <div className="back-link" onClick={() => { setEmailLogin(false); setPageIndex('1'); }}>
                                         <img src='/assets/sign/left_Arr_login.svg' /> Back
                                     </div>
 
-                                    <div className="header">Log In Or Sign up to TYI Account</div>
-                                    <div className="sub-header">Welcome to The Yoga Institute</div>
+                                    <div className="header email_header_mob">Log In Or Sign up to TYI Account</div>
+                                    <div className="sub-header email-screen-mob">Welcome to The Yoga Institute</div>
                                     <br /><br />
                                     <div className="inp-label">Email Address <span>*</span></div>
                                     <div className={formData?.errorIndex == 13 ? 'form-inp err-inp' : 'form-inp'}>
@@ -782,20 +798,25 @@ function SignIn() {
                                     </div>
                                 </>}
                                 {pageIndexEmail == '2' && <>
+                                    <div className="back-link" onClick={() => setPageIndexEmail('1')}>
+                                        <img src='/assets/sign/left_Arr_login.svg' /> Back
+                                    </div>
                                     <div className="sub-header wish" style={{ fontWeight: '700', padding: '12px 0 4px 0' }}>Namaste 🙏 Please verify your email address</div>
-                                    <div className="sub-header" style={{ fontWeight: '400', fontSize: '16px', marginTop: '12px' }}>
+                                    <div className="sub-header otp-sent" style={{ fontWeight: '400', fontSize: '14px', marginTop: '9px' }}>
                                         Enter OTP sent to {formData.email}
-                                        <span style={{ color: '#CA4625', fontSize: '12px', fontWeight: 600, cursor: 'pointer', borderBottom: '2px solid #CA4625', marginLeft: '1rem' }} onClick={() => setPageIndexEmail('1')}>
+                                        <span className="change-mobile" style={{ color: '#CA4625', fontSize: '12px', fontWeight: 600, cursor: 'pointer', borderBottom: '2px solid #CA4625' }} onClick={() => setPageIndexEmail('1')}>
                                             <span style={{ whiteSpace: 'nowrap' }}>{renderEditSvg()} Change email address</span>
                                         </span>
                                     </div>
                                     {renderOtpInputs(handleOTPChange)}
                                     {formData?.errorIndex == 2 && <div style={{ color: '#FF3B30', margin: '1rem 0' }}>OTP is Invalid!</div>}
-                                    <div className="ftr-btn">
+                                    <div className="ftr-btn verify_mob">
                                         <button type="button" className="primary-btn" onClick={() => verifyEmailOTP(formData)}>Verify &amp; Continue</button>
                                         <div style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
                                             <div className="tc-text">
-                                                {seconds != 0 && <>We regret if you haven&apos;t received the OTP, <br />resend OTP in<span style={{ fontWeight: 'bold', textDecoration: 'none', cursor: 'default' }}> 00:{seconds} </span></>}
+                                                {seconds != 0 && <>We regret if you haven&apos;t received the OTP, <br />reset OTP in<span style={{
+                                                    fontWeight: 'bold', textDecoration: 'none', cursor: 'default', color: '#CA4625'
+                                                }}> 00:{seconds} </span></>}
                                                 {seconds == 0 && <div onClick={() => sendEmailOtp(formData)} className="resend-btn">Resend</div>}
                                             </div>
                                         </div>

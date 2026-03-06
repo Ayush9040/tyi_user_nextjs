@@ -17,16 +17,14 @@ const defaultImage = '/assets/signature-offering/main-image.png';
 
 // Client Component - Fetches data on client side (visible in Network tab)
 const SignatureOffering = () => {
-  const [activeTab, setActiveTab] = useState<'special' | 'regular'>('special')
   const [signatureOfferings, setSignatureOfferings] = useState<SignatureOfferingItem[]>([])
   const [activeItem, setActiveItem] = useState<number>(0)
 
-  // Fetch data on component mount or tab change
+  // Fetch data on component mount
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const featureId = activeTab === 'special' ? '2' : '3'; // Assuming 2 for Special, 3 for Regular
-        const response = await fetch(`https://tyi-test.theyogainstitute.org/cms-redis-api/v1/featuredItems/${featureId}/user/itemList`, {
+        const response = await fetch(SIGNATURE_OFFERING_API_URL, {
           method: 'GET',
           headers: {
             'Accept': 'application/json',
@@ -88,7 +86,7 @@ const SignatureOffering = () => {
     }
 
     fetchData();
-  }, [activeTab]);
+  }, []);
 
   // Autoplay through items every 5s (infinite loop)
   useEffect(() => {
@@ -127,93 +125,89 @@ const SignatureOffering = () => {
             </p>
           </div>
 
-          {/* Tabs Container */}
-          <div className={styles.tabsContainer}>
-            <button
-              className={`${styles.tabButton} ${activeTab === 'special' ? styles.activeTab : ''}`}
-              onClick={() => setActiveTab('special')}
-            >
-              Special Courses
-            </button>
-            <button
-              className={`${styles.tabButton} ${activeTab === 'regular' ? styles.activeTab : ''}`}
-              onClick={() => setActiveTab('regular')}
-            >
-              Regular Classes
-            </button>
-          </div>
-
           {/* Main Content: Accordion + Image */}
           <div className={styles.content}>
-            {/* Mobile: List of Headers + Dynamic Content at Bottom */}
-            <div className={styles.mobileContentContainer}>
-              <div className={styles.mobileHeadersList}>
-                {signatureOfferings.map((item) => {
-                  const isActive = activeItem === item.id
-                  return (
-                    <button
-                      key={item.id}
-                      className={`${styles.mobileHeaderItem} ${isActive ? styles.mobileHeaderActive : ''}`}
-                      onClick={() => setActiveItem(item.id)}
-                    >
-                      <div className={styles.iconTitleRow}>
-                        <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
-                          <Image
-                            src={item.icon}
-                            alt=""
-                            width={24}
-                            height={24}
-                            className={styles.iconImage}
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <h3 className={styles.accordionTitle}>{item.title}</h3>
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Dynamic Image and Description at bottom for Mobile */}
-              {activeOffering && (
-                <div className={styles.mobileActiveContent}>
-                  <div className={styles.mobileCardImageWrapper}>
-                    <Image
-                      src={activeOffering.imageMobile}
-                      alt={activeOffering.title}
-                      width={344}
-                      height={297}
-                      className={styles.mobileCardImage}
-                      priority={true}
-                    />
-                  </div>
-                  <div className={styles.mobileExpandedContent}>
-                    <p className={styles.accordionDescription}>{activeOffering.description}</p>
-                    <Link href={activeOffering.link} className={styles.volunteerLink}>
-                      <span className={styles.volunteerLinkText}>
-                        {activeOffering.buttonText || 'Learn more'}
-                      </span>
-                      <svg
-                        className={styles.chevronIcon}
-                        width="16"
-                        height="16"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M7.5 5L12.5 10L7.5 15"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+            {/* Mobile: Accordion with Image Inside Cards - All items expandable */}
+            <div className={styles.mobileAccordionContainer}>
+              {signatureOfferings.map((item) => {
+                const isActive = activeItem === item.id
+                return (
+                  <div
+                    key={item.id}
+                    className={`${styles.mobileAccordionItem} ${isActive ? styles.mobileAccordionExpanded : styles.mobileAccordionCollapsed}`}
+                  >
+                    {/* Image at top - only visible when expanded - Use mobile image */}
+                    {isActive && (
+                      <div className={styles.mobileCardImageWrapper}>
+                        <Image
+                          src={item.imageMobile}
+                          alt={item.title}
+                          width={344}
+                          height={297}
+                          className={styles.mobileCardImage}
+                          priority={item.id === signatureOfferings[0]?.id}
+                          loading={item.id === signatureOfferings[0]?.id ? 'eager' : 'lazy'}
                         />
-                      </svg>
-                    </Link>
+                      </div>
+                    )}
+
+                    {/* Content Section */}
+                    <div className={styles.mobileCardContent}>
+                      <button
+                        className={styles.mobileCardHeader}
+                        onClick={() => setActiveItem(activeItem === item.id ? 0 : item.id)}
+                        aria-expanded={isActive}
+                        aria-controls={`mobile-accordion-${item.id}`}
+                      >
+                        <div className={styles.iconTitleRow}>
+                          <div className={styles.iconWrapper} style={{ backgroundColor: item.iconBg }}>
+                            <Image
+                              src={item.icon}
+                              alt=""
+                              width={24}
+                              height={24}
+                              className={styles.iconImage}
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <h3 className={styles.accordionTitle}>{item.title}</h3>
+                        </div>
+                      </button>
+
+                      {/* Expanded Content */}
+                      {isActive && item.description && (
+                        <div className={styles.mobileExpandedContent} id={`mobile-accordion-${item.id}`}>
+                          <p className={styles.accordionDescription}>{item.description}</p>
+                          {(item.buttonText || item.description) && (
+                            <Link href={`#`} className={styles.volunteerLink}>
+                              <span className={styles.volunteerLinkText}>
+                                {item.buttonText || 'Learn more'}
+                              </span>
+                              <svg
+                                className={styles.chevronIcon}
+                                width="16"
+                                height="16"
+                                viewBox="0 0 20 20"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="M7.5 5L12.5 10L7.5 15"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </Link>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              )}
+                )
+              })}
             </div>
 
             {/* Desktop: Accordion Container */}
@@ -360,12 +354,12 @@ const SignatureOffering = () => {
             )}
           </div>
         </div>
-      </section >
+      </section>
       {/* Decorative Text Overlay */}
-      < div className={styles.decorativeText} >
+      <div className={styles.decorativeText}>
         <Image src="/assets/signature-offering/ashtang.svg" alt="Decorative Text" width={240} height={100} />
-      </div >
-    </section >
+      </div>
+    </section>
   )
 }
 
