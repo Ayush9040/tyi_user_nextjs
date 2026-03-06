@@ -37,6 +37,25 @@ const CorporatePage = () => {
     const offerGridRef = useRef<HTMLDivElement>(null);
     const [activeOffer, setActiveOffer] = useState(0);
 
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        message: ''
+    });
+
+    const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
+
+    const handleFormSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        // Simulation of API call
+        console.log('Form submitted:', formData);
+        alert('Your message has been sent successfully!');
+        setFormData({ name: '', email: '', message: '' });
+    };
+
     const handleOfferScroll = () => {
         if (offerGridRef.current) {
             const { scrollLeft, scrollWidth, clientWidth } = offerGridRef.current;
@@ -237,7 +256,7 @@ const CorporatePage = () => {
                         <p className={styles.experienceDescription}>
                             These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
                         </p>
-                        <a href="/corporate/details" className={styles.exploreLink}>
+                        <a href="#" className={styles.exploreLink}>
                             Explore more <span><Image src="/icons/arrow_tilt.svg" alt="" width={16} height={16} />
                             </span>
                         </a>
@@ -260,18 +279,41 @@ const CorporatePage = () => {
                                 <h3 className={styles.contactTitle}>Get in touch</h3>
                                 <p className={styles.contactSubtitle}>We are here for you! How can we help?</p>
                             </div>
-                            <form className={styles.contactForm}>
+                            <form className={styles.contactForm} onSubmit={handleFormSubmit}>
                                 <div className={styles.formGroup}>
-                                    <label>Name</label>
-                                    <input type="text" className={styles.formInput} />
+                                    <label htmlFor="name">Name</label>
+                                    <input 
+                                        type="text" 
+                                        id="name"
+                                        name="name"
+                                        className={styles.formInput} 
+                                        value={formData.name}
+                                        onChange={handleFormChange}
+                                        required
+                                    />
                                 </div>
                                 <div className={styles.formGroup}>
-                                    <label>Email</label>
-                                    <input type="email" className={styles.formInput} />
+                                    <label htmlFor="email">Email</label>
+                                    <input 
+                                        type="email" 
+                                        id="email"
+                                        name="email"
+                                        className={styles.formInput} 
+                                        value={formData.email}
+                                        onChange={handleFormChange}
+                                        required
+                                    />
                                 </div>
                                 <div className={styles.formGroup}>
-                                    <label>Message</label>
-                                    <textarea className={`${styles.formInput} ${styles.formTextarea}`} />
+                                    <label htmlFor="message">Message</label>
+                                    <textarea 
+                                        id="message"
+                                        name="message"
+                                        className={`${styles.formInput} ${styles.formTextarea}`} 
+                                        value={formData.message}
+                                        onChange={handleFormChange}
+                                        required
+                                    />
                                 </div>
                                 <button type="submit" className={styles.submitButton}>Submit</button>
                             </form>

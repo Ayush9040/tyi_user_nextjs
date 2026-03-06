@@ -329,6 +329,7 @@ const YogaRetreatPage = () => {
     const [selectedScheduleRetreat, setSelectedScheduleRetreat] = useState<Retreat | null>(null);
     const [expandedRetreatId, setExpandedRetreatId] = useState<number | null>(null);
     const [activeSpecialIndex, setActiveSpecialIndex] = useState(0);
+    const [isSpecialExpanded, setIsSpecialExpanded] = useState(false);
 
     const { addToCart } = useCart();
 
@@ -399,9 +400,9 @@ const YogaRetreatPage = () => {
                             </p>
                         </div>
 
-                        <button className={styles.bookBtn}>
+                        <a href="#" className={styles.bookBtn} style={{ textDecoration: 'none' }}>
                             <span className={styles.btnText}>Book Now</span>
-                        </button>
+                        </a>
                     </div>
                 </section>
 
@@ -433,7 +434,7 @@ const YogaRetreatPage = () => {
                                     <div className={styles.cardBody}>
                                         <div className={styles.cardTopInfo}>
                                             <h3 className={styles.retreatTitle}>{retreat.title}</h3>
-                                            <p className={styles.retreatText}>
+                                            <p className={`${styles.retreatText} ${styles.mobileFullText}`}>
                                                 {expandedRetreatId === retreat.id
                                                     ? retreat.description
                                                     : `${retreat.description.substring(0, 150)}...`}
@@ -443,6 +444,9 @@ const YogaRetreatPage = () => {
                                                 >
                                                     {expandedRetreatId === retreat.id ? " Read Less" : " Read More"}
                                                 </span>
+                                            </p>
+                                            <p className={`${styles.retreatText} ${styles.mobileOnlyText}`}>
+                                                {retreat.description}
                                             </p>
                                         </div>
 
@@ -462,7 +466,7 @@ const YogaRetreatPage = () => {
                                         </div>
 
                                         <div className={styles.activitiesGroup}>
-                                            <h4 className={styles.sectionLabel}>Activities:</h4>
+                                            <h4 className={`${styles.sectionLabel} ${styles.activitiesLabel}`}>Activities:</h4>
                                             <div className={styles.tagsRow}>
                                                 {retreat.activities.map((activity, idx) => (
                                                     <div key={idx} className={styles.activityTag}>{activity}</div>
@@ -495,13 +499,14 @@ const YogaRetreatPage = () => {
                                         </div>
 
                                         <div className={styles.cardActions}>
-                                            <button
+                                            <a
+                                                href="#"
                                                 className={styles.cardBookBtn}
-                                                onClick={() => setSelectedRetreat(retreat)}
+                                                style={{ textDecoration: 'none' }}
                                             >
                                                 Book Now
                                                 <Image src="/yoga-retreat/icon/arrowupright.svg" alt="" width={16} height={16} />
-                                            </button>
+                                            </a>
                                             <button
                                                 className={styles.cardScheduleBtn}
                                                 onClick={() => setSelectedScheduleRetreat(retreat)}
@@ -561,9 +566,9 @@ const YogaRetreatPage = () => {
                                         Lorem ipsum dolor sit amet consectetur. Fringilla elementum porttitor curabitur mi risus arcu sapien. Fermentum pellentesque porttitor aenean malesuada sit mauris mi viverra faucibus. Nisl vitae viverra enim enim.
                                     </p>
                                 </div>
-                                <Link href="#" className={styles.viewMoreLink}>
+                                <a href="/yogaretreat/garden-tented-cottage" className={styles.viewMoreLink}>
                                     View more about this Accommodation
-                                </Link>
+                                </a>
                             </div>
                         </div>
 
@@ -585,9 +590,9 @@ const YogaRetreatPage = () => {
                                         Lorem ipsum dolor sit amet consectetur. Fringilla elementum porttitor curabitur mi risus arcu sapien. Fermentum pellentesque porttitor aenean malesuada sit mauris mi viverra faucibus. Nisl vitae viverra enim enim.
                                     </p>
                                 </div>
-                                <Link href="#" className={styles.viewMoreLink}>
+                                <a href="/yogaretreat/garden-tented-cottage" className={styles.viewMoreLink}>
                                     View more about this Accommodation
-                                </Link>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -658,7 +663,7 @@ const YogaRetreatPage = () => {
                                         return (
                                             <div
                                                 key={idx}
-                                                className={`${styles.highlightItem} ${isActive ? styles.active : ''}`}
+                                                className={`${styles.highlightItem} ${isActive ? styles.active : ''} ${!isSpecialExpanded && idx >= 3 ? styles.hiddenOnMobile : ''}`}
                                                 onClick={() => setActiveSpecialIndex(idx)}
                                             >
                                                 {isActive && (
@@ -688,12 +693,27 @@ const YogaRetreatPage = () => {
                                 </div>
 
                                 <div className={styles.viewMoreContainer}>
-                                    <Link href="#" className={styles.viewMoreLink}>
-                                        View more
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <button
+                                        type="button"
+                                        className={styles.specialViewMoreLink}
+                                        onClick={() => setIsSpecialExpanded(!isSpecialExpanded)}
+                                        aria-expanded={isSpecialExpanded}
+                                    >
+                                        <span>{isSpecialExpanded ? "View less" : "View more"}</span>
+                                        <svg
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            style={{
+                                                transform: isSpecialExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                                                transition: 'transform 0.3s ease'
+                                            }}
+                                        >
                                             <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
-                                    </Link>
+                                    </button>
                                 </div>
                             </div>
 
