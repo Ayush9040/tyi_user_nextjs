@@ -452,7 +452,6 @@ export default function SocialResponsibilityPage() {
               sizes="100vw"
               priority
             />
-            <div className={styles.bottomCTADarkOverlay} aria-hidden="true" />
           </div>
           <div className={styles.bottomCTAContent}>
             <p className={styles.bottomCTAText}>
