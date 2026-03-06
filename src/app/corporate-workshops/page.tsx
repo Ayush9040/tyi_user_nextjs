@@ -237,14 +237,9 @@ const CorporatePage = () => {
                         <p className={styles.experienceDescription}>
                             These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
                         </p>
-<<<<<<< HEAD:src/app/corporate-workshops/page.tsx
-                        <a href="#" className={styles.exploreLink}>
-                            Explore more <span>&gt;&gt;</span>
-=======
                         <a href="/corporate/details" className={styles.exploreLink}>
                             Explore more <span><Image src="/icons/arrow_tilt.svg" alt="" width={16} height={16} />
                             </span>
->>>>>>> origin/yogaretreat_05-03-2026:src/app/corporate/page.tsx
                         </a>
                     </div>
                     <TestimonialCarousel styles={styles} />
