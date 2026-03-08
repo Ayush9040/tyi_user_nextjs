@@ -52,6 +52,7 @@ export default function EnrollmentPage() {
     const [selectedFormat, setSelectedFormat] = useState(0)
     const [selectedDate, setSelectedDate] = useState(0)
     const [agreedToTerms, setAgreedToTerms] = useState(false)
+    const [showEditModal, setShowEditModal] = useState(false)
 
     const [form, setForm] = useState<StudentForm>({
         name: '',
@@ -92,7 +93,6 @@ export default function EnrollmentPage() {
 
     const handleInputChange = (field: keyof StudentForm, value: string) => {
         setForm(prev => ({ ...prev, [field]: value }))
-        // Clear error on change
         if (formErrors[field]) {
             setFormErrors(prev => ({ ...prev, [field]: undefined }))
         }
@@ -120,7 +120,6 @@ export default function EnrollmentPage() {
     const handleSubmit = () => {
         if (!validateForm()) return
         if (!agreedToTerms) return
-        // Enrollment submission logic would go here
         console.log('Enrollment submitted:', {
             course: courseData?.title,
             format: courseData?.fees?.[selectedFormat],
@@ -143,6 +142,9 @@ export default function EnrollmentPage() {
 
     const selectedFee = courseData?.fees?.[selectedFormat]
     const displayPrice = selectedFee ? `INR ${selectedFee.amount?.toLocaleString('en-IN')}` : ''
+
+    // Check if student details are filled
+    const hasStudentDetails = form.name.trim() !== '' || form.email.trim() !== ''
 
     if (loading) {
         return (
@@ -189,26 +191,184 @@ export default function EnrollmentPage() {
 
             {/* Main Content */}
             <main className={styles.mainContent}>
-                <div className={styles.contentGrid}>
-                    {/* ===== LEFT COLUMN ===== */}
-                    <div className={styles.leftColumn}>
-                        {/* Course Image */}
-                        <div className={styles.courseImageWrapper}>
-                            <Image
-                                src={courseData.bannerImages?.[0] || '/course-detail/hero_section.webp'}
-                                alt={courseData.title}
-                                width={500}
-                                height={300}
-                                className={styles.courseImage}
-                                priority
-                            />
+                {/* ===== TOP SECTION: Image + Course Details ===== */}
+                <div className={styles.topSection}>
+                    {/* Course Image */}
+                    <div className={styles.courseImageWrapper}>
+                        <Image
+                            src={courseData.bannerImages?.[0] || '/course-detail/hero_section.webp'}
+                            alt={courseData.title}
+                            width={500}
+                            height={300}
+                            className={styles.courseImage}
+                            priority
+                        />
+                    </div>
+
+                    {/* Course Details */}
+                    <div className={styles.courseDetailsSection}>
+                        <h2 className={styles.courseDetailsHeading}>Your Selected Yoga Course Details</h2>
+                        <h3 className={styles.courseTitle}>{courseData.title}</h3>
+                        <p className={styles.courseDesc}>
+                            {courseData.desc?.replace(/<[^>]*>?/gm, '').slice(0, 250)}
+                            {courseData.desc && courseData.desc.length > 250 ? '...' : ''}
+                        </p>
+
+                        {/* Metadata Row - inline text style */}
+                        <div className={styles.metadataRow}>
+                            <div className={styles.metaItem}>
+                                <span className={styles.metaLabel}>Duration:</span>
+                                <span className={styles.metaValue}>{courseData.duration || '1 Month'}</span>
+                            </div>
+                            <div className={styles.metaDivider}></div>
+                            <div className={styles.metaItem}>
+                                <span className={styles.metaLabel}>{formatScheduleDays(courseData.schedule?.days) || 'Mon to Sat'}:</span>
+                                <span className={styles.metaValue}>{courseData.schedule?.timings || '10.00 am - 06.00 pm (IST)'}</span>
+                            </div>
+                            <div className={styles.metaDivider}></div>
+                            <div className={styles.metaItem}>
+                                <span className={styles.metaLabel}>Language:</span>
+                                <span className={styles.metaValue}>{courseData.languages?.[0] || 'English'}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* ===== BOTTOM SECTION: Student Details + Format/Date ===== */}
+                <div className={styles.bottomSection}>
+                    {/* Student Details Card — Always Read-Only */}
+                    <div className={styles.studentCard}>
+                        <div className={styles.studentCardHeader}>
+                            <h3 className={styles.studentCardTitle}>Student details</h3>
+                            <button
+                                className={styles.editBtn}
+                                onClick={() => setShowEditModal(true)}
+                                aria-label="Edit student details"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.333 2.00004C11.5081 1.82494 11.716 1.68605 11.9447 1.59129C12.1735 1.49653 12.4187 1.44775 12.6663 1.44775C12.914 1.44775 13.1592 1.49653 13.388 1.59129C13.6167 1.68605 13.8246 1.82494 13.9997 2.00004C14.1748 2.17513 14.3137 2.383 14.4084 2.61178C14.5032 2.84055 14.552 3.08575 14.552 3.33337C14.552 3.581 14.5032 3.82619 14.4084 4.05497C14.3137 4.28374 14.1748 4.49161 13.9997 4.66671L4.99967 13.6667L1.33301 14.6667L2.33301 11L11.333 2.00004Z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                            </button>
                         </div>
 
-                        {/* Student Details Card */}
-                        <div className={styles.studentCard}>
-                            <h3 className={styles.studentCardTitle}>Student details</h3>
+                        {/* Read-only label-value table */}
+                        <div className={styles.studentReadOnly}>
+                            <div className={styles.detailRow}>
+                                <span className={styles.detailLabel}>Name</span>
+                                <span className={styles.detailValue}>{form.name || '—'}</span>
+                            </div>
+                            <div className={styles.detailRow}>
+                                <span className={styles.detailLabel}>Email Address</span>
+                                <span className={styles.detailValue}>{form.email || '—'}</span>
+                            </div>
+                            <div className={styles.detailRow}>
+                                <span className={styles.detailLabel}>Mobile Number</span>
+                                <span className={styles.detailValue}>{form.mobile ? `${form.countryCode} ${form.mobile}` : '—'}</span>
+                            </div>
+                            <div className={styles.detailRow}>
+                                <span className={styles.detailLabel}>Address</span>
+                                <span className={styles.detailValue}>{form.address || '—'}</span>
+                            </div>
+                            <div className={styles.detailRow}>
+                                <span className={styles.detailLabel}>Gender</span>
+                                <span className={styles.detailValue}>{form.gender || '—'}</span>
+                            </div>
+                            <div className={styles.detailRow}>
+                                <span className={styles.detailLabel}>Pincode</span>
+                                <span className={styles.detailValue}>{form.pincode || '—'}</span>
+                            </div>
+                        </div>
+                    </div>
 
-                            {/* Name */}
+                    {/* Right Side: Format + Date Selection */}
+                    <div className={styles.rightOptions}>
+                        {/* Course Format Selection */}
+                        <div className={styles.formatSection}>
+                            <h3 className={styles.sectionTitle}>Select Course Format</h3>
+                            <div className={styles.formatOptions}>
+                                {courseData.fees?.map((fee, index) => (
+                                    <button
+                                        key={index}
+                                        className={`${styles.formatPill} ${selectedFormat === index ? styles.formatPillActive : ''}`}
+                                        onClick={() => setSelectedFormat(index)}
+                                    >
+                                        <span className={styles.formatName}>
+                                            {fee.mode || fee.label || `Option ${index + 1}`}
+                                        </span>
+                                        <span className={styles.formatPrice}>
+                                            {' '}- INR {fee.amount?.toLocaleString('en-IN')}
+                                        </span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Date Selection */}
+                        {courseData.startDates && courseData.startDates.length > 0 && (
+                            <div className={styles.dateSection}>
+                                <h3 className={styles.sectionTitle}>Select Course Date</h3>
+                                <div className={styles.dateGrid}>
+                                    {courseData.startDates.slice(0, 6).map((date, index) => (
+                                        <button
+                                            key={index}
+                                            className={`${styles.datePill} ${selectedDate === index ? styles.datePillActive : ''}`}
+                                            onClick={() => setSelectedDate(index)}
+                                        >
+                                            {date}
+                                        </button>
+                                    ))}
+                                </div>
+                                {courseData.startDates.length > 6 && (
+                                    <button className={styles.seeAllDates}>
+                                        See all upcoming dates
+                                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M4.5 2.5L8 6L4.5 9.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </button>
+                                )}
+                            </div>
+                        )}
+
+                        {/* Terms & Pay - inside right column per Figma */}
+                        <div className={styles.termsAndPay}>
+                            <label className={styles.termsCheckbox}>
+                                <input
+                                    type="checkbox"
+                                    checked={agreedToTerms}
+                                    onChange={e => setAgreedToTerms(e.target.checked)}
+                                />
+                                <span>I agree and accept the <Link href="/terms" className={styles.termsLink}>Terms and Conditions</Link></span>
+                            </label>
+                            <button
+                                className={`${styles.payButton} ${(!agreedToTerms) ? styles.payButtonDisabled : ''}`}
+                                onClick={handleSubmit}
+                                disabled={!agreedToTerms}
+                            >
+                                Pay & Confirm Enrollment - {displayPrice}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            {/* Edit Student Details Modal */}
+            {showEditModal && (
+                <div className={styles.modalOverlay} onClick={() => setShowEditModal(false)}>
+                    <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
+                        <div className={styles.modalHeader}>
+                            <h3 className={styles.modalTitle}>Edit Student Details</h3>
+                            <button
+                                className={styles.modalCloseBtn}
+                                onClick={() => setShowEditModal(false)}
+                                aria-label="Close modal"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13 1L1 13M1 1L13 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div className={styles.modalBody}>
                             <div className={styles.formGroup}>
                                 <label className={styles.formLabel}>Name</label>
                                 <input
@@ -221,20 +381,18 @@ export default function EnrollmentPage() {
                                 {formErrors.name && <span className={styles.errorText}>{formErrors.name}</span>}
                             </div>
 
-                            {/* Email */}
                             <div className={styles.formGroup}>
                                 <label className={styles.formLabel}>Email Address</label>
                                 <input
                                     type="email"
                                     className={`${styles.formInput} ${formErrors.email ? styles.inputError : ''}`}
-                                    placeholder="arjun@example.com"
+                                    placeholder="arjun.k@example.com"
                                     value={form.email}
                                     onChange={e => handleInputChange('email', e.target.value)}
                                 />
                                 {formErrors.email && <span className={styles.errorText}>{formErrors.email}</span>}
                             </div>
 
-                            {/* Mobile */}
                             <div className={styles.formGroup}>
                                 <label className={styles.formLabel}>Mobile Number</label>
                                 <div className={styles.phoneInputRow}>
@@ -261,7 +419,6 @@ export default function EnrollmentPage() {
                                 {formErrors.mobile && <span className={styles.errorText}>{formErrors.mobile}</span>}
                             </div>
 
-                            {/* Address */}
                             <div className={styles.formGroup}>
                                 <label className={styles.formLabel}>Address</label>
                                 <input
@@ -274,7 +431,6 @@ export default function EnrollmentPage() {
                                 {formErrors.address && <span className={styles.errorText}>{formErrors.address}</span>}
                             </div>
 
-                            {/* Gender & Pincode Row */}
                             <div className={styles.formRow}>
                                 <div className={styles.formGroup}>
                                     <label className={styles.formLabel}>Gender</label>
@@ -304,110 +460,24 @@ export default function EnrollmentPage() {
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    {/* ===== RIGHT COLUMN ===== */}
-                    <div className={styles.rightColumn}>
-                        {/* Course Details Header */}
-                        <div className={styles.courseDetailsSection}>
-                            <p className={styles.courseDetailsLabel}>Your Selected Yoga Course Details</p>
-                            <h2 className={styles.courseTitle}>{courseData.title}</h2>
-                            <p className={styles.courseDesc}>
-                                {courseData.desc?.replace(/<[^>]*>?/gm, '').slice(0, 200)}
-                                {courseData.desc && courseData.desc.length > 200 ? '...' : ''}
-                            </p>
+                        <div className={styles.modalFooter}>
+                            <button
+                                className={styles.modalCancelBtn}
+                                onClick={() => setShowEditModal(false)}
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                className={styles.modalSaveBtn}
+                                onClick={() => setShowEditModal(false)}
+                            >
+                                Save
+                            </button>
                         </div>
-
-                        {/* Course Metadata Bar */}
-                        <div className={styles.metadataBar}>
-                            <div className={styles.metaItem}>
-                                <span className={styles.metaLabel}>Duration</span>
-                                <span className={styles.metaValue}>{courseData.duration || '1 Month'}</span>
-                            </div>
-                            <div className={styles.metaDivider}></div>
-                            <div className={styles.metaItem}>
-                                <span className={styles.metaLabel}>Schedule</span>
-                                <span className={styles.metaValue}>
-                                    {formatScheduleDays(courseData.schedule?.days) || 'Mon-Sat'}
-                                </span>
-                            </div>
-                            <div className={styles.metaDivider}></div>
-                            <div className={styles.metaItem}>
-                                <span className={styles.metaLabel}>Language</span>
-                                <span className={styles.metaValue}>{courseData.languages?.[0] || 'English'}</span>
-                            </div>
-                        </div>
-
-                        {/* Course Format Selection */}
-                        <div className={styles.formatSection}>
-                            <h3 className={styles.sectionTitle}>Select Course Format</h3>
-                            <div className={styles.formatOptions}>
-                                {courseData.fees?.map((fee, index) => (
-                                    <button
-                                        key={index}
-                                        className={`${styles.formatCard} ${selectedFormat === index ? styles.formatCardActive : ''}`}
-                                        onClick={() => setSelectedFormat(index)}
-                                    >
-                                        <span className={styles.formatName}>
-                                            {fee.mode || fee.label || `Option ${index + 1}`}
-                                        </span>
-                                        <span className={styles.formatPrice}>
-                                            - INR {fee.amount?.toLocaleString('en-IN')}
-                                        </span>
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Date Selection */}
-                        {courseData.startDates && courseData.startDates.length > 0 && (
-                            <div className={styles.dateSection}>
-                                <h3 className={styles.sectionTitle}>Select Course Date</h3>
-                                <div className={styles.dateGrid}>
-                                    {courseData.startDates.slice(0, 6).map((date, index) => (
-                                        <button
-                                            key={index}
-                                            className={`${styles.dateCard} ${selectedDate === index ? styles.dateCardActive : ''}`}
-                                            onClick={() => setSelectedDate(index)}
-                                        >
-                                            {date}
-                                        </button>
-                                    ))}
-                                </div>
-                                {courseData.startDates.length > 6 && (
-                                    <button className={styles.seeAllDates}>
-                                        See all upcoming dates
-                                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M4.5 2.5L8 6L4.5 9.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </button>
-                                )}
-                            </div>
-                        )}
                     </div>
                 </div>
-            </main>
-
-            {/* Sticky Footer */}
-            <footer className={styles.footer}>
-                <div className={styles.footerContent}>
-                    <label className={styles.termsCheckbox}>
-                        <input
-                            type="checkbox"
-                            checked={agreedToTerms}
-                            onChange={e => setAgreedToTerms(e.target.checked)}
-                        />
-                        <span>I agree and accept the <Link href="/terms" className={styles.termsLink}>Terms and Conditions</Link></span>
-                    </label>
-                    <button
-                        className={`${styles.payButton} ${(!agreedToTerms) ? styles.payButtonDisabled : ''}`}
-                        onClick={handleSubmit}
-                        disabled={!agreedToTerms}
-                    >
-                        Pay &amp; Confirm Enrollment - {displayPrice}
-                    </button>
-                </div>
-            </footer>
+            )}
         </div>
     )
 }
