@@ -68,7 +68,7 @@ export const publicationsData: PublicationsData = {
         "Pranayama Techniques",
         "Meditation Practices",
       ],
-      image: "/assets/publications/yoga-essentials-book.svg",
+      image: "/assets/publications/yoga-essentials-book.png",
       imageAlt: "Yoga Essentials book cover",
       buyButtonText: "Buy Now",
       buyButtonLink: "#",
@@ -96,7 +96,7 @@ export const publicationsData: PublicationsData = {
       exploreButtonLink: "#",
       purchaseInfo: "To subscribe to Yoga & Total Health Monthly Magazine click here",
     },
-    
+
   ],
 };
 

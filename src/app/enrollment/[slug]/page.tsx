@@ -1,9 +1,13 @@
 'use client'
+
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
+import { useAppSelector } from '@/Redux/hooks'
 import styles from './styles.module.scss'
+
+const NextImage = Image as any
 
 interface CourseData {
     _id: string
@@ -45,6 +49,9 @@ export default function EnrollmentPage() {
     const router = useRouter()
     const slug = params?.slug as string
 
+    // Redux Auth State
+    const { isLoggedIn, isLoading: isAuthLoading, user, isInitialized } = useAppSelector((state: any) => state.auth)
+
     const [courseData, setCourseData] = useState<CourseData | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
@@ -65,6 +72,57 @@ export default function EnrollmentPage() {
     })
 
     const [formErrors, setFormErrors] = useState<Partial<Record<keyof StudentForm, string>>>({})
+
+    // Auth Guard: Redirect if not logged in
+    useEffect(() => {
+        if (isInitialized && !isAuthLoading && !isLoggedIn) {
+            router.push(`/sign-in?location=${slug}`)
+        }
+    }, [isLoggedIn, isAuthLoading, isInitialized, router, slug])
+
+    // Hydrate student details from Redux user state
+    useEffect(() => {
+        const hydrate = (userData: any) => {
+            if (!userData || Object.keys(userData).length === 0) return false
+
+            const normalizeGender = (g: string) => {
+                if (!g) return ''
+                const lower = g.toLowerCase()
+                return lower.charAt(0).toUpperCase() + lower.slice(1)
+            }
+
+            setForm({
+                name: `${userData.firstName || ''} ${userData.lastName || ''}`.trim(),
+                email: userData.email || '',
+                countryCode: userData.dialCode ? `+${userData.dialCode}` : '+91',
+                mobile: userData.phoneNumber || '',
+                address: `${userData.addressLine1 || ''} ${userData.addressLine2 || ''}`.trim(),
+                gender: normalizeGender(userData.gender || ''),
+                pincode: userData.pincode || '',
+            })
+            return true
+        }
+
+        if (isLoggedIn && user) {
+            // DEBUG ALERT - Show what's in Redux
+            if (Object.keys(user).length > 0) {
+                // alert(`Redux User Data Found:\n${JSON.stringify(user, null, 2)}`);
+                hydrate(user)
+            } else {
+                // Try fallback to localStorage if Redux is empty but logged in
+                const savedUser = typeof window !== 'undefined' ? localStorage.getItem('userData') : null
+                if (savedUser) {
+                    try {
+                        const parsed = JSON.parse(savedUser)
+                        // alert(`Redux Empty, using localStorage:\n${JSON.stringify(parsed, null, 2)}`);
+                        hydrate(parsed)
+                    } catch (e) { }
+                } else {
+                    // alert('Both Redux and localStorage are empty/missing user data');
+                }
+            }
+        }
+    }, [isLoggedIn, user])
 
     // Fetch course data from API
     useEffect(() => {
@@ -143,17 +201,15 @@ export default function EnrollmentPage() {
     const selectedFee = courseData?.fees?.[selectedFormat]
     const displayPrice = selectedFee ? `INR ${selectedFee.amount?.toLocaleString('en-IN')}` : ''
 
-    // Check if student details are filled
-    const hasStudentDetails = form.name.trim() !== '' || form.email.trim() !== ''
-
-    if (loading) {
+    if (loading || isAuthLoading || !isInitialized) {
         return (
             <div className={styles.loadingContainer}>
                 <div className={styles.spinner}></div>
-                <p>Loading enrollment details...</p>
+                <p>{(!isInitialized || isAuthLoading) ? 'Authenticating...' : 'Loading enrollment details...'}</p>
             </div>
         )
     }
+
 
     if (error || !courseData) {
         return (
@@ -169,7 +225,7 @@ export default function EnrollmentPage() {
             {/* Header Bar */}
             <header className={styles.header}>
                 <Link href="/" className={styles.logo}>
-                    <Image
+                    <NextImage
                         src="/assets/header/logo.svg"
                         alt="The Yoga Institute"
                         width={160}
@@ -195,7 +251,7 @@ export default function EnrollmentPage() {
                 <div className={styles.topSection}>
                     {/* Course Image */}
                     <div className={styles.courseImageWrapper}>
-                        <Image
+                        <NextImage
                             src={courseData.bannerImages?.[0] || '/course-detail/hero_section.webp'}
                             alt={courseData.title}
                             width={500}

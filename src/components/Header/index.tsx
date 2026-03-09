@@ -1,6 +1,7 @@
 "use client";
 import type { ReactNode } from 'react'
-import Image from 'next/image'
+import ImageOriginal from 'next/image'
+const Image = ImageOriginal as any
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import './styles.scss'
@@ -240,6 +241,9 @@ const SmartLink = ({
 )
 
 import { useCart } from '@/context/CartContext';
+import { useAppSelector, useAppDispatch } from '@/Redux/hooks';
+import { logoutUser } from '@/Redux/authSlice';
+import Cookies from 'js-cookie';
 
 const QuickLinksRow = ({ className }: { className?: string }) => {
   const pathname = usePathname();
@@ -274,19 +278,56 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
   )
 }
 
-const ActionButtons = ({ className }: { className?: string }) => (
-  <div className={className ? `tyi-header-actions ${className}` : 'tyi-header-actions'}>
-    <Link href="/sign-in" className="tyi-header-login-btn">
-      Login/Signup
-    </Link>
-    <SmartLink
-      href={`${BASE_URL_BOOK_BUTTON}program-finder`}
-      className="tyi-header-program-btn"
-    >
-      Program Finder
-    </SmartLink>
-  </div>
-)
+const ActionButtons = ({ className }: { className?: string }) => {
+  const { isLoggedIn } = useAppSelector((state) => state.auth);
+  const dispatch = useAppDispatch();
+
+  const handleLogout = () => {
+    // Clear localStorage
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('authorizationToken');
+      localStorage.removeItem('refreshToken');
+      localStorage.removeItem('userData');
+      localStorage.removeItem('userEmail');
+      localStorage.removeItem('userAppId');
+    }
+    // Clear cookies
+    const domain = typeof window !== 'undefined' && window.location.hostname.includes('theyogainstitute.org')
+      ? '.theyogainstitute.org'
+      : undefined;
+    try {
+      Cookies.remove('authorizationToken', { path: '/', domain });
+      Cookies.remove('refreshToken', { path: '/', domain });
+    } catch {
+      Cookies.remove('authorizationToken', { path: '/' });
+      Cookies.remove('refreshToken', { path: '/' });
+    }
+    // Dispatch Redux logout
+    dispatch(logoutUser());
+    // Redirect to home
+    window.location.href = '/';
+  };
+
+  return (
+    <div className={className ? `tyi-header-actions ${className}` : 'tyi-header-actions'}>
+      {isLoggedIn ? (
+        <button onClick={handleLogout} className="tyi-header-login-btn" style={{ cursor: 'pointer', border: 'none' }}>
+          Logout
+        </button>
+      ) : (
+        <Link href="/sign-in" className="tyi-header-login-btn">
+          Login/Signup
+        </Link>
+      )}
+      <SmartLink
+        href={`${BASE_URL_BOOK_BUTTON}program-finder`}
+        className="tyi-header-program-btn"
+      >
+        Program Finder
+      </SmartLink>
+    </div>
+  );
+}
 
 const Header = () => {
   const pathname = usePathname();

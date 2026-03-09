@@ -124,6 +124,8 @@ export const metadata = {
 
 import { CartProvider } from "@/context/CartContext";
 import { ToasterProvider } from "@/components/ToasterProvider";
+import ReduxProvider from "@/Redux/ReduxProvider";
+import AuthInitializer from "@/Redux/AuthInitializer";
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -208,10 +210,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
         }} />
       </head>
       <body className={`${inter.variable} ${openSansLocal.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
-        <CartProvider>
-          {children}
-          <ToasterProvider />
-        </CartProvider>
+        <ReduxProvider>
+          <AuthInitializer />
+          <CartProvider>
+            {children}
+            <ToasterProvider />
+          </CartProvider>
+        </ReduxProvider>
       </body>
     </html>
   );
