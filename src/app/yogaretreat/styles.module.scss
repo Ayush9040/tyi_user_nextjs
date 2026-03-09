@@ -18,7 +18,7 @@
     height: 705px;
     background: linear-gradient(270deg, rgba(0, 0, 0, 0) 28.92%, rgba(0, 0, 0, 0.6) 52.67%), url('/yoga-retreat/herobg.webp');
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     display: flex;
     align-items: center;
     padding: 0 64px;
@@ -44,7 +44,7 @@
 .title {
     width: 100%;
     max-width: 847px;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 42px;
@@ -56,7 +56,7 @@
 .description {
     width: 100%;
     max-width: 637px;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 18px;
@@ -78,17 +78,18 @@
     border-radius: 10.77px;
     border: none;
     cursor: pointer;
-    transition: opacity 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
     &:hover {
-        opacity: 0.9;
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(255, 99, 71, 0.3);
     }
 }
 
 .btnText {
     width: 96px;
     height: 25px;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 19.58px;
@@ -122,7 +123,7 @@
         padding: 0 16px;
         background: linear-gradient(270deg, rgba(0, 0, 0, 0) 28.92%, rgba(0, 0, 0, 0.6) 52.67%), url('/yoga-retreat/herobg.webp');
         background-size: cover;
-        background-position: center;
+        background-position: center top;
         justify-content: center;
         text-align: center;
     }
@@ -181,8 +182,13 @@
     }
 
     @media (max-width: 768px) {
-        padding: 30px 16px;
+        padding: 30px 16px; // Corrected to Figma spec
         gap: 32px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 20px 16px;
+        gap: 16px;
     }
 }
 
@@ -198,27 +204,42 @@
 }
 
 .sectionTitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 28px;
     line-height: 34px;
     color: #000000;
     margin: 0;
     width: 100%;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
 
     @media (max-width: 768px) {
         font-size: 24px;
         line-height: 31px;
         color: #1D2026;
     }
+
+    @media (max-width: 480px) {
+        font-size: 24px;
+    }
+
+    @media (max-width: 380px) {
+        font-size: 24px;
+    }
+
+    @media (max-width: 320px) {
+        font-size: 24px;
+        line-height: 14px;
+        letter-spacing: -0.01em;
+    }
 }
 
 .sectionDesc {
     width: 100%;
     max-width: 828px;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 18px;
     line-height: 26px;
@@ -237,7 +258,7 @@
 .retreatsGrid {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 24px;
     width: 100%;
     max-width: 1280px;
@@ -256,7 +277,7 @@
 
     @media (max-width: 768px) {
         scroll-snap-type: x mandatory;
-        gap: 12px; // Reduced gap for mobile
+        gap: 24px;
     }
 }
 
@@ -273,12 +294,27 @@
 .retreatCard {
     box-sizing: border-box;
     width: 100%;
+    height: 100%;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 20px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+
+    &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        border-color: #FF6347;
+
+        .cardImage {
+            transform: scale(1.08);
+        }
+    }
 }
 
 .cardImageWrapper {
@@ -287,6 +323,10 @@
     position: relative;
     border-bottom: 1px solid #D9D9D9;
 
+    @media (max-width: 1024px) {
+        height: 280px;
+    }
+
     @media (max-width: 768px) {
         height: 229px;
     }
@@ -294,6 +334,8 @@
 
 .cardImage {
     object-fit: cover;
+    object-position: center top;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .cardBody {
@@ -301,10 +343,11 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
+    flex: 1;
 
     @media (max-width: 768px) {
         padding: 16px;
-        gap: 16px;
+        gap: 24px;
     }
 }
 
@@ -315,7 +358,7 @@
 }
 
 .retreatTitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 24px;
     line-height: 29px;
@@ -331,7 +374,7 @@
 }
 
 .retreatText {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
@@ -339,6 +382,26 @@
     color: #333333;
     margin: 0;
     word-wrap: break-word;
+    text-align: justify; // Corrected to Figma spec
+
+    @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 21px;
+    }
+}
+
+.mobileFullText {
+    @media (max-width: 768px) {
+        display: none !important;
+    }
+}
+
+.mobileOnlyText {
+    display: none;
+
+    @media (max-width: 768px) {
+        display: block !important;
+    }
 }
 
 .readMore {
@@ -363,7 +426,7 @@
 }
 
 .sectionLabel {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 18px;
     line-height: 22px;
@@ -372,8 +435,17 @@
     margin: 0;
 
     @media (max-width: 768px) {
-        font-size: 16px;
+        font-size: 16px; // For Available Dates
         line-height: 19px;
+        letter-spacing: -0.6px; // Corrected to Figma spec
+    }
+
+    &.activitiesLabel {
+        @media (max-width: 768px) {
+            font-size: 18px;
+            line-height: 22px;
+            letter-spacing: -0.6px;
+        }
     }
 }
 
@@ -381,7 +453,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: 115px;
+    max-height: 184px; // Corrected to Figma spec
     overflow-y: auto;
     padding-right: 4px;
 
@@ -398,18 +470,21 @@
 .dateRow {
     background: rgba(255, 246, 238, 0.8);
     border-radius: 4px;
-    padding: 8px 12px;
-    font-family: 'Inter', sans-serif;
+    padding: 8px 12px; // Corrected to Figma spec (56px height with 40px text)
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 14px;
-    line-height: 17px;
+    line-height: 20px;
     color: #333333;
     word-break: break-word;
     word-wrap: break-word;
+    min-height: 56px; // Corrected to Figma spec
+    display: flex;
+    align-items: center;
 }
 
 .viewAllDates {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 16px;
     line-height: 19px;
@@ -433,7 +508,7 @@
     gap: 16px;
 
     @media (max-width: 768px) {
-        gap: 8px;
+        gap: 16px; // Corrected to Figma spec
     }
 }
 
@@ -441,7 +516,7 @@
     background: rgba(255, 246, 238, 0.8);
     border-radius: 9999px;
     padding: 6px 12px;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 17px;
@@ -454,7 +529,7 @@
     padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 16px; // Corrected to Figma spec (Frame 1984077791)
 }
 
 .detailItem {
@@ -468,12 +543,12 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 4px;
-    min-width: 90px;
+    gap: 2px; // Corrected to Figma spec
+    min-width: fit-content;
 }
 
 .detailLabelText {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 19px;
@@ -481,14 +556,15 @@
 
     @media (max-width: 768px) {
         font-size: 14px;
+        line-height: 17px; // Corrected to Figma spec
     }
 }
 
 .detailValueText {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 14px;
-    line-height: 17px;
+    line-height: 20px; // Corrected to Figma spec
     color: #333333;
     flex: 1;
 }
@@ -499,9 +575,10 @@
     align-items: center;
     gap: 8px;
     width: 100%;
+    margin-top: auto;
 
     @media (max-width: 768px) {
-        gap: 8px;
+        gap: 7px; // Corrected to Figma spec
     }
 }
 
@@ -509,10 +586,10 @@
     flex: 1;
     height: 50px;
     background: #FF6347;
-    box-shadow: 0px 4px 26px rgba(188, 79, 49, 0.15);
+    box-shadow: 0px 4px 26px rgba(86, 143, 86, 0.15); // Spec color
     border-radius: 8px;
     border: none;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 18px;
     line-height: 22px;
@@ -523,17 +600,19 @@
     justify-content: center;
     gap: 8px;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: all 0.3s ease;
 
     &:hover {
-        background: darken(#FF6347, 5%);
+        background: #D84315;
+        box-shadow: 0px 6px 30px rgba(188, 79, 49, 0.25);
+        transform: translateY(-2px);
     }
 
     @media (max-width: 768px) {
         height: 40px;
         font-size: 16px;
         padding: 0 12px;
-        flex: 1.5; // Give more weight to Book Now
+        flex: 210; // Width from Figma: 210px
     }
 
     @media (max-width: 360px) {
@@ -546,25 +625,26 @@
     width: 177px;
     height: 50px;
     border: 1px solid #454545;
-    filter: drop-shadow(0px 4px 26px rgba(0, 0, 0, 0.1));
+    filter: drop-shadow(0px 4px 26px rgba(86, 143, 86, 0.15)); // Match spec
     border-radius: 8px;
     background: transparent;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
-    font-size: 16px;
-    line-height: 19px;
+    font-size: 18px;
+    line-height: 22px;
     letter-spacing: -0.6px;
     color: #454545;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: all 0.3s ease;
 
     &:hover {
-        background: rgba(0, 0, 0, 0.05);
+        background: rgba(69, 69, 69, 0.05);
+        transform: translateY(-2px);
     }
 
     @media (max-width: 768px) {
         width: auto;
-        flex: 1;
+        flex: 94; // Width from Figma: 94px
         height: 40px;
         font-size: 12px;
         line-height: 15px;
@@ -589,13 +669,17 @@
     @media (max-width: 768px) {
         display: flex;
     }
+
+    @media (max-width: 480px) {
+        margin-top: 5px;
+    }
 }
 
 .dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #BEBEBE;
+    background: #C7C7C7; // Corrected to Figma spec
     transition: all 0.3s ease;
     cursor: pointer;
 }
@@ -642,6 +726,11 @@
         padding: 40px 16px;
         gap: 32px;
     }
+
+    @media (max-width: 480px) {
+        padding: 20px 16px;
+        gap: 20px;
+    }
 }
 
 .accommodationHeader {
@@ -655,7 +744,7 @@
 }
 
 .accommodationTitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 28px;
     line-height: 34px;
@@ -666,7 +755,7 @@
 .accommodationDesc {
     width: 100%;
     max-width: 696px;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 18px;
     line-height: 26px;
@@ -730,6 +819,7 @@
 
 .accommodationImage {
     object-fit: cover;
+    object-position: center top;
 }
 
 .imageDots {
@@ -774,7 +864,7 @@
 }
 
 .accommodationHeading {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 32px;
     line-height: 39px;
@@ -788,7 +878,7 @@
 }
 
 .accommodationPara {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 16px;
     line-height: 26px;
@@ -797,7 +887,7 @@
 }
 
 .viewMoreLink {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 16px;
     line-height: 19px;
@@ -805,6 +895,21 @@
     color: #FF6347;
     cursor: pointer;
     width: fit-content;
+    white-space: nowrap;
+    position: relative;
+    z-index: 5;
+    display: inline-block;
+    transition: all 0.2s ease;
+
+    &:hover {
+        color: #D84315;
+        transform: translateX(4px);
+    }
+
+    @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 17px;
+    }
 }
 
 /* Facilities Section */
@@ -821,6 +926,11 @@
         padding: 30px 16px;
         align-items: center;
         gap: 24px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 20px 16px;
+        gap: 16px;
     }
 }
 
@@ -857,6 +967,14 @@
     display: flex;
     flex-direction: column;
     height: 380px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        border-color: #FF6347;
+    }
 }
 
 .facilityImageWrapper {
@@ -886,7 +1004,7 @@
 }
 
 .facilityTitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 20px;
     line-height: 24px;
@@ -926,7 +1044,7 @@
 }
 
 .facilityDesc {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
@@ -953,32 +1071,6 @@
     align-self: center;
 }
 
-.sectionTitle {
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 28px; // Figma Heading 2
-    line-height: 34px;
-    text-align: center;
-    color: #000000;
-    margin: 0;
-    width: 100%;
-}
-
-.sectionDesc {
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 26px;
-    text-align: center;
-    color: #333333;
-    margin: 0;
-    width: 100%;
-
-    @media (max-width: 768px) {
-        font-size: 16px;
-        line-height: 22px;
-    }
-}
 
 /* What Makes Us Special Section */
 .specialSectionOuter {
@@ -993,6 +1085,10 @@
 
     @media (max-width: 768px) {
         padding: 30px 16px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 10px 16px;
     }
 }
 
@@ -1025,7 +1121,7 @@
 }
 
 .specialTitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 28px; // Figma Heading 3
     line-height: 34px;
@@ -1158,6 +1254,12 @@
         }
     }
 
+    &.hiddenOnMobile {
+        @media (max-width: 1023px) {
+            display: none !important;
+        }
+    }
+
     @media (max-width: 768px) {
         border-radius: 16px;
         overflow: hidden;
@@ -1252,7 +1354,7 @@
 }
 
 .highlightTitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 14px; // Figma: Headline/H 2, Semibold (inactive default)
     line-height: 28px; // Figma: 28px for inactive items
@@ -1264,7 +1366,7 @@
 }
 
 .highlightDesc {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px; // Figma: Body/B 1, Regular - Large-16px
     line-height: 24px; // Figma: or 150%
@@ -1288,9 +1390,9 @@
 }
 
 .viewMoreContainer {
-    display: none; // Hidden on desktop
+    display: none; // Hidden on desktop and 1024px+
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1023px) {
         display: flex;
         justify-content: center;
         padding-left: 0;
@@ -1298,18 +1400,22 @@
     }
 }
 
-.viewMoreLink {
+.specialViewMoreLink {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 4px;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 16px;
     line-height: 16px;
     color: #111827;
     text-decoration: underline;
     cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    width: fit-content;
 
     svg {
         width: 24px;
@@ -1377,6 +1483,11 @@
         padding: 32px 16px;
         gap: 24px;
     }
+
+    @media (max-width: 480px) {
+        padding: 20px 16px;
+        gap: 16px;
+    }
 }
 
 .faqHeader {
@@ -1390,7 +1501,7 @@
 }
 
 .faqTitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 32px;
     line-height: 39px;
@@ -1405,7 +1516,7 @@
 }
 
 .faqSubtitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 24px;
     line-height: 26px;
@@ -1449,7 +1560,7 @@
 }
 
 .questionText {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
@@ -1478,7 +1589,7 @@
 }
 
 .answerText {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 15px;
     line-height: 22px;
@@ -1549,7 +1660,7 @@
 }
 
 .modalHeading {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 28px;
     line-height: 34px;
@@ -1563,7 +1674,7 @@
 }
 
 .modalSubheading {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 16px;
     line-height: 26px;
@@ -1615,7 +1726,7 @@
 }
 
 .filterLabel {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 16px;
     line-height: 26px;
@@ -1635,7 +1746,7 @@
     border: 1px solid rgba(69, 69, 69, 0.5);
     border-radius: 8px;
     padding: 0 12px;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px;
     color: #333333;
@@ -1705,7 +1816,7 @@
 }
 
 .dateRowText {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 19px;
@@ -1726,7 +1837,7 @@
     border: 1px solid rgba(255, 99, 71, 0.4);
     box-shadow: 0px 4px 26px rgba(86, 143, 86, 0.15);
     border-radius: 8px;
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 16px;
     line-height: 19px;
@@ -1795,7 +1906,7 @@
 }
 
 .scheduleTitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 38px;
     line-height: 46px;
@@ -1809,7 +1920,7 @@
 }
 
 .scheduleSubtitle {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 18px;
     line-height: 26px;
@@ -1874,7 +1985,7 @@
 }
 
 .timeText {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 20px;
     line-height: 24px;
@@ -1900,7 +2011,7 @@
 }
 
 .activityText {
-    font-family: 'Inter', sans-serif;
+    // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 16px;
     line-height: 23px;
