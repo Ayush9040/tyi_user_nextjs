@@ -19,42 +19,7 @@ interface Retreat {
     location: string;
 }
 
-const retreats: Retreat[] = [
-    {
-        id: 1,
-        title: "Forest Yoga Retreat",
-        image: "/yoga-retreat/forestyogaretreat.webp",
-        description: "Reconnect with nature and find inner peace by practicing asanas, meditation, and refreshing walks in the forest. Participate in beachside classes, take a break from technology, learn deep relaxation methods, and attend workshops on emotional well-being. Evening activities inspired by nature will help improve balance, while providing a refreshing break from daily stress.",
-        dates: [
-            "Yoga Retreat - 14th March 2026 to 17th March 2026 (1 Night, 2 Days)",
-            "Yoga Retreat - 21st March 2026 to 24th March 2026 (1 Night, 2 Days)",
-            "Yoga Retreat - 28th March 2026 to 31st March 2026 (1 Night, 2 Days)",
-            "Yoga Retreat - 4th April 2026 to 7th April 2026 (1 Night, 2 Days)",
-            "Yoga Retreat - 11th April 2026 to 14th April 2026 (1 Night, 2 Days)",
-            "Yoga Retreat - 18th April 2026 to 21st April 2026 (1 Night, 2 Days)",
-            "Retreat 7 - 14th March 2026 to 17th March 2026 (1 Night, 2 Days)"
-        ],
-        activities: ["Daily Yoga", "Forest Walks", "Mindfulness Workshops"],
-        cost: "₹10,000 Per Person - Inclusive of 8 Meals",
-        time: "8:00 AM (Day 1) to 7:00 PM (Day 2)",
-        location: "Alibaug Forest Sanctuary"
-    },
-    {
-        id: 2,
-        title: "Healthy Weight Loss & Wellness Retreat",
-        image: "/yoga-retreat/weightloss.webp",
-        description: "Embark on a transformative journey towards sustainable weight loss and holistic wellness through a balanced approach that combines guided weight-loss focused Yoga sessions, customized pranayama and relaxation techniques, and nutritional workshops on mindful eating and sustainable weight management. Enjoy nourishing, organic, low-calorie Sattvik meals that support detoxification, while rejuvenated..",
-        dates: [
-            "Wellness Retreat - 10th May 2026 to 13th May 2026 (1 Night, 2 Days)",
-            "Wellness Retreat - 17th May 2026 to 20th May 2026 (1 Night, 2 Days)",
-            "Wellness Retreat - 24th May 2026 to 27th May 2026 (1 Night, 2 Days)"
-        ],
-        activities: ["Daily Yoga", "Forest Walks", "Mindfulness Workshops"],
-        cost: "₹10,000 Per Person - Inclusive of 8 Meals",
-        time: "8:00 AM (Day 1) to 7:00 PM (Day 2)",
-        location: "Alibaug Forest Sanctuary"
-    }
-];
+// Retreats data will be fetched from API
 
 const scheduleData = [
     { time: "05:20 AM", activity: "Wake up" },
@@ -331,6 +296,11 @@ const YogaRetreatPage = () => {
     const [activeSpecialIndex, setActiveSpecialIndex] = useState(0);
     const [isSpecialExpanded, setIsSpecialExpanded] = useState(false);
 
+    // API Retreats State
+    const [retreats, setRetreats] = useState<Retreat[]>([]);
+    const [retreatsLoading, setRetreatsLoading] = useState(true);
+    const [retreatsError, setRetreatsError] = useState<string | null>(null);
+
     const { addToCart } = useCart();
 
     const handleScroll = () => {
@@ -382,6 +352,40 @@ const YogaRetreatPage = () => {
         };
     }, [selectedRetreat, selectedScheduleRetreat]);
 
+    // Fetch Retreats from API
+    useEffect(() => {
+        const fetchRetreats = async () => {
+            try {
+                const res = await fetch('https://tyi-test.theyogainstitute.org/cms-redis-api/v1/newCourse/courses/filter-by-category?page=1&limit=10&courseType=YOGARETREAT');
+                if (!res.ok) throw new Error('Failed to fetch retreats');
+                const json = await res.json();
+                
+                if (!json.success || !Array.isArray(json.data)) throw new Error('Invalid API response');
+
+                const mappedRetreats: Retreat[] = json.data.map((item: any, index: number) => ({
+                    id: index + 1,
+                    title: item.title,
+                    image: item.bannerImages?.[0] ?? item.courseCardImages?.[0] ?? '/yoga-retreat/forestyogaretreat.webp',
+                    description: item.sections?.[0]?.desc ?? item.desc ?? '',
+                    dates: item.startDates ?? [],
+                    activities: item.tags?.length ? item.tags : ['Daily Yoga', 'Forest Walks', 'Mindfulness Workshops'],
+                    cost: item.fees?.[0] ? `₹${item.fees[0].amount.toLocaleString('en-IN')} Per Person - Inclusive of 8 Meals` : 'Contact for pricing',
+                    time: item.schedule?.timings ?? '',
+                    location: item.location || 'Alibaug Forest Sanctuary'
+                }));
+                
+                setRetreats(mappedRetreats);
+            } catch (err: any) {
+                console.error('Error fetching retreats:', err);
+                setRetreatsError(err.message);
+            } finally {
+                setRetreatsLoading(false);
+            }
+        };
+
+        fetchRetreats();
+    }, []);
+
     return (
         <div className={styles.pageWrapper}>
             <Header />
@@ -415,127 +419,139 @@ const YogaRetreatPage = () => {
                         </p>
                     </div>
 
-                    <div
-                        className={styles.retreatsGrid}
-                        ref={gridRef}
-                        onScroll={handleScroll}
-                    >
-                        {retreats.map((retreat) => (
-                            <div key={retreat.id} className={styles.retreatCardContainer}>
-                                <div className={styles.retreatCard}>
-                                    <div className={styles.cardImageWrapper}>
-                                        <Image
-                                            src={retreat.image}
-                                            alt={retreat.title}
-                                            fill
-                                            className={styles.cardImage}
-                                        />
-                                    </div>
-                                    <div className={styles.cardBody}>
-                                        <div className={styles.cardTopInfo}>
-                                            <h3 className={styles.retreatTitle}>{retreat.title}</h3>
-                                            <p className={`${styles.retreatText} ${styles.mobileFullText}`}>
-                                                {expandedRetreatId === retreat.id
-                                                    ? retreat.description
-                                                    : `${retreat.description.substring(0, 150)}...`}
-                                                <span
-                                                    className={styles.readMore}
-                                                    onClick={() => setExpandedRetreatId(expandedRetreatId === retreat.id ? null : retreat.id)}
-                                                >
-                                                    {expandedRetreatId === retreat.id ? " Read Less" : " Read More"}
-                                                </span>
-                                            </p>
-                                            <p className={`${styles.retreatText} ${styles.mobileOnlyText}`}>
-                                                {retreat.description}
-                                            </p>
-                                        </div>
-
-                                        <div className={styles.datesSection}>
-                                            <h4 className={styles.sectionLabel}>Available Dates:</h4>
-                                            <div className={styles.datesContainer}>
-                                                {retreat.dates.slice(0, 3).map((date, idx) => (
-                                                    <div key={idx} className={styles.dateRow}>{date}</div>
-                                                ))}
-                                            </div>
-                                            <span
-                                                className={styles.viewAllDates}
-                                                onClick={() => setSelectedRetreat(retreat)}
-                                            >
-                                                View all dates
-                                            </span>
-                                        </div>
-
-                                        <div className={styles.activitiesGroup}>
-                                            <h4 className={`${styles.sectionLabel} ${styles.activitiesLabel}`}>Activities:</h4>
-                                            <div className={styles.tagsRow}>
-                                                {retreat.activities.map((activity, idx) => (
-                                                    <div key={idx} className={styles.activityTag}>{activity}</div>
-                                                ))}
-                                            </div>
-                                        </div>
-
-                                        <div className={styles.detailsSummary}>
-                                            <div className={styles.detailItem}>
-                                                <div className={styles.detailIconLabel}>
-                                                    <Image src="/yoga-retreat/icon/cost.svg" alt="Cost" width={14} height={14} />
-                                                    <span className={styles.detailLabelText}>Cost:</span>
-                                                </div>
-                                                <span className={styles.detailValueText}>{retreat.cost}</span>
-                                            </div>
-                                            <div className={styles.detailItem}>
-                                                <div className={styles.detailIconLabel}>
-                                                    <Image src="/yoga-retreat/icon/time.svg" alt="Time" width={14} height={14} />
-                                                    <span className={styles.detailLabelText}>Time:</span>
-                                                </div>
-                                                <span className={styles.detailValueText}>{retreat.time}</span>
-                                            </div>
-                                            <div className={styles.detailItem}>
-                                                <div className={styles.detailIconLabel}>
-                                                    <Image src="/yoga-retreat/icon/location.svg" alt="Location" width={14} height={14} />
-                                                    <span className={styles.detailLabelText}>Location:</span>
-                                                </div>
-                                                <span className={styles.detailValueText}>{retreat.location}</span>
-                                            </div>
-                                        </div>
-
-                                        <div className={styles.cardActions}>
-                                            <a
-                                                href="#"
-                                                className={styles.cardBookBtn}
-                                                style={{ textDecoration: 'none' }}
-                                            >
-                                                Book Now
-                                                <Image src="/yoga-retreat/icon/arrowupright.svg" alt="" width={16} height={16} />
-                                            </a>
-                                            <button
-                                                className={styles.cardScheduleBtn}
-                                                onClick={() => setSelectedScheduleRetreat(retreat)}
-                                            >
-                                                View Schedule
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className={styles.paginationDots}>
-                        {retreats.map((_, idx) => (
+                    {retreatsLoading ? (
+                        <div style={{ padding: '40px', textAlign: 'center', fontSize: '18px', color: '#595959', width: '100%' }}>
+                            Loading retreats...
+                        </div>
+                    ) : retreatsError ? (
+                        <div style={{ padding: '40px', textAlign: 'center', fontSize: '18px', color: '#ff4d4f', width: '100%' }}>
+                            Error: {retreatsError}
+                        </div>
+                    ) : (
+                        <>
                             <div
-                                key={idx}
-                                className={`${styles.dot} ${activeIndex === idx ? styles.dotActive : ''}`}
-                                onClick={() => {
-                                    if (gridRef.current) {
-                                        gridRef.current.scrollTo({
-                                            left: idx * gridRef.current.clientWidth,
-                                            behavior: 'smooth'
-                                        });
-                                    }
-                                }}
-                            />
-                        ))}
-                    </div>
+                                className={styles.retreatsGrid}
+                                ref={gridRef}
+                                onScroll={handleScroll}
+                            >
+                                {retreats.map((retreat) => (
+                                    <div key={retreat.id} className={styles.retreatCardContainer}>
+                                        <div className={styles.retreatCard}>
+                                            <div className={styles.cardImageWrapper}>
+                                                <Image
+                                                    src={retreat.image}
+                                                    alt={retreat.title}
+                                                    fill
+                                                    className={styles.cardImage}
+                                                />
+                                            </div>
+                                            <div className={styles.cardBody}>
+                                                <div className={styles.cardTopInfo}>
+                                                    <h3 className={styles.retreatTitle}>{retreat.title}</h3>
+                                                    <p className={`${styles.retreatText} ${styles.mobileFullText}`}>
+                                                        {expandedRetreatId === retreat.id
+                                                            ? retreat.description
+                                                            : `${retreat.description.substring(0, 150)}...`}
+                                                        <span
+                                                            className={styles.readMore}
+                                                            onClick={() => setExpandedRetreatId(expandedRetreatId === retreat.id ? null : retreat.id)}
+                                                        >
+                                                            {expandedRetreatId === retreat.id ? " Read Less" : " Read More"}
+                                                        </span>
+                                                    </p>
+                                                    <p className={`${styles.retreatText} ${styles.mobileOnlyText}`}>
+                                                        {retreat.description}
+                                                    </p>
+                                                </div>
+
+                                                <div className={styles.datesSection}>
+                                                    <h4 className={styles.sectionLabel}>Available Dates:</h4>
+                                                    <div className={styles.datesContainer}>
+                                                        {retreat.dates.slice(0, 3).map((date, idx) => (
+                                                            <div key={idx} className={styles.dateRow}>{date}</div>
+                                                        ))}
+                                                    </div>
+                                                    <span
+                                                        className={styles.viewAllDates}
+                                                        onClick={() => setSelectedRetreat(retreat)}
+                                                    >
+                                                        View all dates
+                                                    </span>
+                                                </div>
+
+                                                <div className={styles.activitiesGroup}>
+                                                    <h4 className={`${styles.sectionLabel} ${styles.activitiesLabel}`}>Activities:</h4>
+                                                    <div className={styles.tagsRow}>
+                                                        {retreat.activities.map((activity, idx) => (
+                                                            <div key={idx} className={styles.activityTag}>{activity}</div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+
+                                                <div className={styles.detailsSummary}>
+                                                    <div className={styles.detailItem}>
+                                                        <div className={styles.detailIconLabel}>
+                                                            <Image src="/yoga-retreat/icon/cost.svg" alt="Cost" width={14} height={14} />
+                                                            <span className={styles.detailLabelText}>Cost:</span>
+                                                        </div>
+                                                        <span className={styles.detailValueText}>{retreat.cost}</span>
+                                                    </div>
+                                                    <div className={styles.detailItem}>
+                                                        <div className={styles.detailIconLabel}>
+                                                            <Image src="/yoga-retreat/icon/time.svg" alt="Time" width={14} height={14} />
+                                                            <span className={styles.detailLabelText}>Time:</span>
+                                                        </div>
+                                                        <span className={styles.detailValueText}>{retreat.time}</span>
+                                                    </div>
+                                                    <div className={styles.detailItem}>
+                                                        <div className={styles.detailIconLabel}>
+                                                            <Image src="/yoga-retreat/icon/location.svg" alt="Location" width={14} height={14} />
+                                                            <span className={styles.detailLabelText}>Location:</span>
+                                                        </div>
+                                                        <span className={styles.detailValueText}>{retreat.location}</span>
+                                                    </div>
+                                                </div>
+
+                                                <div className={styles.cardActions}>
+                                                    <a
+                                                        href="#"
+                                                        className={styles.cardBookBtn}
+                                                        style={{ textDecoration: 'none' }}
+                                                    >
+                                                        Book Now
+                                                        <Image src="/yoga-retreat/icon/arrowupright.svg" alt="" width={16} height={16} />
+                                                    </a>
+                                                    <button
+                                                        className={styles.cardScheduleBtn}
+                                                        onClick={() => setSelectedScheduleRetreat(retreat)}
+                                                    >
+                                                        View Schedule
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className={styles.paginationDots}>
+                                {retreats.map((_, idx) => (
+                                    <div
+                                        key={idx}
+                                        className={`${styles.dot} ${activeIndex === idx ? styles.dotActive : ''}`}
+                                        onClick={() => {
+                                            if (gridRef.current) {
+                                                gridRef.current.scrollTo({
+                                                    left: idx * gridRef.current.clientWidth,
+                                                    behavior: 'smooth'
+                                                });
+                                            }
+                                        }}
+                                    />
+                                ))}
+                            </div>
+                        </>
+                    )}
                 </section>
 
                 {/* Accommodation Section */}
