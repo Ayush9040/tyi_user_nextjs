@@ -1491,8 +1491,8 @@
     }
 
     .imageContainer {
-        height: 400px; // Reduced from 735px for better proportion at 768px
-        border-radius: 12px;
+        height: 400px;
+        border-radius: 20px;
     }
 
     .playButton {
@@ -1570,7 +1570,7 @@
         max-width: 343px;
         height: auto;
         aspect-ratio: 343 / 230;
-        border-radius: 24px;
+        border-radius: 20px;
         overflow: hidden;
         flex: none;
     }
@@ -1693,7 +1693,7 @@
                         width: 66.18%; // (227 / 343)
                         height: auto;
                         aspect-ratio: 227 / 161;
-                        border-radius: 0 !important;
+                        border-radius: 20px !important;
                         overflow: hidden;
 
                         img {
@@ -1707,7 +1707,7 @@
                         width: 32.65%; // (112 / 343)
                         height: auto;
                         aspect-ratio: 112 / 161;
-                        border-radius: 0 !important;
+                        border-radius: 20px !important;
                         overflow: hidden;
 
                         img {
@@ -1738,7 +1738,7 @@
                         .imageExtraSmall {
                             width: 100%;
                             height: auto;
-                            border-radius: 0 !important;
+                            border-radius: 20px !important;
                         }
 
                         .imageSmall {
@@ -1772,7 +1772,7 @@
                             width: 100%;
                             height: auto;
                             aspect-ratio: 228 / 161;
-                            border-radius: 0 !important;
+                            border-radius: 20px !important;
 
                             img {
                                 width: 100%;
@@ -1821,7 +1821,8 @@
                                 .imageExtraSmall {
                                     width: 100%;
                                     height: auto;
-                                    border-radius: 0 !important;
+                                    border-radius: 20px !important;
+                                    overflow: hidden;
 
                                     img {
                                         width: 100%;
@@ -1911,6 +1912,7 @@
                     height: auto !important;
                     max-width: 295px;
                     object-fit: contain;
+                    border-radius: 20px;
                 }
             }
 

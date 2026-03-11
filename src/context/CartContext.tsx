@@ -62,7 +62,6 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
                     item.color === product.color
             );
             if (existingItem) {
-                toast.success('Cart updated successfully', { id: 'cart-update' });
                 return prev.map(item =>
                     item.id === product.id &&
                         item.size === product.size &&
@@ -96,7 +95,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         setCartItems(prev => prev.map(item =>
             item.id === id ? { ...item, quantity } : item
         ));
-        toast('Quantity updated', { id: 'cart-quantity' });
+        toast.success('Cart updated successfully', { id: 'cart-update' });
     };
 
     const clearCart = () => {
