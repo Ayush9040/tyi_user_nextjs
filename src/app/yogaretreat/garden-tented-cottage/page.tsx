@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -7,20 +7,48 @@ import styles from './styles.module.scss';
 
 const GardenTentedCottagePage = () => {
     const galleryRef = useRef<HTMLDivElement>(null);
+    const amenitiesRef = useRef<HTMLDivElement>(null);
     const [activeDot, setActiveDot] = useState(0);
+    const [activeAmenityDot, setActiveAmenityDot] = useState(0);
+    const [isMobile, setIsMobile] = useState(false);
     const galleryImages = [1, 2, 3, 4];
+
+    useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     const handleGalleryScroll = () => {
         if (galleryRef.current) {
-            const { scrollLeft, scrollWidth, clientWidth } = galleryRef.current;
-            const maxScroll = scrollWidth - clientWidth;
-            if (maxScroll <= 0) return;
+            const container = galleryRef.current;
+            const item = container.firstElementChild as HTMLElement;
+            if (item) {
+                const itemWidth = item.offsetWidth + 16;
+                const scrollLeft = container.scrollLeft;
+                
+                if (isMobile) {
+                    const newIndex = Math.round(scrollLeft / itemWidth);
+                    if (newIndex !== activeDot) setActiveDot(newIndex);
+                } else {
+                    const maxScroll = container.scrollWidth - container.clientWidth;
+                    const newDot = scrollLeft > maxScroll / 2 ? 1 : 0;
+                    if (newDot !== activeDot) setActiveDot(newDot);
+                }
+            }
+        }
+    };
 
-            const progress = scrollLeft / maxScroll;
-            const newIndex = Math.round(progress * (galleryImages.length - 1));
-
-            if (newIndex !== activeDot) {
-                setActiveDot(newIndex);
+    const handleAmenitiesScroll = () => {
+        if (amenitiesRef.current && isMobile) {
+            const container = amenitiesRef.current;
+            const item = container.firstElementChild as HTMLElement;
+            if (item) {
+                const itemWidth = item.offsetWidth + 16;
+                const scrollLeft = container.scrollLeft;
+                const newIndex = Math.round(scrollLeft / itemWidth);
+                if (newIndex !== activeAmenityDot) setActiveAmenityDot(newIndex);
             }
         }
     };
@@ -35,16 +63,25 @@ const GardenTentedCottagePage = () => {
         }
     };
 
-    const scrollToIndex = (index: number) => {
-        if (galleryRef.current) {
+    const scrollToIndex = (index: number, type: 'gallery' | 'amenity') => {
+        if (type === 'gallery' && galleryRef.current) {
             const container = galleryRef.current;
+            if (isMobile) {
+                const item = container.firstElementChild as HTMLElement;
+                if (item) {
+                    const itemWidth = item.offsetWidth + 16;
+                    container.scrollTo({ left: itemWidth * index, behavior: 'smooth' });
+                }
+            } else {
+                const targetScroll = index === 0 ? 0 : container.scrollWidth - container.clientWidth;
+                container.scrollTo({ left: targetScroll, behavior: 'smooth' });
+            }
+        } else if (type === 'amenity' && amenitiesRef.current && isMobile) {
+            const container = amenitiesRef.current;
             const item = container.firstElementChild as HTMLElement;
             if (item) {
-                const itemWidth = item.offsetWidth + 16; // 16 is the gap
-                container.scrollTo({
-                    left: itemWidth * index,
-                    behavior: 'smooth'
-                });
+                const itemWidth = item.offsetWidth + 16;
+                container.scrollTo({ left: itemWidth * index, behavior: 'smooth' });
             }
         }
     };
@@ -205,11 +242,11 @@ const GardenTentedCottagePage = () => {
                     </div>
                 </div>
                 <div className={styles.slideIndicators}>
-                    {galleryImages.map((_, idx) => (
+                    {(isMobile ? galleryImages : [0, 1]).map((_, idx) => (
                         <div 
                             key={idx} 
                             className={`${styles.dot} ${activeDot === idx ? styles.active : ''}`}
-                            onClick={() => scrollToIndex(idx)}
+                            onClick={() => scrollToIndex(idx, 'gallery')}
                         />
                     ))}
                 </div>
@@ -221,7 +258,11 @@ const GardenTentedCottagePage = () => {
                     <h2>Amenities at Garden Tented Cottage</h2>
                 </div>
 
-                <div className={styles.amenitiesGrid}>
+                <div 
+                    className={styles.amenitiesGrid}
+                    ref={amenitiesRef}
+                    onScroll={handleAmenitiesScroll}
+                >
                     {[
                         { title: 'King Size Bed', desc: 'Spacious king-size bed designed to provide deep rest and complete relaxation.', icon: 'kingsizebed.svg', bg: '#ECF0F3' },
                         { title: 'Access to Pvt Courtyards', desc: 'Spacious king-size bed designed to provide deep rest and complete relaxation.', icon: 'accesstopvtcourtyards.svg', bg: '#F3E5F5' },
@@ -233,24 +274,37 @@ const GardenTentedCottagePage = () => {
                         { title: 'Air-Conditioning', desc: 'Spacious king-size bed designed to provide deep rest and complete relaxation.', icon: 'airconditioner.svg', bg: '#FBE9E7' },
                         { title: 'Power Backup', desc: 'Spacious king-size bed designed to provide deep rest and complete relaxation.', icon: 'powerbackup.svg', bg: '#F3E5F5' }
                     ].map((amenity, index) => (
-                        <div key={index} className={styles.amenityCard}>
-                            <div className={styles.amenityTop}>
-                                <div className={styles.amenityIconBg} style={{ backgroundColor: amenity.bg }}>
-                                    <Image 
-                                        src={`/yoga-retreat/garden-tented/icon/${amenity.icon}`} 
-                                        alt={amenity.title} 
-                                        width={24} 
-                                        height={24} 
-                                    />
+                        <div key={index} className={styles.amenityCardWrapper}>
+                            <div className={styles.amenityCard}>
+                                <div className={styles.amenityTop}>
+                                    <div className={styles.amenityIconBg} style={{ backgroundColor: amenity.bg }}>
+                                        <Image 
+                                            src={`/yoga-retreat/garden-tented/icon/${amenity.icon}`} 
+                                            alt={amenity.title} 
+                                            width={24} 
+                                            height={24} 
+                                        />
+                                    </div>
+                                    <h3 className={styles.amenityTitle}>{amenity.title}</h3>
                                 </div>
-                                <h3 className={styles.amenityTitle}>{amenity.title}</h3>
-                            </div>
-                            <div className={styles.amenityDescWrapper}>
-                                <p className={styles.amenityDesc}>{amenity.desc}</p>
+                                <div className={styles.amenityDescWrapper}>
+                                    <p className={styles.amenityDesc}>{amenity.desc}</p>
+                                </div>
                             </div>
                         </div>
                     ))}
                 </div>
+                {isMobile && (
+                    <div className={styles.amenityIndicators}>
+                        {[...Array(9)].map((_, idx) => (
+                            <div 
+                                key={idx} 
+                                className={`${styles.dot} ${activeAmenityDot === idx ? styles.active : ''}`}
+                                onClick={() => scrollToIndex(idx, 'amenity')}
+                            />
+                        ))}
+                    </div>
+                )}
             </section>
 
 

@@ -16,7 +16,9 @@
     position: relative;
     width: 100%;
     height: 705px;
+    // background: linear-gradient(270deg, rgba(0, 0, 0, 0) 28.92%, rgba(0, 0, 0, 0.4) 52.67%), url('/yoga-retreat/herobg.webp');
     background: linear-gradient(270deg, rgba(0, 0, 0, 0) 28.92%, rgba(0, 0, 0, 0.6) 52.67%), url('/yoga-retreat/herobg.webp');
+
     background-size: cover;
     background-position: center top;
     display: flex;
@@ -121,7 +123,7 @@
     .heroSection {
         height: 572px;
         padding: 0 16px;
-        background: linear-gradient(270deg, rgba(0, 0, 0, 0) 28.92%, rgba(0, 0, 0, 0.6) 52.67%), url('/yoga-retreat/herobg.webp');
+        background: linear-gradient(270deg, rgba(0, 0, 0, 0) 28.92%, rgba(0, 0, 0, 0.4) 52.67%), url('/yoga-retreat/herobg.webp');
         background-size: cover;
         background-position: center top;
         justify-content: center;
@@ -170,7 +172,7 @@
 /* Rejuvenating Retreats Section */
 .retreatsSection {
     width: 100%;
-    padding: 60px 80px;
+    padding: 20px 80px 60px;
     background: #FFFFFF;
     display: flex;
     flex-direction: column;
@@ -201,6 +203,12 @@
     width: 100%;
     max-width: 1280px;
     text-align: center;
+
+    @media (max-width: 768px) {
+        width: 343px;
+        max-width: 100%;
+        gap: 8px;
+    }
 }
 
 .sectionTitle {
@@ -230,28 +238,45 @@
     }
 
     @media (max-width: 320px) {
-        font-size: 24px;
-        line-height: 14px;
+        font-size: 20px;
+        line-height: normal;
         letter-spacing: -0.01em;
+        white-space: normal;
+    }
+
+    @media (max-width: 480px) {
+        white-space: normal;
     }
 }
 
 .sectionDesc {
     width: 100%;
-    max-width: 828px;
+    max-width: 900px;
     // font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 18px;
     line-height: 26px;
     color: #333333;
-    margin: 0;
+    margin: 0 auto;
     word-wrap: break-word;
+    text-align: center;
+
+    @media (max-width: 1024px) {
+        max-width: 700px;
+    }
 
     @media (max-width: 768px) {
         font-weight: 400;
         font-size: 14px;
-        line-height: 20px;
+        line-height: 22px;
         color: #262626;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 480px) {
+        max-width: 100%;
+        line-height: 21px;
     }
 }
 
@@ -263,7 +288,8 @@
     width: 100%;
     max-width: 1280px;
     overflow-x: auto;
-    padding-bottom: 20px;
+    padding: 20px 4px 20px; // Add top/bottom padding to prevent hover cropping
+    margin-top: -20px;
     scrollbar-width: none;
     -ms-overflow-style: none;
 
@@ -277,17 +303,29 @@
 
     @media (max-width: 768px) {
         scroll-snap-type: x mandatory;
-        gap: 24px;
+        gap: 0;
+        padding: 20px 0;
+        margin-top: 0;
     }
 }
 
 .retreatCardContainer {
     flex: 0 0 calc(50% - 12px);
+    display: flex;
+    flex-direction: column;
 
     @media (max-width: 768px) {
-        flex: 0 0 calc(100% - 32px);
+        flex: 0 0 100%;
+        padding: 0 16px;
         scroll-snap-align: center;
-        margin: 0 16px;
+    }
+
+    @media (max-width: 360px) {
+        padding: 0 12px;
+    }
+
+    @media (max-width: 320px) {
+        padding: 0 8px;
     }
 }
 
@@ -301,27 +339,18 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
     cursor: pointer;
     position: relative;
     z-index: 1;
-
-    &:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-        border-color: #FF6347;
-
-        .cardImage {
-            transform: scale(1.08);
-        }
-    }
+    flex: 1;
 }
 
 .cardImageWrapper {
     width: 100%;
     height: 333px;
+    border-radius: 20px;
     position: relative;
-    border-bottom: 1px solid #D9D9D9;
+    // border-bottom: 1px solid #D9D9D9;
 
     @media (max-width: 1024px) {
         height: 280px;
@@ -329,12 +358,19 @@
 
     @media (max-width: 768px) {
         height: 229px;
+        aspect-ratio: unset;
+    }
+
+    @media (max-width: 360px) {
+        height: 229px;
+        aspect-ratio: unset;
     }
 }
 
 .cardImage {
     object-fit: cover;
-    object-position: center top;
+    border-radius: 20px;
+    object-position: center center;
     transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
@@ -346,8 +382,19 @@
     flex: 1;
 
     @media (max-width: 768px) {
-        padding: 16px;
+        padding: 24px 16px;
         gap: 24px;
+        flex: 1;
+    }
+
+    @media (max-width: 360px) {
+        padding: 20px 12px;
+        gap: 20px;
+    }
+
+    @media (max-width: 320px) {
+        padding: 16px 10px;
+        gap: 16px;
     }
 }
 
@@ -371,6 +418,11 @@
         font-size: 18px;
         line-height: 22px;
     }
+
+    @media (max-width: 360px) {
+        font-size: 16px;
+        line-height: 20px;
+    }
 }
 
 .retreatText {
@@ -387,6 +439,7 @@
     @media (max-width: 768px) {
         font-size: 14px;
         line-height: 21px;
+        text-align: left;
     }
 }
 
@@ -440,6 +493,10 @@
         letter-spacing: -0.6px; // Corrected to Figma spec
     }
 
+    @media (max-width: 360px) {
+        font-size: 15px;
+    }
+
     &.activitiesLabel {
         @media (max-width: 768px) {
             font-size: 18px;
@@ -470,15 +527,17 @@
 .dateRow {
     background: rgba(255, 246, 238, 0.8);
     border-radius: 4px;
-    padding: 8px 12px; // Corrected to Figma spec (56px height with 40px text)
+    padding: 8px 12px;
     // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 14px;
+    width: 100%;
+    max-width: 580px;
     line-height: 20px;
     color: #333333;
     word-break: break-word;
     word-wrap: break-word;
-    min-height: 56px; // Corrected to Figma spec
+    min-height: 32px;
     display: flex;
     align-items: center;
 }
@@ -535,8 +594,13 @@
 .detailItem {
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start; // Align to top for multi-line text
     gap: 12px;
+
+    @media (max-width: 330px) {
+        flex-direction: column;
+        gap: 4px;
+    }
 }
 
 .detailIconLabel {
@@ -553,6 +617,7 @@
     font-size: 16px;
     line-height: 19px;
     color: #FF6347;
+    white-space: nowrap;
 
     @media (max-width: 768px) {
         font-size: 14px;
@@ -578,7 +643,9 @@
     margin-top: auto;
 
     @media (max-width: 768px) {
-        gap: 7px; // Corrected to Figma spec
+        gap: 7px;
+        margin-top: auto;
+        justify-content: space-between;
     }
 }
 
@@ -586,7 +653,6 @@
     flex: 1;
     height: 50px;
     background: #FF6347;
-    box-shadow: 0px 4px 26px rgba(86, 143, 86, 0.15); // Spec color
     border-radius: 8px;
     border: none;
     // font-family: 'Inter', sans-serif;
@@ -604,20 +670,24 @@
 
     &:hover {
         background: #D84315;
-        box-shadow: 0px 6px 30px rgba(188, 79, 49, 0.25);
-        transform: translateY(-2px);
     }
 
     @media (max-width: 768px) {
+        flex: 1;
+        min-width: 170px;
         height: 40px;
         font-size: 16px;
-        padding: 0 12px;
-        flex: 210; // Width from Figma: 210px
+        padding: 0;
     }
 
     @media (max-width: 360px) {
+        width: 180px;
         font-size: 14px;
-        gap: 4px;
+    }
+
+    @media (max-width: 330px) {
+        width: 170px;
+        font-size: 13px;
     }
 }
 
@@ -625,7 +695,6 @@
     width: 177px;
     height: 50px;
     border: 1px solid #454545;
-    filter: drop-shadow(0px 4px 26px rgba(86, 143, 86, 0.15)); // Match spec
     border-radius: 8px;
     background: transparent;
     // font-family: 'Inter', sans-serif;
@@ -639,27 +708,31 @@
 
     &:hover {
         background: rgba(69, 69, 69, 0.05);
-        transform: translateY(-2px);
     }
 
     @media (max-width: 768px) {
-        width: auto;
-        flex: 94; // Width from Figma: 94px
+        width: 94px;
+        flex: none;
         height: 40px;
         font-size: 12px;
         line-height: 15px;
-        padding: 0 8px;
+        padding: 0;
         white-space: nowrap;
     }
 
     @media (max-width: 360px) {
+        width: 80px;
+        font-size: 11px;
+    }
+
+    @media (max-width: 330px) {
+        width: 72px;
         font-size: 10px;
-        padding: 0 4px;
     }
 }
 
 .paginationDots {
-    display: none; // Hidden on desktop
+    display: none; // Hidden on desktop again
     flex-direction: row;
     justify-content: center;
     align-items: center;
@@ -710,7 +783,7 @@
 /* Accommodation Section */
 .accommodationSection {
     width: 100%;
-    padding: 80px 80px;
+    padding: 20px 80px 80px 80px;
     background: #FFF3E5;
     display: flex;
     flex-direction: column;
@@ -750,6 +823,11 @@
     line-height: 34px;
     color: #000000;
     margin: 0;
+
+    @media (max-width: 768px) {
+        font-size: 24px;
+        line-height: 29px;
+    }
 }
 
 .accommodationDesc {
@@ -763,7 +841,14 @@
     margin: 0;
 
     @media (max-width: 768px) {
-        font-size: 16px;
+        font-size: 14px;
+        line-height: 24px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 480px) {
+        max-width: 100%;
         line-height: 22px;
     }
 }
@@ -813,13 +898,15 @@
 
     @media (max-width: 768px) {
         width: 100%;
-        height: 220px;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 20px;
     }
 }
 
 .accommodationImage {
     object-fit: cover;
-    object-position: center top;
+    object-position: center center;
 }
 
 .imageDots {
@@ -884,6 +971,11 @@
     line-height: 26px;
     color: #333333;
     margin: 0;
+
+    @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 22px;
+    }
 }
 
 .viewMoreLink {
@@ -971,9 +1063,12 @@
     cursor: pointer;
 
     &:hover {
-        transform: translateY(-6px);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
         border-color: #FF6347;
+    }
+
+    @media (max-width: 768px) {
+        border-radius: 20px;
     }
 }
 
@@ -981,10 +1076,17 @@
     width: 100%;
     height: 264px;
     position: relative;
+
+    @media (max-width: 768px) {
+        height: auto;
+        aspect-ratio: 1.2 / 1;
+    }
 }
 
 .facilityImage {
     object-fit: cover;
+    border-radius: 20px;
+    object-position: center center;
 }
 
 .facilityContent {
@@ -1169,22 +1271,21 @@
     @media (max-width: 768px) {
         display: block;
         width: 100%;
-        height: 297px;
+        height: auto;
+        aspect-ratio: 343 / 297;
         position: relative;
-        background: #ECF0F3;
-        border: 1px solid #D0DFE6;
-        border-bottom: none;
-        border-radius: 16px 16px 0px 0px;
+        background: transparent;
+        border-radius: 20px 20px 0px 0px;
         overflow: hidden;
 
         .featuredImage {
-            object-fit: cover;
-            width: 138% !important;
-            height: 104% !important;
-            max-width: none !important;
-            position: absolute;
-            left: -12.61%;
-            top: -4.38%;
+            width: 100% !important;
+            height: 100% !important;
+            position: absolute !important;
+            inset: 0 !important;
+            object-fit: cover !important;
+            object-position: center center;
+            border-radius: 0 !important;
         }
     }
 }
@@ -1231,12 +1332,12 @@
     }
 
     &.active {
-        background: #FFF4E6; // Figma: Light/Color/Background/04
-        border: 1px solid #DEB887; // Figma: Light/Color/Brand/accent
-        padding: 24px;
-        gap: 12px; // Figma: 12px gap between title row and description
-        height: auto; // Allow growth
-        min-height: 156px;
+        background: #FFF4E6;
+        border: 1px solid #DEB887;
+        padding: 16px 24px;
+        gap: 8px;
+        height: auto;
+        min-height: auto;
 
         .highlightTitle {
             color: #0D0D0D; // Figma: Light/Color/Text/02
@@ -1272,16 +1373,17 @@
 
         &.active {
             padding: 0;
-            background: #FFF4E6;
-            border: 1px solid #DEB887;
-            border-radius: 16px;
+            background: #FFF9F3;
+            border: 1px solid #D9D9D9;
+            border-radius: 20px;
             margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 
             .highlightTextWrapper {
                 padding: 24px;
-                gap: 12px;
-                background: #FFF4E6;
-                border-radius: 0 0 16px 16px;
+                gap: 16px;
+                background: transparent;
+                border-radius: 0 0 20px 20px;
             }
 
             .highlightTitle {
@@ -1292,11 +1394,12 @@
             }
 
             .highlightDesc {
-                font-size: 14px;
-                line-height: 20px;
+                font-size: 16px;
+                line-height: 24px;
                 display: block;
-                padding-left: 52px;
-                color: #1A1A1A;
+                padding-left: 0;
+                color: #404040;
+                margin-top: 8px;
             }
 
         }
@@ -1441,6 +1544,11 @@
     align-items: center;
     justify-content: center;
 
+    @media (max-width: 1024px) {
+        width: 100%;
+        height: 450px;
+    }
+
     @media (max-width: 768px) {
         display: none;
     }
@@ -1455,13 +1563,13 @@
 
 .specialImage {
     object-fit: cover !important;
-    height: 637px !important; // Figma: image 7 height
-    width: 140% !important; // Figma: left -19.97%, right -20.12% (~140% total)
+    width: 100% !important;
+    height: 100% !important;
     max-width: none !important;
     position: absolute !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
 }
 
 /* FAQ Section */
@@ -1544,6 +1652,10 @@
     border-radius: 12px;
     overflow: hidden;
     transition: all 0.3s ease;
+
+    @media (max-width: 768px) {
+        border-radius: 20px;
+    }
 }
 
 .faqButton {
@@ -1613,7 +1725,8 @@
 
 .modalSection {
     width: 885px;
-    height: 658px;
+    height: auto;
+    max-height: 90vh;
     background: #FFFFFF;
     border-radius: 24px;
     position: relative;
@@ -1866,7 +1979,8 @@
 /* Schedule Modal */
 .scheduleModalSection {
     width: 1280px;
-    height: 618px;
+    height: auto;
+    max-height: 90vh;
     background: #FFFDFB;
     border-radius: 24px;
     position: relative;

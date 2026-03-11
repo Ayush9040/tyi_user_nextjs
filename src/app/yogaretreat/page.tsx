@@ -1,11 +1,12 @@
 "use client";
 import React, { useRef, useState, useEffect, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import styles from './styles.module.scss';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCart } from '@/context/CartContext';
+import { BASE_URL_BOOK_BUTTON } from '@/lib/endpoints';
 
 interface Retreat {
     id: number;
@@ -17,6 +18,7 @@ interface Retreat {
     cost: string;
     time: string;
     location: string;
+    slug: string;
 }
 
 // Retreats data will be fetched from API
@@ -300,8 +302,7 @@ const YogaRetreatPage = () => {
     const [retreats, setRetreats] = useState<Retreat[]>([]);
     const [retreatsLoading, setRetreatsLoading] = useState(true);
     const [retreatsError, setRetreatsError] = useState<string | null>(null);
-
-    const { addToCart } = useCart();
+    const router = useRouter();
 
     const handleScroll = () => {
         if (gridRef.current) {
@@ -327,16 +328,8 @@ const YogaRetreatPage = () => {
         setOpenFaqIndex(openFaqIndex === index ? null : index);
     };
 
-    const handleAddToCart = (retreat: Retreat, date: string) => {
-        addToCart({
-            id: `retreat-${retreat.id}-${date.replace(/\s+/g, '-')}`,
-            title: `${retreat.title}`,
-            desc: date,
-            price: 10000,
-            image: retreat.image,
-            type: 'Course',
-            category: 'Yoga Retreat'
-        });
+    const handleBookNow = (retreat: Retreat, date: string) => {
+        window.location.href = `${BASE_URL_BOOK_BUTTON}enrollment/healthy-weightloss`;
         setSelectedRetreat(null);
     };
 
@@ -368,10 +361,11 @@ const YogaRetreatPage = () => {
                     image: item.bannerImages?.[0] ?? item.courseCardImages?.[0] ?? '/yoga-retreat/forestyogaretreat.webp',
                     description: item.sections?.[0]?.desc ?? item.desc ?? '',
                     dates: item.startDates ?? [],
-                    activities: item.tags?.length ? item.tags : ['Daily Yoga', 'Forest Walks', 'Mindfulness Workshops'],
+                    activities: ['Daily Yoga', 'Forest Walks', 'Mindfulness Workshops'],
                     cost: item.fees?.[0] ? `₹${item.fees[0].amount.toLocaleString('en-IN')} Per Person - Inclusive of 8 Meals` : 'Contact for pricing',
                     time: item.schedule?.timings ?? '',
-                    location: item.location || 'Alibaug Forest Sanctuary'
+                    location: item.location || 'Alibaug Forest Sanctuary',
+                    slug: item.courseSlug || item.slug || ''
                 }));
                 
                 setRetreats(mappedRetreats);
@@ -396,7 +390,7 @@ const YogaRetreatPage = () => {
                     <div className={styles.contentFrame}>
                         <div className={styles.textGroup}>
                             <h1 className={styles.title}>
-                                Your Journey to Inner Peace Starts Here
+                                Your Journey to Inner <br /> Peace Starts Here
                             </h1>
                             <p className={styles.description}>
                                 Discover tranquility in nature at our serene yoga retreat center in Alibaug.
@@ -404,7 +398,7 @@ const YogaRetreatPage = () => {
                             </p>
                         </div>
 
-                        <a href="#" className={styles.bookBtn} style={{ textDecoration: 'none' }}>
+                        <a href={`${BASE_URL_BOOK_BUTTON}enrollment/healthy-weightloss`} className={styles.bookBtn} style={{ textDecoration: 'none' }}>
                             <span className={styles.btnText}>Book Now</span>
                         </a>
                     </div>
@@ -514,7 +508,7 @@ const YogaRetreatPage = () => {
 
                                                 <div className={styles.cardActions}>
                                                     <a
-                                                        href="#"
+                                                        href={`${BASE_URL_BOOK_BUTTON}enrollment/healthy-weightloss`}
                                                         className={styles.cardBookBtn}
                                                         style={{ textDecoration: 'none' }}
                                                     >
@@ -787,7 +781,7 @@ const YogaRetreatPage = () => {
                 <BookingModal
                     retreat={selectedRetreat}
                     onClose={() => setSelectedRetreat(null)}
-                    onBook={handleAddToCart}
+                    onBook={handleBookNow}
                 />
             )}
 
