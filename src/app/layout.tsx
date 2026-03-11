@@ -116,8 +116,11 @@ export const metadata = {
     description: "Founded in 1918 by Shri Yogendra Ji, The Yoga Institute is the world's first yoga center, transforming lives and training 100,000+ teachers worldwide.",
     images: ['/assets/header/logo.svg'],
   },
-  // Favicon is automatically handled by Next.js from public/favicon.ico
-  // No need to specify icons metadata to avoid conflicts
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/favicon.ico',
+  },
   manifest: '/site.webmanifest',
   category: 'wellness',
 };

@@ -250,6 +250,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
+  display: none;
 }
 
 .tyi-header-submenu-entry {
