@@ -287,7 +287,7 @@ const ActionButtons = ({ className }: { className?: string }) => (
 
 const Header = () => {
   const pathname = usePathname();
-  const isSpecialPage = pathname?.startsWith('/corporate') || pathname?.startsWith('/locate-us');
+  const isSpecialPage = pathname?.startsWith('/corporate') || pathname?.startsWith('/our-branches');
 
   return (
     <header className={`tyi-header ${isSpecialPage ? 'variant-two-tone' : ''}`} role="banner">
