@@ -328,6 +328,7 @@
     background: transparent;
     border: 1px solid #FF6347;
     border-radius: 10px;
+    color: #FF6347;
     cursor: pointer;
     transition: background 0.2s ease;
 
@@ -390,6 +391,10 @@
 
 .btnTextActive {
     color: #000000 !important;
+}
+
+.btnTextOrange {
+    color: #FF6347 !important;
 }
 
 /* Buy Now — filled */
@@ -1520,7 +1525,7 @@
         /* Figma: cta text 14px 500 color:#000 */
         font-size: 13px;
         font-weight: 500;
-        color: #000000;
+        // color: #000000;
     }
 
     @media (max-width: 360px) {
@@ -2145,11 +2150,17 @@
     gap: 16px;
     width: 329px;
     height: 54px;
-    border: 1px solid #000000;
+    border: 1px solid #FF6347;
     border-radius: 10px;
     background: transparent;
+    color: #FF6347;
     cursor: pointer;
     transition: background 0.2s ease;
+
+    // Target the text inside specifically for this outline button
+    & .btnText {
+        color: #FF6347;
+    }
 
     &:hover {
         background: rgba(255, 99, 71, 0.05);
@@ -2971,8 +2982,9 @@
         align-items: center;
     }
 
-    @media (max-width: 1040px) { // Web View - Balanced fit for 1024
-        flex-direction: row; 
+    @media (max-width: 1040px) {
+        // Web View - Balanced fit for 1024
+        flex-direction: row;
         align-items: flex-start;
         justify-content: center;
         padding: 30px 16px;
@@ -3037,7 +3049,8 @@
     }
 
     @media (max-width: 1040px) {
-        width: 110px; /* Adjusted from 90px to 110px */
+        width: 110px;
+        /* Adjusted from 90px to 110px */
         gap: 12px;
     }
 
@@ -3051,9 +3064,11 @@
         gap: 12px;
         overflow-x: auto; // Horizontal scroll if needed
         scrollbar-width: none; // Hide scrollbar
+
         &::-webkit-scrollbar {
             display: none;
         }
+
         justify-content: flex-start; // Start from left for scrolling
         padding: 0 4px; // Small padding for breathability
     }
@@ -3071,7 +3086,7 @@
     border: 1px solid #D9D9D9;
     border-radius: 4px;
     // Removed display: flex and align-items center because we use fill absolute
-    position: relative; 
+    position: relative;
     cursor: pointer;
     transition: all 0.3s ease;
     overflow: hidden;
@@ -3143,8 +3158,8 @@
 
     @media (max-width: 768px) {
         width: 90%; // Reduced width
-        max-width: 343px; 
-        height: 340px; 
+        max-width: 343px;
+        height: 340px;
         margin: 0 auto; // Centered
         min-height: unset;
         max-height: unset;
@@ -3443,7 +3458,8 @@
     align-self: stretch;
     gap: 12px; // Added gap to prevent touching
 
-    @media (max-width: 1040px) { // Tablet/1024 Match
+    @media (max-width: 1040px) {
+        // Tablet/1024 Match
         justify-content: center;
         text-align: center;
     }
@@ -4417,7 +4433,8 @@
         align-items: center;
     }
 
-    @media (max-width: 1040px) { // Web View - Balanced fit for 1024
+    @media (max-width: 1040px) {
+        // Web View - Balanced fit for 1024
         flex-direction: row;
         align-items: flex-start;
         justify-content: center;
@@ -4478,7 +4495,8 @@
     height: 614px;
 
     @media (max-width: 1040px) {
-        width: 110px; /* Adjusted from 90px to 110px */
+        width: 110px;
+        /* Adjusted from 90px to 110px */
         gap: 12px;
         height: auto;
     }
@@ -4503,9 +4521,11 @@
         justify-content: flex-start;
         overflow-x: auto;
         scrollbar-width: none;
+
         &::-webkit-scrollbar {
             display: none;
         }
+
         padding: 0 4px;
     }
 
@@ -4517,7 +4537,7 @@
 .bookThumb {
     box-sizing: border-box;
     width: 170px;
-    height: 190.95px; 
+    height: 190.95px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 4px;
@@ -4579,8 +4599,8 @@
 
     @media (max-width: 768px) {
         width: 90%; // Reduced width
-        max-width: 343px; 
-        height: 340px; 
+        max-width: 343px;
+        height: 340px;
         margin: 0 auto; // Centered
         min-height: unset;
         max-height: unset;
@@ -4748,7 +4768,7 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     gap: 16px;
-	width: 100%;
+    width: 100%;
     margin-top: 16px;
     padding-bottom: 12px;
     -webkit-overflow-scrolling: touch;
