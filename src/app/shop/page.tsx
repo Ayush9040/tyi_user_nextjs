@@ -1260,7 +1260,7 @@ const ShopPage = () => {
                                             <span className={styles.btnIconWrapper}>
                                                 <Image src="/shop/icon/orangecart.svg" alt="" width={20} height={20} />
                                             </span>
-                                            <span className={styles.btnText}>Add Cart</span>
+                                            <span className={`${styles.btnText} ${styles.btnTextOrange}`}>Add Cart</span>
                                         </button>
                                         <button
                                             className={activeCategory === 'All' ? styles.btnFilled : styles.btnFilledTShirt}
