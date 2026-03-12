@@ -330,9 +330,9 @@ const TShirtCard = ({ id, title, desc, price, image, special, bestSelling, onSel
                 <Image
                     src={image}
                     alt={title}
-                    width={326}
-                    height={297}
+                    fill
                     className={styles.cardImage}
+                    sizes="(max-width: 768px) 100vw, 326px"
                 />
 
                 {(special || bestSelling) && (
@@ -482,12 +482,27 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                 className={styles.tShirtThumb}
                                 onClick={() => handleSwapImage(idx + 1)}
                             >
-                                <Image src={thumb} alt="" width={170} height={196} className={styles.mainTShirtImg} style={{ objectFit: 'contain' }} />
+                                <Image
+                                    src={thumb}
+                                    alt=""
+                                    fill
+                                    className={styles.mainTShirtImg}
+                                    sizes="(max-width: 768px) 100px, 170px"
+                                    style={{ objectFit: 'contain' }}
+                                />
                             </div>
                         ))}
                     </div>
                     <div className={styles.tShirtMainView}>
-                        <Image src={selectedImage} alt={product.title} width={500} height={622} className={styles.mainTShirtImg} priority style={{ objectFit: 'contain' }} />
+                        <Image
+                            src={selectedImage}
+                            alt={product.title}
+                            fill
+                            className={styles.mainTShirtImg}
+                            priority
+                            sizes="(max-width: 768px) 100vw, 500px"
+                            style={{ objectFit: 'contain' }}
+                        />
                     </div>
                 </div>
 
@@ -628,7 +643,13 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                             return (
                                 <div key={rp.id} className={styles.relatedCard} onClick={() => onSelect(rp)}>
                                     <div className={styles.relatedImgArea}>
-                                        <Image src={rp.image} alt={rp.title} width={326} height={297} className={styles.relatedProductImg} />
+                                        <Image
+                                            src={rp.image}
+                                            alt={rp.title}
+                                            fill
+                                            className={styles.relatedProductImg}
+                                            sizes="(max-width: 768px) 100vw, 326px"
+                                        />
                                         {(rp.special || rp.bestSelling) && (
                                             <div className={styles.bestSellingBadgeRight}>
                                                 <span className={styles.badgeFireIcon}>🔥</span>
@@ -810,12 +831,25 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                 className={`${styles.bookThumb} ${mainImage === thumb ? styles.activeBookThumb : ''}`}
                                 onClick={() => setMainImage(thumb)}
                             >
-                                <Image src={thumb} alt="" width={170} height={196} style={{ objectFit: 'contain' }} />
+                                <Image
+                                    src={thumb}
+                                    alt=""
+                                    fill
+                                    sizes="(max-width: 768px) 100px, 170px"
+                                    style={{ objectFit: 'contain' }}
+                                />
                             </div>
                         ))}
                     </div>
                     <div className={styles.bookMainView}>
-                        <Image src={mainImage} alt={product.title} width={500} height={622} priority style={{ objectFit: 'contain' }} />
+                        <Image
+                            src={mainImage}
+                            alt={product.title}
+                            fill
+                            priority
+                            sizes="(max-width: 768px) 100vw, 500px"
+                            style={{ objectFit: 'contain' }}
+                        />
                     </div>
                 </div>
 
