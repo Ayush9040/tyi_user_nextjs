@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
-import { fetchShopProducts, ShopProduct } from '@/services/shopApi';
+import { fetchShopProducts, ShopProduct, fetchProductsByCategoryId } from '@/services/shopApi';
 
 /* ============================================================
    DATA
@@ -32,7 +32,7 @@ const heroSlides = [
     },
 ];
 
-const CATEGORIES = ['All', 'Books', 'T-Shirts', 'Track Pants', 'Bags', 'Mat Bags', 'Diaries', 'Folder'];
+// Categories are now derived dynamically from the products dataset.
 
 // NOTE: legacy static arrays are preserved below for reference
 // but the actual data that powers the UI now comes from the API
@@ -111,7 +111,7 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
 /* ============================================================
    CATEGORY PRODUCT GRID (with mobile carousel dots)
    ============================================================ */
-const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId }: { products: any[]; isTShirt: boolean; onSelect: (p: any) => void; selectedProductId?: number | string }) => {
+const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, lastItemRef }: { products: any[]; isTShirt: boolean; onSelect: (p: any) => void; selectedProductId?: number | string, lastItemRef?: (node: any) => void }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
     const [activeIdx, setActiveIdx] = useState(0);
 
@@ -143,6 +143,10 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId }
         setActiveIdx(idx);
     };
 
+    // Limit dots to a reasonable number (e.g., 12) if there are many products
+    const maxDots = 12;
+    const dotsToShow = products.slice(0, maxDots);
+
     return (
         <div className={styles.carouselWrapper}>
             <div className={isTShirt ? styles.tShirtGrid : styles.productGrid} ref={scrollRef}>
@@ -163,11 +167,13 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId }
                         />
                     )
                 ))}
+                {/* Sentinel for infinite scroll */}
+                <div ref={lastItemRef} style={{ width: '1px', flexShrink: 0, opacity: 0 }} />
             </div>
             {/* Pagination dots — only visible on mobile, and only if multiple products */}
             {products.length > 1 && (
                 <div className={styles.carouselDots}>
-                    {products.map((_, idx) => (
+                    {dotsToShow.map((_, idx) => (
                         <button
                             key={idx}
                             className={`${styles.carouselDot} ${activeIdx === idx ? styles.carouselDotActive : styles.carouselDotInactive}`}
@@ -175,6 +181,7 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId }
                             aria-label={`Go to product ${idx + 1}`}
                         />
                     ))}
+                    {products.length > maxDots && <span className={styles.moreDots}>...</span>}
                 </div>
             )}
         </div>
@@ -182,10 +189,28 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId }
 };
 
 /* ============================================================
+   SAFE IMAGE HELPER — ensures invalid src strings never reach <Image>
+   ============================================================ */
+const FALLBACK_IMG = '/assets/header/shop-icon.svg';
+const safeImageSrc = (src: unknown): string => {
+    if (typeof src !== 'string' || src.length === 0) return FALLBACK_IMG;
+    if (src.startsWith('/') || src.startsWith('http') || src.startsWith('data:')) return src;
+    return FALLBACK_IMG;
+};
+
+/* ============================================================
+   TRUNCATE HELPER — limits text to max length with dots
+   ============================================================ */
+const truncate = (text: string, limit: number = 1000): string => {
+    if (!text || text.length <= limit) return text;
+    return text.substring(0, limit) + '...';
+};
+
+/* ============================================================
    PRODUCT CARD COMPONENT
    ============================================================ */
 interface ProductCardProps {
-    id: number;
+    id: string | number;
     title: string;
     desc: string;
     price: string | number;
@@ -199,7 +224,8 @@ interface ProductCardProps {
     isSelected?: boolean;
 }
 
-const ProductCard = ({ id, title, desc, price, image, featured, bestSelling, special, type, category, onSelect, isSelected }: ProductCardProps) => {
+const ProductCard = ({ id, title, desc, price, image: rawImage, featured, bestSelling, special, type, category, onSelect, isSelected }: ProductCardProps) => {
+    const image = safeImageSrc(rawImage);
     const { addToCart, cartItems } = useCart();
     const router = useRouter();
 
@@ -249,8 +275,8 @@ const ProductCard = ({ id, title, desc, price, image, featured, bestSelling, spe
 
             <div className={styles.productInfo}>
                 <div className={styles.productMeta}>
-                    <h3 className={styles.productTitle}>{title}</h3>
-                    <p className={styles.productDesc}>{desc}</p>
+                    <h3 className={styles.productTitle}>{truncate(title, 70)}</h3>
+                    <p className={styles.productDesc}>{truncate(desc, 70)}</p>
                 </div>
 
                 <div className={styles.productPriceRow}>
@@ -296,7 +322,8 @@ const ProductCard = ({ id, title, desc, price, image, featured, bestSelling, spe
 /* ============================================================
    T-SHIRT CARD COMPONENT
    ============================================================ */
-const TShirtCard = ({ id, title, desc, price, image, special, bestSelling, onSelect, isSelected }: any) => {
+const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, bestSelling, onSelect, isSelected }: any) => {
+    const image = safeImageSrc(rawTShirtImage);
     const { addToCart, cartItems } = useCart();
     const router = useRouter();
 
@@ -344,8 +371,8 @@ const TShirtCard = ({ id, title, desc, price, image, special, bestSelling, onSel
             </div>
             <div className={styles.cardInfo}>
                 <div className={styles.cardTextContent}>
-                    <h3 className={styles.cardTitle}>{title}</h3>
-                    <p className={styles.cardDesc}>{desc}</p>
+                    <h3 className={styles.cardTitle}>{truncate(title, 70)}</h3>
+                    <p className={styles.cardDesc}>{truncate(desc, 70)}</p>
                 </div>
                 <span className={styles.cardPrice}>{typeof price === 'number' ? `₹ ${price.toFixed(2)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price)}</span>
                 <div className={styles.cardActions}>
@@ -383,16 +410,17 @@ const TShirtCard = ({ id, title, desc, price, image, special, bestSelling, onSel
 const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any) => {
     const { addToCart, cartItems } = useCart();
     const router = useRouter();
+    const defaultImages = [
+        safeImageSrc(product.image) || '/shop/tshirt/detailedcart/yellowtshirt.webp',
+        '/shop/tshirt/detailedcart/yellow-shirt.webp',
+        '/shop/tshirt/detailedcart/yellowfront.webp',
+        '/shop/tshirt/detailedcart/yellowback.webp',
+    ];
     const [images, setImages] = useState<string[]>(() => {
         if (product && Array.isArray(product.gallery) && product.gallery.length > 0) {
-            return product.gallery;
+            return product.gallery.map((img: string) => safeImageSrc(img));
         }
-        return [
-            product.image || '/shop/tshirt/detailedcart/yellowtshirt.webp',
-            '/shop/tshirt/detailedcart/yellow-shirt.webp',
-            '/shop/tshirt/detailedcart/yellowfront.webp',
-            '/shop/tshirt/detailedcart/yellowback.webp',
-        ];
+        return defaultImages;
     });
     const [selectedSize, setSelectedSize] = useState('S');
     const [selectedColor, setSelectedColor] = useState(1);
@@ -405,10 +433,10 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
     useEffect(() => {
         if (product) {
             if (Array.isArray(product.gallery) && product.gallery.length > 0) {
-                setImages(product.gallery);
+                setImages(product.gallery.map((img: string) => safeImageSrc(img)));
             } else {
                 setImages([
-                    product.image || '/shop/tshirt/detailedcart/yellowtshirt.webp',
+                    safeImageSrc(product.image) || '/shop/tshirt/detailedcart/yellowtshirt.webp',
                     '/shop/tshirt/detailedcart/yellow-shirt.webp',
                     '/shop/tshirt/detailedcart/yellowfront.webp',
                     '/shop/tshirt/detailedcart/yellowback.webp',
@@ -527,7 +555,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                     </div>
 
                     <p className={styles.tShirtLongDesc}>
-                        A soft, breathable t-shirt designed for all-day comfort. Featuring a classic round neck and relaxed fit, it’s perfect for effortless everyday style. A soft, breathable t-shirt designed for all-day comfort. Featuring a classic round neck and relaxed fit, it’s perfect for effortless everyday style.A soft, breathable t-shirt designed for all-day comfort. Featuring a classic round neck and relaxed fit, it’s perfect for effortless everyday style.
+                        {truncate(product.desc || "A soft, breathable t-shirt designed for all-day comfort. Featuring a classic round neck and relaxed fit, it’s perfect for effortless everyday style.")}
                     </p>
 
                     <div className={styles.detailsDivider} />
@@ -644,7 +672,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                 <div key={rp.id} className={styles.relatedCard} onClick={() => onSelect(rp)}>
                                     <div className={styles.relatedImgArea}>
                                         <Image
-                                            src={rp.image}
+                                            src={safeImageSrc(rp.image)}
                                             alt={rp.title}
                                             fill
                                             className={styles.relatedProductImg}
@@ -658,8 +686,8 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                         )}
                                     </div>
                                     <div className={styles.relatedInfo}>
-                                        <h3 className={styles.relatedTitle}>{rp.title}</h3>
-                                        <p className={styles.relatedSubtitle}>{rp.desc}</p>
+                                        <h3 className={styles.relatedTitle}>{truncate(rp.title, 70)}</h3>
+                                        <p className={styles.relatedSubtitle}>{truncate(rp.desc, 70)}</p>
                                         <div className={styles.relatedPriceGroup}>
                                             <span className={styles.relatedPrice}>
                                                 {typeof rp.price === 'number' ? `₹ ${rp.price.toFixed(2)}` : (typeof rp.price === 'string' && !rp.price.startsWith('₹') ? `₹ ${rp.price}` : rp.price)}
@@ -773,7 +801,8 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
 const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts }: any) => {
     const { addToCart, cartItems } = useCart();
     const router = useRouter();
-    const [mainImage, setMainImage] = useState(product.image);
+    const safeProductImage = safeImageSrc(product.image);
+    const [mainImage, setMainImage] = useState(safeProductImage);
     const [quantity, setQuantity] = useState(1);
     const [relatedActiveIdx, setRelatedActiveIdx] = useState(0);
     const relatedScrollRef = useRef<HTMLDivElement>(null);
@@ -781,7 +810,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
     // Sync state when product changes
     useEffect(() => {
         if (product) {
-            setMainImage(product.image);
+            setMainImage(safeImageSrc(product.image));
             setQuantity(1);
         }
     }, [product]);
@@ -798,9 +827,9 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
     }, [relatedProducts.length]);
 
     const thumbnails = [
-        product.image,
-        product.image,
-        product.image,
+        safeProductImage,
+        safeProductImage,
+        safeProductImage,
     ];
 
     const bookDetails = [
@@ -872,7 +901,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                     </div>
 
                     <p className={styles.bookLongDesc}>
-                        {product.desc || `This product from The Yoga Institute is designed with the highest quality standards to support your practice and lifestyle.`}
+                        {truncate(product.desc || `This product from The Yoga Institute is designed with the highest quality standards to support your practice and lifestyle.`)}
                     </p>
 
                     <div className={styles.bookUnderline} />
@@ -889,7 +918,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                                 <div className={styles.detailIcon}>
                                                     <Image src={detail.icon} alt="" width={24} height={24} style={{ filter: 'invert(48%) sepia(87%) saturate(1915%) hue-rotate(338deg) brightness(101%) contrast(101%)' }} />
                                                 </div>
-                                                <span className={styles.detailValue}>{detail.value}</span>
+                                                <span className={styles.detailValue}>{truncate(detail.value, 100)}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -940,10 +969,10 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                             }}
                         >
                             <Image src={isInCart ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} />
-                                <span>
-                                    {isInCart ? 'In Cart' : 'Add'}
-                                </span>
-                            </button>
+                            <span>
+                                {isInCart ? 'In Cart' : 'Add'}
+                            </span>
+                        </button>
                         <button
                             className={`${styles.btnBookAction} ${styles.btnBookBuy}`}
                             onClick={() => {
@@ -978,7 +1007,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                             <div key={p.id} className={styles.relatedCard} onClick={() => onSelect && onSelect(p)}>
                                 <div className={styles.relatedImgArea}>
                                     <div className={styles.relatedCardBg} />
-                                    <Image src={p.image} alt={p.title} width={326} height={297} className={styles.relatedProductImg} />
+                                    <Image src={safeImageSrc(p.image)} alt={p.title} width={326} height={297} className={styles.relatedProductImg} />
                                     {p.special && (
                                         <div className={styles.bestSellingBadgeRight}>
                                             <span className={styles.badgeFireIcon}>🔥</span>
@@ -988,8 +1017,8 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                 </div>
                                 <div className={styles.relatedInfo}>
                                     <div className={styles.relatedTextMain}>
-                                        <h3 className={styles.relatedTitle}>{p.title}</h3>
-                                        <p className={styles.relatedSubtitle}>{p.desc}</p>
+                                        <h3 className={styles.relatedTitle}>{truncate(p.title, 70)}</h3>
+                                        <p className={styles.relatedSubtitle}>{truncate(p.desc, 70)}</p>
                                     </div>
                                     <div className={styles.relatedPriceGroup}>
                                         <span className={styles.relatedPrice}>
@@ -1054,38 +1083,140 @@ const ShopPage = () => {
     const router = useRouter();
     const { addToCart, cartCount, cartItems } = useCart();
     const [activeSlide, setActiveSlide] = useState(0);
-    const [activeCategory, setActiveCategory] = useState('');
+    const [activeCategory, setActiveCategory] = useState('All Products');
     const [selectedProduct, setSelectedProduct] = useState<any>(null);
     const [searchTerm, setSearchTerm] = useState('');
     const [products, setProducts] = useState<ShopProduct[]>([]);
+    const [allProducts, setAllProducts] = useState<ShopProduct[]>([]); // stores initial load for category extraction
     const [loading, setLoading] = useState(false);
+    const [loadingMore, setLoadingMore] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [page, setPage] = useState(1);
+    const [hasMore, setHasMore] = useState(true);
 
+    const observer = useRef<IntersectionObserver | null>(null);
+    const lastProductRef = useCallback((node: HTMLDivElement) => {
+        if (loading || loadingMore) return;
+        if (observer.current) observer.current.disconnect();
+
+        observer.current = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting && hasMore) {
+                loadMore();
+            }
+        });
+
+        if (node) observer.current.observe(node);
+    }, [loading, loadingMore, hasMore]);
+
+    // Initial Fetch (Page 1)
     useEffect(() => {
-        let cancelled = false;
-        const loadProducts = async () => {
-            setLoading(true);
-            setError(null);
-            try {
-                const data = await fetchShopProducts();
-                if (!cancelled) {
+        let isMounted = true;
+        setLoading(true);
+        setError(null);
+        setPage(1);
+        setHasMore(true);
+
+        fetchShopProducts(12, 1)
+            .then(data => {
+                if (isMounted) {
                     setProducts(data);
+                    setAllProducts(data);
+                    if (data.length < 12) setHasMore(false);
                 }
-            } catch (err) {
-                if (!cancelled) {
-                    setError('Unable to load products right now. Please try again later.');
+            })
+            .catch(err => {
+                if (isMounted) {
+                    setError('Failed to load products');
+                    console.error(err);
                 }
-            } finally {
-                if (!cancelled) {
+            })
+            .finally(() => {
+                if (isMounted) setLoading(false);
+            });
+        return () => { isMounted = false; };
+    }, []);
+
+    // Step 2: Extract unique categories dynamically from product data
+    const derivedCategories = useMemo(() => {
+        const unique = Array.from(new Set(allProducts.map(p => p.category))).filter(Boolean);
+        return ['All Products', ...unique.sort()];
+    }, [allProducts]);
+
+    // Step 3: Build categoryId mapping from product data
+    const categoryMap = useMemo(() => {
+        const map: Record<string, string> = {};
+        allProducts.forEach(p => {
+            if (p.category && p.categoryId) {
+                map[p.category] = p.categoryId;
+            }
+        });
+        return map;
+    }, [allProducts]);
+
+    // Step 4 & 6: Handle category selection — API call on every click
+    const handleCategoryClick = useCallback(async (cat: string) => {
+        setActiveCategory(cat);
+        setSelectedProduct(null);
+        setLoading(true);
+        setError(null);
+        setPage(1);
+        setHasMore(true);
+
+        try {
+            if (cat === 'All Products') {
+                const data = await fetchShopProducts(12, 1);
+                setProducts(data);
+                if (data.length < 12) setHasMore(false);
+            } else {
+                const catId = categoryMap[cat];
+                if (!catId) {
+                    setError(`Category "${cat}" not found`);
                     setLoading(false);
+                    return;
+                }
+                const data = await fetchProductsByCategoryId(catId, 12, 1);
+                setProducts(data);
+                if (data.length < 12) setHasMore(false);
+            }
+        } catch (err: any) {
+            setError(err.message || 'Failed to load products');
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    }, [categoryMap]);
+
+    const loadMore = useCallback(async () => {
+        if (loading || loadingMore || !hasMore) return;
+
+        setLoadingMore(true);
+        const nextPage = page + 1;
+
+        try {
+            let data: ShopProduct[] = [];
+            if (activeCategory === 'All Products') {
+                data = await fetchShopProducts(12, nextPage);
+            } else {
+                const catId = categoryMap[activeCategory];
+                if (catId) {
+                    data = await fetchProductsByCategoryId(catId, 12, nextPage);
                 }
             }
-        };
-        loadProducts();
-        return () => {
-            cancelled = true;
-        };
-    }, []);
+
+            if (data.length === 0) {
+                setHasMore(false);
+            } else {
+                setProducts(prev => [...prev, ...data]);
+                setPage(nextPage);
+                if (data.length < 12) setHasMore(false);
+            }
+        } catch (err) {
+            console.error("Error loading more products:", err);
+        } finally {
+            setLoadingMore(false);
+        }
+    }, [loading, loadingMore, hasMore, page, activeCategory, categoryMap]);
+
     const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
     // Dynamic slides based on category
@@ -1191,7 +1322,7 @@ const ShopPage = () => {
 
     const getFilteredProducts = () => {
         let baseProducts: ShopProduct[] = [];
-        if (activeCategory === 'All' || activeCategory === '') {
+        if (activeCategory === 'All Products' || activeCategory === '') {
             baseProducts = allDefaultProducts;
         } else {
             baseProducts = allDefaultProducts.filter(p => p.category === activeCategory);
@@ -1219,7 +1350,7 @@ const ShopPage = () => {
             <main>
                 {/* ── UNIFIED HERO SECTION ── */}
                 {!selectedProduct && (
-                    <section className={activeCategory === 'All' ? styles.heroSection : styles.tShirtHeroSection}>
+                    <section className={activeCategory === 'All Products' ? styles.heroSection : styles.tShirtHeroSection}>
                         <div className={styles.heroWrapper} style={{ background: 'transparent' }}>
                             <div className={styles.heroContainer}>
                                 <div className={styles.heroContent}>
@@ -1236,12 +1367,12 @@ const ShopPage = () => {
                                             )}
                                         </h1>
                                         <p className={styles.heroDescription} key={`d-${activeSlide}-${activeCategory}`}>
-                                            {current.description}
+                                            {truncate(current.description, 100)}
                                         </p>
                                     </div>
                                     <div className={styles.heroActions}>
                                         <button
-                                            className={activeCategory === 'All' ? styles.btnOutline : styles.btnOutlineTShirt}
+                                            className={activeCategory === 'All Products' ? styles.btnOutline : styles.btnOutlineTShirt}
                                             onClick={() => {
                                                 const candidatePool = activeCategory === 'T-Shirts'
                                                     ? allDefaultProducts.filter(p => p.category === 'T-Shirts')
@@ -1263,7 +1394,7 @@ const ShopPage = () => {
                                             <span className={`${styles.btnText} ${styles.btnTextOrange}`}>Add Cart</span>
                                         </button>
                                         <button
-                                            className={activeCategory === 'All' ? styles.btnFilled : styles.btnFilledTShirt}
+                                            className={activeCategory === 'All Products' ? styles.btnFilled : styles.btnFilledTShirt}
                                             onClick={() => {
                                                 const candidatePool = activeCategory === 'T-Shirts'
                                                     ? allDefaultProducts.filter(p => p.category === 'T-Shirts')
@@ -1370,11 +1501,11 @@ const ShopPage = () => {
                                     {/* Category pills — middle */}
                                     <div className={styles.categoryNavigationWrapper}>
                                         <div className={styles.categoryPillsBox}>
-                                            {CATEGORIES.map((cat) => (
+                                            {derivedCategories.map((cat) => (
                                                 <button
                                                     key={cat}
                                                     className={`${styles.categoryPill} ${activeCategory === cat ? styles.pillActive : ''}`}
-                                                    onClick={() => setActiveCategory(cat)}
+                                                    onClick={() => handleCategoryClick(cat)}
                                                 >
                                                     {cat}
                                                 </button>
@@ -1402,7 +1533,19 @@ const ShopPage = () => {
                                 </p>
                             </div>
 
-                            {(!activeCategory || activeCategory === 'All') && !searchTerm.trim() ? (
+                            {loading ? (
+                                <div className={styles.loadingContainer}>
+                                    <div className={styles.spinner} />
+                                    <p>Loading products...</p>
+                                </div>
+                            ) : error ? (
+                                <div className={styles.errorMessage}>
+                                    <p>{error}</p>
+                                    <button onClick={() => handleCategoryClick(activeCategory)} className={styles.retryBtn}>
+                                        Retry
+                                    </button>
+                                </div>
+                            ) : (!activeCategory || activeCategory === 'All Products') && !searchTerm.trim() ? (
                                 <div id="landing-page-view" style={{ width: '100%' }}>
                                     <div style={{ marginBottom: '24px' }}></div>
 
@@ -1410,7 +1553,7 @@ const ShopPage = () => {
                                         <div className={styles.productGroup}>
                                             <div className={styles.groupHeader}>
                                                 <h2 className={styles.groupTitle}>Best Seller Books</h2>
-                                                <button className={styles.viewAllBtn} onClick={() => setActiveCategory('Books')}>
+                                                <button className={styles.viewAllBtn} onClick={() => handleCategoryClick('Books')}>
                                                     <span className={styles.viewAllText}>View all ›</span>
                                                 </button>
                                             </div>
@@ -1425,7 +1568,7 @@ const ShopPage = () => {
                                         <div className={styles.productGroup}>
                                             <div className={styles.groupHeader}>
                                                 <h2 className={styles.groupTitle}>New Release</h2>
-                                                <button className={styles.viewAllBtn} onClick={() => setActiveCategory('Bags')}>
+                                                <button className={styles.viewAllBtn} onClick={() => handleCategoryClick('Bags')}>
                                                     <span className={styles.viewAllText}>View All ›</span>
                                                 </button>
                                             </div>
@@ -1462,8 +1605,8 @@ const ShopPage = () => {
                                                 <div className={styles.bannerSubject}>
                                                     <h3 className={`${styles.bannerBookTitle} ${styles.desktopOnly}`}>Yoga - Values of Life</h3>
                                                     <p className={styles.bannerDescription}>
-                                                        <span className={styles.desktopOnly}>Lorem ipsum dolor sit amet consectetur. Aliquam enim nibh sed cursus ultrices at. Eu elementum nisi ut curabitur lacus sed. Cum vel arcu in nulla id vulputate fames mollis lacus. In quam tristique rutrum lectus ut egestas non sagittis oihdiferddyerhierhygyeyyyfeyyerkjdv</span>
-                                                        <span className={styles.mobileOnly}>Explore thoughtfully curated books designed to support your learning and deepen your practice. Each title is carefully selected to guide, inspire, and enhance your understanding.</span>
+                                                        <span className={styles.desktopOnly}>{truncate(`Lorem ipsum dolor sit amet consectetur. Aliquam enim nibh sed cursus ultrices at. Eu elementum nisi ut curabitur lacus sed. Cum vel arcu in nulla id vulputate fames mollis lacus. In quam tristique rutrum lectus ut egestas non sagittis oihdiferddyerhierhygyeyyyfeyyerkjdv`, 100)}</span>
+                                                        <span className={styles.mobileOnly}>{truncate(`Explore thoughtfully curated books designed to support your learning and deepen your practice. Each title is carefully selected to guide, inspire, and enhance your understanding.`, 100)}</span>
                                                     </p>
                                                 </div>
 
@@ -1491,7 +1634,7 @@ const ShopPage = () => {
                                         <div className={styles.productGroup}>
                                             <div className={styles.groupHeader}>
                                                 <h2 className={styles.groupTitle}>Popular Products</h2>
-                                                <button className={styles.viewAllBtn} onClick={() => setActiveCategory('All')}>
+                                                <button className={styles.viewAllBtn} onClick={() => handleCategoryClick('All Products')}>
                                                     <span className={styles.viewAllText}>View all ›</span>
                                                 </button>
                                             </div>
@@ -1506,7 +1649,7 @@ const ShopPage = () => {
                                         <div className={styles.productGroup}>
                                             <div className={styles.groupHeader}>
                                                 <h2 className={styles.groupTitle}>Institute Recommended</h2>
-                                                <button className={styles.viewAllBtn} onClick={() => setActiveCategory('Books')}>
+                                                <button className={styles.viewAllBtn} onClick={() => handleCategoryClick('Books')}>
                                                     <span className={styles.viewAllText}>View all ›</span>
                                                 </button>
                                             </div>
@@ -1521,11 +1664,11 @@ const ShopPage = () => {
                             ) : (
                                 <div style={{ width: '100%' }}>
                                     <h1 className={styles.tShirtMainHeading}>
-                                        {searchTerm ? `Search Results for "${searchTerm}"` : `All ${activeCategory}`}
+                                        {searchTerm ? `Search Results for "${searchTerm}"` : activeCategory === 'All Products' ? 'All Products' : `All ${activeCategory}`}
                                     </h1>
                                     {!hasItems ? (
                                         <div className={styles.noItemsMessage}>
-                                            <p>No items found in {activeCategory} category.</p>
+                                            <p>No items found{searchTerm ? ` for "${searchTerm}"` : ''} in {activeCategory} category.</p>
                                         </div>
                                     ) : (
                                         <CategoryProductGrid
@@ -1533,7 +1676,14 @@ const ShopPage = () => {
                                             isTShirt={activeCategory === 'T-Shirts'}
                                             selectedProductId={selectedProduct?.id}
                                             onSelect={(product: any) => setSelectedProduct(product)}
+                                            lastItemRef={lastProductRef}
                                         />
+                                    )}
+                                    {loadingMore && (
+                                        <div className={styles.loadingMoreContainer}>
+                                            <div className={styles.smallSpinner} />
+                                            <span>Loading more...</span>
+                                        </div>
                                     )}
                                 </div>
                             )}
