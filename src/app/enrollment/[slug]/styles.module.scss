@@ -256,13 +256,33 @@
     border-radius: 12px;
     padding: 24px;
     border: 1px solid #e8ddd1;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url('/images/lotus_tyi_detail_last.svg');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 70% auto;
+        opacity: 0.12;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    > * {
+        position: relative;
+        z-index: 1;
+    }
 }
 
 .studentCardHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    margin-bottom: 32px;
 }
 
 .studentCardTitle {
@@ -304,7 +324,7 @@
 .detailRow {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     padding: 14px 0;
     border-bottom: 1px solid #f0e8de;
 
@@ -324,15 +344,28 @@
     color: #454545;
     font-family: var(--font-inter), sans-serif;
     line-height: 1;
+    flex: 0 0 140px;
 }
 
 .detailValue {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 500;
     color: #0D1216;
     text-align: right;
     font-family: var(--font-inter), sans-serif;
     line-height: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 16px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.detailValueSingleLine {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
 }
 
 /* Student Form */
@@ -744,6 +777,10 @@
     .payButton {
         width: 100%;
         text-align: center;
+    }
+
+    .detailLabel {
+        flex-basis: 120px;
     }
 
     .formRow {

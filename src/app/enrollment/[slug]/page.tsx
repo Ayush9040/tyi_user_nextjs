@@ -323,7 +323,7 @@ export default function EnrollmentPage() {
                             </div>
                             <div className={styles.detailRow}>
                                 <span className={styles.detailLabel}>Address</span>
-                                <span className={styles.detailValue}>{form.address || '—'}</span>
+                                <span className={`${styles.detailValue} ${styles.detailValueSingleLine}`}>{form.address || '—'}</span>
                             </div>
                             <div className={styles.detailRow}>
                                 <span className={styles.detailLabel}>Gender</span>
