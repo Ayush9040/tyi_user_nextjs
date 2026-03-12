@@ -1275,11 +1275,7 @@
     height: 340px;
     border-radius: 12px;
     overflow: hidden;
-
-    @media (max-width: 768px) {
-        height: 220px;
-        flex: 0 0 220px;
-    }
+    padding: 21px 27px; // Moved from .productImage
 
     @media (max-width: 768px) {
         /* Figma: Rectangle 34625659·23·63 => 341×375 image area */
@@ -1287,6 +1283,13 @@
         height: 375px;
         flex: 0 0 375px;
         border-radius: 20px 20px 0 0;
+        padding: 20px; // Reduced for mobile
+    }
+
+    @media (max-width: 375px) {
+        padding: 12px; // Further reduced for very small screens
+        height: 320px;
+        flex: 0 0 320px;
     }
 }
 
@@ -1298,14 +1301,12 @@
 }
 
 .productImage {
-    object-fit: contain;
+    object-fit: contain !important;
     object-position: center;
-    padding: 21px 27px;
-
-    @media (max-width: 768px) {
-        /* Figma inner image with padding ~ 20px each side */
-        padding: 20px;
-    }
+    width: 100% !important;
+    height: 100% !important;
+    // Next.js 'fill' handles positioning (absolute).
+    transition: transform 0.3s ease;
 }
 
 /* Best Selling badge */
@@ -2788,7 +2789,9 @@
 }
 
 .cardImage {
-    object-fit: contain;
+    object-fit: contain !important;
+    width: 100% !important;
+    height: 100% !important;
 }
 
 .cardInfo {
@@ -3040,12 +3043,19 @@
 
     @media (max-width: 768px) {
         flex-direction: row;
-        flex-wrap: wrap;
+        flex-wrap: nowrap; // Don't wrap to second line
         width: 100%;
-        max-width: 343px;
+        max-width: 100%; // Allow it to span if needed
         height: auto;
         min-height: 114px;
         gap: 12px;
+        overflow-x: auto; // Horizontal scroll if needed
+        scrollbar-width: none; // Hide scrollbar
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        justify-content: flex-start; // Start from left for scrolling
+        padding: 0 4px; // Small padding for breathability
     }
 
     @media (max-width: 360px) {
@@ -3060,9 +3070,8 @@
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 4px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    // Removed display: flex and align-items center because we use fill absolute
+    position: relative; 
     cursor: pointer;
     transition: all 0.3s ease;
     overflow: hidden;
@@ -3103,15 +3112,14 @@
 }
 
 .tShirtMainView {
+    position: relative;
     width: 500px;
     height: 622px;
     background: #FFFEFD;
     border-radius: 4px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     padding: 20px;
     flex-shrink: 0;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
 
     @media (max-width: 1280px) {
         width: 320px;
@@ -3122,27 +3130,25 @@
         width: 340px;
         height: 460px;
         padding: 12px;
-        background: #FFFEFD;
-        border-radius: 4px;
     }
 
     @media (max-width: 992px) {
         width: 100%;
         height: auto;
-        min-height: 400px;
-        max-height: 600px;
-        padding: 32px;
+        aspect-ratio: 1/1; // Use aspect ratio instead of height range
+        min-height: 340px;
+        max-height: 500px;
+        padding: 24px;
     }
 
     @media (max-width: 768px) {
-        width: 100%;
-        max-width: 100%;
-        height: 375px; // Static height for precise control
+        width: 90%; // Reduced width
+        max-width: 343px; 
+        height: 340px; 
+        margin: 0 auto; // Centered
         min-height: unset;
         max-height: unset;
-        flex-shrink: 0;
         padding: 8px;
-        overflow: visible;
     }
 }
 
@@ -3993,9 +3999,9 @@
 }
 
 .relatedProductImg {
-    max-width: 326px;
-    max-height: 297px;
-    object-fit: contain;
+    object-fit: contain !important;
+    width: 100% !important;
+    height: 100% !important;
 }
 
 .tagRating {
@@ -4446,12 +4452,21 @@
         gap: 20px;
     }
 
+    @media (max-width: 992px) {
+        width: 100%;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 24px;
+    }
+
     @media (max-width: 768px) {
         order: 10;
         margin-top: 0;
         width: 100%;
-        max-width: 343px;
+        max-width: 100%; // Allow full width container
         gap: 16px;
+        flex-direction: column-reverse; // Stack on mobile
+        align-items: center;
     }
 }
 
@@ -4479,13 +4494,19 @@
 
     @media (max-width: 768px) {
         flex-direction: row;
-        flex-wrap: wrap;
+        flex-wrap: nowrap; // Don't wrap
         width: 100%;
-        max-width: 343px;
+        max-width: 100%;
         height: auto;
         min-height: 114px;
         gap: 12px;
         justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        padding: 0 4px;
     }
 
     @media (max-width: 360px) {
@@ -4496,25 +4517,18 @@
 .bookThumb {
     box-sizing: border-box;
     width: 170px;
-    height: 190.95px; // Matches Figma 189.95 +/-
+    height: 190.95px; 
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 4px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    position: relative;
     cursor: pointer;
     overflow: hidden;
     transition: all 0.2s;
+    padding: 12px;
 
     &.activeBookThumb {
         border: 2px solid #D9D9D9;
-    }
-
-    img {
-        max-width: 143px;
-        max-height: 130px;
-        object-fit: contain;
     }
 
     @media (max-width: 1040px) {
@@ -4540,45 +4554,38 @@
 }
 
 .bookMainView {
+    position: relative;
     width: 500px;
     height: 614px;
     background: #FFFEFD;
     border-radius: 4px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 24px;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
-
-    img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-    }
 
     @media (max-width: 1040px) {
         width: 340px;
         height: 460px;
-        padding: 12px;
-        background: #FFFEFD;
+        padding: 16px;
     }
 
     @media (max-width: 992px) {
         width: 100%;
         max-width: 100%;
         height: auto;
-        aspect-ratio: 343 / 500; 
-        padding: 8px;
+        aspect-ratio: 1/1;
+        max-height: 500px;
+        padding: 24px;
     }
 
     @media (max-width: 768px) {
-        width: 100%;
-        max-width: 100%;
-        height: 375px; // Fixed at 375px
+        width: 90%; // Reduced width
+        max-width: 343px; 
+        height: 340px; 
+        margin: 0 auto; // Centered
         min-height: unset;
         max-height: unset;
         flex-shrink: 0;
-        padding: 8px;
-        overflow: visible;
+        padding: 12px;
     }
 }
 
