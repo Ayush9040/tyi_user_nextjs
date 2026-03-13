@@ -15,6 +15,8 @@ export interface ShopProduct {
   gallery?: string[];
   group?: 'bestSellerBooks' | 'newReleases' | 'popularProducts' | 'instituteRecommended';
   special?: boolean;
+  variants?: any[]; // Store raw variants for ID lookup
+  productVariantId?: string; // For products with a single variant or selected variant
 }
 
 // Validates that a string is a usable image URL for next/image
@@ -71,6 +73,7 @@ function mapToShopProduct(item: any): ShopProduct {
     featured: item.isPublished,
     group: item.categoryId?.name === 'BOOKS' ? 'bestSellerBooks' : 'popularProducts',
     special: item.isBestSeller || item.isSpecial,
+    variants: item.variants,
   };
 }
 

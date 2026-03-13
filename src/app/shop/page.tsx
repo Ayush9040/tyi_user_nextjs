@@ -46,6 +46,24 @@ const AUTO_SCROLL_INTERVAL = 4000;
 const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: any[]; onSelect: (p: any) => void; selectedProductId?: number | string }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
     const [activeIdx, setActiveIdx] = useState(0);
+    const [itemsPerView, setItemsPerView] = useState(1);
+    const [numDots, setNumDots] = useState(products.length);
+
+    useEffect(() => {
+        const update = () => {
+            const isTablet = window.innerWidth > 768 && window.innerWidth <= 1100;
+            if (isTablet && products.length > 1) {
+                setItemsPerView(Math.ceil(products.length / 2));
+                setNumDots(2);
+            } else {
+                setItemsPerView(1);
+                setNumDots(products.length);
+            }
+        };
+        update();
+        window.addEventListener('resize', update);
+        return () => window.removeEventListener('resize', update);
+    }, [products.length]);
 
     const handleScroll = useCallback(() => {
         const el = scrollRef.current;
@@ -54,12 +72,11 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
         const firstCard = el.firstElementChild as HTMLElement;
         if (!firstCard) return;
 
-        // card width + gap on mobile is ~ 343 + 16 or calc(100vw - 32px) + 16
         const cardWidth = firstCard.offsetWidth + 16;
-        const idx = Math.round(el.scrollLeft / cardWidth);
-        const newIdx = Math.max(0, Math.min(idx, products.length - 1));
+        const idx = Math.round(el.scrollLeft / (cardWidth * itemsPerView));
+        const newIdx = Math.max(0, Math.min(idx, numDots - 1));
         if (newIdx !== activeIdx) setActiveIdx(newIdx);
-    }, [products.length, activeIdx]);
+    }, [numDots, activeIdx, itemsPerView]);
 
     useEffect(() => {
         const el = scrollRef.current;
@@ -75,7 +92,7 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
         if (!firstCard) return;
 
         const cardWidth = firstCard.offsetWidth + 16;
-        el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
+        el.scrollTo({ left: idx * cardWidth * itemsPerView, behavior: 'smooth' });
         setActiveIdx(idx);
     };
 
@@ -94,12 +111,12 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
             {/* Dots — only visible on mobile via CSS, and only if multiple products */}
             {products.length > 1 && (
                 <div className={styles.carouselDots}>
-                    {products.map((_, idx) => (
+                    {Array.from({ length: numDots }).map((_, idx) => (
                         <button
                             key={idx}
                             className={`${styles.carouselDot} ${activeIdx === idx ? styles.carouselDotActive : styles.carouselDotInactive}`}
                             onClick={() => goTo(idx)}
-                            aria-label={`Go to product ${idx + 1}`}
+                            aria-label={`Go to page ${idx + 1}`}
                         />
                     ))}
                 </div>
@@ -114,6 +131,24 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
 const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, lastItemRef }: { products: any[]; isTShirt: boolean; onSelect: (p: any) => void; selectedProductId?: number | string, lastItemRef?: (node: any) => void }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
     const [activeIdx, setActiveIdx] = useState(0);
+    const [itemsPerView, setItemsPerView] = useState(1);
+    const [numDots, setNumDots] = useState(products.length);
+
+    useEffect(() => {
+        const update = () => {
+            const isTablet = window.innerWidth > 768 && window.innerWidth <= 1100;
+            if (isTablet && products.length > 1) {
+                setItemsPerView(Math.ceil(products.length / 2));
+                setNumDots(2);
+            } else {
+                setItemsPerView(1);
+                setNumDots(products.length);
+            }
+        };
+        update();
+        window.addEventListener('resize', update);
+        return () => window.removeEventListener('resize', update);
+    }, [products.length]);
 
     const handleScroll = useCallback(() => {
         const el = scrollRef.current;
@@ -121,10 +156,10 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
         const firstCard = el.firstElementChild as HTMLElement;
         if (!firstCard) return;
         const cardWidth = firstCard.offsetWidth + 16; // card width + gap
-        const idx = Math.round(el.scrollLeft / cardWidth);
-        const newIdx = Math.max(0, Math.min(idx, products.length - 1));
+        const idx = Math.round(el.scrollLeft / (cardWidth * itemsPerView));
+        const newIdx = Math.max(0, Math.min(idx, numDots - 1));
         if (newIdx !== activeIdx) setActiveIdx(newIdx);
-    }, [products.length, activeIdx]);
+    }, [numDots, activeIdx, itemsPerView]);
 
     useEffect(() => {
         const el = scrollRef.current;
@@ -139,13 +174,13 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
         const firstCard = el.firstElementChild as HTMLElement;
         if (!firstCard) return;
         const cardWidth = firstCard.offsetWidth + 16;
-        el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
+        el.scrollTo({ left: idx * cardWidth * itemsPerView, behavior: 'smooth' });
         setActiveIdx(idx);
     };
 
-    // Limit dots to a reasonable number (e.g., 12) if there are many products
     const maxDots = 12;
-    const dotsToShow = products.slice(0, maxDots);
+    const numPages = Math.ceil(products.length / itemsPerView);
+    const pagesToShow = Array.from({ length: Math.min(numPages, maxDots) });
 
     return (
         <div className={styles.carouselWrapper}>
@@ -170,18 +205,18 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
                 {/* Sentinel for infinite scroll */}
                 <div ref={lastItemRef} style={{ width: '1px', flexShrink: 0, opacity: 0 }} />
             </div>
-            {/* Pagination dots — only visible on mobile, and only if multiple products */}
+            {/* Pagination dots — only visible on mobile/tablet, and only if multiple products */}
             {products.length > 1 && (
                 <div className={styles.carouselDots}>
-                    {dotsToShow.map((_, idx) => (
+                    {Array.from({ length: numDots }).map((_, idx) => (
                         <button
                             key={idx}
                             className={`${styles.carouselDot} ${activeIdx === idx ? styles.carouselDotActive : styles.carouselDotInactive}`}
                             onClick={() => goTo(idx)}
-                            aria-label={`Go to product ${idx + 1}`}
+                            aria-label={`Go to page ${idx + 1}`}
                         />
                     ))}
-                    {products.length > maxDots && <span className={styles.moreDots}>...</span>}
+                    {numDots > 12 && <span className={styles.moreDots}>...</span>}
                 </div>
             )}
         </div>
@@ -236,13 +271,15 @@ const ProductCard = ({ id, title, desc, price, image: rawImage, featured, bestSe
             router.push('/shop/cart');
             return;
         }
-        addToCart({ id, title, desc, price, image, type, category });
+        const variantId = (variants && variants.length > 0) ? variants[0]._id : undefined;
+        addToCart({ id, title, desc, price, image, type, category, variantId });
     };
 
     const handleBuyNow = (e: React.MouseEvent) => {
         e.stopPropagation();
         if (!isInCart) {
-            addToCart({ id, title, desc, price, image, type, category });
+            const variantId = (variants && variants.length > 0) ? variants[0]._id : undefined;
+            addToCart({ id, title, desc, price, image, type, category, variantId });
         }
         router.push('/shop/cart');
     };
@@ -322,7 +359,7 @@ const ProductCard = ({ id, title, desc, price, image: rawImage, featured, bestSe
 /* ============================================================
    T-SHIRT CARD COMPONENT
    ============================================================ */
-const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, bestSelling, onSelect, isSelected }: any) => {
+const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, bestSelling, variants, onSelect, isSelected }: any) => {
     const image = safeImageSrc(rawTShirtImage);
     const { addToCart, cartItems } = useCart();
     const router = useRouter();
@@ -334,13 +371,15 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
             router.push('/shop/cart');
             return;
         }
-        addToCart({ id, title, desc, price, image, type: 'tshirt' });
+        const variantId = (variants && variants.length > 0) ? variants[0]._id : undefined;
+        addToCart({ id, title, desc, price, image, type: 'tshirt', variantId });
     };
 
     const handleBuyNow = (e: React.MouseEvent) => {
         e.stopPropagation();
         if (!isInCart) {
-            addToCart({ id, title, desc, price, image, type: 'tshirt' });
+            const variantId = (variants && variants.length > 0) ? variants[0]._id : undefined;
+            addToCart({ id, title, desc, price, image, type: 'tshirt', variantId });
         }
         router.push('/shop/cart');
     };
@@ -427,7 +466,37 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
     const [quantity, setQuantity] = useState(1);
     const [showSizeChart, setShowSizeChart] = useState(false);
     const [relatedActiveIdx, setRelatedActiveIdx] = useState(0);
+    const [itemsPerView, setItemsPerView] = useState(1);
+    const [numDots, setNumDots] = useState(relatedProducts.length);
+
+    useEffect(() => {
+        const update = () => {
+            const isTablet = window.innerWidth > 768 && window.innerWidth <= 1100;
+            if (isTablet && relatedProducts.length > 1) {
+                setItemsPerView(Math.ceil(relatedProducts.length / 2));
+                setNumDots(2);
+            } else {
+                setItemsPerView(1);
+                setNumDots(relatedProducts.length);
+            }
+        };
+        update();
+        window.addEventListener('resize', update);
+        return () => window.removeEventListener('resize', update);
+    }, [relatedProducts.length]);
+
     const relatedScrollRef = useRef<HTMLDivElement>(null);
+
+    // Get current variant ID based on selections
+    const getCurrentVariantId = () => {
+        if (!product.variants || !Array.isArray(product.variants)) return undefined;
+        const colorName = colorVariants.find((v: any) => v.id === selectedColor)?.color;
+        const match = product.variants.find((v: any) => 
+            v.attributes?.size === selectedSize && 
+            v.attributes?.color === colorName
+        );
+        return match?._id;
+    };
 
     // Sync state when product changes
     useEffect(() => {
@@ -451,13 +520,31 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
     const handleRelatedScroll = useCallback(() => {
         const el = relatedScrollRef.current;
         if (!el) return;
-        const firstCard = el.firstElementChild as HTMLElement;
+        const grid = el.firstElementChild as HTMLElement;
+        const firstCard = grid?.firstElementChild as HTMLElement;
         if (!firstCard) return;
-        const cardWidth = firstCard.offsetWidth + 12; // card width + margin/gap on mobile
-        const idx = Math.round(el.scrollLeft / cardWidth);
-        const newIdx = Math.max(0, Math.min(idx, relatedProducts.length - 1));
-        // setRelatedActiveIdx(newIdx); // Fix: this was causing a re-render loop if not careful
-    }, [relatedProducts.length]);
+
+        const cardWidth = firstCard.offsetWidth + 12;
+        const idx = Math.round(el.scrollLeft / (cardWidth * itemsPerView));
+        const newIdx = Math.max(0, Math.min(idx, numDots - 1));
+        if (newIdx !== relatedActiveIdx) {
+            setRelatedActiveIdx(newIdx);
+        }
+    }, [numDots, relatedActiveIdx, itemsPerView]);
+
+    const scrollToRelated = (idx: number) => {
+        const el = relatedScrollRef.current;
+        if (!el) return;
+        const grid = el.firstElementChild as HTMLElement;
+        const firstCard = grid?.firstElementChild as HTMLElement;
+        if (!firstCard) return;
+
+        const cardWidth = firstCard.offsetWidth + 12;
+        el.scrollTo({
+            left: idx * cardWidth * itemsPerView,
+            behavior: 'smooth'
+        });
+    };
 
     const handleSwapImage = (index: number) => {
         if (index === 0) return;
@@ -536,7 +623,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
 
                 <div className={styles.tShirtDetailsCol}>
                     <div className={styles.tShirtHeaderRow}>
-                        <div className={styles.tShirtMainInfo}>
+                        <div className={styles.titlePriceCol}>
                             <h1 className={styles.tShirtName}>{product.title || "Round-Neck Comfort Fit T-Shirt"}</h1>
                             <span className={styles.tShirtPriceLarge}>
                                 {typeof product.price === 'number'
@@ -555,7 +642,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                     </div>
 
                     <p className={styles.tShirtLongDesc}>
-                        {truncate(product.desc || "A soft, breathable t-shirt designed for all-day comfort. Featuring a classic round neck and relaxed fit, it’s perfect for effortless everyday style.")}
+                        {truncate(product.desc || "A soft, breathable t-shirt designed for all-day comfort. Featuring a classic round neck and relaxed fit, it’s perfect for effortless everyday style.", 1500)}
                     </p>
 
                     <div className={styles.detailsDivider} />
@@ -618,9 +705,11 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                         return;
                                     }
                                     const colorName = colorVariants.find((v: { id: number; color: string; img: string }) => v.id === selectedColor)?.color;
+                                    const variantId = getCurrentVariantId();
                                     addToCart(
                                         {
                                             ...product,
+                                            variantId: variantId, // Pass the resolved variantId
                                             size: selectedSize,
                                             color: colorName,
                                         },
@@ -638,9 +727,11 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                 onClick={() => {
                                     if (!isInCart) {
                                         const colorName = colorVariants.find((v: { id: number; color: string; img: string }) => v.id === selectedColor)?.color;
+                                        const variantId = getCurrentVariantId();
                                         addToCart(
                                             {
                                                 ...product,
+                                                variantId: variantId,
                                                 size: selectedSize,
                                                 color: colorName,
                                             },
@@ -657,7 +748,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                 </div>
             </section>
 
-            {/* Related Items Section (Figma Spec) */}
+            {/* Related Items Section */}
             <div className={styles.relatedItemsSection}>
                 <div className={styles.sectionHeadingRow}>
                     <div className={styles.orangeIndicator} />
@@ -671,6 +762,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                             return (
                                 <div key={rp.id} className={styles.relatedCard} onClick={() => onSelect(rp)}>
                                     <div className={styles.relatedImgArea}>
+                                        <div className={styles.relatedCardBg} />
                                         <Image
                                             src={safeImageSrc(rp.image)}
                                             alt={rp.title}
@@ -686,8 +778,10 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                         )}
                                     </div>
                                     <div className={styles.relatedInfo}>
-                                        <h3 className={styles.relatedTitle}>{truncate(rp.title, 70)}</h3>
-                                        <p className={styles.relatedSubtitle}>{truncate(rp.desc, 70)}</p>
+                                        <div className={styles.relatedTextMain}>
+                                            <h3 className={styles.relatedTitle}>{truncate(rp.title, 70)}</h3>
+                                            <p className={styles.relatedSubtitle}>{truncate(rp.desc, 70)}</p>
+                                        </div>
                                         <div className={styles.relatedPriceGroup}>
                                             <span className={styles.relatedPrice}>
                                                 {typeof rp.price === 'number' ? `₹ ${rp.price.toFixed(2)}` : (typeof rp.price === 'string' && !rp.price.startsWith('₹') ? `₹ ${rp.price}` : rp.price)}
@@ -701,24 +795,28 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                                             router.push('/shop/cart');
                                                             return;
                                                         }
-                                                        addToCart(rp);
+                                                        const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
+                                                        addToCart({ ...rp, variantId: vid });
                                                     }}
                                                 >
                                                     <Image
-                                                        src={isRpInCart ? "/shop/icon/blackcart.svg" : "/shop/icon/greycart.svg"}
+                                                        src={isRpInCart ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"}
                                                         alt=""
                                                         width={18}
                                                         height={18}
                                                     />
-                                                    <span>
-                                                        {isRpInCart ? 'In Cart' : 'Add'}
+                                                    <span className={isRpInCart ? styles.btnRelatedAddTextActive : ''}>
+                                                        {isRpInCart ? 'Go Cart' : 'Add Cart'}
                                                     </span>
                                                 </button>
                                                 <button
                                                     className={`${styles.btnRelated} ${styles.btnRelatedBuy}`}
                                                     onClick={(e) => {
                                                         e.stopPropagation();
-                                                        if (!isRpInCart) { addToCart(rp); }
+                                                        if (!isRpInCart) { 
+                                                            const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
+                                                            addToCart({ ...rp, variantId: vid }); 
+                                                        }
                                                         router.push('/shop/cart');
                                                     }}
                                                 >
@@ -733,12 +831,13 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                     </div>
                 </div>
 
-                {/* Mobile-only Pagination Dots */}
+                {/* Tablet/Mobile Pagination Dots */}
                 <div className={styles.relatedPagination}>
-                    {relatedProducts.length > 1 && relatedProducts.map((_: unknown, idx: number) => (
+                    {relatedProducts.length > 1 && Array.from({ length: numDots }).map((_, idx: number) => (
                         <div
                             key={idx}
                             className={`${styles.relatedDot} ${relatedActiveIdx === idx ? styles.relatedDotActive : styles.relatedDotInactive}`}
+                            onClick={() => scrollToRelated(idx)}
                         />
                     ))}
                 </div>
@@ -805,6 +904,25 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
     const [mainImage, setMainImage] = useState(safeProductImage);
     const [quantity, setQuantity] = useState(1);
     const [relatedActiveIdx, setRelatedActiveIdx] = useState(0);
+    const [itemsPerView, setItemsPerView] = useState(1);
+    const [numDots, setNumDots] = useState(relatedProducts.length);
+
+    useEffect(() => {
+        const update = () => {
+            const isTablet = window.innerWidth > 768 && window.innerWidth <= 1100;
+            if (isTablet && relatedProducts.length > 1) {
+                setItemsPerView(Math.ceil(relatedProducts.length / 2));
+                setNumDots(2);
+            } else {
+                setItemsPerView(1);
+                setNumDots(relatedProducts.length);
+            }
+        };
+        update();
+        window.addEventListener('resize', update);
+        return () => window.removeEventListener('resize', update);
+    }, [relatedProducts.length]);
+
     const relatedScrollRef = useRef<HTMLDivElement>(null);
 
     // Sync state when product changes
@@ -818,13 +936,31 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
     const handleRelatedScroll = useCallback(() => {
         const el = relatedScrollRef.current;
         if (!el) return;
-        const firstCard = el.firstElementChild as HTMLElement;
+        const grid = el.firstElementChild as HTMLElement;
+        const firstCard = grid?.firstElementChild as HTMLElement;
         if (!firstCard) return;
+
         const cardWidth = firstCard.offsetWidth + 12;
-        const idx = Math.round(el.scrollLeft / cardWidth);
-        const newIdx = Math.max(0, Math.min(idx, relatedProducts.length - 1));
-        setRelatedActiveIdx(newIdx);
-    }, [relatedProducts.length]);
+        const idx = Math.round(el.scrollLeft / (cardWidth * itemsPerView));
+        const newIdx = Math.max(0, Math.min(idx, numDots - 1));
+        if (newIdx !== relatedActiveIdx) {
+            setRelatedActiveIdx(newIdx);
+        }
+    }, [numDots, relatedActiveIdx, itemsPerView]);
+
+    const scrollToRelated = (idx: number) => {
+        const el = relatedScrollRef.current;
+        if (!el) return;
+        const grid = el.firstElementChild as HTMLElement;
+        const firstCard = grid?.firstElementChild as HTMLElement;
+        if (!firstCard) return;
+
+        const cardWidth = firstCard.offsetWidth + 12;
+        el.scrollTo({
+            left: idx * cardWidth * itemsPerView,
+            behavior: 'smooth'
+        });
+    };
 
     const thumbnails = [
         safeProductImage,
@@ -884,7 +1020,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
 
                 <div className={styles.bookDetailsCol}>
                     <div className={styles.tShirtHeaderRow}>
-                        <div className={styles.tShirtMainInfo}>
+                        <div className={styles.titlePriceCol}>
                             <h1 className={styles.tShirtName}>{product.title}</h1>
                             <span className={styles.tShirtPriceLarge}>
                                 {typeof product.price === 'number' ? `₹${product.price.toFixed(2)}` : (typeof product.price === 'string' && !product.price.startsWith('₹') ? `₹${product.price}` : product.price)}
@@ -901,7 +1037,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                     </div>
 
                     <p className={styles.bookLongDesc}>
-                        {truncate(product.desc || `This product from The Yoga Institute is designed with the highest quality standards to support your practice and lifestyle.`)}
+                        {truncate(product.desc || `This product from The Yoga Institute is designed with the highest quality standards to support your practice and lifestyle.`, 1500)}
                     </p>
 
                     <div className={styles.bookUnderline} />
@@ -960,9 +1096,11 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                     router.push('/shop/cart');
                                     return;
                                 }
+                                const vid = (product.variants && product.variants.length > 0) ? product.variants[0]._id : undefined;
                                 addToCart(
                                     {
                                         ...product,
+                                        variantId: vid
                                     },
                                     quantity
                                 )
@@ -977,9 +1115,11 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                             className={`${styles.btnBookAction} ${styles.btnBookBuy}`}
                             onClick={() => {
                                 if (!isInCart) {
+                                    const vid = (product.variants && product.variants.length > 0) ? product.variants[0]._id : undefined;
                                     addToCart(
                                         {
                                             ...product,
+                                            variantId: vid
                                         },
                                         quantity
                                     );
@@ -1033,7 +1173,8 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                                         router.push('/shop/cart');
                                                         return;
                                                     }
-                                                    addToCart(p);
+                                                    const vid = (p.variants && p.variants.length > 0) ? p.variants[0]._id : undefined;
+                                                    addToCart({ ...p, variantId: vid });
                                                 }}
                                             >
                                                 <Image src={cartItems.some((item: any) => item.id === p.id) ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} />
@@ -1046,7 +1187,10 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     const pIsInCart = cartItems.some((item: any) => item.id === p.id);
-                                                    if (!pIsInCart) { addToCart(p); }
+                                                    if (!pIsInCart) { 
+                                                        const vid = (p.variants && p.variants.length > 0) ? p.variants[0]._id : undefined;
+                                                        addToCart({ ...p, variantId: vid }); 
+                                                    }
                                                     router.push('/shop/cart');
                                                 }}
                                             >
@@ -1060,12 +1204,13 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                     </div>
                 </div>
 
-                {/* Mobile-only Pagination Dots */}
+                {/* Tablet/Mobile Pagination Dots */}
                 <div className={styles.relatedPagination}>
-                    {relatedProducts.length > 1 && relatedProducts.map((_: unknown, idx: number) => (
+                    {relatedProducts.length > 1 && Array.from({ length: numDots }).map((_, idx: number) => (
                         <div
                             key={idx}
                             className={`${styles.relatedDot} ${relatedActiveIdx === idx ? styles.relatedDotActive : styles.relatedDotInactive}`}
+                            onClick={() => scrollToRelated(idx)}
                         />
                     ))}
                 </div>
@@ -1318,20 +1463,29 @@ const ShopPage = () => {
         [products]
     );
 
-    const allDefaultProducts: ShopProduct[] = useMemo(() => products, [products]);
+    // Pool for related products: combine initial load with currently loaded products
+    const relatedPool = useMemo(() => {
+        const combined = [...allProducts];
+        products.forEach(p => {
+            if (!combined.some(item => item.id === p.id)) {
+                combined.push(p);
+            }
+        });
+        return combined;
+    }, [allProducts, products]);
 
     const getFilteredProducts = () => {
         let baseProducts: ShopProduct[] = [];
         if (activeCategory === 'All Products' || activeCategory === '') {
-            baseProducts = allDefaultProducts;
+            baseProducts = products; // Using local products state which is already ShopProduct[]
         } else {
-            baseProducts = allDefaultProducts.filter(p => p.category === activeCategory);
+            baseProducts = products.filter((p: ShopProduct) => p.category === activeCategory);
         }
 
         if (searchTerm.trim() === '') return baseProducts;
 
         const term = searchTerm.toLowerCase();
-        return baseProducts.filter(p =>
+        return baseProducts.filter((p: ShopProduct) =>
             p.title.toLowerCase().includes(term) ||
             p.desc.toLowerCase().includes(term)
         );
@@ -1367,7 +1521,7 @@ const ShopPage = () => {
                                             )}
                                         </h1>
                                         <p className={styles.heroDescription} key={`d-${activeSlide}-${activeCategory}`}>
-                                            {truncate(current.description, 100)}
+                                            {truncate(current.description, activeSlide === 0 ? 210 : 250)}
                                         </p>
                                     </div>
                                     <div className={styles.heroActions}>
@@ -1375,15 +1529,16 @@ const ShopPage = () => {
                                             className={activeCategory === 'All Products' ? styles.btnOutline : styles.btnOutlineTShirt}
                                             onClick={() => {
                                                 const candidatePool = activeCategory === 'T-Shirts'
-                                                    ? allDefaultProducts.filter(p => p.category === 'T-Shirts')
+                                                    ? allProducts.filter((p: ShopProduct) => p.category === 'T-Shirts')
                                                     : bestSellerBooksList.length > 0
                                                         ? bestSellerBooksList
-                                                        : allDefaultProducts;
+                                                        : allProducts;
                                                 const featuredProduct = candidatePool[0];
                                                 if (featuredProduct) {
                                                     const fIsInCart = cartItems.some(item => item.id === featuredProduct.id);
                                                     if (!fIsInCart) {
-                                                        addToCart(featuredProduct);
+                                                        const vid = (featuredProduct.variants && featuredProduct.variants.length > 0) ? featuredProduct.variants[0]._id : undefined;
+                                                        addToCart({ ...featuredProduct, variantId: vid });
                                                     }
                                                 }
                                             }}
@@ -1397,15 +1552,16 @@ const ShopPage = () => {
                                             className={activeCategory === 'All Products' ? styles.btnFilled : styles.btnFilledTShirt}
                                             onClick={() => {
                                                 const candidatePool = activeCategory === 'T-Shirts'
-                                                    ? allDefaultProducts.filter(p => p.category === 'T-Shirts')
+                                                    ? allProducts.filter((p: ShopProduct) => p.category === 'T-Shirts')
                                                     : bestSellerBooksList.length > 0
                                                         ? bestSellerBooksList
-                                                        : allDefaultProducts;
+                                                        : allProducts;
                                                 const featuredProduct = candidatePool[0];
                                                 if (featuredProduct) {
                                                     const fIsInCart = cartItems.some(item => item.id === featuredProduct.id);
                                                     if (!fIsInCart) {
-                                                        addToCart(featuredProduct);
+                                                        const vid = (featuredProduct.variants && featuredProduct.variants.length > 0) ? featuredProduct.variants[0]._id : undefined;
+                                                        addToCart({ ...featuredProduct, variantId: vid });
                                                     }
                                                     router.push('/shop/cart');
                                                 }
@@ -1448,7 +1604,10 @@ const ShopPage = () => {
                         {selectedProduct.type === 'tshirt' ? (
                             <TShirtDetailedView
                                 product={selectedProduct}
-                                relatedProducts={allDefaultProducts.filter(p => p.category === 'T-Shirts' && p.id !== selectedProduct.id).slice(0, 3)}
+                                relatedProducts={relatedPool.filter(p => 
+                                    (p.category === selectedProduct.category || p.type === 'tshirt') && 
+                                    p.id !== selectedProduct.id
+                                ).slice(0, 3)}
                                 onBack={() => setSelectedProduct(null)}
                                 onSelect={(p: any) => {
                                     setSelectedProduct(p);
@@ -1458,9 +1617,15 @@ const ShopPage = () => {
                         ) : (
                             <GenericProductDetailedView
                                 product={selectedProduct}
-                                relatedProducts={allDefaultProducts.filter(p => p.category === selectedProduct.category && p.id !== selectedProduct.id).slice(0, 3)}
+                                relatedProducts={relatedPool.filter(p => 
+                                    p.category === selectedProduct.category && 
+                                    p.id !== selectedProduct.id
+                                ).slice(0, 3)}
                                 onBack={() => setSelectedProduct(null)}
-                                onSelect={(p: any) => setSelectedProduct(p)}
+                                onSelect={(p: any) => {
+                                    setSelectedProduct(p);
+                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }}
                             />
                         )}
                     </section>

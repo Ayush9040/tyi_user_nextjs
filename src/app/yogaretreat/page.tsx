@@ -443,15 +443,7 @@ const YogaRetreatPage = () => {
                                                 <div className={styles.cardTopInfo}>
                                                     <h3 className={styles.retreatTitle}>{retreat.title}</h3>
                                                     <p className={`${styles.retreatText} ${styles.mobileFullText}`}>
-                                                        {expandedRetreatId === retreat.id
-                                                            ? retreat.description
-                                                            : `${retreat.description.substring(0, 150)}...`}
-                                                        <span
-                                                            className={styles.readMore}
-                                                            onClick={() => setExpandedRetreatId(expandedRetreatId === retreat.id ? null : retreat.id)}
-                                                        >
-                                                            {expandedRetreatId === retreat.id ? " Read Less" : " Read More"}
-                                                        </span>
+                                                        {retreat.description}
                                                     </p>
                                                     <p className={`${styles.retreatText} ${styles.mobileOnlyText}`}>
                                                         {retreat.description}
