@@ -6,21 +6,13 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { useAppSelector } from '@/Redux/hooks'
 import styles from './styles.module.scss'
-import Razorpay from 'razorpay';
 
-const loadRazorpay = () => {
-    return new Promise((resolve, reject) => {
-        try {
-            if (Razorpay) {
-                resolve(Razorpay);
-            } else {
-                reject(new Error('Razorpay library is not available. Please check your installation.'));
-            }
-        } catch (error) {
-            reject(new Error('An unexpected error occurred while loading Razorpay.'));
-        }
-    });
-};
+// Extend Window interface for Razorpay
+declare global {
+  interface Window {
+    Razorpay: any;
+  }
+}
 
 const NextImage = Image as any
 
@@ -164,6 +156,8 @@ export default function EnrollmentPage() {
         if (slug) fetchCourse()
     }, [slug])
 
+    // Razorpay script is loaded globally from layout.tsx
+
     const handleInputChange = (field: keyof StudentForm, value: string) => {
         setForm(prev => ({ ...prev, [field]: value }))
         if (formErrors[field]) {
@@ -192,23 +186,37 @@ export default function EnrollmentPage() {
 
     const handlePayment = async () => {
         if (!validateForm()) return
-        if (!agreedToTerms) return
-
-        const RazorpayInstance = await loadRazorpay()
-
-        if (!selectedFee || !selectedFee.amount) {
-            alert('Please select a valid course format and fee.');
+        if (!agreedToTerms) {
+            alert('Please agree to the terms and conditions.');
             return
         }
 
+        if (!selectedFee || !selectedFee.amount) {
+            alert('Please select a valid course format.');
+            return
+        }
+
+        const isRazorpayLoaded = await new Promise((resolve) => {
+            if (window.Razorpay) {
+                resolve(true);
+            } else {
+                alert('Payment gateway is still loading. Please try again.');
+                resolve(false);
+            }
+        });
+
+        if (!isRazorpayLoaded) return
+
+        const amountInPaise = selectedFee.amount * 100; // Convert to paise
+
         const options = {
-            key: 'YOUR_RAZORPAY_KEY', // Replace with your Razorpay key
-            amount: selectedFee.amount * 100, // Convert to paise
+            key: 'rzp_test_hWMewRlYQKgJIk', // Replace with your Razorpay key
+            amount: amountInPaise,
             currency: selectedFee.currency || 'INR',
             name: 'The Yoga Institute',
             description: courseData?.title || 'Yoga Course',
             image: '/assets/header/logo.svg',
-            handler: function (response: any) {
+            handler: async function (response: any) {
                 if (response.razorpay_payment_id) {
                     console.log('Payment successful:', response);
                     alert(`Payment successful! Payment ID: ${response.razorpay_payment_id}`);
@@ -231,11 +239,11 @@ export default function EnrollmentPage() {
             },
         };
 
-        const rzp = new RazorpayInstance(options);
-        rzp.on('payment.failed', (response: any) => {
+        const rzp = new window.Razorpay(options);
+        rzp.on('payment.failed', ((response: any) => {
             console.error('Payment failed:', response);
             alert(`Payment failed. Reason: ${response.error.description || 'Unknown error'}`);
-        });
+        }) as any);
 
         rzp.open()
     }
