@@ -260,7 +260,12 @@ interface ProductCardProps {
     isSelected?: boolean;
 }
 
-const ProductCard = ({ id, title, desc, price, image: rawImage, featured, bestSelling, special, type, category, variants, onSelect, isSelected }: ProductCardProps) => {
+const ProductCard = (props: ProductCardProps) => {
+    const { 
+        id, title, desc, price, image: rawImage, 
+        featured, bestSelling, special, type, category, 
+        variants = [], onSelect, isSelected 
+    } = props;
     const image = safeImageSrc(rawImage);
     const { addToCart, cartItems } = useCart();
     const router = useRouter();
