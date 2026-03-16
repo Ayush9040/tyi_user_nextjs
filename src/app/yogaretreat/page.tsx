@@ -440,11 +440,6 @@ const YogaRetreatPage = () => {
                                     <div key={retreat.id} className={styles.retreatCardContainer}>
                                         <div 
                                             className={styles.retreatCard}
-                                            onClick={() => {
-                                                if (retreat.slug) {
-                                                    router.push(`/enrollment/${retreat.slug}`);
-                                                }
-                                            }}
                                         >
                                             <div className={styles.cardImageWrapper}>
                                                 <Image

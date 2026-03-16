@@ -241,15 +241,17 @@ const GardenTentedCottagePage = () => {
                         </div>
                     </div>
                 </div>
-                <div className={styles.slideIndicators}>
-                    {(isMobile ? galleryImages : [0, 1]).map((_, idx) => (
-                        <div 
-                            key={idx} 
-                            className={`${styles.dot} ${activeDot === idx ? styles.active : ''}`}
-                            onClick={() => scrollToIndex(idx, 'gallery')}
-                        />
-                    ))}
-                </div>
+                {isMobile && (
+                    <div className={styles.slideIndicators}>
+                        {galleryImages.map((_, idx) => (
+                            <div 
+                                key={idx} 
+                                className={`${styles.dot} ${activeDot === idx ? styles.active : ''}`}
+                                onClick={() => scrollToIndex(idx, 'gallery')}
+                            />
+                        ))}
+                    </div>
+                )}
             </section>
 
             {/* Amenities Section */}
