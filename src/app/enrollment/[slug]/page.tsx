@@ -6,6 +6,21 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { useAppSelector } from '@/Redux/hooks'
 import styles from './styles.module.scss'
+import Razorpay from 'razorpay';
+
+const loadRazorpay = () => {
+    return new Promise((resolve, reject) => {
+        try {
+            if (Razorpay) {
+                resolve(Razorpay);
+            } else {
+                reject(new Error('Razorpay library is not available. Please check your installation.'));
+            }
+        } catch (error) {
+            reject(new Error('An unexpected error occurred while loading Razorpay.'));
+        }
+    });
+};
 
 const NextImage = Image as any
 
@@ -175,15 +190,58 @@ export default function EnrollmentPage() {
         return Object.keys(errors).length === 0
     }
 
-    const handleSubmit = () => {
+    const handlePayment = async () => {
         if (!validateForm()) return
         if (!agreedToTerms) return
-        console.log('Enrollment submitted:', {
-            course: courseData?.title,
-            format: courseData?.fees?.[selectedFormat],
-            date: courseData?.startDates?.[selectedDate],
-            student: form,
-        })
+
+        const RazorpayInstance = await loadRazorpay()
+
+        if (!selectedFee || !selectedFee.amount) {
+            alert('Please select a valid course format and fee.');
+            return
+        }
+
+        const options = {
+            key: 'YOUR_RAZORPAY_KEY', // Replace with your Razorpay key
+            amount: selectedFee.amount * 100, // Convert to paise
+            currency: selectedFee.currency || 'INR',
+            name: 'The Yoga Institute',
+            description: courseData?.title || 'Yoga Course',
+            image: '/assets/header/logo.svg',
+            handler: function (response: any) {
+                if (response.razorpay_payment_id) {
+                    console.log('Payment successful:', response);
+                    alert(`Payment successful! Payment ID: ${response.razorpay_payment_id}`);
+                    // Add logic to update the backend with payment details
+                } else {
+                    console.error('Payment response is invalid:', response);
+                    alert('Payment failed. Please try again.');
+                }
+            },
+            prefill: {
+                name: form.name,
+                email: form.email,
+                contact: `${form.countryCode}${form.mobile}`,
+            },
+            notes: {
+                address: form.address,
+            },
+            theme: {
+                color: '#F37254',
+            },
+        };
+
+        const rzp = new RazorpayInstance(options);
+        rzp.on('payment.failed', (response: any) => {
+            console.error('Payment failed:', response);
+            alert(`Payment failed. Reason: ${response.error.description || 'Unknown error'}`);
+        });
+
+        rzp.open()
+    }
+
+    const handleSubmit = () => {
+        handlePayment()
     }
 
     const formatScheduleDays = (days: string) => {
