@@ -255,11 +255,17 @@ interface ProductCardProps {
     special?: boolean;
     category?: string;
     type?: string;
+    variants?: any[];
     onSelect?: (product: any) => void;
     isSelected?: boolean;
 }
 
-const ProductCard = ({ id, title, desc, price, image: rawImage, featured, bestSelling, special, type, category, onSelect, isSelected }: ProductCardProps) => {
+const ProductCard = (props: ProductCardProps) => {
+    const { 
+        id, title, desc, price, image: rawImage, 
+        featured, bestSelling, special, type, category, 
+        variants = [], onSelect, isSelected 
+    } = props;
     const image = safeImageSrc(rawImage);
     const { addToCart, cartItems } = useCart();
     const router = useRouter();
