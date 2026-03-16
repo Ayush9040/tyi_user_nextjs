@@ -87,10 +87,14 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
   // Icons are now imported from public/icons/icon.js
 
   const handleLogout = async () => {
-    // Add logout logic here
+    localStorage.removeItem('authorizationToken');
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+    localStorage.removeItem('userData');
+    localStorage.removeItem('tyi-cart-id');
     setIsLoggedIn(false);
     setUserName('');
-    router.push('/user/sign-in');
+    router.push('/sign-in');
   };
 
   return (
@@ -228,11 +232,11 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
               </div>
             ) : (
               isNutriDietLanding ? (
-                <Link href={'/user/sign-in'}>
+                <Link href={'/sign-in'}>
                   <img src='/images/user_nutri_diet.svg' alt="user" />
                 </Link>
               ) : (
-                <Link href={'/user/sign-in'}>
+                <Link href={'/sign-in'}>
                   {User}
                 </Link>
               )

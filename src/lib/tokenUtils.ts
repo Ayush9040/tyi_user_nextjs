@@ -7,6 +7,7 @@ import Cookies from 'js-cookie';
 export function saveAuthTokens(accessToken: string, refreshToken: string) {
     // localStorage
     localStorage.setItem('authorizationToken', accessToken);
+    localStorage.setItem('accessToken', accessToken);
     localStorage.setItem('refreshToken', refreshToken);
 
     // cookies
