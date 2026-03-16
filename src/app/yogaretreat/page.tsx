@@ -306,8 +306,12 @@ const YogaRetreatPage = () => {
 
     const handleScroll = () => {
         if (gridRef.current) {
-            const { scrollLeft, clientWidth } = gridRef.current;
-            const index = Math.round(scrollLeft / clientWidth);
+            const container = gridRef.current;
+            if (!container.children.length) return;
+            const firstChild = container.children[0] as HTMLElement;
+            const secondChild = container.children.length > 1 ? (container.children[1] as HTMLElement) : null;
+            const itemWidth = secondChild ? secondChild.offsetLeft - firstChild.offsetLeft : firstChild.offsetWidth;
+            const index = Math.round(container.scrollLeft / itemWidth);
             if (index !== activeIndex) {
                 setActiveIndex(index);
             }
@@ -316,8 +320,12 @@ const YogaRetreatPage = () => {
 
     const handleFacilitiesScroll = () => {
         if (facilitiesGridRef.current) {
-            const { scrollLeft, clientWidth } = facilitiesGridRef.current;
-            const index = Math.round(scrollLeft / clientWidth);
+            const container = facilitiesGridRef.current;
+            if (!container.children.length) return;
+            const firstChild = container.children[0] as HTMLElement;
+            const secondChild = container.children.length > 1 ? (container.children[1] as HTMLElement) : null;
+            const itemWidth = secondChild ? secondChild.offsetLeft - firstChild.offsetLeft : firstChild.offsetWidth;
+            const index = Math.round(container.scrollLeft / itemWidth);
             if (index !== facilitiesActiveIndex) {
                 setFacilitiesActiveIndex(index);
             }
@@ -442,11 +450,27 @@ const YogaRetreatPage = () => {
                                             <div className={styles.cardBody}>
                                                 <div className={styles.cardTopInfo}>
                                                     <h3 className={styles.retreatTitle}>{retreat.title}</h3>
-                                                    <p className={`${styles.retreatText} ${styles.mobileFullText}`}>
-                                                        {retreat.description}
-                                                    </p>
-                                                    <p className={`${styles.retreatText} ${styles.mobileOnlyText}`}>
-                                                        {retreat.description}
+                                                    <p className={styles.retreatText}>
+                                                        {retreat.description.length > 395 ? (
+                                                            <>
+                                                                {expandedRetreatId === retreat.id 
+                                                                    ? retreat.description 
+                                                                    : `${retreat.description.substring(0, 395)}... `}
+                                                                <span 
+                                                                    className={styles.readMore} 
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation();
+                                                                        setExpandedRetreatId(
+                                                                            expandedRetreatId === retreat.id ? null : retreat.id
+                                                                        );
+                                                                    }}
+                                                                >
+                                                                    {expandedRetreatId === retreat.id ? 'Read Less' : 'Read More'}
+                                                                </span>
+                                                            </>
+                                                        ) : (
+                                                            retreat.description
+                                                        )}
                                                     </p>
                                                 </div>
 
@@ -520,22 +544,28 @@ const YogaRetreatPage = () => {
                                 ))}
                             </div>
 
-                            <div className={styles.paginationDots}>
-                                {retreats.map((_, idx) => (
-                                    <div
-                                        key={idx}
-                                        className={`${styles.dot} ${activeIndex === idx ? styles.dotActive : ''}`}
-                                        onClick={() => {
-                                            if (gridRef.current) {
-                                                gridRef.current.scrollTo({
-                                                    left: idx * gridRef.current.clientWidth,
-                                                    behavior: 'smooth'
-                                                });
-                                            }
-                                        }}
-                                    />
-                                ))}
-                            </div>
+                            {retreats.length > 1 ? (
+                                <div className={`${styles.paginationDots} ${retreats.length > 2 ? styles.desktopVisible : ''}`}>
+                                    {retreats.map((_, idx) => (
+                                        <div
+                                            key={idx}
+                                            className={`${styles.dot} ${activeIndex === idx ? styles.dotActive : ''}`}
+                                            onClick={() => {
+                                                if (gridRef.current) {
+                                                    const container = gridRef.current;
+                                                    const firstChild = container.children[0] as HTMLElement;
+                                                    const secondChild = container.children.length > 1 ? (container.children[1] as HTMLElement) : null;
+                                                    const itemWidth = secondChild ? secondChild.offsetLeft - firstChild.offsetLeft : firstChild.offsetWidth;
+                                                    container.scrollTo({
+                                                        left: idx * itemWidth,
+                                                        behavior: 'smooth'
+                                                    });
+                                                }
+                                            }}
+                                        />
+                                    ))}
+                                </div>
+                            ) : null}
                         </>
                     )}
                 </section>
@@ -639,8 +669,12 @@ const YogaRetreatPage = () => {
                                 className={`${styles.dot} ${facilitiesActiveIndex === idx ? styles.dotActive : ''}`}
                                 onClick={() => {
                                     if (facilitiesGridRef.current) {
-                                        facilitiesGridRef.current.scrollTo({
-                                            left: idx * facilitiesGridRef.current.clientWidth,
+                                        const container = facilitiesGridRef.current;
+                                        const firstChild = container.children[0] as HTMLElement;
+                                        const secondChild = container.children.length > 1 ? (container.children[1] as HTMLElement) : null;
+                                        const itemWidth = secondChild ? secondChild.offsetLeft - firstChild.offsetLeft : firstChild.offsetWidth;
+                                        container.scrollTo({
+                                            left: idx * itemWidth,
                                             behavior: 'smooth'
                                         });
                                     }
@@ -665,7 +699,7 @@ const YogaRetreatPage = () => {
                                         return (
                                             <div
                                                 key={idx}
-                                                className={`${styles.highlightItem} ${isActive ? styles.active : ''} ${!isSpecialExpanded && idx >= 3 ? styles.hiddenOnMobile : ''}`}
+                                                className={`${styles.highlightItem} ${isActive ? styles.active : ''} ${!isSpecialExpanded && idx >= 5 ? styles.hiddenOnMobile : ''}`}
                                                 onClick={() => setActiveSpecialIndex(idx)}
                                             >
                                                 {isActive && (
@@ -694,29 +728,31 @@ const YogaRetreatPage = () => {
                                     })}
                                 </div>
 
-                                <div className={styles.viewMoreContainer}>
-                                    <button
-                                        type="button"
-                                        className={styles.specialViewMoreLink}
-                                        onClick={() => setIsSpecialExpanded(!isSpecialExpanded)}
-                                        aria-expanded={isSpecialExpanded}
-                                    >
-                                        <span>{isSpecialExpanded ? "View less" : "View more"}</span>
-                                        <svg
-                                            width="24"
-                                            height="24"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            style={{
-                                                transform: isSpecialExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
-                                                transition: 'transform 0.3s ease'
-                                            }}
+                                {specialHighlights.length > 5 && (
+                                    <div className={styles.viewMoreContainer}>
+                                        <button
+                                            type="button"
+                                            className={styles.specialViewMoreLink}
+                                            onClick={() => setIsSpecialExpanded(!isSpecialExpanded)}
+                                            aria-expanded={isSpecialExpanded}
                                         >
-                                            <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </button>
-                                </div>
+                                            <span>{isSpecialExpanded ? "View less" : "View more"}</span>
+                                            <svg
+                                                width="24"
+                                                height="24"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                style={{
+                                                    transform: isSpecialExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                                                    transition: 'transform 0.3s ease'
+                                                }}
+                                            >
+                                                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                )}
                             </div>
 
                             <div className={styles.desktopImageContainer}>

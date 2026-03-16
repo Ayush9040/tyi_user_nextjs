@@ -342,9 +342,12 @@
     width: 100%;
     height: 100%;
     background: #FFFFFF;
-    // border: 1px solid #D9D9D9;
+    border: 1px solid #D9D9D9;
     border-radius: 12px;
     overflow: hidden;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
     display: flex;
     flex-direction: column;
     cursor: pointer;
@@ -356,9 +359,9 @@
 .cardImageWrapper {
     width: 100%;
     height: 333px;
-    border-radius: 12px;
     position: relative;
-    // border-bottom: 1px solid #D9D9D9;
+    border-radius: 0;
+    overflow: hidden;
 
     @media (max-width: 1024px) {
         height: 280px;
@@ -377,7 +380,7 @@
 
 .cardImage {
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: 0;
     object-position: center center;
     transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
@@ -747,6 +750,18 @@
     gap: 6px;
     margin-top: 10px;
 
+    &.desktopVisible {
+        display: flex;
+
+        // Hide the last dot on desktop since 2 cards fit per view,
+        // reducing the total valid max scroll stops by exactly 1.
+        @media (min-width: 769px) {
+            & > div:last-child {
+                display: none;
+            }
+        }
+    }
+
     @media (max-width: 768px) {
         display: flex;
     }
@@ -1064,6 +1079,9 @@
     border: 0.8px solid #D9D9D9;
     border-radius: 12px;
     overflow: hidden;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
     display: flex;
     flex-direction: column;
     height: 380px;
@@ -1092,7 +1110,7 @@
 }
 
 .facilityImage {
-    border-radius: 10px;
+    border-radius: 0;
     object-position: center center;
 }
 
