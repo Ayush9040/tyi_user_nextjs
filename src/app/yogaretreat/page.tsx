@@ -458,11 +458,11 @@ const YogaRetreatPage = () => {
                                                 <div className={styles.cardTopInfo}>
                                                     <h3 className={styles.retreatTitle}>{retreat.title}</h3>
                                                     <p className={styles.retreatText}>
-                                                        {retreat.description.length > 395 ? (
+                                                        {retreat.description.length > 393 ? (
                                                             <>
                                                                 {expandedRetreatId === retreat.id 
                                                                     ? retreat.description 
-                                                                    : `${retreat.description.substring(0, 395)}... `}
+                                                                    : `${retreat.description.substring(0, 393)}... `}
                                                                 <span 
                                                                     className={styles.readMore} 
                                                                     onClick={(e) => {
