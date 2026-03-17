@@ -20,8 +20,10 @@
     }
 
     @media (max-width: 768px) {
-        height: 572px;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0) 100%),
+        height: auto;
+        min-height: 572px;
+        padding: 80px 16px 40px; // Extra top padding for header
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.2) 100%),
             url('/yoga-retreat/garden-tented/mobile/heromobilebg.webp') no-repeat center center;
         background-size: cover;
     }
@@ -43,7 +45,9 @@
     z-index: 5;
 
     @media (max-width: 768px) {
-        max-width: 343px;
+        max-width: 100%;
+        width: 100%;
+        padding: 0 10px;
     }
 }
 
@@ -55,6 +59,7 @@
 
     @media (max-width: 768px) {
         gap: 12px;
+        width: 100%;
     }
 }
 
@@ -93,19 +98,20 @@
 }
 
 .description {
-    // font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 18px;
     line-height: 27px;
     color: rgba(255, 255, 255, 0.9);
     margin: 0;
-    width: 550px;
-    height: 48px;
+    max-width: 600px;
+    height: auto;
 
     @media (max-width: 768px) {
         font-size: 16px;
         line-height: 24px;
         color: #FFFFFF;
+        max-width: 100%;
+        padding: 0 10px;
     }
 }
 
@@ -161,6 +167,8 @@
         @media (max-width: 768px) {
             font-size: 24px;
             line-height: 29px;
+            max-width: 300px; // Force wrap cottage name
+            margin: 0 auto;
         }
     }
 
@@ -187,12 +195,13 @@
     gap: 40px;
     width: 100%;
     max-width: 1280px;
+    box-sizing: border-box;
 
     @media (max-width: 1100px) {
         gap: 24px;
     }
 
-    @media (max-width: 991px) {
+    @media (max-width: 1024px) {
         flex-direction: column;
         align-items: center;
     }
@@ -201,7 +210,7 @@
 .imageWrapper {
     flex: 0 0 45%;
     position: relative;
-    border-radius: 20px;
+    border-radius: 8px;
     overflow: hidden;
 
     img {
@@ -298,8 +307,8 @@
     width: 100%;
     height: auto;
     background: #FFFFFF;
-    border: 1px solid #F0F0F0;
-    border-radius: 20px;
+    border: 0.8px solid #D9D9D9; // Updated to 0.8px
+    border-radius: 10px; // Updated to 10px
     text-align: center;
     transition: all 0.3s ease;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
@@ -311,8 +320,11 @@
     }
 
     @media (max-width: 768px) {
-        min-height: 140px;
-        padding: 20px 12px;
+        width: 100%;
+        max-width: 343px;
+        height: auto;
+        min-height: 180px;
+        padding: 24px 16px;
     }
 }
 
@@ -345,23 +357,28 @@
 }
 
 .featureTitle {
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 20px;
+    font-weight: 600;
+    font-size: 20px; // Standardized
+    line-height: 24px;
     color: #000000;
     margin: 0;
+    text-align: center;
+    font-feature-settings: 'pnum' on, 'lnum' on;
 }
 
 .featureDesc {
     font-weight: 400;
-    font-size: 13px;
-    line-height: 18px;
-    color: #595959;
+    font-size: 16px; // Standardized
+    line-height: 24px;
+    color: #4E5566; // Standardized
     margin: 0;
+    text-align: center;
+    letter-spacing: -0.01em;
+    font-feature-settings: 'pnum' on, 'lnum' on;
 
     @media (max-width: 768px) {
-        font-size: 12px;
-        line-height: 16px;
+        font-size: 16px;
+        line-height: 24px;
     }
 }
 
@@ -402,13 +419,17 @@
         margin: 0;
 
         @media (max-width: 768px) {
-            font-size: 22px;
-            line-height: 28px;
+            font-size: 24px; // Handle as per figma
+            line-height: 29px;
+            letter-spacing: -0.6px;
+            max-width: 300px; // Force wrap cottage name
+            margin: 0 auto;
         }
 
         @media (max-width: 380px) {
-            font-size: 18px;
-            line-height: 24px;
+            font-size: 24px; // add font size as 24px
+            line-height: 29px;
+            font-weight: 600;
         }
     }
 }
@@ -420,8 +441,9 @@
     height: 264px;
 
     @media (max-width: 768px) {
-        height: 240px;
+        height: auto;
         width: 100%;
+        margin-top: 10px;
     }
 }
 
@@ -440,6 +462,7 @@
     @media (max-width: 768px) {
         padding: 0 16px;
         scroll-snap-type: x mandatory;
+        height: auto;
     }
 }
 
@@ -457,9 +480,10 @@
     }
 
     @media (max-width: 768px) {
-        flex: 0 0 calc(100% - 40px);
+        flex: 0 0 calc(100% - 32px);
+        max-width: 343px; 
         height: auto;
-        aspect-ratio: 1.4 / 1;
+        aspect-ratio: 1.4 / 1; // Changed to rectangle
         scroll-snap-align: center;
         border-radius: 20px;
     }
@@ -481,30 +505,30 @@
 
     @media (max-width: 768px) {
         width: 46px;
-        height: 220px;
+        height: 100%; // Follow image height
     }
 
     &.left {
         left: 0;
-        background: linear-gradient(270deg, rgba(255, 255, 255, 0) 20%, #FFFFFF 78.57%);
+        background: linear-gradient(to right, #FFFFFF 0%, rgba(255, 255, 255, 0.6) 40%, rgba(255, 255, 255, 0) 100%);
         justify-content: flex-start;
         padding-left: 2px;
 
         @media (max-width: 768px) {
             width: 36px;
-            background: linear-gradient(270deg, rgba(255, 255, 255, 0) 20%, #FFFFFF 78.57%);
+            background: linear-gradient(to right, #FFFFFF 0%, rgba(255, 255, 255, 0.6) 40%, rgba(255, 255, 255, 0) 100%);
         }
     }
 
     &.right {
         right: 0;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0) 20%, #FFFFFF 78.57%);
+        background: linear-gradient(to left, #FFFFFF 0%, rgba(255, 255, 255, 0.6) 40%, rgba(255, 255, 255, 0) 100%);
         justify-content: flex-end;
         padding-right: 2px;
 
         @media (max-width: 768px) {
             width: 36px;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 20%, #FFFFFF 78.57%);
+            background: linear-gradient(to left, #FFFFFF 0%, rgba(255, 255, 255, 0.6) 40%, rgba(255, 255, 255, 0) 100%);
         }
     }
 }
@@ -559,7 +583,7 @@
     &.active {
         width: 10px;
         height: 10px;
-        background: #BC4F31;
+        background: #FF6347; // Match brand orange
     }
 
     @media (max-width: 768px) {
@@ -570,7 +594,7 @@
         &.active {
             width: 10px;
             height: 10px;
-            background: #BC4F31;
+            background: #FF6347;
         }
     }
 }
@@ -611,14 +635,16 @@
         margin: 0;
 
         @media (max-width: 768px) {
-            font-size: 24px;
+            font-size: 24px; // add font size as 24px
             line-height: 29px;
             letter-spacing: -0.6px;
+            // max-width: 220px; 
+            // margin: 0 auto;
         }
 
         @media (max-width: 380px) {
-            font-size: 20px;
-            line-height: 26px;
+            font-size: 24px;
+            line-height: 29px;
         }
     }
 }
@@ -671,9 +697,9 @@
     padding: 16px;
     gap: 12px;
     background: #FFFFFF;
-    border: 1px solid #D9D9D9;
-    border-radius: 12px;
-    height: 128px;
+    border: 0.8px solid #D9D9D9; // Standardized
+    border-radius: 10px; // Standardized
+    height: 160px;
     transition: all 0.3s ease;
     cursor: pointer;
 
@@ -684,9 +710,11 @@
     }
 
     @media (max-width: 768px) {
+        width: 100%;
+        max-width: 343px;
         height: auto;
         min-height: 140px;
-        border-radius: 12px;
+        margin: 0 auto;
         padding: 16px;
         gap: 12px;
     }
@@ -721,29 +749,32 @@
 }
 
 .amenityTitle {
-    // font-family: 'Inter', sans-serif;
     font-weight: 600;
-    font-size: 18px;
-    line-height: 22px;
-    color: #0D0D0D;
+    font-size: 20px; // Standardized
+    line-height: 24px;
+    color: #000000;
     margin: 0;
+    font-feature-settings: 'pnum' on, 'lnum' on;
 
     @media (max-width: 768px) {
-        font-size: 16px;
+        font-size: 18px;
+        line-height: 22px;
     }
 }
 
 .amenityDescWrapper {
-    padding-left: 52px;
+    padding-left: 0; // Align with icon start as per latest screenshot
 }
 
 .amenityDesc {
-    // font-family: 'Inter', sans-serif;
     font-weight: 400;
-    font-size: 16px;
+    font-size: 16px; // Standardized
     line-height: 24px;
-    color: #1A1A1A;
+    color: #4E5566; // Standardized
     margin: 0;
+    text-align: left;
+    letter-spacing: -0.01em;
+    font-feature-settings: 'pnum' on, 'lnum' on;
 
     @media (max-width: 768px) {
         font-size: 14px;

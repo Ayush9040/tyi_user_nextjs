@@ -449,15 +449,17 @@ const YogaRetreatPage = () => {
                                                     className={styles.cardImage}
                                                 />
                                             </div>
-                                            <div className={styles.cardBody}>
-                                                <div className={styles.cardTopInfo}>
-                                                    <h3 className={styles.retreatTitle}>{retreat.title}</h3>
+                                             <div className={styles.cardBody}>
+                                                 <div className={styles.cardTopInfo}>
+                                                     <Image src="/yoga-retreat/icon/lotusicon.svg" alt="" width={52} height={27} className={styles.lotusLeft} />
+                                                     <Image src="/yoga-retreat/icon/lotusicon.svg" alt="" width={52} height={27} className={styles.lotusRight} />
+                                                     <h3 className={styles.retreatTitle}>{retreat.title}</h3>
                                                     <p className={styles.retreatText}>
-                                                        {retreat.description.length > 393 ? (
+                                                        {retreat.description.length > 390 ? (
                                                             <>
                                                                 {expandedRetreatId === retreat.id 
                                                                     ? retreat.description 
-                                                                    : `${retreat.description.substring(0, 393)}... `}
+                                                                    : `${retreat.description.substring(0, 390)}... `}
                                                                 <span 
                                                                     className={styles.readMore} 
                                                                     onClick={(e) => {
@@ -647,18 +649,22 @@ const YogaRetreatPage = () => {
                         onScroll={handleFacilitiesScroll}
                     >
                         {facilities.map((facility, idx) => (
-                            <div key={idx} className={styles.facilityCard}>
-                                <div className={styles.facilityImageWrapper}>
-                                    <Image
-                                        src={facility.image}
-                                        alt={facility.title}
-                                        fill
-                                        className={styles.facilityImage}
-                                    />
-                                </div>
-                                <div className={styles.facilityContent}>
-                                    <h3 className={styles.facilityTitle}>{facility.title}</h3>
-                                    <p className={styles.facilityDesc}>{facility.desc}</p>
+                            <div key={idx} className={styles.facilityCardContainer}>
+                                <div className={styles.facilityCard}>
+                                    <div className={styles.facilityImageWrapper}>
+                                        <Image
+                                            src={facility.image}
+                                            alt={facility.title}
+                                            fill
+                                            className={styles.facilityImage}
+                                        />
+                                    </div>
+                                     <div className={styles.facilityContent}>
+                                         <Image src="/yoga-retreat/icon/lotusicon.svg" alt="" width={52} height={27} className={styles.lotusLeft} />
+                                         <Image src="/yoga-retreat/icon/lotusicon.svg" alt="" width={52} height={27} className={styles.lotusRight} />
+                                         <h3 className={styles.facilityTitle}>{facility.title}</h3>
+                                        <p className={styles.facilityDesc}>{facility.desc}</p>
+                                    </div>
                                 </div>
                             </div>
                         ))}
