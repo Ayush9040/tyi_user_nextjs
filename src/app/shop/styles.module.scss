@@ -689,6 +689,7 @@
     }
 }
 
+
 /* Row: search + pills + filter icon */
 .filterBar {
     display: flex;
@@ -1016,6 +1017,8 @@
     font-feature-settings: 'pnum' on, 'lnum' on;
     color: #000000;
     margin: 0;
+    white-space: normal;
+    overflow: visible;
 
     @media (max-width: 768px) {
         /* Figma: "Best Seller Books" 24px 600 color:#1D2026 */
@@ -1253,15 +1256,17 @@
     padding: 16px;
     gap: 18px;
 
-    width: 100%;
+    width: 411px;
     height: 570px;
-    min-height: 570px;
     background: #FFFFFF;
-    border: 2px solid #D9D9D9;
+    border: 1px solid #D9D9D9;
     border-radius: 16px;
     transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
+    
+    @media (max-width: 1024px) {
+        width: 100%;
+        max-width: 411px;
+    }
 
     &:hover,
     &.productCardSelected {
@@ -1347,11 +1352,11 @@
 .productImageBox {
     position: relative;
     width: 100%;
-    flex: 0 0 340px;
     height: 340px;
+    background: #E7E7E7;
     border-radius: 12px;
     overflow: hidden;
-    padding: 21px 27px; // Moved from .productImage
+    padding: 21px 27px;
 
     @media (max-width: 768px) {
         /* Figma: Rectangle 34625659·23·63 => 341×375 image area */
@@ -1439,10 +1444,10 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    padding: 0px;
     gap: 16px;
     width: 100%;
-    max-width: 100%;
-    flex: 1;
+    align-self: stretch;
     box-sizing: border-box;
 
     @media (max-width: 768px) {
@@ -1456,22 +1461,26 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    padding: 0px;
     gap: 8px;
     width: 100%;
-    flex: 1;
+    height: 70px; // Gap 8px + title 22px + desc 40px
 }
 
 .productTitle {
     width: 100%;
-    /* font-family: 'Inter', sans-serif; */
+    height: 22px;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
     font-weight: 500;
     font-size: 16px;
     line-height: 22px;
     font-feature-settings: 'pnum' on, 'lnum' on;
     color: #000000;
     margin: 0;
-    white-space: normal;
-    overflow: visible;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 
     @media (max-width: 768px) {
         /* Figma: 18px 600 */
@@ -1488,7 +1497,9 @@
 
 .productDesc {
     width: 100%;
-    /* font-family: 'Inter', sans-serif; */
+    height: 40px;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
@@ -1496,8 +1507,10 @@
     font-feature-settings: 'pnum' on, 'lnum' on;
     color: #4E5566;
     margin: 0;
-    display: block;
-    overflow: visible;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .productPriceRow {
@@ -1505,8 +1518,11 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    padding: 0px;
+    gap: 81px;
     width: 100%;
-    height: 30px;
+    height: 24px;
+    align-self: stretch;
 }
 
 .productPrice {
@@ -1522,10 +1538,8 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 15px;
+    gap: 15px; // 15px gap from user snippet
     width: 100%;
-    max-width: 100%;
-    height: 48px;
     margin-top: auto;
     box-sizing: border-box;
 
@@ -1564,6 +1578,7 @@
     flex: 1;
     min-width: 0;
     flex-shrink: 1;
+    width: 230px;
     height: 48px;
     font-size: 18px;
 
@@ -1574,13 +1589,18 @@
     }
 
     background: transparent;
-    border: 1px solid #000000;
+    border: 1px solid #9B9B9B;
     border-radius: 6px;
     cursor: pointer;
     transition: background 0.15s ease;
 
     &:hover {
-        background: rgba(0, 0, 0, 0.04);
+        background: rgba(155, 155, 155, 0.04);
+        border-color: #000000;
+        
+        .btnTextCart, .cardCartText {
+            color: #000000;
+        }
     }
 
     @media (max-width: 768px) {
@@ -1622,7 +1642,7 @@
     line-height: 24px;
     text-align: center;
     font-feature-settings: 'pnum' on, 'lnum' on;
-    color: #000000;
+    color: #9B9B9B;
     white-space: nowrap;
     transition: color 0.15s ease;
 
@@ -1645,7 +1665,7 @@
     line-height: 24px;
     text-align: center;
     font-feature-settings: 'pnum' on, 'lnum' on;
-    color: #000000;
+    color: #9B9B9B;
     white-space: nowrap;
     transition: color 0.15s ease;
 
@@ -1684,7 +1704,7 @@
     flex: 1;
     min-width: 0;
     flex-shrink: 1;
-    height: 48px;
+    height: 48px; // 54px from Img1
     font-size: 18px;
 
     @media (max-width: 1024px) {
@@ -1783,7 +1803,7 @@
 
 .cardBuyText {
     /* font-family: 'Inter', sans-serif; */
-    font-weight: 700;
+    font-weight: 400; // Match cta text 400
     font-size: 18px;
     line-height: 24px;
     text-align: center;
@@ -1813,10 +1833,10 @@
     background: #FFFFFF !important;
     border: 1px solid #000000 !important;
     border-radius: 6px;
-    font-weight: 700 !important;
+    font-weight: 400 !important;
     .cardBuyText {
         color: #000000 !important;
-        font-weight: 700 !important;
+        font-weight: 400 !important;
         @media (max-width: 768px) {
             color: #000000 !important;
         }
@@ -1829,10 +1849,10 @@
     border-radius: 6px;
     .cardBuyText {
         color: #FFFFFF !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important; // 600 from user snippet
         @media (max-width: 768px) {
             color: #FFFFFF !important;
-            font-weight: 700 !important;
+            font-weight: 600 !important;
         }
     }
 }
@@ -2928,15 +2948,10 @@
     @media (max-width: 1023px) {
         align-self: stretch;
         height: 570px;
-    }
-
-    @media (max-width: 768px) {
-        min-height: 600px;
-        height: 600px;
-        align-self: stretch;
-        flex: 1;
-        padding: 0;
-        gap: 0;
+    
+    @media (max-width: 1024px) {
+        width: 100%;
+        max-width: 411px;
     }
 
     &:hover,
@@ -2952,6 +2967,7 @@
             border-color: #000000 !important;
             border-radius: 6px;
             color: #FFFFFF !important;
+            font-weight: 600 !important;
         }
     }
 }
@@ -2985,8 +3001,9 @@
     padding: 0px;
     gap: 16px;
     width: 100%;
-    flex: 1;
-
+    align-self: stretch;
+    box-sizing: border-box;
+}
     @media (max-width: 768px) {
         padding: 14px;
         gap: 16px;
@@ -2996,36 +3013,63 @@
 .cardTextContent {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
     gap: 8px;
-    flex: 1;
+    width: 100%;
+    height: 70px;
 }
 
 .cardTitle {
-    font-family: var(--font-inter), sans-serif;
+    width: 100%;
+    height: 22px;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
     font-weight: 500;
     font-size: 16px;
     line-height: 22px;
+    font-feature-settings: 'pnum' on, 'lnum' on;
     color: #000000;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .cardDesc {
-    font-family: var(--font-inter), sans-serif;
+    width: 100%;
+    height: 40px;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
     letter-spacing: -0.01em;
+    font-feature-settings: 'pnum' on, 'lnum' on;
     color: #4E5566;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .cardPrice {
-    font-family: var(--font-inter), sans-serif;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0px;
+    width: 100%;
+    height: 24px;
+    align-self: stretch;
+
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
     font-weight: 600;
     font-size: 24px;
     line-height: 24px;
     color: #FF6347;
-    height: 30px;
-    display: flex;
-    align-items: center;
 }
 
 .cardActions {
@@ -3058,12 +3102,13 @@
     align-items: center;
     padding: 0 12px;
     flex: 1;
-    height: 48px;
-    border: 1px solid #000000;
+    height: 54px; // 54px from Img1
+    border: 1px solid #9B9B9B;
     background: transparent;
     border-radius: 6px;
     font-family: var(--font-inter), sans-serif;
-    font-size: 16px;
+    font-size: 18px;
+    font-weight: 400;
     cursor: pointer;
     white-space: nowrap;
     gap: 8px;
@@ -3090,23 +3135,24 @@
 }
 
 .btnCart {
-    border: 1px solid #000000;
+    border: 1px solid #9B9B9B;
     background: transparent;
-    color: #181818;
+    color: #9B9B9B;
 
     .cardSpecial & {
+        border-color: #9B9B9B;
+        color: #9B9B9B;
+    }
+
+    &:hover {
+        background: rgba(155, 155, 155, 0.04);
         border-color: #000000;
         color: #000000;
     }
 
-    &:hover {
-        background: rgba(0, 0, 0, 0.04);
-    }
-
     @media (max-width: 768px) {
-        /* Figma: mobile add button always black border */
-        border-color: #000000;
-        color: #181818;
+        border-color: #9B9B9B;
+        color: #9B9B9B;
     }
 }
 
@@ -3119,12 +3165,14 @@
 }
 
 .btnAddCart {
-    border: 1px solid #000000 !important;
+    border: 1px solid #9B9B9B !important;
     background: transparent !important;
+    color: #9B9B9B !important;
 }
 
 .btnAddCartActive {
     border-color: #000000 !important;
+    color: #000000 !important;
 }
 
 .btnBuy {
@@ -3137,7 +3185,7 @@
     flex: 1;
     min-width: 0;
     flex-shrink: 1;
-    height: 48px;
+    height: 54px; // 54px from Img1
     font-size: 18px;
 
     @media (max-width: 1024px) {
@@ -3146,28 +3194,33 @@
         font-size: 14px;
     }
 
-    border: 1px solid #D9D9D9;
+    border: 1px solid #000000;
     background: #FFFFFF;
     border-radius: 6px;
-    color: #181818;
-    font-weight: 600;
+    color: #000000;
+    font-weight: 600; // 600 from user snippet
     cursor: pointer;
     transition: all 0.15s ease;
 
     .cardSpecial & {
         background: #FFFFFF;
-        border-color: #D9D9D9;
-        color: #181818;
+        border-color: #000000;
+        color: #000000;
     }
 
     @media (max-width: 768px) {
         background: #FFFFFF;
-        border: 1px solid #D9D9D9;
-        color: #181818;
+        border: 1px solid #000000;
+        color: #000000;
         font-size: 14px;
         height: 38px;
         padding: 4px;
         border-radius: 4px;
+    }
+
+    &:hover {
+        background: #000000;
+        color: #FFFFFF;
     }
 }
 
@@ -3645,6 +3698,63 @@
     }
 }
 
+.productDetailsContainer {
+    margin: 16px 0;
+    width: 100%;
+    max-width: 556px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding: 16px 0;
+}
+
+.detailsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+.detailsColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detailItem {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.detailKey {
+    font-weight: 600;
+    color: #4E5566;
+    margin-right: 4px;
+}
+
+.detailValue {
+    font-weight: 400;
+    color: #1D2026;
+}
+
+.toggle {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: all 0.2s;
+    
+    &:hover {
+        opacity: 0.8;
+    }
+}
+
+
 /* SELECTORS */
 .selectorGroup {
     display: flex;
@@ -3933,7 +4043,7 @@
     align-items: center;
     justify-content: flex-start;
     padding: 0px;
-    gap: 16px; // From Frame 2147225387
+    gap: 15px; // New gap from user snippet
 
     @media (max-width: 1024px) {
         justify-content: center;
@@ -3962,7 +4072,6 @@
     padding: 18px;
     width: 182px;
     height: 54px;
-    border: 1px solid #000000;
     border-radius: 6px;
     
     font-family: var(--font-inter), sans-serif;
@@ -4000,20 +4109,27 @@
 }
 
 .btnTShirtAddSelected {
-    border: 1px solid #000000 !important;
-    color: #000000 !important;
+    border: 1px solid #9B9B9B !important;
+    color: #9B9B9B !important;
 }
 
 .btnTShirtBuyInactive {
     border: 1px solid #000000 !important;
     background: transparent !important;
     color: #000000 !important;
+    font-weight: 600; // 600 from user snippet
+}
+
+.btnTShirtAdd {
+    border: 1px solid #9B9B9B !important;
+    color: #9B9B9B !important;
 }
 
 .btnTShirtBuySelected {
     background: #000000 !important;
     border: 1px solid #000000 !important;
     color: #FFFFFF !important;
+    font-weight: 600 !important; // 600 from user snippet
 }
 
 
@@ -4183,26 +4299,17 @@
     align-items: flex-start;
     padding: 16px;
     gap: 18px;
-    width: 100%;
-    height: auto;
+
+    width: 411px;
+    height: 570px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 16px;
-    transition: all 0.2s;
-    cursor: pointer;
-
-    @media (max-width: 1100px) {
-        width: 310px;
-        flex: none;
-        align-self: stretch;
-        scroll-snap-align: start;
-    }
-
-    @media (max-width: 768px) {
-        width: calc(100vw - 40px);
-        max-width: 327px;
-        margin-right: 12px;
-        scroll-snap-align: start;
+    transition: all 0.3s ease;
+    
+    @media (max-width: 1024px) {
+        width: 100%;
+        max-width: 411px;
     }
 
     &:hover,
@@ -4371,7 +4478,6 @@
     padding: 18px;
     width: 182px;
     height: 54px;
-    border: 1px solid #000000;
     border-radius: 6px;
     
     font-family: var(--font-inter), sans-serif;
@@ -4382,7 +4488,7 @@
     font-feature-settings: 'pnum' on, 'lnum' on;
     
     cursor: pointer;
-    gap: 4px;
+    gap: 15px; // Matching container gap
     transition: all 0.2s;
 
     @media (max-width: 1023px) {
@@ -4402,6 +4508,21 @@
 
     &:active {
         transform: scale(0.98);
+    }
+}
+
+.relatedBtnRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px; // New gap from user snippet
+    width: 100%;
+    margin-top: 16px;
+
+    @media (max-width: 768px) {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 12px;
     }
 }
 
@@ -4441,31 +4562,41 @@
 }
 
 .btnRelatedAdd {
-    border: 1px solid #000000 !important;
+    border: 1px solid #9B9B9B !important;
     background: transparent !important;
-    color: #000000;
+    color: #9B9B9B;
     font-weight: 400;
 
+    img {
+        /* Filter to make the black icon look gray (#9B9B9B) if it's an SVG or just use opacity */
+        opacity: 0.6;
+    }
+
     span {
-        color: #000000;
+        color: #9B9B9B;
     }
 
     &:hover {
-        background: rgba(0, 0, 0, 0.04) !important;
+        background: rgba(155, 155, 155, 0.04) !important;
+        border-color: #000000 !important;
+        color: #000000;
+        span { color: #000000; }
+        img { opacity: 1; }
     }
 }
 
 .btnRelatedBuy {
-    border: 1px solid #000000;
-    background: #FFFFFF;
-    color: #000000;
-    font-weight: 600;
+    border: 1px solid #000000 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-weight: 600; // 600 from user snippet
 
     &:hover {
-        background: #000000;
-        color: #FFFFFF;
+        background: #000000 !important;
+        color: #FFFFFF !important;
     }
 }
+
 
 .relatedPagination {
     display: none; // Hidden on desktop
@@ -5218,7 +5349,6 @@
     padding: 18px;
     width: 182px;
     height: 54px;
-    border: 1px solid #000000;
     border-radius: 6px;
     
     font-family: var(--font-inter), sans-serif;
@@ -5250,14 +5380,20 @@
     }
 }
 
-.btnBookAddInactive {
-    border: 1.5px solid #D9D9D9 !important;
-    color: #AAAAAA !important;
+.btnBookAdd {
+    border: 1px solid #9B9B9B !important;
+    color: #9B9B9B !important;
 }
 
 .btnBookAddSelected {
+    border: 1px solid #9B9B9B !important;
+    color: #9B9B9B !important;
+}
+
+.btnBookBuy {
     border: 1px solid #000000 !important;
     color: #000000 !important;
+    font-weight: 600; // 600 from user snippet
 }
 
 .btnBookBuyInactive {
@@ -5270,6 +5406,7 @@
     background: #000000 !important;
     border: 1px solid #000000 !important;
     color: #FFFFFF !important;
+    font-weight: 600 !important; // 600 from user snippet
 }
 
 

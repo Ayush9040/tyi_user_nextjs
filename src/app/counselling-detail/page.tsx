@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Footer from '@/components/Footer'
 import './styles.scss'
 import Link from 'next/link'
-import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endpoints'
+import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endPoints'
 
 export default function CounsellingDetail() {
     const [currentSlide, setCurrentSlide] = useState(0);
@@ -217,7 +217,7 @@ To enquire for the same please click here.`
                         <div className="hero-image">
                             <div className="image-card">
                                 <Image
-                                    src="/psychotherapy-counselling/hero-bg.png"
+                                    src="/hero-bg.png"
                                     alt="Mountain sunset background"
                                     className="hero-bg-img"
                                     width={480}
@@ -225,7 +225,7 @@ To enquire for the same please click here.`
                                     style={{ position: 'absolute' }}
                                 />
                                 <Image
-                                    src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-hero.webp"
+                                    src="/psychotherapy-counselling/images/counselling-hero.webp"
                                     alt="People meditating on mountain during sunset"
                                     className="hero-img"
                                     width={480}
@@ -362,7 +362,7 @@ To enquire for the same please click here.`
                             <div className="change-module reverse">
                                 <div className="module-image">
                                     <Image
-                                        src="/psychotherapy-counselling/psychotherapy-counselling/images/counselling-2.webp"
+                                        src="/psychotherapy-counselling/images/counselling-2.webp"
                                         alt="Woman meditating"
                                         width={600}
                                         height={400}
@@ -408,7 +408,7 @@ To enquire for the same please click here.`
                         </p>
                     </div>
 
-                    <div className="program-cards-wrapper" id="programs-section" >
+                    <div className="program-cards-wrapper centered" id="programs-section" >
                         {/* Single Consultation Card */}
                         <div className="program-card level-1">
                             <div className="card-header">
@@ -501,120 +501,17 @@ To enquire for the same please click here.`
                                         </div>
                                     </div>
                                     <div className="module-actions">
-                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/single-consultation`}>Book Now <span className="arrow-icon">
+                                        <a href={`${BASE_URL_BOOK_BUTTON}enrollment/single-consultation`} className="book-now-button">Book Now <span className="arrow-icon">
                                             <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
-                                        </span></Link>
-                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
+                                        </span></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Extended Consultation Card */}
-                        <div className="program-card level-2">
-                            <div className="card-header">
-                                <div className="header-top">
-                                    <span className="level-tag">Extended Consultation</span>
-                                    <div className="price-info">
-                                        <span className="current-price">₹7,500</span>
-                                        <span className="availability">Minimum 3 Sessions</span>
-                                    </div>
-                                </div>
-                                <h3 className="program-title">Consultation + 3 Session Package</h3>
-                                <p className="program-subtitle">Comprehensive counselling with follow-up support</p>
-                                {/* <p className="upcoming-date">Upcoming Date : 1 Nov</p> */}
-                            </div>
 
-                            <div className="modules-list">
-                                <h4 className="whats-included">Everything in Single Consultation Plus:</h4>
-
-                                <div className="module-item">
-                                    <div className="module-details">
-                                        <span className="checkmark-icon">
-                                            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
-                                        <div className="text-content">
-                                            <h4 className="module-title">Follow-up Session</h4>
-                                            <p className="module-description">30 minutes progress review</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="module-item">
-                                    <div className="module-details">
-                                        <span className="checkmark-icon">
-                                            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
-                                        <div className="text-content">
-                                            <h4 className="module-title">3 Additional Yoga Remedial Sessions</h4>
-                                            <p className="module-description">10 minutes each session</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="module-item">
-                                    <div className="module-details">
-                                        <span className="checkmark-icon">
-                                            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
-                                        <div className="text-content">
-                                            <h4 className="module-title">Ongoing Support</h4>
-                                            <p className="module-description">Continuous guidance throughout the process</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="module-item">
-                                    <div className="module-details">
-                                        <span className="checkmark-icon">
-                                            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
-                                        <div className="text-content">
-                                            <h4 className="module-title">Post-Program Check-in</h4>
-                                            <p className="module-description">A follow-up session to ensure lasting results and continued support.</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="module-item">
-                                    <div className="module-details">
-                                        <span className="checkmark-icon">
-                                            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
-                                        <div className="text-content">
-                                            <h4 className="module-title">Extended Consultation</h4>
-                                            <p className="module-price">₹7,500 <span>(Minimum 3 Sessions)</span></p>
-                                        </div>
-                                    </div>
-                                    <div className="module-actions">
-                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/extended-consultation`}>Book Now <span className="arrow-icon">
-                                            <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span></Link>
-                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
                     </div>
                 </section>
 
@@ -752,12 +649,10 @@ To enquire for the same please click here.`
                             </a>
 
                             <a href="tel:+918369667701" className="contact-button call-button">
-                                <div className="button-icon">
-                                    <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M11.052 13.4065C11.2299 13.4882 11.4303 13.5068 11.6202 13.4594C11.8101 13.412 11.9781 13.3013 12.0967 13.1455L12.4025 12.745C12.5629 12.5311 12.771 12.3575 13.0102 12.2379C13.2494 12.1183 13.5131 12.056 13.7805 12.056H16.3644C16.8212 12.056 17.2593 12.2375 17.5824 12.5605C17.9054 12.8836 18.0869 13.3217 18.0869 13.7786V16.3624C18.0869 16.8193 17.9054 17.2574 17.5824 17.5804C17.2593 17.9035 16.8212 18.085 16.3644 18.085C12.2527 18.085 8.30944 16.4516 5.40206 13.5442C2.49468 10.6368 0.861328 6.69359 0.861328 2.58193C0.861328 2.12508 1.04281 1.68694 1.36585 1.3639C1.6889 1.04086 2.12704 0.859375 2.58389 0.859375H5.16773C5.62458 0.859375 6.06272 1.04086 6.38576 1.3639C6.7088 1.68694 6.89028 2.12508 6.89028 2.58193V5.16577C6.89028 5.43319 6.82802 5.69694 6.70843 5.93612C6.58884 6.17531 6.4152 6.38337 6.20126 6.54382L5.79818 6.84613C5.64006 6.96686 5.52862 7.13861 5.48277 7.33219C5.43693 7.52578 5.45951 7.72926 5.54669 7.90809C6.72378 10.2989 8.65972 12.2324 11.052 13.4065Z" stroke="white" strokeWidth="1.72256" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                </div>
-                                <span className="button-text"><b>Call us:</b> +91 83696 67701</span>
+                                <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.052 13.4065C11.2299 13.4882 11.4303 13.5068 11.6202 13.4594C11.8101 13.412 11.9781 13.3013 12.0967 13.1455L12.4025 12.745C12.5629 12.5311 12.771 12.3575 13.0102 12.2379C13.2494 12.1183 13.5131 12.056 13.7805 12.056H16.3644C16.8212 12.056 17.2593 12.2375 17.5824 12.5605C17.9054 12.8836 18.0869 13.3217 18.0869 13.7786V16.3624C18.0869 16.8193 17.9054 17.2574 17.5824 17.5804C17.2593 17.9035 16.8212 18.085 16.3644 18.085C12.2527 18.085 8.30944 16.4516 5.40206 13.5442C2.49468 10.6368 0.861328 6.69359 0.861328 2.58193C0.861328 2.12508 1.04281 1.68694 1.36585 1.3639C1.6889 1.04086 2.12704 0.859375 2.58389 0.859375H5.16773C5.62458 0.859375 6.06272 1.04086 6.38576 1.3639C6.7088 1.68694 6.89028 2.12508 6.89028 2.58193V5.16577C6.89028 5.43319 6.82802 5.69694 6.70843 5.93612C6.58884 6.17531 6.4152 6.38337 6.20126 6.54382L5.79818 6.84613C5.64006 6.96686 5.52862 7.13861 5.48277 7.33219C5.43693 7.52578 5.45951 7.72926 5.54669 7.90809C6.72378 10.2989 8.65972 12.2324 11.052 13.4065Z" stroke="white" stroke-width="1.72256" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Call us: +918369667701
                             </a>
 
                             <a href="mailto:info@theyogainstitute.org" className="contact-button email-button">

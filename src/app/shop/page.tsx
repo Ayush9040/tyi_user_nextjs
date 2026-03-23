@@ -372,7 +372,7 @@ const ProductCard = (props: ProductCardProps) => {
                                 width={18}
                                 height={16}
                                 className={styles.cartIconDefault}
-                                style={{ opacity: isSelected ? 1 : 0.35 }}
+                                style={{ opacity: 0.4 }}
                             />
                         </span>
                         <span className={styles.btnTextCart}>
@@ -481,7 +481,7 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
                             width={14}
                             height={14}
                             className={styles.cartIcon}
-                            style={{ opacity: isSelected ? 1 : 0.35 }}
+                            style={{ opacity: 0.4 }}
                         />
                         <span className={`${styles.btnText} ${isInCart ? styles.btnTextActive : ''}`}>
                             {isInCart ? 'Go Cart' : 'Add Cart'}
@@ -526,6 +526,22 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
     const [itemsPerView, setItemsPerView] = useState(1);
     const [numDots, setNumDots] = useState(relatedProducts.length);
     const [isAdding, setIsAdding] = useState(false);
+    const [showMore, setShowMore] = useState(false);
+
+    const leftDetails = [
+        { key: "Color", value: "Black" },
+        { key: "Length", value: "Full Length" },
+        { key: "Package Contains", value: "1 T Shirt" },
+        { key: "Fabric", value: "Polyester / Cotton Blend" }
+    ];
+
+    const rightDetails = [
+        { key: "Wash Care", value: "Machine Wash" },
+        { key: "Product Code", value: "7026593302" },
+        { key: "Pattern", value: "Printed / Solid" },
+        { key: "Fit", value: "Regular Fit" }, 
+        { key: "Occasion", value: "Casual" } 
+    ];
 
     useEffect(() => {
         const update = () => {
@@ -747,6 +763,42 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                         </div>
                     </div>
 
+                    {/* Product Details Section */}
+                    <div className={styles.productDetailsContainer}>
+                        <div className={styles.detailsGrid}>
+                            {/* Left Column */}
+                            <div className={styles.detailsColumn}>
+                                {leftDetails.map((item, index) => (
+                                    <div key={index} className={styles.detailItem}>
+                                        <span className={styles.detailKey}>{item.key}:</span>{" "}
+                                        <span className={styles.detailValue}>{item.value}</span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Right Column */}
+                            <div className={styles.detailsColumn}>
+                                {(showMore ? rightDetails : rightDetails.slice(0, 2)).map(
+                                    (item, index) => (
+                                        <div key={index} className={styles.detailItem}>
+                                            <span className={styles.detailKey}>{item.key}:</span>{" "}
+                                            <span className={styles.detailValue}>{item.value}</span>
+                                        </div>
+                                    )
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Toggle Button */}
+                        <p
+                            className={styles.toggle}
+                            onClick={() => setShowMore(!showMore)}
+                            style={{ cursor: "pointer", color: "red", marginTop: '8px', fontWeight: '500' }}
+                        >
+                            {showMore ? "View Less" : "View More"}
+                        </p>
+                    </div>
+
                     <div className={styles.quantityActionsRow}>
                         <div className={styles.quantityPicker}>
                             <button className={`${styles.qtyBtn} ${styles.minus}`} onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</button>
@@ -788,7 +840,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                     alt="" 
                                     width={18} 
                                     height={18} 
-                                    style={{ opacity: isOptionsSelected ? 1 : 0.4 }}
+                                    style={{ opacity: 0.4 }}
                                 />
                                 <span>
                                     Add Cart
@@ -1203,7 +1255,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                 alt=""
                                 width={18}
                                 height={18}
-                                style={{ opacity: isOptionsSelected ? 1 : 0.4 }}
+                                style={{ opacity: 0.4 }}
                             />
                             <span>
                                 Add Cart
@@ -1274,7 +1326,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                                     addToCart({ ...p, variantId: vid });
                                                 }}
                                             >
-                                                <Image src={cartItems.some((item: any) => item.id === p.id) ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} />
+                                                <Image src={cartItems.some((item: any) => item.id === p.id) ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} style={{ opacity: 0.4 }} />
                                                 <span className={cartItems.some((item: any) => item.id === p.id) ? styles.btnRelatedAddTextActive : ''}>
                                                     {cartItems.some((item: any) => item.id === p.id) ? 'Go Cart' : 'Add Cart'}
                                                 </span>
