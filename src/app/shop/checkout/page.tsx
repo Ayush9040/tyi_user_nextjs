@@ -77,9 +77,15 @@ const CheckoutPage = () => {
         setBilling(prev => ({ ...prev, [name]: value }));
     };
 
+    const parsePrice = (price: string | number): number => {
+        if (typeof price === 'number') return price;
+        const stringPrice = String(price);
+        const match = stringPrice.replace(/[₹,]/g, '').match(/[\d.]+/);
+        return match ? parseFloat(match[0]) : 0;
+    };
+
     const subtotal = cartItems.reduce((sum, item) => {
-        const price = parseFloat(String(item.price).replace(/[₹,]/g, '')) || 0;
-        return sum + price * item.quantity;
+        return sum + parsePrice(item.price) * (item.quantity);
     }, 0);
 
     const handlePlaceOrder = async () => {
@@ -265,7 +271,7 @@ const CheckoutPage = () => {
 
                                 <div className={styles.orderItemsList}>
                                     {cartItems.map(item => {
-                                        const price = parseFloat(String(item.price).replace(/[₹,]/g, '')) || 0;
+                                        const price = parsePrice(item.price);
                                         return (
                                             <div key={item.id} className={styles.orderItemRow}>
                                                 <div className={styles.itemImageWrapper}>
@@ -296,7 +302,7 @@ const CheckoutPage = () => {
                                                 <button
                                                     type="button"
                                                     className={styles.removeIcon}
-                                                    onClick={() => removeFromCart(item.id)}
+                                                    onClick={() => removeFromCart(item)}
                                                     aria-label="Remove item from order"
                                                 >
                                                     <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
