@@ -7,9 +7,9 @@ const BASE_URL = 'https://tyi-test.theyogainstitute.org/v2/ecom-api/v1/cart';
 export const getAuthToken = () => {
   if (typeof window === 'undefined') return null;
   // Prioritize accessToken as per requirements
-  return localStorage.getItem('accessToken') || 
-         localStorage.getItem('authorizationToken') || 
-         localStorage.getItem('AuthorizationToken');
+  return localStorage.getItem('accessToken') ||
+    localStorage.getItem('authorizationToken') ||
+    localStorage.getItem('AuthorizationToken');
 };
 
 // Create axios instance

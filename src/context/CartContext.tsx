@@ -1,5 +1,5 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode, useMemo, useCallback } from 'react';
 import { toast } from 'react-hot-toast';
 
 export interface CartItem {
@@ -17,15 +17,102 @@ export interface CartItem {
 
 interface CartContextType {
     cartItems: CartItem[];
-    addToCart: (item: any, quantity?: number) => void;
-    removeFromCart: (id: number | string) => void;
-    updateQuantity: (id: number | string, quantity: number) => void;
+    addToCart: (item: any, quantity?: number) => Promise<void>;
+    removeFromCart: (item: any) => Promise<void>;
+    updateQuantity: (item: any, quantity: number) => Promise<void>;
     clearCart: () => void;
-    cartCount: number;
-    cartTotal: number;
+    cartCount: number; // For Total Quantity
+    cartTotal: number; // Subtotal
+    shippingAmount: number;
+    grandTotal: number;
+    totalQty: number; // Sum of all quantities
     cartId: string | null;
     isSyncing: boolean;
 }
+
+/** 
+ * REQUIREMENT 8: mapCartItems function 
+ * Handles Case A (Variant) and Case B (No variant)
+ */
+const mapCartItems = (items: any[]): CartItem[] => {
+    return (items || []).map((apiItem: any) => {
+        const p = apiItem.productId;
+        const v = apiItem.productVariantId;
+        
+        // Pick the correct variant if missing but variants exist (Requirement 2)
+        let resolvedVariant = v;
+        
+        // If v is a string ID, try to find the full variant object in p.variants
+        if (typeof v === 'string' && p?.variants) {
+            resolvedVariant = p.variants.find((vr: any) => vr._id === v || vr.id === v) || v;
+        }
+        
+        if (!v && p?.variants?.length > 0) {
+            resolvedVariant = p.variants[0];
+        }
+
+        // REQUIREMENT 1 & 7 & 9: Price Handling
+        let price = 0;
+        if (resolvedVariant && typeof resolvedVariant === 'object') {
+            price = resolvedVariant.prices?.INR?.priceAfterDiscount || resolvedVariant.price || p?.price || 0;
+        } else {
+            price = p?.price || 0;
+        }
+
+        // Final fallback if price is still 0 (e.g. priceAfterDiscount was literally 0)
+        if (!price || price === 0) {
+             const variantObj = (typeof resolvedVariant === 'object' ? resolvedVariant : null);
+             price = variantObj?.price || p?.price || 0;
+        }
+
+        const q = Number(apiItem.quantity || (apiItem as any).qty || 1);
+        const itemPrice = apiItem.price || p?.prices?.INR?.priceAfterDiscount || p?.prices?.INR?.price || 0;
+        const vId = resolvedVariant?._id || resolvedVariant?.id || resolvedVariant;
+        
+        return {
+            id: String(p?._id || p?.id || p),
+            variantId: vId ? String(vId) : undefined,
+            title: p?.name || p?.title || 'Product',
+            price: itemPrice,
+            image: apiItem.image || p?.productThumbnail || (p?.productImage && p.productImage[0]) || '',
+            quantity: q,
+            size: apiItem.size || resolvedVariant?.attributes?.size,
+            color: apiItem.color || resolvedVariant?.attributes?.color,
+            category: p?.category,
+            type: p?.type
+        };
+    });
+};
+
+/** 
+ * REQUIREMENT 8: calculateCartTotals 
+ * REQUIREMENT 5: Recalculate totalQty
+ */
+const calculateCartTotals = (items: CartItem[], shipping: number = 0) => {
+    const subtotal = items.reduce((sum, item) => {
+        const p = typeof item.price === 'number' ? item.price : parseFloat(String(item.price).replace(/[₹,]/g, '')) || 0;
+        return sum + (p * (Number(item.quantity) || 0));
+    }, 0);
+    
+    const totalQty = items.reduce((sum, item) => {
+        const q = Number(item.quantity || (item as any).qty || 0);
+        return sum + (isNaN(q) ? 0 : q);
+    }, 0);
+    const grandTotal = subtotal + (Number(shipping) || 0);
+
+    console.log("[CartContext] Totals Recalculated:", { 
+        uniqueProducts: items.length, 
+        totalUnits: totalQty, 
+        subtotal 
+    });
+
+    return {
+        subtotal,
+        totalQty,
+        shipping,
+        grandTotal
+    };
+};
 
 import { getActiveCart, createCart, updateCart, getAuthToken, CartItemPayload } from '@/services/cartApi';
 import { useRouter, usePathname } from 'next/navigation';
@@ -38,6 +125,32 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [cartId, setCartId] = useState<string | null>(null);
     const [isSyncing, setIsSyncing] = useState(false);
+    const [shippingAmount, setShippingAmount] = useState(0);
+
+    const getItemKey = (item: any) => {
+        // Robustly handle both API models (_id) and local CartItem (id)
+        const id = String(item?.id || item?._id || (typeof item === 'string' ? item : ''));
+        const vId = String(item?.variantId || item?.productVariantId || '');
+        return `${id}-${vId}-${item.size || ''}-${item.color || ''}`;
+    };
+
+    const groupItems = (items: CartItem[]): CartItem[] => {
+        const itemMap = new Map<string, CartItem>();
+        items.forEach(item => {
+            const key = getItemKey(item);
+            const existing = itemMap.get(key);
+            if (existing) {
+                // Return a new object to avoid mutating state references
+                itemMap.set(key, { 
+                    ...existing, 
+                    quantity: Number(existing.quantity) + Number(item.quantity) 
+                });
+            } else {
+                itemMap.set(key, { ...item });
+            }
+        });
+        return Array.from(itemMap.values());
+    };
 
     const ensureAuth = () => {
         const token = getAuthToken();
@@ -53,10 +166,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     useEffect(() => {
         const savedCart = localStorage.getItem('tyi-cart');
         const savedCartId = localStorage.getItem('tyi-cart-id');
-        
+
         if (savedCart) {
             try {
-                setCartItems(JSON.parse(savedCart));
+                const parsed = JSON.parse(savedCart);
+                setCartItems(groupItems(Array.isArray(parsed) ? parsed : []));
             } catch (e) {
                 console.error("Failed to parse cart from localStorage", e);
             }
@@ -73,8 +187,19 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
                     if (apiCart) {
                         setCartId(apiCart._id);
                         localStorage.setItem('tyi-cart-id', apiCart._id);
-                        // If we have items in API, we might want to sync them? 
-                        // For now, let's just ensure we have the ID.
+                        
+                        // REQUIREMENT: Handle shipping amount from API
+                        if ((apiCart as any).shippingAmount !== undefined) {
+                            setShippingAmount(Number((apiCart as any).shippingAmount));
+                        }
+
+                        if (Array.isArray(apiCart.items)) {
+                            const mappedItems = mapCartItems(apiCart.items);
+                            const sanitized = groupItems(mappedItems);
+                            setCartItems(sanitized);
+                        } else if (!apiCart.items) {
+                            setCartItems([]);
+                        }
                     }
                 } catch (err: any) {
                     if (err.response?.status === 401) {
@@ -86,7 +211,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             }
         };
         fetchApiCart();
-    }, [pathname]); // Re-run on navigation to catch login redirects
+    }, []); // Run only once on mount
 
     // Save cart to localStorage whenever it changes
     useEffect(() => {
@@ -108,120 +233,129 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
                 quantity: item.quantity
             }));
 
-            console.log("Cart Syncing Payload:", payloads);
-
-            // 4. Add To Cart Flow (Strict Implementation)
-            // Step 1: Call GET /cart/activeCart to check if a cart exists.
             let currentCart = await getActiveCart();
-            console.log("Current Active Cart:", currentCart);
-            
             if (!currentCart) {
-                console.log("Creating new cart...");
-                // Step 2: If cart does not exist -> call POST /cart (Create Cart).
+                if (payloads.length === 0) return;
                 const newCart = await createCart(payloads);
-                console.log("New Cart Created:", newCart);
                 setCartId(newCart._id);
+                if ((newCart as any).shippingAmount !== undefined) {
+                    setShippingAmount(Number((newCart as any).shippingAmount));
+                }
             } else {
-                console.log("Updating existing cart:", currentCart._id);
-                // Step 3: If cart exists -> call PUT /cart/{cartId} (Update Cart).
                 const updatedCart = await updateCart(currentCart._id, payloads);
-                console.log("Cart Updated:", updatedCart);
                 setCartId(updatedCart._id);
+                if ((updatedCart as any).shippingAmount !== undefined) {
+                    setShippingAmount(Number((updatedCart as any).shippingAmount));
+                }
             }
         } catch (err: any) {
             console.error("Sync to API failed", err);
-            if (err.response) {
-                console.error("Error Response Data:", err.response.data);
-                console.error("Error Status:", err.response.status);
-            }
         } finally {
             setIsSyncing(false);
         }
     };
 
+    // Auto-sync cartItems to API when they change (debounced)
+    useEffect(() => {
+        // Skip first render (initial load handles it)
+        const savedCart = localStorage.getItem('tyi-cart');
+        if (!savedCart) return;
+
+        const timer = setTimeout(() => {
+            syncToApi(cartItems);
+        }, 800);
+
+        return () => clearTimeout(timer);
+    }, [cartItems]);
+
     const parsePrice = (price: string | number): number => {
         if (typeof price === 'number') return price;
-        // Remove currency symbols and commas
-        const cleaned = price.replace(/[₹,]/g, '').trim();
-        return parseFloat(cleaned) || 0;
+        const stringPrice = String(price);
+        // Extracts the first numeric sequence (including dots)
+        const match = stringPrice.replace(/[₹,]/g, '').match(/[\d.]+/);
+        return match ? parseFloat(match[0]) : 0;
     };
 
     const addToCart = async (product: any, quantity: number = 1) => {
-        // 1. Login Check
         if (!ensureAuth()) return;
 
+        console.log("[CartContext] Adding to cart:", product.title, "Qty:", quantity);
+
+        const key = getItemKey(product);
+        const existingItem = cartItems.find(item => getItemKey(item) === key);
+        
+        if (existingItem) {
+            const currentQty = Number(existingItem.quantity || (existingItem as any).qty || 1);
+            const addedQty = Number(quantity || 1);
+            const newQty = currentQty + addedQty;
+            
+            console.log(`[CartContext] Incrementing qty for ${product.title}: ${currentQty} + ${addedQty} = ${newQty}`);
+            toast.success('Quantity updated in cart');
+            return updateQuantity(existingItem, newQty);
+        }
+
+        const newItem: CartItem = {
+            id: String(product.id || product._id),
+            variantId: product.variantId ? String(product.variantId) : undefined,
+            title: product.title,
+            price: product.price,
+            image: product.image,
+            quantity: Number(quantity) || 1,
+            size: product.size,
+            color: product.color,
+            category: product.category,
+            type: product.type
+        };
+
         setCartItems(prev => {
-            const existingItem = prev.find(
-                item =>
-                    item.id === product.id &&
-                    item.variantId === product.variantId && // Include variantId in comparison
-                    item.size === product.size &&
-                    item.color === product.color
-            );
-            
-            let newItems;
-            if (existingItem) {
-                newItems = prev.map(item =>
-                    item.id === product.id &&
-                        item.variantId === product.variantId &&
-                        item.size === product.size &&
-                        item.color === product.color
-                        ? { ...item, quantity: item.quantity + quantity }
-                        : item
-                );
-            } else {
-                toast.success('Product added to cart', { id: 'cart-add' });
-                newItems = [...prev, {
-                    id: product.id,
-                    variantId: product.variantId,
-                    title: product.title,
-                    price: product.price,
-                    image: product.image,
-                    category: product.category,
-                    type: product.type,
-                    size: product.size,
-                    color: product.color,
-                    quantity: quantity
-                }];
-            }
-            
-            // Trigger sync
-            syncToApi(newItems);
-            return newItems;
+            const grouped = groupItems(prev);
+            return [...grouped, newItem];
         });
+        toast.success('Product added to cart');
     };
 
-    const removeFromCart = (id: number | string) => {
+    const removeFromCart = async (product: any) => {
         if (!ensureAuth()) return;
-        
+
         setCartItems(prev => {
-            const newItems = prev.filter(item => item.id !== id);
-            syncToApi(newItems);
-            return newItems;
+            const key = getItemKey(product);
+            return prev.filter(item => getItemKey(item) !== key);
         });
         toast.error('Item removed from cart', { id: 'cart-remove' });
     };
 
-    const updateQuantity = (id: number | string, quantity: number) => {
+    const updateQuantity = async (product: any, quantity: number) => {
         if (!ensureAuth()) return;
         if (quantity < 1) return;
-        
+
+        console.log("[CartContext] Updating quantity for:", product.title, "to:", quantity);
+
         setCartItems(prev => {
-            const newItems = prev.map(item =>
-                item.id === id ? { ...item, quantity } : item
+            const grouped = groupItems(prev);
+            const key = getItemKey(product);
+            return grouped.map(item =>
+                getItemKey(item) === key
+                    ? { ...item, quantity: Number(quantity) }
+                    : item
             );
-            syncToApi(newItems);
-            return newItems;
         });
         toast.success('Cart updated successfully', { id: 'cart-update' });
     };
 
     const clearCart = () => {
         setCartItems([]);
+        if (cartId) {
+            updateCart(cartId, []);
+        }
     };
 
-    const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-    const cartTotal = cartItems.reduce((sum, item) => sum + (parsePrice(item.price) * item.quantity), 0);
+    const totals = useMemo(() => {
+        const results = calculateCartTotals(cartItems, shippingAmount);
+        console.log("[CartContext] Recalculated totals:", results, "for", cartItems.length, "items");
+        return results;
+    }, [cartItems, shippingAmount]);
+
+    const { subtotal, totalQty, grandTotal } = totals;
 
     return (
         <CartContext.Provider value={{
@@ -230,8 +364,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             removeFromCart,
             updateQuantity,
             clearCart,
-            cartCount,
-            cartTotal,
+            cartCount: cartItems.length, // REQUIREMENT: Mismatch fix (Show unique products)
+            totalQty, // Total units for calculation
+            cartTotal: subtotal,
+            shippingAmount,
+            grandTotal,
             cartId,
             isSyncing
         }}>

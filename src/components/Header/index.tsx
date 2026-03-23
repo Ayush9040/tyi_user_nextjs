@@ -226,7 +226,7 @@ const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
 const DISABLED_HREF = '#'
 
 const SmartLink = ({
-  href, // kept for compatibility but ignored
+  href,
   children,
   className,
 }: {
@@ -234,7 +234,7 @@ const SmartLink = ({
   className?: string
   children: ReactNode
 }) => (
-  <Link className={className} href={DISABLED_HREF}>
+  <Link className={className} href={href}>
     {children}
   </Link>
 )
@@ -243,8 +243,9 @@ import { useCart } from '@/context/CartContext';
 
 const QuickLinksRow = ({ className }: { className?: string }) => {
   const pathname = usePathname();
-  const isShop = pathname?.startsWith('/shop') || pathname === '/shop' || pathname?.startsWith('/yogaretreat');
   const { cartCount } = useCart();
+  const isShopOrHome = pathname === '/' || pathname?.startsWith('/shop') || pathname?.startsWith('/yogaretreat');
+
 
   return (
     <div className={className ? `tyi-header-quick-links ${className}` : 'tyi-header-quick-links'}>
@@ -254,7 +255,7 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
           <span>{item.label}</span>
         </SmartLink>
       ))}
-      {isShop && (
+      {isShopOrHome && (
         <Link href="/shop/cart" className="tyi-header-cart-link">
           <div className="tyi-header-cart-icon-wrapper">
             <Image

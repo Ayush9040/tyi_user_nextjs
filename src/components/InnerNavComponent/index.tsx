@@ -20,6 +20,7 @@ import {
   CartBlack,
   CartWhite,
 } from '@/assets/icons/icon';
+import { useCart } from '@/context/CartContext';
 
 interface MenuItem {
   title: string;
@@ -43,38 +44,26 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
   const [nav, setNav] = useState(false);
   const [dropdown, setDropdown] = useState(false);
   const [bold, setBold] = useState(0);
-  const [cartItems, setCartItems] = useState(0);
   const [showSearch, setShowSearch] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userName, setUserName] = useState('');
 
-  // Mock cart data - replace with actual cart state
-  const cart: any[] = [];
-  const hasItems = cart && cart.length > 0;
+  const { cartCount } = useCart();
+  const hasItems = cartCount > 0;
 
   const truncatedName = userName && userName.length > 10
     ? `${userName.slice(0, 12)}...`
     : userName;
 
-  const getTotal = () => {
-    if (cart?.length === 0) return 0;
-    let sum = 0;
-    cart?.forEach(item => {
-      sum += item.quantity;
-    });
-    return sum;
-  };
+  const isNutriDietLanding = pathname.includes("/nutri-diet");
 
   useEffect(() => {
-    setCartItems(getTotal());
     if (pathname === '/media/video-gallery') {
       setBold(1);
     } else {
       setBold(0);
     }
-  }, [cart, pathname]);
-
-  const isNutriDietLanding = pathname.includes("/nutri-diet");
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname === '/blogs') {
@@ -84,7 +73,19 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
     }
   }, [pathname]);
 
-  // Icons are now imported from public/icons/icon.js
+  useEffect(() => {
+    // Basic auth check for UI
+    const userData = localStorage.getItem('userData');
+    if (userData) {
+      try {
+        const parsed = JSON.parse(userData);
+        setIsLoggedIn(true);
+        setUserName(parsed.firstName || parsed.name || 'User');
+      } catch (e) {
+        console.error("Failed to parse user data", e);
+      }
+    }
+  }, []);
 
   const handleLogout = async () => {
     localStorage.removeItem('authorizationToken');
@@ -113,11 +114,6 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
             {isNutriDietLanding && (
               <div className='nutri_diet_nav_modify'>
                 <Link href="/">
-                  {/* {abc.color === 'orange'
-                    ? <legacy1 />
-                    : abc.color === 'black'
-                      ? <MainLogo1 />
-                      : <MainLogo />} */}
                   {abc.color === 'black'
                     ? MainLogo1
                     : MainLogo}
@@ -137,16 +133,11 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
 
             <Link className='mobile-search mobile-cart' style={{ marginLeft: '15px' }} href='/shop/cart'>
               {abc.color === 'orange' ? Cart : abc.color === 'white' ? CartWhite : CartBlack}
-              <span style={{ color: '#CA4625' }} className='cart-count'>{cartItems}</span>
+              <span style={{ color: '#CA4625' }} className='cart-count'>{cartCount}</span>
             </Link>
 
             {!isNutriDietLanding && (
               <Link href="/">
-                {/* {abc.color === 'orange'
-                  ? <legacy1 />
-                  : abc.color === 'black'
-                    ? <MainLogo1 />
-                    : <MainLogo />} */}
                 {abc.color === 'black'
                   ? MainLogo1
                   : MainLogo}
@@ -185,7 +176,7 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
             {hasItems && (
               <Link href='/shop/cart'>
                 {abc.color === 'orange' ? Cart : abc.color === 'white' ? CartWhite : CartBlack}
-                <span style={{ color: '#CA4625' }} className='cart-count'>{cartItems}</span>
+                <span style={{ color: '#CA4625' }} className='cart-count'>{cartCount}</span>
               </Link>
             )}
 
@@ -282,7 +273,10 @@ const InnerNavComponent = ({ abc }: InnerNavComponentProps) => {
           }}
         >
           {/* MegaMenu component would go here */}
-          <div>MegaMenu</div>
+          <div style={{ background: 'white', padding: '20px' }}>
+             <button onClick={() => setNav(false)}>Close Menu</button>
+             <div>MegaMenu Content</div>
+          </div>
         </div>
       )}
     </>
