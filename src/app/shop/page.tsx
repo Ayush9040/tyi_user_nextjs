@@ -75,9 +75,9 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
         const firstCard = el.firstElementChild as HTMLElement;
         if (!firstCard) return;
 
-        const cardWidth = firstCard.offsetWidth + 23;
+        const cardWidth = firstCard.offsetWidth + 16;
         const idx = Math.round(el.scrollLeft / (cardWidth * itemsPerView));
-        const newIdx = Math.round(el.scrollLeft / cardWidth); // per-item index for dots if ipv is 1
+        const newIdx = Math.max(0, Math.min(idx, numDots - 1));
         if (newIdx !== activeIdx) setActiveIdx(newIdx);
     }, [numDots, activeIdx, itemsPerView]);
 
@@ -94,7 +94,7 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
         const firstCard = el.firstElementChild as HTMLElement;
         if (!firstCard) return;
 
-        const cardWidth = firstCard.offsetWidth + 23;
+        const cardWidth = firstCard.offsetWidth + 16;
         el.scrollTo({ left: idx * cardWidth * itemsPerView, behavior: 'smooth' });
         setActiveIdx(idx);
     };
@@ -139,14 +139,14 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
 
     useEffect(() => {
         const update = () => {
-            const width = window.innerWidth;
-            let ipv = 1;
-            if (width > 1100) ipv = 4; // grid is 4 columns on desktop
-            else if (width > 768) ipv = 2; // tablet
-            else ipv = 1; // mobile
-
-            setItemsPerView(ipv);
-            setNumDots(Math.ceil(products.length / ipv));
+            const isTablet = window.innerWidth > 768 && window.innerWidth <= 1100;
+            if (isTablet && products.length > 1) {
+                setItemsPerView(Math.ceil(products.length / 2));
+                setNumDots(2);
+            } else {
+                setItemsPerView(1);
+                setNumDots(products.length);
+            }
         };
         update();
         window.addEventListener('resize', update);
@@ -359,7 +359,7 @@ const ProductCard = (props: ProductCardProps) => {
                 </div>
             </div>
 
-            <div className={styles.productActionsArea} style={{ paddingTop: '10px', paddingBottom: '24px' }}>
+            <div className={styles.productActionsArea} style={{ paddingTop: '10px' }}>
                 <div className={styles.productActions}>
                     <button
                         className={`${styles.cardBtnCart} ${isSelected ? styles.cardBtnCartSelected : styles.cardBtnCartInactive} ${isInCart ? styles.cardBtnCartActive : ''}`}
@@ -747,30 +747,6 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                         </div>
                     </div>
 
-                    {/* Product Details Section - FIGMA SPEC (Moved) */}
-                    <div className={styles.productDetailsContainer}>
-                        <div className={styles.productDetailsInner}>
-                            <h2 className={styles.detailsHeading}>Product Details</h2>
-                            
-                            <div className={styles.detailsGrid}>
-                                <div className={styles.detailsColumn}>
-                                    <div className={styles.detailItem}><span className={styles.detailKey}>Color:</span> <span className={styles.detailValue}>Black</span></div>
-                                    <div className={styles.detailItem}><span className={styles.detailKey}>Length:</span> <span className={styles.detailValue}>Full Length</span></div>
-                                    <div className={styles.detailItem}><span className={styles.detailKey}>Package Contains:</span> <span className={styles.detailValue}>1 T Shirt</span></div>
-                                    <div className={styles.detailItem}><span className={styles.detailKey}>Fabric:</span> <span className={styles.detailValue}>Polyester / Cotton Blend</span></div>
-                                </div>
-                                <div className={styles.detailsColumn}>
-                                    <div className={styles.detailItem}><span className={styles.detailKey}>Wash Care:</span> <span className={styles.detailValue}>Machine Wash</span></div>
-                                    <div className={styles.detailItem}><span className={styles.detailKey}>Fabric:</span> <span className={styles.detailValue}>Polyester</span></div>
-                                    <div className={styles.detailItem}><span className={styles.detailKey}>Product Code:</span> <span className={styles.detailValue}>7026593302</span></div>
-                                    <div className={styles.detailItem}><span className={styles.detailKey}>Pattern:</span> <span className={styles.detailValue}>Printed / Solid</span></div>
-                                </div>
-                            </div>
-
-                            <button className={styles.viewMoreCta}>View less</button>
-                        </div>
-                    </div>
-
                     <div className={styles.quantityActionsRow}>
                         <div className={styles.quantityPicker}>
                             <button className={`${styles.qtyBtn} ${styles.minus}`} onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</button>
@@ -815,7 +791,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                     style={{ opacity: isOptionsSelected ? 1 : 0.4 }}
                                 />
                                 <span>
-                                    Add
+                                    Add Cart
                                 </span>
 
                             </button>
@@ -913,8 +889,8 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                                     width={18}
                                                     height={18}
                                                 />
-                                                <span>
-                                                    {isRpInCart ? 'Go Cart' : 'Add'}
+                                                <span className={isRpInCart ? styles.btnRelatedAddTextActive : ''}>
+                                                    {isRpInCart ? 'Go Cart' : 'Add Cart'}
                                                 </span>
                                             </button>
                                             <button
@@ -1230,7 +1206,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                 style={{ opacity: isOptionsSelected ? 1 : 0.4 }}
                             />
                             <span>
-                                Add
+                                Add Cart
                             </span>
                         </button>
                         <button
@@ -1299,8 +1275,8 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                                 }}
                                             >
                                                 <Image src={cartItems.some((item: any) => item.id === p.id) ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} />
-                                                <span>
-                                                    {cartItems.some((item: any) => item.id === p.id) ? 'Go Cart' : 'Add'}
+                                                <span className={cartItems.some((item: any) => item.id === p.id) ? styles.btnRelatedAddTextActive : ''}>
+                                                    {cartItems.some((item: any) => item.id === p.id) ? 'Go Cart' : 'Add Cart'}
                                                 </span>
                                             </button>
                                             <button
