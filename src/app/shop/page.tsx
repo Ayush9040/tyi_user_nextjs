@@ -1504,6 +1504,8 @@ const ShopPage = () => {
         return map;
     }, [allProducts]);
 
+    const filterSectionRef = useRef<HTMLDivElement>(null);
+
     // Step 4 & 6: Handle category selection — API call on every click
     const handleCategoryClick = useCallback(async (cat: string) => {
         setActiveCategory(cat);
@@ -1512,6 +1514,11 @@ const ShopPage = () => {
         setError(null);
         setPage(1);
         setHasMore(true);
+
+        // Scroll to the filter section so results are visible
+        if (filterSectionRef.current) {
+            filterSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
 
         try {
             if (cat === 'All Products') {
@@ -1858,7 +1865,7 @@ const ShopPage = () => {
                 ) : (
                     <section className={styles.tShirtViewWrapper}>
                         <div className={styles.tShirtContent}>
-                            <div className={styles.shopFilterSection}>
+                            <div className={styles.shopFilterSection} ref={filterSectionRef}>
                                 <div className={styles.shopUnifiedFilterRow}>
                                     {/* Search bar — left */}
                                     <div className={styles.shopSearchContainer}>

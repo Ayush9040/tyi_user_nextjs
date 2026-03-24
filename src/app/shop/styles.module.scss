@@ -1267,28 +1267,33 @@
 .productCard {
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
-    border-radius: 10px;
-    width: 100%; // Fill grid cell
-    height: 100% !important;
-    min-height: 600px; // Standardized taller baseline
+    border-radius: 16px;
+    width: 100%; 
+    max-width: 411px;
+    height: 570px !important;
     display: flex;
     flex-direction: column;
-    overflow: visible; // Prevent cropping
-    flex-grow: 1; // Stretch to fill
+    overflow: visible;
+    flex-grow: 1;
     transition: all 0.3s ease;
-    padding: 0 14px 24px 14px; // Added left/right padding
+    padding: 16px;
+    gap: 18px;
     position: relative;
+    box-sizing: border-box;
 
     @media (max-width: 768px) {
         width: 343px; 
         max-width: calc(100vw - 32px);
         margin: 0 auto;
+        height: auto !important;
+        min-height: 500px;
+        padding: 12px;
+        gap: 12px;
     }
 
     @media (max-width: 375px) {
         width: 100%;
         max-width: calc(100vw - 32px);
-        padding: 0 10px 20px 10px;
     }
 }
 
@@ -1296,16 +1301,18 @@
     position: relative;
     width: 100%;
     height: 340px;
-    background: #E7E7E7; // Rectangle 34625723
+    background: #E7E7E7;
     padding: 20px;
     box-sizing: border-box;
+    border-radius: 12px;
+    flex-shrink: 0;
 
     @media (max-width: 768px) {
-        height: 375px;
+        height: 297px;
     }
 
     @media (max-width: 375px) {
-        height: 300px; // Scaled down height for small screens
+        height: 250px;
         padding: 12px;
     }
 }
@@ -1375,10 +1382,11 @@
 
 /* ── Info block ── */
 .productInfo {
-    padding: 14px; // Left: 14px, Top: 454px
+    padding: 0; 
     display: flex;
     flex-direction: column;
     gap: 16px;
+    width: 100%;
 }
 
 .productMeta {
@@ -1389,25 +1397,21 @@
 
 .productTitle {
     font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
-    font-size: 18px;
-    line-height: 24px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 22px;
     color: #000000;
     margin: 0;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
 
     @media (max-width: 768px) {
-        /* Figma: 18px 600 */
-        font-weight: 600;
-        font-size: 18px;
-        line-height: 24px;
-        white-space: normal;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        font-size: 16px;
+        line-height: 22px;
     }
 }
 
@@ -1423,6 +1427,7 @@
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    letter-spacing: -0.01em;
 }
 
 .productPriceRow {
@@ -1431,10 +1436,10 @@
     justify-content: space-between;
     align-items: center;
     padding: 0px;
-    gap: 81px;
-    width: 315px;
+    gap: 0;
+    width: 100%;
     height: 24px;
-    align-self: stretch;
+    margin-top: auto;
 }
 
 .productPrice {
@@ -1502,13 +1507,13 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 0 16px;
+    padding: 0 18px; // Figma says padding: 18px (probably all around, but 0 horizontal makes it center)
     gap: 8px;
     flex: 1;
     min-width: 0;
     flex-shrink: 1;
-    width: 230px;
-    height: 48px;
+    width: 182px;
+    height: 54px;
     font-size: 18px;
 
     @media (max-width: 1024px) {
@@ -1673,11 +1678,12 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 0 16px;
+    padding: 0 18px;
     flex: 1;
     min-width: 0;
     flex-shrink: 1;
-    height: 48px;
+    height: 54px;
+    width: 182px;
     font-size: 18px;
 
     background: #FFFFFF;
@@ -2931,33 +2937,33 @@
 .tShirtCard {
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
-    border-radius: 10px;
-    width: 100%; // Fill grid cell
-    height: 100% !important;
-    min-height: 600px; // Match standardized height
+    border-radius: 16px; // Updated from 10px
+    width: 100%; 
+    max-width: 411px;
+    height: 570px !important; // Match standardized height
     display: flex;
     flex-direction: column;
-    overflow: visible; // Prevent cropping
-    flex-grow: 1; // Stretch
+    overflow: visible;
+    flex-grow: 1;
     transition: all 0.3s ease;
-    padding: 0 14px 24px 14px;
+    padding: 16px; // Updated from 0 14px 24px 14px
+    gap: 18px; // Match Figma gap
     position: relative;
     box-sizing: border-box;
 
-    @media (max-width: 1100px) {
-        width: 300px;
-    }
-
     @media (max-width: 768px) {
-        width: 343px;
+        width: 343px; 
         max-width: calc(100vw - 32px);
         margin: 0 auto;
+        height: auto !important;
+        min-height: 500px;
+        padding: 12px;
+        gap: 12px;
     }
 
     @media (max-width: 375px) {
         width: 100%;
         max-width: calc(100vw - 32px);
-        padding: 0 10px 20px 10px;
     }
 }
 
@@ -3009,11 +3015,17 @@
 
 .cardTitle {
     font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
-    font-size: 18px;
-    line-height: 24px;
+    font-weight: 500; // Updated from 600
+    font-size: 16px; // Updated from 18px
+    line-height: 22px; // Updated from 24px
     color: #000000;
     margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
 }
 
 .cardDesc {
@@ -3023,6 +3035,12 @@
     line-height: 20px;
     color: #4E5566;
     margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    letter-spacing: -0.01em;
 }
 
 .cardPrice {
@@ -3047,8 +3065,7 @@
     align-items: center;
     justify-content: center;
     gap: 15px;
-    width: 315px;
-    max-width: 100%;
+    width: 100%;
     margin: 16px auto 0;
     box-sizing: border-box;
 
