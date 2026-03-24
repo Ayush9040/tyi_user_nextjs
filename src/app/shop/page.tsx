@@ -343,6 +343,11 @@ const ProductCard = (props: ProductCardProps) => {
                             <span className={styles.badgeText}>Best Selling</span>
                         </div>
                     )}
+                    {/* Rating Tag (Group 2147225218) */}
+                    <div className={styles.tagRating}>
+                        <div className={styles.tagStar}>★</div>
+                        <span className={styles.tagRatingVal}>4.3</span>
+                    </div>
                 </div>
 
                 <div className={styles.productInfo}>
@@ -353,7 +358,9 @@ const ProductCard = (props: ProductCardProps) => {
 
                     <div className={styles.productPriceRow}>
                         <span className={styles.productPrice}>
-                            {typeof price === 'number' ? `₹ ${price.toFixed(2)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price)}
+                             {price && Number(price) > 0 
+                                ? (typeof price === 'number' ? `₹ ${price.toFixed(0)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price))
+                                : "₹ 50"}
                         </span>
                     </div>
                 </div>
@@ -372,11 +379,10 @@ const ProductCard = (props: ProductCardProps) => {
                                 width={18}
                                 height={16}
                                 className={styles.cartIconDefault}
-                                style={{ opacity: 0.4 }}
                             />
                         </span>
                         <span className={styles.btnTextCart}>
-                            {isInCart ? 'Go Cart' : 'Add Cart'}
+                            {isInCart ? 'Go Cart' : 'Add'}
                         </span>
                     </button>
 
@@ -459,6 +465,11 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
                             <span className={styles.badgeText}>Best Selling</span>
                         </div>
                     )}
+                    {/* Rating Tag (Group 2147225218) */}
+                    <div className={styles.tagRating}>
+                        <div className={styles.tagStar}>★</div>
+                        <span className={styles.tagRatingVal}>4.3</span>
+                    </div>
                 </div>
                 <div className={styles.cardInfo}>
                     <div className={styles.cardTextContent}>
@@ -481,7 +492,6 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
                             width={14}
                             height={14}
                             className={styles.cartIcon}
-                            style={{ opacity: 0.4 }}
                         />
                         <span className={`${styles.btnText} ${isInCart ? styles.btnTextActive : ''}`}>
                             {isInCart ? 'Go Cart' : 'Add Cart'}
@@ -532,15 +542,28 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
         { key: "Color", value: "Black" },
         { key: "Length", value: "Full Length" },
         { key: "Package Contains", value: "1 T Shirt" },
+        { key: "Fabric", value: "Polyester / Cotton Blend" },
+        // Repeat
+        { key: "Color", value: "Black" },
+        { key: "Length", value: "Full Length" },
+        { key: "Package Contains", value: "1 T Shirt" },
         { key: "Fabric", value: "Polyester / Cotton Blend" }
     ];
 
     const rightDetails = [
         { key: "Wash Care", value: "Machine Wash" },
+        { key: "Fabric", value: "Polyester" },
         { key: "Product Code", value: "7026593302" },
         { key: "Pattern", value: "Printed / Solid" },
-        { key: "Fit", value: "Regular Fit" }, 
-        { key: "Occasion", value: "Casual" } 
+        // { key: "Fit", value: "Regular Fit" }, 
+        // { key: "Occasion", value: "Casual" },
+        // Repeat
+        { key: "Wash Care", value: "Machine Wash" },
+        { key: "Fabric", value: "Polyester" },
+        { key: "Product Code", value: "7026593302" },
+        { key: "Pattern", value: "Printed / Solid" }
+        // { key: "Fit", value: "Regular Fit" }, 
+        // { key: "Occasion", value: "Casual" } 
     ];
 
     useEffect(() => {
@@ -765,10 +788,11 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
 
                     {/* Product Details Section */}
                     <div className={styles.productDetailsContainer}>
+                        <h3 className={styles.productDetailsTitle}>Product Details</h3>
                         <div className={styles.detailsGrid}>
                             {/* Left Column */}
                             <div className={styles.detailsColumn}>
-                                {leftDetails.map((item, index) => (
+                                {(showMore ? leftDetails : leftDetails.slice(0, 4)).map((item, index) => (
                                     <div key={index} className={styles.detailItem}>
                                         <span className={styles.detailKey}>{item.key}:</span>{" "}
                                         <span className={styles.detailValue}>{item.value}</span>
@@ -778,7 +802,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
 
                             {/* Right Column */}
                             <div className={styles.detailsColumn}>
-                                {(showMore ? rightDetails : rightDetails.slice(0, 2)).map(
+                                {(showMore ? rightDetails : rightDetails.slice(0, 4)).map(
                                     (item, index) => (
                                         <div key={index} className={styles.detailItem}>
                                             <span className={styles.detailKey}>{item.key}:</span>{" "}
@@ -793,9 +817,8 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                         <p
                             className={styles.toggle}
                             onClick={() => setShowMore(!showMore)}
-                            style={{ cursor: "pointer", color: "red", marginTop: '8px', fontWeight: '500' }}
                         >
-                            {showMore ? "View Less" : "View More"}
+                            {showMore ? "View less" : "View more"}
                         </p>
                     </div>
 
@@ -1042,6 +1065,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
     const [itemsPerView, setItemsPerView] = useState(1);
     const [isAdding, setIsAdding] = useState(false);
     const [numDots, setNumDots] = useState(relatedProducts.length);
+    const [showMore, setShowMore] = useState(false);
 
     useEffect(() => {
         const update = () => {
@@ -1112,8 +1136,33 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
         { label: 'Publisher', value: 'The Yoga Institute', icon: '/assets/header/donate-icon.svg' },
     ];
 
+    const bookTechnicalSpecs = {
+        left: [
+            { key: "ASIN", value: "B0FJ8SCQPZ" },
+            { key: "Publication date", value: "July 20, 2026" },
+            { key: "Print Length", value: "200 Pages" },
+            { key: "Dimensions", value: "5.5 × 0.7 × 8.5 inches" },
+            // Repeat for intentional duplication
+            { key: "ASIN", value: "B0FJ8SCQPZ" },
+            { key: "Publication date", value: "July 20, 2026" },
+            { key: "Print Length", value: "200 Pages" },
+            { key: "Dimensions", value: "5.5 × 0.7 × 8.5 inches" }
+        ],
+        right: [
+            { key: "Publisher", value: "The Yoga Institute" },
+            { key: "Language", value: "English" },
+            { key: "Item Weight", value: "12.6 ounces" },
+            { key: "ISBN -13", value: "979-8293119592" },
+            // Repeat for intentional duplication
+            { key: "Publisher", value: "The Yoga Institute" },
+            { key: "Language", value: "English" },
+            { key: "Item Weight", value: "12.6 ounces" },
+            { key: "ISBN -13", value: "979-8293119592" }
+        ]
+    };
 
-    const isBook = product.type === 'book' || product.category === 'book';
+
+    const isBook = product.type === 'book' || product.category?.toLowerCase() === 'books' || product.category?.toLowerCase() === 'book' || product.type?.toLowerCase().includes('book');
     const isInCart = cartItems.some((item: any) => String(item.id) === String(product.id));
 
     const isOptionsSelected = true; // Generic products like books don't have variants to select
@@ -1182,24 +1231,48 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                     <div className={styles.bookUnderline} />
 
                     {isBook && (
-                        <div className={styles.productDetailsGrid}>
-                            <h2 className={styles.productDetailsTitle}>Product Details</h2>
-                            <div className={styles.detailsGrid}>
-                                {bookDetails.map((detail, idx) => (
-                                    <div key={idx} className={styles.detailCard}>
-                                        <div className={styles.detailCardInner}>
-                                            <span className={styles.detailLabel}>{detail.label}</span>
-                                            <div className={styles.detailContent}>
-                                                <div className={styles.detailIcon}>
-                                                    <Image src={detail.icon} alt="" width={24} height={24} style={{ filter: 'invert(48%) sepia(87%) saturate(1915%) hue-rotate(338deg) brightness(101%) contrast(101%)' }} />
+                        <>
+                            {/* Horizontal Spec Cards Row */}
+                            <div className={styles.productDetailsGrid}>
+                                <div className={styles.specCardsRow}>
+                                    {bookDetails.map((detail, idx) => (
+                                        <div key={idx} className={styles.detailCard}>
+                                            <div className={styles.detailCardInner}>
+                                                <span className={styles.detailLabel}>{detail.label}</span>
+                                                <div className={styles.detailContent}>
+                                                    <div className={styles.detailIcon}>
+                                                        <Image src={detail.icon} alt="" width={24} height={24} style={{ filter: 'invert(48%) sepia(87%) saturate(1915%) hue-rotate(338deg) brightness(101%) contrast(101%)' }} />
+                                                    </div>
+                                                    <span className={styles.detailValueSmall}>{detail.value}</span>
                                                 </div>
-                                                <span className={styles.detailValue}>{truncate(detail.value, 100)}</span>
                                             </div>
                                         </div>
-                                    </div>
-                                ))}
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+
+                            {/* Technical Details Box */}
+                            <div className={styles.productDetailsContainer}>
+                                <h3 className={`${styles.productDetailsTitle} ${styles.textCenter}`}>Product Details</h3>
+                                <div className={styles.detailsList}>
+                                    {/* Combined Centered List */}
+                                    {[...bookTechnicalSpecs.left, ...bookTechnicalSpecs.right]
+                                        .slice(0, showMore ? undefined : 8)
+                                        .map((item, index) => (
+                                            <div key={index} className={styles.detailItemCentered}>
+                                                <span className={styles.detailKey}>{item.key}:</span>{" "}
+                                                <span className={styles.detailValue}>{item.value}</span>
+                                            </div>
+                                        ))}
+                                </div>
+                                <p
+                                    className={`${styles.toggle} ${styles.textCenter} ${styles.w100}`}
+                                    onClick={() => setShowMore(!showMore)}
+                                >
+                                    {showMore ? "View less" : "View more"}
+                                </p>
+                            </div>
+                        </>
                     )}
 
                     {!isBook && (
@@ -1230,7 +1303,6 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                     <div className={styles.bookFinalActions}>
                         <button
                             className={`${styles.btnBookAction} ${styles.btnBookAdd} ${isOptionsSelected ? styles.btnBookAddSelected : styles.btnBookAddInactive}`}
-
                             disabled={!isOptionsSelected || isAdding}
                             onClick={async (e) => {
                                 e.preventDefault();
@@ -1255,7 +1327,6 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                 alt=""
                                 width={18}
                                 height={18}
-                                style={{ opacity: 0.4 }}
                             />
                             <span>
                                 Add Cart

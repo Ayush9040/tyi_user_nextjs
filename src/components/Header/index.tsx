@@ -262,7 +262,7 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
           </LinkComponent>
         );
       })}
-      {/* {isShop && (
+      {(pathname?.startsWith('/shop') || pathname?.startsWith('/yogaretreat')) && (
         <Link href="/shop/cart" className="tyi-header-cart-link">
           <div className="tyi-header-cart-icon-wrapper">
             <Image
@@ -271,10 +271,10 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
               width={24}
               height={24}
             />
-            <span className="tyi-header-cart-badge">{cartCount}</span>
+            {cartCount > 0 && <span className="tyi-header-cart-badge">{cartCount}</span>}
           </div>
         </Link>
-      )} */}
+      )}
     </div>
   )
 }
