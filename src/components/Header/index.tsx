@@ -303,7 +303,9 @@ const ActionButtons = ({ className }: { className?: string }) => {
     window.location.href = '/';
   };
 
-  const userName = user?.full_name || user?.name || "User";
+  const userName = user?.firstName 
+    ? `${user.firstName}${user.lastName ? ' ' + user.lastName : ''}`
+    : (user?.full_name || user?.name || "User");
 
   return (
     <div className={className ? `tyi-header-actions ${className}` : 'tyi-header-actions'}>

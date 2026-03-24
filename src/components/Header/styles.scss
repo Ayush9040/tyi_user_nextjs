@@ -453,7 +453,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(255, 99, 71, 0.03);
+    // background: rgba(255, 99, 71, 0.03);
     border-color: rgba(255, 99, 71, 0.8);
   }
 }
@@ -461,7 +461,7 @@ $font-family-primary: var(--font-inter), 'Inter';
 .tyi-header-profile-avatar-wrapper {
   width: 32px;
   height: 32px;
-  background: #FFF0ED; // Very light peach/pink circle
+  // background: #FFF0ED;
   border-radius: 50%;
   display: flex;
   align-items: center;
