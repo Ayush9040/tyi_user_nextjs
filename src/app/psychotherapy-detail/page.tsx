@@ -342,7 +342,7 @@ export default function PsychotherapyDetail() {
                                                     </svg>
                                                 </span>
                                                 <div className="text-content">
-                                                    <h4 className="module-title">Basic Module <span style={{ color: '#CC4625' }}>(Online)</span></h4>
+                                                    <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight:'700' }}>(Online)</span></h4>
                                                     <p className="module-name">Swadhyaya & Emo-Energy Reset</p>
                                                     <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
                                                     <p className="module-price">₹19,000 (standalone)</p>
@@ -448,7 +448,7 @@ export default function PsychotherapyDetail() {
                                                     </svg>
                                                 </span>
                                                 <div className="text-content">
-                                                    <h4 className="module-title">Basic Module <span style={{ color: '#CC4625' }}>(Offline)</span></h4>
+                                                    <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight:'700' }}>(Offline)</span></h4>
                                                     <p className="module-name">Swadhyaya & Emo-Energy Reset</p>
                                                     <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
                                                     <p className="module-price">₹21,000 (standalone)</p>

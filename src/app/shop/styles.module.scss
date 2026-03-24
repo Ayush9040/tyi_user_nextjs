@@ -1062,8 +1062,11 @@
 .productGrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    align-items: stretch;
     gap: 23px;
     width: 100%;
+    padding-bottom: 16px; // Breathing room for cards/shadows
 
     @media (max-width: 1023px) {
         grid-template-columns: repeat(3, 1fr);
@@ -1096,12 +1099,14 @@
         &>div,
         &>a,
         &>article {
-            flex: 0 0 calc(100vw - 32px);
-            max-width: 343px;
+            flex: 1 1 calc(100vw - 32px);
+            max-width: calc(100vw - 32px);
             scroll-snap-align: start;
             display: flex;
             flex-direction: column;
-            /* Ensure child card stretches vertically */
+            align-self: stretch; 
+            height: auto; 
+            min-height: 100%; 
         }
     }
 }
@@ -1126,22 +1131,27 @@
     &>a,
     &>article {
         /* Desktop: 3 cards (approx 1/3 each minus gaps) */
-        flex: 0 0 calc((100% - 46px) / 3);
+        flex: 1 1 calc((100% - 46px) / 3);
         scroll-snap-align: start;
         display: flex;
         flex-direction: column;
+        align-self: stretch;
+        height: auto; 
+        min-height: 100%; 
 
         @media (max-width: 1100px) {
             /* Tablet: 2 cards */
-            flex: 0 0 calc((100% - 16px) / 2);
+            flex: 1 1 calc((100% - 16px) / 2);
             scroll-snap-align: start;
+            min-height: 100%; 
         }
 
         @media (max-width: 768px) {
             /* Mobile: 1 card */
-            flex: 0 0 calc(100% - 32px);
+            flex: 1 1 calc(100% - 32px);
             max-width: 343px;
             scroll-snap-align: start;
+            min-height: 100%; 
         }
     }
 }
@@ -1150,8 +1160,11 @@
 .tShirtGrid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr;
+    align-items: stretch;
     gap: 23px;
     width: 100%;
+    padding-bottom: 16px; // Breathing room
 
     @media (max-width: 1280px) {
         grid-template-columns: repeat(3, 1fr);
@@ -1179,11 +1192,14 @@
 
         &>div,
         &>a {
-            flex: 0 0 calc(100vw - 32px);
+            flex: 1 1 calc(100vw - 32px);
             max-width: 343px;
             scroll-snap-align: start;
             display: flex;
             flex-direction: column;
+            align-self: stretch; 
+            height: auto; 
+            min-height: 100%; 
         }
     }
 }
@@ -1249,128 +1265,48 @@
    ============================================ */
 
 .productCard {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px;
-    gap: 18px;
-
-    width: 411px;
-    height: 570px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
-    border-radius: 16px;
+    border-radius: 10px;
+    width: 100%; // Fill grid cell
+    height: 100% !important;
+    min-height: 600px; // Standardized taller baseline
+    display: flex;
+    flex-direction: column;
+    overflow: visible; // Prevent cropping
+    flex-grow: 1; // Stretch to fill
     transition: all 0.3s ease;
-    
-    @media (max-width: 1024px) {
-        width: 100%;
-        max-width: 411px;
-    }
-
-    &:hover,
-    &.productCardSelected {
-        background: #FFF9F3;
-        border: 2px solid #FF6347;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-        border-radius: 16px;
-    }
-
-    @media (max-width: 1023px) {
-        height: 570px;
-    }
+    padding: 0 14px 24px 14px; // Added left/right padding
+    position: relative;
 
     @media (max-width: 768px) {
-        /* Increased height for mobile to prevent cropping: 343×600 */
-        width: 100vw;
-        max-width: 343px;
-        min-width: 0;
-        flex-shrink: 0;
-        min-height: 600px;
-        height: 600px;
-        align-self: stretch;
-        /* Explicitly stretch to match tallest sibling */
-        flex: 1;
-        border-radius: 20px;
-        border-width: 2px;
-        border-color: transparent;
-        padding: 0px;
-        border: 1px solid #D9D9D9;
-        gap: 0px;
-        scroll-snap-align: center;
-        overflow: hidden;
+        width: 343px; 
+        max-width: calc(100vw - 32px);
+        margin: 0 auto;
     }
 
     @media (max-width: 375px) {
-        width: calc(100vw - 32px);
-        max-width: 343px;
+        width: 100%;
+        max-width: calc(100vw - 32px);
+        padding: 0 10px 20px 10px;
     }
 }
 
-/* Featured card — card 2 in Best Seller */
-.productCardFeatured {
-    border: 2px solid #D9D9D9;
-    border-radius: 12px;
-}
-
-.productCardSelected {
-    background: #FFF9F3;
-    border: 2px solid #FF6347;
-    border-radius: 12px;
-
-    .cardBtnBuy {
-        background: #000000 !important;
-        border-color: #000000 !important;
-        border-radius: 6px;
-
-        .cardBuyText {
-            color: #FFFFFF !important;
-        }
-    }
-}
-
-.productCard:hover {
-    background: linear-gradient(#FFF9F3, #FFF9F3) padding-box,
-        linear-gradient(180deg, #FF6347 0%, #E9735E 100%) border-box;
-    border: 2px solid transparent;
-    border-radius: 16px;
-
-    .cardBtnBuy,
-    .cardBtnBuyFeatured {
-        background: #000000 !important;
-        border-color: #000000 !important;
-        border-radius: 6px;
-
-        .cardBuyText,
-        .cardBuyTextFeatured {
-            color: #FFFFFF !important;
-        }
-    }
-}
-
-/* ── Image Box ── */
 .productImageBox {
     position: relative;
     width: 100%;
     height: 340px;
-    background: #E7E7E7;
-    border-radius: 12px;
-    overflow: hidden;
-    padding: 21px 27px;
+    background: #E7E7E7; // Rectangle 34625723
+    padding: 20px;
+    box-sizing: border-box;
 
     @media (max-width: 768px) {
-        /* Figma: Rectangle 34625659·23·63 => 341×375 image area */
-        width: 100%;
         height: 375px;
-        flex: 0 0 375px;
-        border-radius: 20px 20px 0 0;
-        padding: 20px; // Reduced for mobile
     }
 
     @media (max-width: 375px) {
-        padding: 12px; // Further reduced for very small screens
-        height: 320px;
-        flex: 0 0 320px;
+        height: 300px; // Scaled down height for small screens
+        padding: 12px;
     }
 }
 
@@ -1383,9 +1319,7 @@
 
 .productImage {
     object-fit: contain !important;
-    object-position: center;
-    width: 100% !important;
-    height: 100% !important;
+    border-radius: 9px;
     // Next.js 'fill' handles positioning (absolute).
     transition: transform 0.3s ease;
 }
@@ -1441,41 +1375,23 @@
 
 /* ── Info block ── */
 .productInfo {
+    padding: 14px; // Left: 14px, Top: 454px
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 0px;
     gap: 16px;
-    width: 100%;
-    align-self: stretch;
-    box-sizing: border-box;
-
-    @media (max-width: 768px) {
-        padding: 14px 14px 20px 14px;
-        /* Increased bottom padding */
-        gap: 16px;
-    }
 }
 
 .productMeta {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 0px;
-    gap: 8px;
-    width: 100%;
-    height: 70px; // Gap 8px + title 22px + desc 40px
+    gap: 12px;
 }
 
 .productTitle {
-    width: 100%;
-    height: 22px;
-    font-family: 'Inter', sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 22px;
-    font-feature-settings: 'pnum' on, 'lnum' on;
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
     color: #000000;
     margin: 0;
     overflow: hidden;
@@ -1496,19 +1412,15 @@
 }
 
 .productDesc {
-    width: 100%;
-    height: 40px;
-    font-family: 'Inter', sans-serif;
-    font-style: normal;
+    font-family: var(--font-inter), sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
-    letter-spacing: -0.01em;
-    font-feature-settings: 'pnum' on, 'lnum' on;
     color: #4E5566;
     margin: 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -1520,18 +1432,25 @@
     align-items: center;
     padding: 0px;
     gap: 81px;
-    width: 100%;
+    width: 315px;
     height: 24px;
     align-self: stretch;
 }
 
 .productPrice {
-    /* font-family: 'Inter', sans-serif; */
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 24px;
     line-height: 24px;
-    font-feature-settings: 'pnum' on, 'lnum' on;
     color: #FF6347;
+}
+
+.productActionsArea {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
 }
 
 .productActions {
@@ -1541,7 +1460,12 @@
     gap: 15px; // 15px gap from user snippet
     width: 100%;
     margin-top: auto;
+    margin-bottom: 0; 
     box-sizing: border-box;
+
+    @media (max-width: 768px) {
+        margin-bottom: 0; // Reset for mobile which has its own spacing
+    }
 
     @media (max-width: 1024px) {
         gap: 8px;
@@ -1558,13 +1482,16 @@
         justify-content: center;
         align-items: center;
         padding: 0;
-        gap: 15px; // From Frame 2147225365
-        width: 315px; // From Frame 2147225365
+        gap: 15px;
+        width: 100%; // Changed from fixed 315px to fluid
+        max-width: 315px;
         margin: 16px auto 0;
     }
 
-    @media (max-width: 360px) {
-        gap: 2px;
+    @media (max-width: 375px) {
+        gap: 8px; 
+        max-width: 100%;
+        padding: 0;
     }
 }
 
@@ -1599,7 +1526,7 @@
     &:hover {
         background: rgba(155, 155, 155, 0.04);
         border-color: #000000;
-        
+
         .btnTextCart, .cardCartText {
             color: #000000;
         }
@@ -1611,28 +1538,38 @@
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        padding: 0 18px;
-        
-        width: 150px !important;
-        height: 40px !important;
-        flex: none !important;
+        padding: 0 14px;
+
+        flex: 1 !important; // Re-enabled flex for responsiveness
+        width: auto !important;
+        max-width: 150px;
+        height: 40px;
 
         border: 1px solid #000000 !important;
         border-radius: 4px;
         background: #FFFFFF !important;
-        
-        // Text/Icon styles
+
         font-family: 'Inter', sans-serif;
         font-weight: 500;
         font-size: 14px;
         line-height: normal;
-        gap: 8px; // From Frame 2147225364
+        gap: 6px;
         color: #000000 !important;
 
         .btnTextCart, .btnText {
             font-size: 14px !important;
             font-weight: 500 !important;
-            color: #000000 !important;
+        }
+    }
+
+    @media (max-width: 360px) {
+        flex: 1;
+        width: auto !important;
+        min-width: 0;
+        padding: 0 6px;
+
+        .btnTextCart, .btnText {
+            font-size: 13px !important;
         }
     }
 }
@@ -1770,12 +1707,13 @@
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        padding: 0 18px;
+        padding: 0 14px;
 
-        width: 150px !important;
-        height: 40px !important;
-        flex: none !important;
-        gap: 8px;
+        flex: 1 !important; // Re-enabled flex for responsiveness
+        width: auto !important;
+        max-width: 150px;
+        height: 40px;
+        gap: 6px;
         border-radius: 4px;
         background: #FF6347 !important;
         border: 1px solid #FF6347 !important;
@@ -1783,11 +1721,21 @@
         .cardBuyText {
             color: #FFFFFF !important;
             font-family: 'Inter', sans-serif;
-            font-weight: 600; // From primary cta text spec
-            font-size: 16px; // From primary cta text spec
+            font-weight: 600;
+            font-size: 16px;
             line-height: 24px;
             text-align: center;
             white-space: nowrap;
+        }
+    }
+
+    @media (max-width: 360px) {
+        flex: 1;
+        width: auto !important;
+        min-width: 0;
+
+        .cardBuyText {
+            font-size: 13px !important;
         }
     }
 
@@ -2811,7 +2759,7 @@
     &.filterIconPlain {
         background: #FFFFFF;
         border: 1px solid #EBEBEE;
-        
+
         &:hover {
             background: #F8F8F8;
             border-color: #DDE0E5;
@@ -2981,74 +2929,57 @@
 }
 
 .tShirtCard {
-    box-sizing: border-box;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 10px;
+    width: 100%; // Fill grid cell
+    height: 100% !important;
+    min-height: 600px; // Match standardized height
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 16px;
-    gap: 18px;
-    width: 100%;
-    height: 570px;
-    min-height: 570px;
-    border: 1px solid #D9D9D9;
-    border-radius: 16px;
-    background: #FFFFFF;
+    overflow: visible; // Prevent cropping
+    flex-grow: 1; // Stretch
     transition: all 0.3s ease;
-    overflow: hidden;
+    padding: 0 14px 24px 14px;
+    position: relative;
+    box-sizing: border-box;
+
+    @media (max-width: 1100px) {
+        width: 300px;
+    }
 
     @media (max-width: 768px) {
         width: 343px;
-        height: 576px;
-        min-height: 576px;
-        padding: 14px;
-        gap: 16px;
-        border-radius: 10px;
+        max-width: calc(100vw - 32px);
+        margin: 0 auto;
     }
 
-    @media (max-width: 1023px) {
-        align-self: stretch;
-        height: 570px;
-    
-    @media (max-width: 1024px) {
+    @media (max-width: 375px) {
         width: 100%;
-        max-width: 411px;
-    }
-
-    &:hover,
-    &.tShirtCardSelected,
-    &.cardSpecial {
-        background: #FFF9F3;
-        border: 2px solid #FF6347;
-        border-radius: 16px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-
-        .btnBuy {
-            background: #000000 !important;
-            border-color: #000000 !important;
-            border-radius: 6px;
-            color: #FFFFFF !important;
-            font-weight: 600 !important;
-        }
+        max-width: calc(100vw - 32px);
+        padding: 0 10px 20px 10px;
     }
 }
 
 .cardImageWrapper {
     position: relative;
     width: 100%;
-    height: 340px;
-    background: transparent;
-    border-radius: 12px;
+    height: 297px;
+    background: #E7E7E7;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    overflow: hidden;
+    align-items: center;
+
+    @media (max-width: 1100px) {
+        height: 260px;
+    }
 
     @media (max-width: 768px) {
-        width: 315px; // Matching Frame 2147225366 width minus some padding or explicit Card Inner
-        height: 375px; 
-        background: #E7E7E7 !important;
-        border-radius: 12px;
-        margin: 0 auto;
+        height: 375px; // Rectangle 34625723
+    }
+
+    @media (max-width: 375px) {
+        height: 300px;
     }
 
     .cardSpecial & {
@@ -3062,103 +2993,81 @@
     height: 100% !important;
 }
 
-    box-sizing: border-box;
-
-    @media (max-width: 768px) {
-        padding: 0;
-        gap: 16px;
-        flex: 1;
-    }
+.cardInfo {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-grow: 1;
 }
 
 .cardTextContent {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 0px;
-    gap: 8px;
-    width: 100%;
-    height: 70px;
+    gap: 12px;
 }
 
 .cardTitle {
-    width: 100%;
-    font-family: 'Inter', sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 22px;
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
     color: #000000;
     margin: 0;
-
-    @media (max-width: 768px) {
-        font-weight: 600;
-        font-size: 18px;
-        line-height: 24px;
-    }
 }
 
 .cardDesc {
-    width: 100%;
-    height: 40px;
-    font-family: 'Inter', sans-serif;
-    font-style: normal;
+    font-family: var(--font-inter), sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
-    letter-spacing: -0.01em;
-    font-feature-settings: 'pnum' on, 'lnum' on;
     color: #4E5566;
     margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
 .cardPrice {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    padding: 0px;
-    width: 100%;
-    height: 24px;
-    align-self: stretch;
-
-    font-family: 'Inter', sans-serif;
-    font-style: normal;
+    font-family: var(--font-inter), sans-serif;
     font-weight: 600;
     font-size: 24px;
     line-height: 24px;
     color: #FF6347;
+}
 
-    @media (max-width: 768px) {
-        font-size: 24px;
-        line-height: 24px;
-    }
+.cardActionsArea {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
 }
 
 .cardActions {
     display: flex;
     flex-direction: row;
     align-items: center;
+    justify-content: center;
     gap: 15px;
-    width: 100%;
+    width: 315px;
     max-width: 100%;
-    margin-top: auto;
+    margin: 16px auto 0;
     box-sizing: border-box;
 
     @media (max-width: 1024px) {
-        gap: 6px;
+        gap: 10px;
     }
 
     @media (max-width: 768px) {
-        gap: 6px;
+        gap: 15px;
+        width: 100%;
+        max-width: 315px;
+        margin: 16px auto 0;
     }
 
-    @media (max-width: 360px) {
-        gap: 4px;
+    @media (max-width: 375px) {
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
     }
 }
 
@@ -3169,7 +3078,8 @@
     align-items: center;
     padding: 0 12px;
     flex: 1;
-    height: 54px; // 54px from Img1
+    min-width: 0;
+    height: 54px;
     border: 1px solid #9B9B9B;
     background: transparent;
     border-radius: 6px;
@@ -3189,8 +3099,8 @@
 
     @media (max-width: 768px) {
         height: 40px;
-        width: 150px;
-        flex: none;
+        width: auto;
+        flex: 1;
         font-size: 14px;
         font-weight: 500;
         padding: 0 10px;
@@ -3198,8 +3108,11 @@
         border-radius: 4px;
     }
 
-    @media (max-width: 360px) {
-        font-size: 11px;
+    @media (max-width: 375px) {
+        font-size: 12px;
+        padding: 0 6px;
+        gap: 4px;
+        height: 38px;
     }
 }
 
@@ -3420,11 +3333,10 @@
 .tShirtThumb {
     box-sizing: border-box;
     width: 170px;
-    height: 196px;
+    height: 280px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 4px;
-    // Removed display: flex and align-items center because we use fill absolute
     position: relative;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -3442,25 +3354,25 @@
     }
 
     @media (max-width: 1280px) {
-        width: 90px;
-        height: 110px;
+        width: 100px;
+        height: 130px;
     }
 
     @media (max-width: 1040px) {
-        width: 90px;
-        height: 120px;
+        width: 100px;
+        height: 130px;
         padding: 8px;
     }
 
     @media (max-width: 768px) {
         width: 104px;
-        height: 114px;
+        height: 120px;
         padding: 10px;
     }
 
     @media (max-width: 360px) {
         width: 85px;
-        height: 95px;
+        height: 100px;
         padding: 6px;
     }
 }
@@ -3469,11 +3381,10 @@
     position: relative;
     width: 500px;
     height: 622px;
-    background: #FFFEFD;
+    background: transparent;
     border-radius: 4px;
     padding: 20px;
     flex-shrink: 0;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
 
     @media (max-width: 1280px) {
         width: 320px;
@@ -3575,12 +3486,14 @@
 .tShirtHeaderCol {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    width: 100%;
-    margin-bottom: 24px;
+    justify-content: center;
+    gap: 16px;
+    width: 417px;
+    height: 72px;
 
-    @media (max-width: 768px) {
-        margin-bottom: 16px;
+    @media (max-width: 1100px) {
+        width: 100%;
+        height: auto;
     }
 }
 
@@ -3626,28 +3539,21 @@
 
 .tShirtName {
     font-family: 'Inter', sans-serif;
-    font-style: normal;
     font-weight: 600;
     font-size: 24px;
     line-height: 32px;
     letter-spacing: 0.03em;
     color: #000000;
     margin: 0;
-    align-self: stretch;
 
     @media (max-width: 768px) {
-        font-family: 'Inter', sans-serif;
-        font-weight: 600;
         font-size: 18px;
         line-height: 24px;
-        letter-spacing: 0.03em;
-        margin-bottom: 0;
     }
 }
 
 .tShirtPriceLarge {
     font-family: 'Inter', sans-serif;
-    font-style: normal;
     font-weight: 500;
     font-size: 24px;
     line-height: 24px;
@@ -3690,29 +3596,7 @@
     }
 }
 
-.ratingBox {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-}
-
-.starIcon {
-    width: 18px; // From Figma Star 1
-    height: 18px;
-    background: #FBBA18;
-    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-}
-
-.ratingValue {
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 20px;
-    letter-spacing: -0.01em;
-    font-feature-settings: 'pnum' on, 'lnum' on;
-    color: #000000;
-}
+/* Rating box removed */
 
 .stockDivider {
     width: 1px; // Line 17
@@ -3822,9 +3706,9 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    // align-items: center;
     gap: 16px;
-    text-align: center;
+    // text-align: center;
 }
 
 .detailItemCentered {
@@ -3836,7 +3720,7 @@
 
 @media (max-width: 768px) {
     .productDetailsContainer {
-        order: 4; // Positioned before buttons
+        order: 11; // Positioned before buttons
         width: 100%;
         margin: 24px 0;
     }
@@ -3874,7 +3758,7 @@
     cursor: pointer;
     transition: opacity 0.2s;
     text-transform: none; // Preserve JSX casing for "more" and "less"
-    
+
     &:hover {
         opacity: 0.8;
     }
@@ -4177,7 +4061,7 @@
     }
 
     @media (max-width: 768px) {
-        order: 6;
+        order: 11;
         flex-direction: row;
         width: 100%;
         max-width: 100%;
@@ -4195,64 +4079,84 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 18px;
-    width: 182px;
+    padding: 0 18px;
+    width: 270px;
     height: 54px;
     border-radius: 6px;
-    
+    border: none; // Reset default
+
     font-family: var(--font-inter), sans-serif;
     font-style: normal;
-    font-weight: 400;
+    font-weight: 500;
     font-size: 18px;
     line-height: 24px;
     font-feature-settings: 'pnum' on, 'lnum' on;
-    
+
     cursor: pointer;
-    gap: 4px;
+    gap: 8px;
     transition: all 0.2s;
+    white-space: nowrap;
 
     @media (max-width: 1040px) {
         width: 160px;
         height: 48px;
         font-size: 16px;
-        padding: 10px 12px;
+        padding: 0 12px;
     }
 
     @media (max-width: 768px) {
-        width: 140px;
+        width: 100%;
+        max-width: 154px; 
         height: 40px;
         flex: 1;
         min-width: 0;
         font-size: 14px;
-        padding: 8px;
+        padding: 0 8px;
         border-radius: 4px;
     }
 }
 
 .btnTShirtAddInactive {
     border: 1px solid #D9D9D9 !important;
+    background: #FFFFFF !important;
     color: #AAAAAA !important;
 }
 
 .btnTShirtAddSelected {
-    border: 1px solid #9B9B9B !important;
-    color: #9B9B9B !important;
+    border: 1px solid #000000 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
 }
 
-.btnTShirtBuyInactive {
-    border: 1px solid #000000 !important;
-    background: transparent !important;
-    color: #000000 !important;
-    font-weight: 600; // 600 from user snippet
+// .btnTShirtBuyInactive {
+//     border: none !important;
+//     background: #FF6347 !important;
+//     color: #FFFFFF !important;
+//     opacity: 0.6;
+// }
+
+.btnTShirtBuySelected {
+    border: none !important;
+    background: #FF6347 !important;
+    color: #FFFFFF !important;
 }
 
 .btnTShirtAdd {
-    border: 1px solid #9B9B9B !important;
-    color: #9B9B9B !important;
+    border: 1px solid #000000 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-weight: 500;
+}
+
+.btnTShirtBuy {
+   background: #FF6347;
+    border: 1px solid #FF6347 !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
 }
 
 .btnTShirtBuySelected {
-    background: #000000 !important;
+    background: #FF6347 !important;
     border: 1px solid #000000 !important;
     color: #FFFFFF !important;
     font-weight: 600 !important; // 600 from user snippet
@@ -4316,26 +4220,20 @@
     margin-top: 35px;
     background: #FFFFFF;
     position: relative;
-    overflow: hidden;
-
-    @media (max-width: 1280px) {
-        padding: 40px 40px;
-    }
+    overflow: visible; // Prevent button cropping
+    background: #FFFFFF;
+    box-sizing: border-box;
 
     @media (max-width: 768px) {
         padding: 40px 16px;
-        gap: 24px;
     }
 }
 
-.sectionHeadingRow {
+.relatedSectionHeader {
     display: flex;
     flex-direction: row;
     align-items: center;
-    padding: 0px;
     gap: 10px;
-    width: 100%;
-    height: auto;
     justify-content: flex-start;
 
     @media (max-width: 768px) {
@@ -4401,6 +4299,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-auto-rows: 1fr;
+    align-items: stretch; 
     gap: 24px;
     width: 100%;
 
@@ -4408,13 +4307,11 @@
         display: flex;
         flex-direction: row;
         align-items: stretch;
+        justify-content: center; // Center cards if space allows
         gap: 16px;
-        width: max-content;
+        width: 100%; // Spans across
+        min-width: max-content; // For auto scrolling to work
         padding-bottom: 8px;
-    }
-
-    @media (max-width: 768px) {
-        gap: 0;
     }
 }
 
@@ -4423,43 +4320,40 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 16px;
+    padding: 16px 16px 24px 16px; // Uniform padding with bottom clearance
     gap: 18px;
 
-    width: 411px;
-    height: 570px;
+    width: 100%; // Fill grid cell
+    height: 100% !important;
+    min-height: 600px; // Standardized taller baseline
     background: #FFFFFF;
-    border: 1px solid #D9D9D9;
+    border: 1px solid #D9D9D9; 
     border-radius: 16px;
     transition: all 0.3s ease;
-    
+    flex-grow: 1; 
+    overflow: visible; // Allow buttons/shadows to show
+
     @media (max-width: 1024px) {
-        width: 100%;
+        width: calc(100vw - 48px);
         max-width: 411px;
     }
 
-    &:hover,
-    &.relatedCardSelected {
-        background: #FFF9F3;
-        border: 2px solid #FF6347;
-        border-radius: 16px;
-        box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.06);
+    @media (max-width: 768px) {
+        width: 343px;
+        max-width: calc(100vw - 32px);
+        padding: 14px;
+        gap: 16px;
+    }
 
-        .btnRelatedAdd {
-            background: #FFFFFF;
-            border-color: #000000;
-            color: #181818;
-        }
-
-        .btnRelatedBuy {
-            background: #000000;
-            border-color: #000000;
-            color: #FFFFFF;
-        }
+    @media (max-width: 375px) {
+        width: 100%;
+        max-width: calc(100vw - 32px);
+        padding: 12px;
     }
 }
 
 .relatedImgArea {
+    position: relative;
     width: 100%;
     height: 340px;
     background: #E7E7E7;
@@ -4467,15 +4361,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
-    overflow: hidden;
-
-    @media (max-width: 1023px) {
-        height: 280px;
-    }
 
     @media (max-width: 768px) {
-        height: 260px;
+        width: 100%;
+        height: 375px; 
+    }
+
+    @media (max-width: 375px) {
+        height: 300px;
     }
 }
 
@@ -4487,191 +4380,133 @@
 }
 
 .relatedProductImg {
-    object-fit: contain !important;
-    width: 100% !important;
-    height: 100% !important;
-}
-
-.tagRating {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: rgba(255, 231, 209, 0.9);
-    padding: 2px 6px;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    backdrop-filter: blur(4px);
-    z-index: 10;
-
+    object-fit: contain;
+    width: 100%;
+    max-width: 326px;
+    height: 297px;
+    border-radius: 9px;
+    
     @media (max-width: 768px) {
-        width: 48px;
-        height: 24px;
-        top: 16px; // Adjusted for 14px padding of card
-        right: 16px;
-        background: #FFE7D1;
-        border-radius: 2px;
-        gap: 2px;
-        justify-content: center;
+        max-width: 301px; 
+        height: 335px;
     }
 }
 
-.tagStar {
-    color: #FF7A00;
-    font-size: 14px;
-    line-height: 1;
-
-     @media (max-width: 768px) {
-        font-size: 18px; // From spec Star width 18
-    }
-}
-
-.tagRatingVal {
-    font-family: var(--font-inter), sans-serif;
-    font-weight: 700;
-    font-size: 12px;
-    line-height: 1;
-    color: #000000;
-
-    @media (max-width: 768px) {
-        font-weight: 600;
-        font-size: 14px;
-        line-height: 20px;
-    }
-}
+/* Tag rating removed */
 
 .relatedInfo {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    width: 100%;
-    flex: 1;
+    width: 100%; // Avoid fixed width which causes overflow
+    height: auto;
+    min-height: 120px;
+    box-sizing: border-box;
+
+    @media (max-width: 768px) {
+        height: auto;
+    }
+}
+
+.relatedTextMain {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; // Gap 8px from Frame 2147225484
 }
 
 .relatedTitle {
-    font-family: var(--font-inter), sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 500;
     font-size: 16px;
     line-height: 22px;
     color: #000000;
     margin: 0;
-    font-feature-settings: 'pnum' on, 'lnum' on;
-
-    @media (max-width: 1023px) {
-        font-size: 15px;
-        line-height: 20px;
-    }
 }
 
 .relatedSubtitle {
-    font-family: var(--font-inter), sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
     letter-spacing: -0.01em;
     color: #4E5566;
     margin: 0;
-    height: auto;
-    display: block;
-    overflow: visible;
-    font-feature-settings: 'pnum' on, 'lnum' on;
 }
 
 .relatedPriceGroup {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    width: 100%;
-    margin-top: auto;
-    min-height: 80px; // Ensure price + buttons align
+    flex-direction: row;
+    justify-content: flex-end; // Price aligned right in snippet
+    align-items: center;
 }
 
 .relatedPrice {
-    font-family: var(--font-inter), sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 24px;
     line-height: 24px;
     color: #FF6347;
-    font-feature-settings: 'pnum' on, 'lnum' on;
-
-    @media (max-width: 1023px) {
-        font-size: 22px;
-    }
-
-    @media (max-width: 768px) {
-        font-size: 22px !important;
-        line-height: 1 !important;
-        font-weight: 600 !important;
-    }
 }
 
 .relatedBtnRow {
     display: flex;
     flex-direction: row;
-    gap: 12px;
+    gap: 15px; // Gap 15px from Frame 2147225489
     width: 100%;
+    margin-top: auto;
+    margin-bottom: 0px; 
+    justify-content: space-between;
 
-    @media (max-width: 360px) {
-        gap: 8px;
+    @media (max-width: 768px) {
+        margin-bottom: 0; // Reset for mobile
+    }
+
+    @media (max-width: 768px) {
+        max-width: 315px;
+        margin: 0 auto;
+        height: 40px;
+        gap: 12px;
     }
 }
 
 .btnRelated {
     box-sizing: border-box;
     display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 18px;
+    padding: 0 10px; // Use padding instead of fixed text width for safety
     width: 182px;
     height: 54px;
     border-radius: 6px;
-    
-    font-family: var(--font-inter), sans-serif;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 24px;
-    font-feature-settings: 'pnum' on, 'lnum' on;
-    
     cursor: pointer;
-    gap: 15px; // Matching container gap
     transition: all 0.2s;
-
-    @media (max-width: 1023px) {
-        width: 160px;
-        height: 48px;
-        padding: 0 8px;
-        font-size: 16px;
-    }
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    flex-shrink: 1; // Allow slight shrinking if space is low
+    min-width: 0;
 
     @media (max-width: 768px) {
-        width: 140px;
+        width: 150px;
+        height: 40px;
         font-size: 14px;
-        height: 42px;
-        padding: 0 4px;
+        padding: 8px;
         border-radius: 4px;
-    }
-
-    &:active {
-        transform: scale(0.98);
     }
 }
 
-.relatedBtnRow {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 15px; // New gap from user snippet
-    width: 100%;
-    margin-top: 16px;
+.btnRelatedAdd {
+    border: 1px solid #9B9B9B !important;
+    color: #9B9B9B !important;
+    background: #FFFFFF !important;
+    font-weight: 400 !important;
+}
 
-    @media (max-width: 768px) {
-        flex-wrap: wrap;
-        height: auto;
-        gap: 12px;
-    }
+.btnRelatedBuy {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+    background: #FFFFFF !important;
+    font-weight: 600 !important;
 }
 
 .loadingMoreContainer {
@@ -4970,17 +4805,16 @@
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    padding: 10px 60px;
-    gap: 100px;
-    width: 100%;
-    max-width: 1512px;
-    min-height: 674px;
+    gap: 24px;
+    max-width: 1440px;
     margin: 0 auto;
+    padding: 30px 80px;
     background: #FFFFFF;
+    box-sizing: border-box;
 
     @media (max-width: 1280px) {
         padding: 20px 24px;
-        gap: 16px;
+        gap: 24px;
         flex-direction: row;
         align-items: center;
     }
@@ -4988,13 +4822,13 @@
     @media (max-width: 1040px) {
         flex-direction: column;
         align-items: center;
-        padding: 24px 16px;
+        padding: 20px;
         min-height: unset;
         gap: 32px;
     }
 
     @media (max-width: 768px) {
-        padding: 16px;
+        padding: 20px;
         gap: 16px;
         min-height: unset;
         display: flex;
@@ -5009,14 +4843,13 @@
     align-items: flex-start;
     gap: 30px;
     flex-shrink: 0;
-
-    @media (max-width: 1040px) {
-        gap: 20px;
-    }
+    width: 700px;
+    height: 888px;
 
     @media (max-width: 1040px) {
         width: 100%;
-        flex-direction: column; // Thumbnails then Main Image
+        height: auto;
+        flex-direction: column-reverse;
         align-items: center;
         gap: 24px;
     }
@@ -5035,25 +4868,16 @@
 .bookThumbnails {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
     width: 170px;
-    height: 614px;
-
-    @media (max-width: 1040px) {
-        flex-direction: row;
-        width: 100%;
-        justify-content: center;
-        gap: 12px;
-        height: auto;
-    }
+    // height: 622px;
+    height: 900px;
 
     @media (max-width: 1040px) {
         flex-direction: row;
         width: 100%;
         height: auto;
         justify-content: center;
-        gap: 12px;
-        margin-bottom: 0;
     }
 
     @media (max-width: 768px) {
@@ -5083,7 +4907,7 @@
 .bookThumb {
     box-sizing: border-box;
     width: 170px;
-    height: 190.95px;
+    height: 284px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 4px;
@@ -5091,29 +4915,28 @@
     cursor: pointer;
     overflow: hidden;
     transition: all 0.2s;
-    padding: 12px;
 
     &.activeBookThumb {
         border: 2px solid #D9D9D9;
     }
 
     @media (max-width: 1040px) {
-        width: 90px;
-        height: 120px;
+        width: 100px;
+        height: 130px;
         padding: 8px;
         flex-shrink: 0;
     }
 
     @media (max-width: 768px) {
         width: 104px;
-        height: 114px;
+        height: 120px;
         padding: 10px;
         flex-shrink: 0;
     }
 
     @media (max-width: 360px) {
         width: 85px;
-        height: 95px;
+        height: 100px;
         padding: 6px;
         flex-shrink: 0;
     }
@@ -5123,10 +4946,9 @@
     position: relative;
     width: 500px;
     height: 614px;
-    background: #FFFEFD;
+    background: transparent;
     border-radius: 4px;
     padding: 24px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
 
     @media (max-width: 1040px) {
         width: 340px;
@@ -5481,23 +5303,24 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 16px;
+    gap: 15px;
     width: 100%;
-    height: 50px;
+    height: auto;
 
     @media (max-width: 1040px) {
-        justify-content: flex-start;
+        justify-content: center;
     }
 
     @media (max-width: 768px) {
-        order: 5; // Positioned after box
+        order: 12;
         flex-direction: row;
         width: 100%;
         max-width: 100%;
         height: auto;
         margin-top: 16px;
-        gap: 12px;
+        gap: 13px;
         justify-content: center;
+        padding: 0;
     }
 }
 
@@ -5507,72 +5330,77 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 18px;
-    width: 182px;
+    padding: 0 18px;
+    width: 270px; // Same as T-shirt
     height: 54px;
     border-radius: 6px;
-    
+    border: none;
+
     font-family: var(--font-inter), sans-serif;
     font-style: normal;
-    font-weight: 400;
+    font-weight: 500;
     font-size: 18px;
     line-height: 24px;
     font-feature-settings: 'pnum' on, 'lnum' on;
     
     cursor: pointer;
-    gap: 4px;
+    gap: 8px;
     transition: all 0.2s;
+    white-space: nowrap;
 
     @media (max-width: 1040px) {
         width: 160px;
         height: 48px;
         font-size: 16px;
-        padding: 10px 12px;
+        padding: 0 12px;
     }
 
     @media (max-width: 768px) {
-        width: 140px;
+        width: 100%;
+        max-width: 154px; 
         height: 40px;
         flex: 1;
         min-width: 0;
         font-size: 14px;
-        padding: 8px;
+        padding: 0 8px;
         border-radius: 4px;
     }
 }
 
 .btnBookAdd {
+    background: #FFFFFF;
     border: 1px solid #000000 !important;
-    background: #FFFFFF !important;
     color: #000000 !important;
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
 
 .btnBookAddSelected {
     border: 1px solid #000000 !important;
+    background: #FFFFFF !important;
     color: #000000 !important;
 }
 
+.btnBookAddInactive {
+   border: 1px solid #D9D9D9 !important;
+   color: #9B9B9B !important;
+}
+
 .btnBookBuy {
-    background: #000000 !important;
-    border: 1px solid #000000 !important;
+    background: #FF6347;
     color: #FFFFFF !important;
     font-weight: 600 !important;
 }
 
 .btnBookBuyInactive {
-    background: #F8F8F8 !important;
-    border: 1px solid #D1D1D1 !important;
-    color: #9B9B9B !important;
+    background: #FF6347 !important;
+    opacity: 0.6;
+    color: #FFFFFF !important;
 }
 
 .btnBookBuySelected {
-    background: #000000 !important;
-    border: 1px solid #000000 !important;
+    background: #FF6347;
+    border: 1px solid #FF6347 !important;
     color: #FFFFFF !important;
-    font-weight: 600 !important; // 600 from user snippet
+    font-weight: 600 !important;
 }
 
 
