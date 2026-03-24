@@ -346,10 +346,7 @@ const ProductCard = (props: ProductCardProps) => {
                 </div>
 
                 <div className={styles.productInfo}>
-                    <div className={styles.productMeta}>
-                        <h3 className={styles.productTitle}>{truncate(title, 70)}</h3>
-                        <p className={styles.productDesc}>{truncate(desc, 70)}</p>
-                    </div>
+                    <h3 className={styles.productTitle}>{truncate(title, 70)}</h3>
 
                     <div className={styles.productPriceRow}>
                         <span className={styles.productPrice}>
@@ -358,6 +355,8 @@ const ProductCard = (props: ProductCardProps) => {
                                 : ""}
                         </span>
                     </div>
+
+                    <p className={styles.productDesc}>{truncate(desc, 70)}</p>
                 </div>
             </div>
 
@@ -462,15 +461,13 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
                     )}
                 </div>
                 <div className={styles.cardInfo}>
-                    <div className={styles.cardTextContent}>
-                        <h3 className={styles.cardTitle}>{truncate(title, 70)}</h3>
-                        <p className={styles.cardDesc}>{truncate(desc, 70)}</p>
-                    </div>
+                    <h3 className={styles.cardTitle}>{truncate(title, 70)}</h3>
                     <span className={styles.cardPrice}>
                         {price && (typeof price === 'number' && price > 0 || typeof price === 'string' && price.length > 0)
                             ? (typeof price === 'number' ? `₹ ${price.toFixed(0)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price))
                             : ""}
                     </span>
+                    <p className={styles.cardDesc}>{truncate(desc, 70)}</p>
                 </div>
             </div>
 
@@ -721,7 +718,12 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                     : ""}
                             </span>
                             <div className={styles.tShirtRatingRow}>
-                                <span className={styles.inStockText}>In Stock</span>
+                                <div className={styles.ratingBox}>
+                                     <Image src="/shop/icon/star.svg" alt="" width={22} height={21} className={styles.starIcon} />
+                                     <span className={styles.ratingValue}>4.3</span>
+                                 </div>
+                                 <div className={styles.stockDivider} />
+                                 <span className={styles.inStockText}>In Stock</span>
                             </div>
                         </div>
                     </div>
@@ -922,10 +924,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                             )}
                                         </div>
                                         <div className={styles.relatedInfo}>
-                                            <div className={styles.relatedTextMain}>
-                                                <h3 className={styles.relatedTitle}>{truncate(rp.title, 70)}</h3>
-                                                <p className={styles.relatedSubtitle}>{truncate(rp.desc, 70)}</p>
-                                            </div>
+                                            <h3 className={styles.relatedTitle}>{truncate(rp.title, 70)}</h3>
                                             <div className={styles.relatedPriceGroup}>
                                                 <span className={styles.relatedPrice}>
                                                     {rp.price && (typeof rp.price === 'number' && rp.price > 0 || typeof rp.price === 'string' && rp.price.length > 0)
@@ -933,6 +932,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                                         : ""}
                                                 </span>
                                             </div>
+                                            <p className={styles.relatedSubtitle}>{truncate(rp.desc, 70)}</p>
                                         </div>
                                     </div>
                                     <div className={styles.relatedBtnRow}>
@@ -1190,7 +1190,12 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                 {typeof product.price === 'number' ? `₹${product.price.toFixed(2)}` : (typeof product.price === 'string' && !product.price.startsWith('₹') ? `₹${product.price}` : product.price)}
                             </span>
                             <div className={styles.tShirtRatingRow}>
-                                <span className={styles.inStockText}>In Stock</span>
+                                <div className={styles.ratingBox}>
+                                     <Image src="/shop/icon/star.svg" alt="" width={22} height={21} className={styles.starIcon} />
+                                     <span className={styles.ratingValue}>4.3</span>
+                                 </div>
+                                 <div className={styles.stockDivider} />
+                                 <span className={styles.inStockText}>In Stock</span>
                             </div>
                         </div>
                     </div>

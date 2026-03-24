@@ -301,7 +301,7 @@
 
     @media (max-width: 1040px) {
         width: 440px;
-        max-width: 440px;
+        // max-width: 440px;
         gap: 24px;
     }
 
@@ -3237,18 +3237,12 @@
     @media (max-width: 1280px) {
         gap: 16px;
         padding: 20px 24px;
-        align-items: center;
-    }
-
-    @media (max-width: 1040px) {
-        flex-direction: column;
-        align-items: center;
-        padding: 24px 16px;
-        min-height: unset;
-        gap: 32px;
+        align-items: flex-start;
     }
 
     @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: center;
         padding: 16px;
         gap: 16px;
         min-height: unset;
@@ -3267,24 +3261,19 @@
     height: auto;
     flex-shrink: 0;
 
-    @media (max-width: 1040px) {
+    @media (max-width: 1280px) {
         gap: 20px;
     }
 
-    @media (max-width: 1040px) {
+    @media (max-width: 768px) {
         width: 100%;
         height: auto;
         justify-content: center;
         flex: none;
         flex-direction: column-reverse;
-    }
-
-    @media (max-width: 768px) {
         order: 5;
-        flex-direction: column-reverse;
         align-items: center;
         margin-top: 16px;
-        width: 100%;
     }
 }
 
@@ -3297,10 +3286,11 @@
 
     @media (max-width: 1280px) {
         width: 100px;
+        gap: 12px;
     }
 
-    @media (max-width: 1040px) {
-        flex-direction: row; // Row for thumbnails on tab
+    @media (max-width: 768px) {
+        flex-direction: row; // Row for thumbnails on mobile
         width: 100%;
         justify-content: center;
         gap: 12px;
@@ -3391,19 +3381,20 @@
         height: 420px;
     }
 
-    @media (max-width: 1040px) {
-        width: 340px;
-        height: 460px;
+    @media (max-width: 992px) {
+        width: 320px;
+        height: 420px;
         padding: 12px;
     }
 
-    @media (max-width: 992px) {
+    @media (max-width: 768px) {
         width: 100%;
         height: auto;
-        aspect-ratio: 1/1; // Use aspect ratio instead of height range
+        aspect-ratio: 1/1; 
         min-height: 340px;
         max-height: 500px;
         padding: 24px;
+        margin: 0 auto;
     }
 
     @media (max-width: 768px) {
@@ -3443,15 +3434,12 @@
         padding-left: 0;
     }
 
-    @media (max-width: 1040px) {
+    @media (max-width: 768px) {
         width: 100%;
         max-width: 600px;
         align-items: center;
         text-align: center;
         gap: 24px;
-    }
-
-    @media (max-width: 768px) {
         display: contents;
     }
 }
@@ -3463,23 +3451,15 @@
     align-items: flex-start; // Align with top of title
 
     @media (max-width: 768px) {
-        order: 1;
-        flex-direction: row; // Side-by-side on mobile
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        height: auto;
-        min-height: auto;
-        gap: 12px;
-        text-align: left;
-    }
-
-    @media (max-width: 1040px) {
         flex-direction: column;
         align-items: center;
         gap: 12px;
         text-align: center;
         width: 100%;
+        order: 1;
+        justify-content: space-between;
+        height: auto;
+        min-height: auto;
     }
 }
 
@@ -3577,10 +3557,9 @@
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
     width: auto;
     margin-top: 0;
-
 
     white-space: nowrap; // Single line for web
     flex-shrink: 0;
@@ -3591,18 +3570,36 @@
         margin-top: 0;
         justify-content: center;
         align-items: center;
-        gap: 16px; // From Frame 922
+        gap: 8px;
         flex: 1;
     }
 }
 
-/* Rating box removed */
+.ratingBox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.starIcon {
+    width: 21.64px;
+    height: 20.6px;
+    // filter: invert(75%) sepia(87%) saturate(1915%) hue-rotate(3deg) brightness(101%) contrast(101%); // Yellow gold
+}
+
+.ratingValue {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: normal;
+    color: #000000;
+}
 
 .stockDivider {
-    width: 1px; // Line 17
-    height: 16px;
+    width: 1px;
+    height: 24px;
     background: #000000;
-    opacity: 0.5;
+    opacity: 0.15;
 }
 
 .inStockText {
@@ -3634,7 +3631,7 @@
     }
 
     @media (max-width: 1040px) {
-        order: 3;
+        // order: 3;
         width: 100%;
         max-width: 600px;
         height: auto;
@@ -4813,24 +4810,19 @@
     box-sizing: border-box;
 
     @media (max-width: 1280px) {
-        padding: 20px 24px;
-        gap: 24px;
+        padding: 30px 40px; // Reduced from 80px
+        gap: 20px;
         flex-direction: row;
-        align-items: center;
+        align-items: flex-start;
+        justify-content: center;
     }
 
-    @media (max-width: 1040px) {
+    @media (max-width: 768px) {
         flex-direction: column;
         align-items: center;
         padding: 20px;
         min-height: unset;
         gap: 32px;
-    }
-
-    @media (max-width: 768px) {
-        padding: 20px;
-        gap: 16px;
-        min-height: unset;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -4846,21 +4838,26 @@
     width: 700px;
     height: 888px;
 
-    @media (max-width: 1040px) {
-        width: 100%;
+    @media (max-width: 1280px) {
+        width: auto; // Remove fixed 700px
+        max-width: 50%; // Max 50% for gallery
         height: auto;
-        flex-direction: column-reverse;
-        align-items: center;
-        gap: 24px;
+        gap: 20px;
+    }
+    @media (max-width: 1280px) {
+        gap: 20px;
     }
 
     @media (max-width: 768px) {
+        width: 100%;
+        height: auto;
+        justify-content: center;
+        flex: none;
+        flex-direction: column-reverse;
         order: 4;
         margin-top: 0;
-        width: 100%;
         max-width: 100%;
         gap: 16px;
-        flex-direction: column-reverse;
         align-items: center;
     }
 }
@@ -4873,7 +4870,12 @@
     // height: 622px;
     height: 900px;
 
-    @media (max-width: 1040px) {
+    @media (max-width: 1280px) {
+        width: 120px;
+        height: auto;
+    }
+
+    @media (max-width: 768px) {
         flex-direction: row;
         width: 100%;
         height: auto;
@@ -4950,7 +4952,13 @@
     border-radius: 4px;
     padding: 24px;
 
-    @media (max-width: 1040px) {
+    @media (max-width: 1280px) {
+        width: 320px;
+        height: 420px;
+        padding: 12px;
+    }
+
+    @media (max-width: 992px) {
         width: 340px;
         height: 460px;
         padding: 16px;
@@ -4986,25 +4994,28 @@
     width: 556px;
     height: auto;
     min-height: 614px;
-    flex-shrink: 0;
+    flex: 1; // Stretch to fill
+    min-width: 0;
 
-    @media (max-width: 1040px) {
-        width: 440px;
-        max-width: 440px;
-        gap: 24px;
+    @media (max-width: 1280px) {
+        width: auto;
+        max-width: 500px;
+        padding-left: 0;
+    }
+    @media (max-width: 1280px) {
+        width: 100%; // Fill available space
+        max-width: unset;
         min-height: unset;
+        flex: 1;
     }
 
-    @media (max-width: 1040px) {
+    @media (max-width: 768px) {
         width: 100%;
         max-width: 600px;
         height: auto;
         min-height: unset;
         align-items: center;
         text-align: center;
-    }
-
-    @media (max-width: 768px) {
         display: contents;
     }
 }
@@ -5090,7 +5101,7 @@
     margin: 0;
 
     @media (max-width: 1040px) {
-        order: 2;
+        // order: 2;
         width: 100%;
         max-width: 100%;
         height: auto;
