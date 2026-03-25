@@ -47,12 +47,23 @@ const CartPage = () => {
                     {/* Items Column */}
                     <div className={styles.itemsColumn}>
                         {cartItems.length === 0 ? (
-                            <div className={styles.emptyCartMessage}>
-                                <h2>Your cart is empty</h2>
-                                <p>Looks like you haven't added anything to your cart yet.</p>
-                                <Link href="/shop">
-                                    <button className={styles.btnAction}>Return To Shop</button>
-                                </Link>
+                            <div className={styles.emptyCartContainer}>
+                                <div className={styles.emptyCartContent}>
+                                    <div className={styles.emptyCartIcon}>
+                                        <Image 
+                                            src="/shop/icon/blackcart.svg" 
+                                            width={100} 
+                                            height={100} 
+                                            alt="Empty Cart"
+                                            className={styles.emptyIllustration}
+                                        />
+                                    </div>
+                                    <h2 className={styles.emptyTitle}>Your cart is currently empty</h2>
+                                    <p className={styles.emptyText}>Before you proceed to checkout, you must add some products to your shopping cart. You will find a lot of interesting products on our "Shop" page.</p>
+                                    <Link href="/shop" style={{ textDecoration: 'none' }}>
+                                        <button className={styles.btnReturn}>Return To Shop</button>
+                                    </Link>
+                                </div>
                             </div>
                         ) : (
                             <>

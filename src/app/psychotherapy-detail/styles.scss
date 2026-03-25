@@ -33,14 +33,14 @@
     .hero-section {
         background: white;
         padding: 80px 0;
-        margin: 0 80px 60px 80px;
+        margin: 0 40px 60px 40px;
 
         .hero-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: relative;
-            max-width: 1400px;
+            max-width: 1375px;
             margin: 0 auto;
 
 
@@ -136,7 +136,7 @@
     .programs-section {
         padding: 0;
         background-color: white;
-        margin: 0 80px;
+        margin: 0 40px;
 
         .programs-header {
             text-align: center;
@@ -160,12 +160,28 @@
             }
         }
 
-        .program-cards-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            max-width: 1400px;
+        .program-cards-grid {
+            max-width: 1375px;
             margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-bottom: 60px;
+
+            .program-card-slide {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+
+            @media (max-width: 1024px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @media (max-width: 768px) {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
         }
 
         .program-card {
@@ -175,15 +191,34 @@
             border: 1px solid #CA4625;
             display: flex;
             flex-direction: column;
+            height: 100%;
 
             &.combined-levels {
                 width: 100%;
-                margin: 45px 0;
+                height: 100%;
+                margin: 0; // Reset margin for slider
+
+                .card-header {
+                    padding: 16px 20px 8px 20px;
+
+                    .header-top {
+                        margin-bottom: 8px;
+                    }
+
+                    .module-name {
+                        margin-bottom: 4px;
+                        line-height: 1.2;
+                    }
+
+                    .program-subtitle {
+                        margin-bottom: 5px;
+                    }
+                }
             }
 
             .card-header {
                 background-color: #FFF5EE;
-                padding: 30px 30px 20px 30px;
+                padding: 20px 20px 16px 20px;
                 border-radius: 16px 16px 0 0;
                 margin-bottom: 0;
 
@@ -191,7 +226,7 @@
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
-                    margin-bottom: 20px;
+                    margin-bottom: 14px;
 
                     .level-tag {
                         background-color: #F4D6C1;
@@ -201,30 +236,35 @@
                         font-size: 16px;
                         font-weight: 600;
                         display: inline-block;
+                        white-space: nowrap;
+
+                        @media (max-width: 400px) {
+                            padding: 5px 12px;
+                        }
                     }
                 }
 
                 .program-title {
-                    font-size: 22.82px;
+                    font-size: 20px;
                     font-weight: 600;
                     color: #101828;
-                    margin-bottom: 10px;
+                    margin-bottom: 8px;
                     max-width: 100%;
                     word-wrap: break-word;
                 }
 
                 .program-subtitle {
-                    font-size: 18.26px;
+                    font-size: 16px;
                     color: #333333;
-                    margin-bottom: 15px;
+                    margin-bottom: 10px;
                     font-weight: 400;
                     max-width: 100%;
                     word-wrap: break-word;
                 }
 
                 .module-name {
-                    font-size: 18.26px;
-                    font-weight: 700;
+                    font-size: 20px;
+                    font-weight: 600;
                     color: #000000;
                     margin-bottom: 10px;
                 }
@@ -259,7 +299,7 @@
 
 
             .modules-list {
-                padding: 30px;
+                padding: 20px;
                 flex-grow: 1;
                 margin-bottom: 0;
 
@@ -271,7 +311,7 @@
                     display: flex;
                     justify-content: space-between;
                     align-items: flex-start;
-                    margin-bottom: 28px;
+                    margin-bottom: 20px;
 
                     &:last-child {
                         margin-bottom: 0;
@@ -281,7 +321,7 @@
                         display: flex;
                         align-items: flex-start;
                         flex-grow: 1;
-                        margin-right: 20px;
+                        margin-right: 12px;
 
                         .checkmark-icon {
                             display: inline-flex;
@@ -297,7 +337,7 @@
 
                         .text-content {
                             .module-title {
-                                font-size: 18.26px;
+                                font-size: 16px;
                                 font-weight: 500;
                                 color: #333333;
                                 margin-bottom: 5px;
@@ -308,7 +348,7 @@
                             }
 
                             .module-name {
-                                font-size: 18.26px;
+                                font-size: 16px;
                                 font-weight: 700;
                                 color: #000000;
                                 margin-bottom: 5px;
@@ -320,7 +360,7 @@
                             }
 
                             .module-description {
-                                font-size: 14px;
+                                font-size: 13px;
                                 font-weight: 400;
                                 color: #888888;
                                 margin-bottom: 5px;
@@ -331,7 +371,7 @@
                             }
 
                             .module-price {
-                                font-size: 20px;
+                                font-size: 18px;
                                 font-weight: 700;
                                 color: #CA4625;
 
@@ -363,11 +403,11 @@
                         .book-now-button {
                             background: #CC4625;
                             color: white;
-                            padding: 10px 20px;
+                            padding: 8px 14px;
                             border: none;
                             border-radius: 8px;
                             cursor: pointer;
-                            font-size: 1rem;
+                            font-size: 0.875rem;
                             font-weight: 700;
                             display: flex;
                             align-items: center;
@@ -503,12 +543,216 @@
         }
     }
 
+    .combined-programs-banner {
+        margin: 0 40px 45px 40px;
+        max-width: 1375px;
+        margin-left: auto;
+        margin-right: auto;
+
+        .combined-program-card {
+            background-color: #FFF5EE;
+            border: 1px solid #CA4625;
+            border-radius: 16px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 210px;
+            justify-content: center;
+
+            .card-header-banner {
+                padding: 20px 20px 16px 20px;
+                
+                .header-top {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 14px;
+
+                    .level-tag {
+                        background-color: #F4D6C1;
+                        color: #000000;
+                        padding: 5px 21px;
+                        border-radius: 9px;
+                        font-size: 16px;
+                        font-weight: 600;
+                        display: inline-block;
+                    }
+
+                    .price-info {
+                        display: flex;
+                        align-items: baseline;
+
+                        .current-price {
+                            font-size: 28px;
+                            font-weight: 700;
+                            color: #CA4625;
+                            margin-right: 13px;
+                        }
+
+                        .original-price {
+                            font-size: 20px;
+                            font-weight: 700;
+                            color: #888888;
+                            text-decoration: line-through;
+                        }
+                    }
+                }
+
+                .program-title {
+                    font-size: 20px;
+                    font-weight: 600;
+                    color: #101828;
+                    margin-bottom: 8px;
+                }
+            }
+
+            .white-box-content {
+                background-color: #ffffff;
+                margin: 0 0px 0px 0px;
+                border-radius: 0 0 16px 16px;
+                padding: 30px 20px;
+                flex-grow: 1;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                // border-top: 1px solid #CA462533;
+
+                .module-details {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+
+                    .checkmark-icon {
+                        display: flex;
+                        align-items: center;
+
+                        svg {
+                            width: 23px;
+                            height: 23px;
+                        }
+                    }
+
+                    .text-content {
+                        .module-name {
+                            font-size: 16px;
+                            font-weight: 600;
+                            color: #333333;
+                            margin-bottom: 4px;
+                        }
+
+                        .module-description {
+                            font-size: 14px;
+                            font-weight: 700;
+                            color: #000000;
+                            margin-bottom: 0;
+                            line-height: 100%;
+                        }
+                    }
+                }
+
+                .module-actions {
+                    .book-now-button {
+                        background: #CC4625;
+                        color: white;
+                        padding: 8px 16px;
+                        border: none;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        font-size: 0.875rem;
+                        font-weight: 700;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        text-decoration: none;
+                        transition: background-color 0.3s ease;
+
+                        &:hover {
+                            background: #a5381d;
+                        }
+
+                        .arrow-icon {
+                            display: flex;
+                            align-items: center;
+
+                            svg {
+                                width: 12px;
+                                height: 12px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        @media (max-width: 768px) {
+            margin: 0 20px 24px 20px;
+
+            .combined-program-card {
+                .card-header-banner {
+                    padding: 20px;
+
+                    .header-top {
+                        .level-tag {
+                            font-size: 14px;
+                            padding: 4px 12px;
+                        }
+
+                        .price-info {
+                            .current-price {
+                                font-size: 20px;
+                            }
+
+                            .original-price {
+                                font-size: 16px;
+                            }
+                        }
+                    }
+
+                    .program-title {
+                        font-size: 18px;
+                    }
+                }
+
+                .white-box-content {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 20px;
+                    padding: 20px;
+
+                    .module-actions {
+                        width: 100%;
+
+                        .book-now-button {
+                            width: 100%;
+                            justify-content: center;
+                        }
+                    }
+
+                    .module-details {
+                        .text-content {
+                            .module-name {
+                                font-size: 14px;
+                            }
+
+                            .module-description {
+                                font-size: 14px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     .why-choose-section {
-        margin: 0 80px 60px 80px;
+        margin: 0 40px 60px 40px;
+        max-width: 1375px;
+        margin-left: auto;
+        margin-right: auto;
         background-color: #FFF5EE;
         border: 1px solid #CA4625;
         border-radius: 16px;
-        padding: 36px;
+        padding: 24px;
 
         .why-choose-container {
             max-width: 1200px;
@@ -567,7 +811,10 @@
     }
 
     .curriculum-section {
-        margin: 0 80px 60px 80px;
+        margin: 0 40px 60px 40px;
+        max-width: 1375px;
+        margin-left: auto;
+        margin-right: auto;
 
         .curriculum-container {
             max-width: 1200px;
@@ -694,9 +941,9 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: flex-start;
-                margin-bottom: 25px;
+                margin-bottom: 15px;
                 background-color: #FFF5EE;
-                padding: 29px;
+                padding: 20px;
                 border-radius: 16px 16px 0 0;
 
                 .module-title-section {
@@ -744,7 +991,7 @@
             .module-info-row {
                 display: flex;
                 gap: 30px;
-                margin-bottom: 25px;
+                margin-bottom: 15px;
                 padding: 0 30px;
 
                 .info-item {
@@ -784,7 +1031,7 @@
             }
 
             .module-description {
-                margin-bottom: 30px;
+                margin-bottom: 15px;
                 padding: 0 30px;
 
                 p {
@@ -808,7 +1055,7 @@
                     display: flex;
                     align-items: center;
                     gap: 12px;
-                    margin-bottom: 30px;
+                    margin-bottom: 15px;
 
                     .syllabus-icon {
                         display: flex;
@@ -1145,7 +1392,10 @@
 
     // Still Have Questions Section
     .questions-section {
-        margin: 0 80px 60px 80px;
+        margin: 0 40px 60px 40px;
+        max-width: 1375px;
+        margin-left: auto;
+        margin-right: auto;
         background-color: white;
 
         .questions-container {
@@ -2470,4 +2720,8 @@
             }
         }
     }
+}
+
+.module_list {
+    display: block !important;
 }

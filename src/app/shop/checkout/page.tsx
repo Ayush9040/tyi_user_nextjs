@@ -18,7 +18,7 @@ const safeImageSrc = (src: unknown): string => {
 };
 
 const CheckoutPage = () => {
-    const { cartItems, cartTotal, removeFromCart, cartId } = useCart();
+    const { cartItems, cartTotal, removeFromCart, cartId, clearCart } = useCart();
     const router = useRouter();
 
     // Redirect to sign-in if not authenticated
@@ -106,6 +106,7 @@ const CheckoutPage = () => {
         try {
             // In production, call order creation API here
             // For now, show success and redirect
+            clearCart();
             toast.success('Order placed successfully! 🎉', {
                 id: 'order-success',
                 duration: 4000,

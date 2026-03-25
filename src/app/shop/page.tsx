@@ -346,16 +346,17 @@ const ProductCard = (props: ProductCardProps) => {
                 </div>
 
                 <div className={styles.productInfo}>
-                    <div className={styles.productMeta}>
-                        <h3 className={styles.productTitle}>{truncate(title, 70)}</h3>
-                        <p className={styles.productDesc}>{truncate(desc, 70)}</p>
-                    </div>
+                    <h3 className={styles.productTitle}>{truncate(title, 70)}</h3>
 
                     <div className={styles.productPriceRow}>
                         <span className={styles.productPrice}>
-                            {typeof price === 'number' ? `₹ ${price.toFixed(2)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price)}
+                             {price && (typeof price === 'number' && price > 0 || typeof price === 'string' && price.length > 0)
+                                ? (typeof price === 'number' ? `₹ ${price.toFixed(0)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price))
+                                : ""}
                         </span>
                     </div>
+
+                    <p className={styles.productDesc}>{truncate(desc, 70)}</p>
                 </div>
             </div>
 
@@ -372,11 +373,10 @@ const ProductCard = (props: ProductCardProps) => {
                                 width={18}
                                 height={16}
                                 className={styles.cartIconDefault}
-                                style={{ opacity: isSelected ? 1 : 0.35 }}
                             />
                         </span>
                         <span className={styles.btnTextCart}>
-                            {isInCart ? 'Go Cart' : 'Add Cart'}
+                            {isInCart ? 'Go Cart' : 'Add'}
                         </span>
                     </button>
 
@@ -461,11 +461,13 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
                     )}
                 </div>
                 <div className={styles.cardInfo}>
-                    <div className={styles.cardTextContent}>
-                        <h3 className={styles.cardTitle}>{truncate(title, 70)}</h3>
-                        <p className={styles.cardDesc}>{truncate(desc, 70)}</p>
-                    </div>
-                    <span className={styles.cardPrice}>{typeof price === 'number' ? `₹ ${price.toFixed(2)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price)}</span>
+                    <h3 className={styles.cardTitle}>{truncate(title, 70)}</h3>
+                    <span className={styles.cardPrice}>
+                        {price && (typeof price === 'number' && price > 0 || typeof price === 'string' && price.length > 0)
+                            ? (typeof price === 'number' ? `₹ ${price.toFixed(0)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price))
+                            : ""}
+                    </span>
+                    <p className={styles.cardDesc}>{truncate(desc, 70)}</p>
                 </div>
             </div>
 
@@ -481,10 +483,9 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
                             width={14}
                             height={14}
                             className={styles.cartIcon}
-                            style={{ opacity: isSelected ? 1 : 0.35 }}
                         />
                         <span className={`${styles.btnText} ${isInCart ? styles.btnTextActive : ''}`}>
-                            {isInCart ? 'Go Cart' : 'Add Cart'}
+                            {isInCart ? 'Go Cart' : 'Add'}
                         </span>
                     </button>
                     <button
@@ -526,6 +527,35 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
     const [itemsPerView, setItemsPerView] = useState(1);
     const [numDots, setNumDots] = useState(relatedProducts.length);
     const [isAdding, setIsAdding] = useState(false);
+    const [showMore, setShowMore] = useState(false);
+
+    const leftDetails = [
+        { key: "Color", value: "Black" },
+        { key: "Length", value: "Full Length" },
+        { key: "Package Contains", value: "1 T Shirt" },
+        { key: "Fabric", value: "Polyester / Cotton Blend" },
+        // Repeat
+        { key: "Color", value: "Black" },
+        { key: "Length", value: "Full Length" },
+        { key: "Package Contains", value: "1 T Shirt" },
+        { key: "Fabric", value: "Polyester / Cotton Blend" }
+    ];
+
+    const rightDetails = [
+        { key: "Wash Care", value: "Machine Wash" },
+        { key: "Fabric", value: "Polyester" },
+        { key: "Product Code", value: "7026593302" },
+        { key: "Pattern", value: "Printed / Solid" },
+        // { key: "Fit", value: "Regular Fit" }, 
+        // { key: "Occasion", value: "Casual" },
+        // Repeat
+        { key: "Wash Care", value: "Machine Wash" },
+        { key: "Fabric", value: "Polyester" },
+        { key: "Product Code", value: "7026593302" },
+        { key: "Pattern", value: "Printed / Solid" }
+        // { key: "Fit", value: "Regular Fit" }, 
+        // { key: "Occasion", value: "Casual" } 
+    ];
 
     useEffect(() => {
         const update = () => {
@@ -683,17 +713,17 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                         <h1 className={styles.tShirtName}>{product.title || "Round-Neck Comfort Fit T-Shirt"}</h1>
                         <div className={styles.tShirtPriceRatingRow}>
                             <span className={styles.tShirtPriceLarge}>
-                                {typeof product.price === 'number'
-                                    ? `₹ ${product.price.toFixed(2)}`
-                                    : (typeof product.price === 'string' && !product.price.startsWith('₹') ? `₹ ${product.price}` : product.price || "₹50.00")}
+                                {product.price && (typeof product.price === 'number' && product.price > 0 || typeof product.price === 'string' && product.price.length > 0)
+                                    ? (typeof product.price === 'number' ? `₹ ${product.price.toFixed(0)}` : (typeof product.price === 'string' && !product.price.startsWith('₹') ? `₹ ${product.price}` : product.price))
+                                    : ""}
                             </span>
                             <div className={styles.tShirtRatingRow}>
                                 <div className={styles.ratingBox}>
-                                    <div className={styles.starIcon} />
-                                    <span className={styles.ratingValue}>4.3</span>
-                                </div>
-                                <div className={styles.stockDivider} />
-                                <span className={styles.inStockText}>In Stock</span>
+                                     <Image src="/shop/icon/star.svg" alt="" width={22} height={21} className={styles.starIcon} />
+                                     <span className={styles.ratingValue}>4.3</span>
+                                 </div>
+                                 <div className={styles.stockDivider} />
+                                 <span className={styles.inStockText}>In Stock</span>
                             </div>
                         </div>
                     </div>
@@ -747,6 +777,42 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                         </div>
                     </div>
 
+                    {/* Product Details Section */}
+                    <div className={styles.productDetailsContainer}>
+                        <h3 className={styles.productDetailsTitle}>Product Details</h3>
+                        <div className={styles.detailsGrid}>
+                            {/* Left Column */}
+                            <div className={styles.detailsColumn}>
+                                {(showMore ? leftDetails : leftDetails.slice(0, 4)).map((item, index) => (
+                                    <div key={index} className={styles.detailItem}>
+                                        <span className={styles.detailKey}>{item.key}:</span>{" "}
+                                        <span className={styles.detailValue}>{item.value}</span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Right Column */}
+                            <div className={styles.detailsColumn}>
+                                {(showMore ? rightDetails : rightDetails.slice(0, 4)).map(
+                                    (item, index) => (
+                                        <div key={index} className={styles.detailItem}>
+                                            <span className={styles.detailKey}>{item.key}:</span>{" "}
+                                            <span className={styles.detailValue}>{item.value}</span>
+                                        </div>
+                                    )
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Toggle Button */}
+                        <p
+                            className={styles.toggle}
+                            onClick={() => setShowMore(!showMore)}
+                        >
+                            {showMore ? "View less" : "View more"}
+                        </p>
+                    </div>
+
                     <div className={styles.quantityActionsRow}>
                         <div className={styles.quantityPicker}>
                             <button className={`${styles.qtyBtn} ${styles.minus}`} onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</button>
@@ -788,7 +854,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                     alt="" 
                                     width={18} 
                                     height={18} 
-                                    style={{ opacity: isOptionsSelected ? 1 : 0.4 }}
+                                    style={{ opacity: 0.4 }}
                                 />
                                 <span>
                                     Add Cart
@@ -825,7 +891,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
 
             {/* Related Items Section */}
             <div className={styles.relatedItemsSection}>
-                <div className={styles.sectionHeadingRow}>
+                <div className={styles.relatedSectionHeader}>
                     <div className={styles.orangeIndicator} />
                     <h2 className={styles.relatedHeading}>Related Item</h2>
                 </div>
@@ -858,55 +924,40 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                             )}
                                         </div>
                                         <div className={styles.relatedInfo}>
-                                            <div className={styles.relatedTextMain}>
-                                                <h3 className={styles.relatedTitle}>{truncate(rp.title, 70)}</h3>
-                                                <p className={styles.relatedSubtitle}>{truncate(rp.desc, 70)}</p>
-                                            </div>
+                                            <h3 className={styles.relatedTitle}>{truncate(rp.title, 70)}</h3>
                                             <div className={styles.relatedPriceGroup}>
                                                 <span className={styles.relatedPrice}>
-                                                    {typeof rp.price === 'number' ? `₹ ${rp.price.toFixed(2)}` : (typeof rp.price === 'string' && !rp.price.startsWith('₹') ? `₹ ${rp.price}` : rp.price)}
+                                                    {rp.price && (typeof rp.price === 'number' && rp.price > 0 || typeof rp.price === 'string' && rp.price.length > 0)
+                                                        ? (typeof rp.price === 'number' ? `₹ ${rp.price.toFixed(0)}` : (typeof rp.price === 'string' && !rp.price.startsWith('₹') ? `₹ ${rp.price}` : rp.price))
+                                                        : ""}
                                                 </span>
                                             </div>
+                                            <p className={styles.relatedSubtitle}>{truncate(rp.desc, 70)}</p>
                                         </div>
                                     </div>
-                                    <div className={styles.relatedActionsArea} style={{ padding: '0 16px 16px' }}>
-                                        <div className={styles.relatedBtnRow}>
-                                            <button
-                                                className={`${styles.btnRelated} ${styles.btnRelatedAdd} ${isRpInCart ? styles.btnRelatedAddActive : ''}`}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    if (isRpInCart) {
-                                                        router.push('/shop/cart');
-                                                        return;
-                                                    }
-                                                    const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
-                                                    addToCart({ ...rp, variantId: vid });
-                                                }}
-                                            >
-                                                <Image
-                                                    src={isRpInCart ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"}
-                                                    alt=""
-                                                    width={18}
-                                                    height={18}
-                                                />
-                                                <span className={isRpInCart ? styles.btnRelatedAddTextActive : ''}>
-                                                    {isRpInCart ? 'Go Cart' : 'Add Cart'}
-                                                </span>
-                                            </button>
-                                            <button
-                                                className={`${styles.btnRelated} ${styles.btnRelatedBuy}`}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    if (!isRpInCart) {
-                                                        const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
-                                                        addToCart({ ...rp, variantId: vid });
-                                                    }
-                                                    router.push('/shop/cart');
-                                                }}
-                                            >
-                                                <span>Buy Now</span>
-                                            </button>
-                                        </div>
+                                    <div className={styles.relatedBtnRow}>
+                                        <button 
+                                            className={`${styles.btnRelated} ${styles.btnRelatedAdd}`}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
+                                                addToCart({ ...rp, variantId: vid });
+                                                toast.success("Added to cart!");
+                                            }}
+                                        >
+                                            Add Cart
+                                        </button>
+                                        <button 
+                                            className={`${styles.btnRelated} ${styles.btnRelatedBuy}`}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
+                                                addToCart({ ...rp, variantId: vid });
+                                                router.push('/shop/cart');
+                                            }}
+                                        >
+                                            Buy Now
+                                        </button>
                                     </div>
                                 </div>
                             );
@@ -990,6 +1041,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
     const [itemsPerView, setItemsPerView] = useState(1);
     const [isAdding, setIsAdding] = useState(false);
     const [numDots, setNumDots] = useState(relatedProducts.length);
+    const [showMore, setShowMore] = useState(false);
 
     useEffect(() => {
         const update = () => {
@@ -1060,8 +1112,33 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
         { label: 'Publisher', value: 'The Yoga Institute', icon: '/assets/header/donate-icon.svg' },
     ];
 
+    const bookTechnicalSpecs = {
+        left: [
+            { key: "ASIN", value: "B0FJ8SCQPZ" },
+            { key: "Publication date", value: "July 20, 2026" },
+            { key: "Print Length", value: "200 Pages" },
+            { key: "Dimensions", value: "5.5 × 0.7 × 8.5 inches" },
+            // Repeat for intentional duplication
+            { key: "ASIN", value: "B0FJ8SCQPZ" },
+            { key: "Publication date", value: "July 20, 2026" },
+            { key: "Print Length", value: "200 Pages" },
+            { key: "Dimensions", value: "5.5 × 0.7 × 8.5 inches" }
+        ],
+        right: [
+            { key: "Publisher", value: "The Yoga Institute" },
+            { key: "Language", value: "English" },
+            { key: "Item Weight", value: "12.6 ounces" },
+            { key: "ISBN -13", value: "979-8293119592" },
+            // Repeat for intentional duplication
+            { key: "Publisher", value: "The Yoga Institute" },
+            { key: "Language", value: "English" },
+            { key: "Item Weight", value: "12.6 ounces" },
+            { key: "ISBN -13", value: "979-8293119592" }
+        ]
+    };
 
-    const isBook = product.type === 'book' || product.category === 'book';
+
+    const isBook = product.type === 'book' || product.category?.toLowerCase() === 'books' || product.category?.toLowerCase() === 'book' || product.type?.toLowerCase().includes('book');
     const isInCart = cartItems.some((item: any) => String(item.id) === String(product.id));
 
     const isOptionsSelected = true; // Generic products like books don't have variants to select
@@ -1114,11 +1191,11 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                             </span>
                             <div className={styles.tShirtRatingRow}>
                                 <div className={styles.ratingBox}>
-                                    <div className={styles.starIcon} />
-                                    <span className={styles.ratingValue}>4.3</span>
-                                </div>
-                                <div className={styles.stockDivider} />
-                                <span className={styles.inStockText}>In Stock</span>
+                                     <Image src="/shop/icon/star.svg" alt="" width={22} height={21} className={styles.starIcon} />
+                                     <span className={styles.ratingValue}>4.3</span>
+                                 </div>
+                                 <div className={styles.stockDivider} />
+                                 <span className={styles.inStockText}>In Stock</span>
                             </div>
                         </div>
                     </div>
@@ -1130,24 +1207,48 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                     <div className={styles.bookUnderline} />
 
                     {isBook && (
-                        <div className={styles.productDetailsGrid}>
-                            <h2 className={styles.productDetailsTitle}>Product Details</h2>
-                            <div className={styles.detailsGrid}>
-                                {bookDetails.map((detail, idx) => (
-                                    <div key={idx} className={styles.detailCard}>
-                                        <div className={styles.detailCardInner}>
-                                            <span className={styles.detailLabel}>{detail.label}</span>
-                                            <div className={styles.detailContent}>
-                                                <div className={styles.detailIcon}>
-                                                    <Image src={detail.icon} alt="" width={24} height={24} style={{ filter: 'invert(48%) sepia(87%) saturate(1915%) hue-rotate(338deg) brightness(101%) contrast(101%)' }} />
+                        <>
+                            {/* Horizontal Spec Cards Row */}
+                            <div className={styles.productDetailsGrid}>
+                                <div className={styles.specCardsRow}>
+                                    {bookDetails.map((detail, idx) => (
+                                        <div key={idx} className={styles.detailCard}>
+                                            <div className={styles.detailCardInner}>
+                                                <span className={styles.detailLabel}>{detail.label}</span>
+                                                <div className={styles.detailContent}>
+                                                    <div className={styles.detailIcon}>
+                                                        <Image src={detail.icon} alt="" width={24} height={24} style={{ filter: 'invert(48%) sepia(87%) saturate(1915%) hue-rotate(338deg) brightness(101%) contrast(101%)' }} />
+                                                    </div>
+                                                    <span className={styles.detailValueSmall}>{detail.value}</span>
                                                 </div>
-                                                <span className={styles.detailValue}>{truncate(detail.value, 100)}</span>
                                             </div>
                                         </div>
-                                    </div>
-                                ))}
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+
+                            {/* Technical Details Box */}
+                            <div className={styles.productDetailsContainer}>
+                                <h3 className={`${styles.productDetailsTitle} ${styles.textCenter}`}>Product Details</h3>
+                                <div className={styles.detailsList}>
+                                    {/* Combined Centered List */}
+                                    {[...bookTechnicalSpecs.left, ...bookTechnicalSpecs.right]
+                                        .slice(0, showMore ? undefined : 8)
+                                        .map((item, index) => (
+                                            <div key={index} className={styles.detailItemCentered}>
+                                                <span className={styles.detailKey}>{item.key}:</span>{" "}
+                                                <span className={styles.detailValue}>{item.value}</span>
+                                            </div>
+                                        ))}
+                                </div>
+                                <p
+                                    className={`${styles.toggle} ${styles.textCenter} ${styles.w100}`}
+                                    onClick={() => setShowMore(!showMore)}
+                                >
+                                    {showMore ? "View less" : "View more"}
+                                </p>
+                            </div>
+                        </>
                     )}
 
                     {!isBook && (
@@ -1178,7 +1279,6 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                     <div className={styles.bookFinalActions}>
                         <button
                             className={`${styles.btnBookAction} ${styles.btnBookAdd} ${isOptionsSelected ? styles.btnBookAddSelected : styles.btnBookAddInactive}`}
-
                             disabled={!isOptionsSelected || isAdding}
                             onClick={async (e) => {
                                 e.preventDefault();
@@ -1203,7 +1303,6 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                 alt=""
                                 width={18}
                                 height={18}
-                                style={{ opacity: isOptionsSelected ? 1 : 0.4 }}
                             />
                             <span>
                                 Add Cart
@@ -1232,7 +1331,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
 
             {/* Related Items Section for Books */}
             <div className={styles.relatedItemsSection}>
-                <div className={styles.sectionHeadingRow}>
+                <div className={styles.relatedSectionHeader}>
                     <div className={styles.orangeIndicator} />
                     <h2 className={styles.relatedHeading}>Related Item</h2>
                 </div>
@@ -1259,42 +1358,44 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                     </div>
                                     <div className={styles.relatedPriceGroup}>
                                         <span className={styles.relatedPrice}>
-                                            {typeof p.price === 'number' ? `₹ ${p.price.toFixed(2)}` : (typeof p.price === 'string' && !p.price.startsWith('₹') ? `₹ ${p.price}` : p.price)}
+                                            {p.price && (typeof p.price === 'number' && p.price > 0 || typeof p.price === 'string' && p.price.length > 0)
+                                                ? (typeof p.price === 'number' ? `₹ ${p.price.toFixed(0)}` : (typeof p.price === 'string' && !p.price.startsWith('₹') ? `₹ ${p.price}` : p.price))
+                                                : ""}
                                         </span>
-                                        <div className={styles.relatedBtnRow}>
-                                            <button
-                                                className={`${styles.btnRelated} ${styles.btnRelatedAdd} ${cartItems.some((item: any) => item.id === p.id) ? styles.btnRelatedAddActive : ''}`}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    if (cartItems.some((item: any) => item.id === p.id)) {
-                                                        router.push('/shop/cart');
-                                                        return;
-                                                    }
-                                                    const vid = (p.variants && p.variants.length > 0) ? p.variants[0]._id : undefined;
-                                                    addToCart({ ...p, variantId: vid });
-                                                }}
-                                            >
-                                                <Image src={cartItems.some((item: any) => item.id === p.id) ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} />
-                                                <span className={cartItems.some((item: any) => item.id === p.id) ? styles.btnRelatedAddTextActive : ''}>
-                                                    {cartItems.some((item: any) => item.id === p.id) ? 'Go Cart' : 'Add Cart'}
-                                                </span>
-                                            </button>
-                                            <button
-                                                className={`${styles.btnRelated} ${styles.btnRelatedBuy}`}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    const pIsInCart = cartItems.some((item: any) => item.id === p.id);
-                                                    if (!pIsInCart) {
-                                                        const vid = (p.variants && p.variants.length > 0) ? p.variants[0]._id : undefined;
-                                                        addToCart({ ...p, variantId: vid });
-                                                    }
-                                                    router.push('/shop/cart');
-                                                }}
-                                            >
-                                                <span>Buy Now</span>
-                                            </button>
-                                        </div>
                                     </div>
+                                </div>
+                                <div className={styles.relatedBtnRow}>
+                                    <button
+                                        className={`${styles.btnRelated} ${styles.btnRelatedAdd} ${cartItems.some((item: any) => item.id === p.id) ? styles.btnRelatedAddActive : ''}`}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            if (cartItems.some((item: any) => item.id === p.id)) {
+                                                router.push('/shop/cart');
+                                                return;
+                                            }
+                                            const vid = (p.variants && p.variants.length > 0) ? p.variants[0]._id : undefined;
+                                            addToCart({ ...p, variantId: vid });
+                                        }}
+                                    >
+                                        <Image src={cartItems.some((item: any) => item.id === p.id) ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} style={{ opacity: 0.4 }} />
+                                        <span className={cartItems.some((item: any) => item.id === p.id) ? styles.btnRelatedAddTextActive : ''}>
+                                            {cartItems.some((item: any) => item.id === p.id) ? 'Go Cart' : 'Add Cart'}
+                                        </span>
+                                    </button>
+                                    <button
+                                        className={`${styles.btnRelated} ${styles.btnRelatedBuy}`}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            const pIsInCart = cartItems.some((item: any) => item.id === p.id);
+                                            if (!pIsInCart) {
+                                                const vid = (p.variants && p.variants.length > 0) ? p.variants[0]._id : undefined;
+                                                addToCart({ ...p, variantId: vid });
+                                            }
+                                            router.push('/shop/cart');
+                                        }}
+                                    >
+                                        <span>Buy Now</span>
+                                    </button>
                                 </div>
                             </div>
                         ))}
@@ -1403,6 +1504,8 @@ const ShopPage = () => {
         return map;
     }, [allProducts]);
 
+    const filterSectionRef = useRef<HTMLDivElement>(null);
+
     // Step 4 & 6: Handle category selection — API call on every click
     const handleCategoryClick = useCallback(async (cat: string) => {
         setActiveCategory(cat);
@@ -1411,6 +1514,11 @@ const ShopPage = () => {
         setError(null);
         setPage(1);
         setHasMore(true);
+
+        // Scroll to the filter section so results are visible
+        if (filterSectionRef.current) {
+            filterSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
 
         try {
             if (cat === 'All Products') {
@@ -1757,7 +1865,7 @@ const ShopPage = () => {
                 ) : (
                     <section className={styles.tShirtViewWrapper}>
                         <div className={styles.tShirtContent}>
-                            <div className={styles.shopFilterSection}>
+                            <div className={styles.shopFilterSection} ref={filterSectionRef}>
                                 <div className={styles.shopUnifiedFilterRow}>
                                     {/* Search bar — left */}
                                     <div className={styles.shopSearchContainer}>

@@ -1,5 +1,6 @@
-"use client";
-import type { ReactNode } from 'react'
+'use client'
+
+import React, { useState, type ReactNode } from 'react'
 import ImageOriginal from 'next/image'
 const Image = ImageOriginal as any
 import Link from 'next/link'
@@ -246,10 +247,7 @@ import { logoutUser } from '@/Redux/authSlice';
 import Cookies from 'js-cookie';
 
 const QuickLinksRow = ({ className }: { className?: string }) => {
-  const pathname = usePathname();
   const { cartCount } = useCart();
-  const isShopOrHome = pathname === '/' || pathname?.startsWith('/shop') || pathname?.startsWith('/yogaretreat');
-
 
   return (
     <div className={className ? `tyi-header-quick-links ${className}` : 'tyi-header-quick-links'}>
@@ -262,29 +260,28 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
           </LinkComponent>
         );
       })}
-      {/* {isShop && (
-        <Link href="/shop/cart" className="tyi-header-cart-link">
-          <div className="tyi-header-cart-icon-wrapper">
-            <Image
-              src="/shop/icon/blackcart.svg"
-              alt="Cart"
-              width={24}
-              height={24}
-            />
-            <span className="tyi-header-cart-badge">{cartCount}</span>
-          </div>
-        </Link>
-      )} */}
+      
+      <Link href="/shop/cart" className="tyi-header-cart-link">
+        <div className="tyi-header-cart-icon-wrapper">
+          <Image
+            src="/shop/icon/blackcart.svg"
+            alt="Cart"
+            width={24}
+            height={24}
+          />
+          {cartCount > 0 && <span className="tyi-header-cart-badge">{cartCount}</span>}
+        </div>
+      </Link>
     </div>
   )
 }
 
 const ActionButtons = ({ className }: { className?: string }) => {
-  const { isLoggedIn } = useAppSelector((state) => state.auth);
+  const { isLoggedIn, user } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const handleLogout = () => {
-    // Clear localStorage
     if (typeof window !== 'undefined') {
       localStorage.removeItem('authorizationToken');
       localStorage.removeItem('refreshToken');
@@ -292,7 +289,6 @@ const ActionButtons = ({ className }: { className?: string }) => {
       localStorage.removeItem('userEmail');
       localStorage.removeItem('userAppId');
     }
-    // Clear cookies
     const domain = typeof window !== 'undefined' && window.location.hostname.includes('theyogainstitute.org')
       ? '.theyogainstitute.org'
       : undefined;
@@ -303,29 +299,57 @@ const ActionButtons = ({ className }: { className?: string }) => {
       Cookies.remove('authorizationToken', { path: '/' });
       Cookies.remove('refreshToken', { path: '/' });
     }
-    // Dispatch Redux logout
     dispatch(logoutUser());
-    // Redirect to home
     window.location.href = '/';
   };
 
+  const userName = user?.firstName 
+    ? `${user.firstName}${user.lastName ? ' ' + user.lastName : ''}`
+    : (user?.full_name || user?.name || "User");
+
   return (
     <div className={className ? `tyi-header-actions ${className}` : 'tyi-header-actions'}>
-      {isLoggedIn ? (
-        <button onClick={handleLogout} className="tyi-header-login-btn" style={{ cursor: 'pointer', border: 'none' }}>
-          Logout
-        </button>
-      ) : (
-        <Link href="/sign-in" className="tyi-header-login-btn">
-          Login/Signup
-        </Link>
-      )}
       <SmartLink
         href={`${BASE_URL_BOOK_BUTTON}program-finder`}
         className="tyi-header-program-btn"
       >
         Program Finder
       </SmartLink>
+
+      {isLoggedIn ? (
+        <div className="tyi-header-profile-dropdown-container">
+           <button 
+             onClick={() => setDropdownOpen(!dropdownOpen)} 
+             className="tyi-header-profile-btn"
+           >
+             <div className="tyi-header-profile-avatar-wrapper">
+                <Image src="/assets/header/user_login.svg" width={24} height={24} alt="" />
+             </div>
+             <div className="tyi-header-profile-text">
+                <span className="tyi-header-greeting">Namaste</span>
+                <span className="tyi-header-user-name">{userName}</span>
+             </div>
+             <Image 
+                src="/assets/header/chevron-down.svg" 
+                width={12} 
+                height={12} 
+                alt="" 
+                className={`tyi-header-profile-chevron ${dropdownOpen ? 'open' : ''}`}
+             />
+           </button>
+           
+           {dropdownOpen && (
+             <div className="tyi-header-profile-menu">
+                <Link href="/user-profile" className="tyi-header-profile-menu-item">User Profile</Link>
+                <button onClick={handleLogout} className="tyi-header-profile-menu-item logout-btn">Logout</button>
+             </div>
+           )}
+        </div>
+      ) : (
+        <Link href="/sign-in" className="tyi-header-login-btn">
+          Login/Signup
+        </Link>
+      )}
     </div>
   );
 }
