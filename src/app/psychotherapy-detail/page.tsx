@@ -6,12 +6,13 @@ import Footer from '@/components/Footer'
 import './styles.scss'
 import Link from 'next/link'
 
-import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endpoints'
 
 export default function PsychotherapyDetail() {
     const [activeTab, setActiveTab] = useState('basic');
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isDesktop, setIsDesktop] = useState(false);
+    const BASE_URL_BOOK_BUTTON = 'https://tyi-test.theyogainstitute.org/'
+    const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/'
 
     useEffect(() => {
         const handleResize = () => setIsDesktop(window.innerWidth > 768);
@@ -28,6 +29,8 @@ export default function PsychotherapyDetail() {
         setCurrentSlide(slideIndex);
     };
 
+
+
     // Ensure curriculum tabs start from the left position
     useEffect(() => {
         const curriculumTabs = document.querySelector('.curriculum-tabs');
@@ -35,6 +38,39 @@ export default function PsychotherapyDetail() {
             curriculumTabs.scrollLeft = 0;
         }
     }, []);
+
+    // Handle Book Now button click
+    const handleBookNow = () => {
+        const currentModule = moduleData[activeTab as keyof typeof moduleData];
+        if (currentModule && currentModule.url) {
+            window.open(currentModule.url, '_blank');
+        }
+    };
+
+    // Navigate to enrollment page for Basic Module
+    const navigateToBasicEnrollment = () => {
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/swadhyaya-and-emo-energy-reset-basic', '_blank');
+    };
+
+    // Navigate to enrollment page for Higher Diploma
+    const navigateToDiplomaEnrollment = () => {
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/higher-diploma-in-yoga-psychotherapy-Counselling', '_blank');
+    };
+
+    // Navigate to enrollment page for Advanced Module
+    const navigateToAdvancedEnrollment = () => {
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/integral-chakra-psychology-advanced-module', '_blank');
+    };
+
+    // Navigate to enrollment page for Combined Modules
+    const navigateToCombinedEnrollment = () => {
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/combined-basic-module-advanced-module', '_blank');
+    };
+
+    // Navigate to enrollment page for Level 1 and Level 2 Combined
+    const navigateToLevelsCombinedEnrollment = () => {
+        window.open('https://tyi-test.theyogainstitute.org/enrollment/level-1-and-level-2-combined', '_blank');
+    };
 
     useEffect(() => {
         const indicator = document.querySelector('.tab-indicator') as HTMLElement;
@@ -252,7 +288,7 @@ export default function PsychotherapyDetail() {
                         <div className="hero-image">
                             <div className="image-card">
                                 <Image
-                                    src="/psychotherapy-counselling/hero-bg.png"
+                                    src="/hero-bg.png"
                                     alt="Mountain sunset background"
                                     className="hero-bg-img"
                                     width={480}
@@ -260,7 +296,7 @@ export default function PsychotherapyDetail() {
                                     style={{ position: 'absolute' }}
                                 />
                                 <Image
-                                    src="/psychotherapy-counselling/psychotherapy-counselling/images/psychotherapy-hero.webp"
+                                    src="/psychotherapy-counselling/images/psychotherapy-hero.webp"
                                     alt="People meditating on mountain during sunset"
                                     className="hero-img"
                                     width={480}
@@ -280,212 +316,365 @@ export default function PsychotherapyDetail() {
                         </p>
                     </div>
 
-                    <div className="program-cards-wrapper" id="programs-section">
-                        {/* Level 1 Card */}
-                        <div className="program-card level-1">
-                            <div className="card-header">
-                                <div className="header-top">
-                                    <span className="level-tag">Level 1</span>
-                                    <div className="price-info">
-                                        <span className="current-price">₹41,000</span>
-                                        <span className="original-price">₹49000</span>
-                                    </div>
-                                </div>
-                                <h3 className="program-title">Certificate Program in Yoga  Psychotherapy</h3>
-                                <p className="program-subtitle">Foundation in Self-Healing & Transformation</p>
-
-                            </div>
-
-                            <div className="modules-list">
-                                <div className="module-item">
-                                    <div className="module-details">
-                                        <span className="checkmark-icon">
-                                            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
-                                        <div className="text-content">
-                                            <h4 className="module-title">Basic Module</h4>
-                                            <p className="module-name">Swadhyaya & Emo-Energy Reset</p>
-                                            <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
-                                            <p className="module-price">₹19,000 (standalone)</p>
+                    <div className="program-cards-grid" id="programs-section">
+                        <div className="program-card-slide">
+                            {/* Level 1 Card */}
+                            <div className="program-card level-1">
+                                <div className="card-header">
+                                    <div className="header-top">
+                                        <span className="level-tag">Level 1</span>
+                                        <div className="price-info">
+                                            <span className="current-price">₹41,000</span>
+                                            <span className="original-price">₹49000</span>
                                         </div>
                                     </div>
-                                    <div className="module-actions">
-                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/swadhyaya-and-emo-energy-reset-basic`}>Book Now <span className="arrow-icon">
-                                            <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span></Link>
-                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
-                                    </div>
+                                    <h3 className="program-title">Certificate Program in Yoga  Psychotherapy</h3>
+                                    <p className="program-subtitle">Foundation in Self-Healing & Transformation</p>
+
                                 </div>
 
-                                <div className="module-item">
-                                    <div className="module-details">
-                                        <span className="checkmark-icon">
-                                            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
-                                        <div className="text-content">
-                                            <h4 className="module-title">Advanced Module</h4>
-                                            <p className="module-name">Integral Chakra Psychology</p>
-                                            <p className="module-description">Unlocking Your Highest Potentials</p>
-                                            <p className="module-price">₹30,000 (standalone)</p>
+                                <div className="modules-list">
+                                    <div className="module-item">
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Online)</span></h4>
+                                                <p className="module-name">Swadhyaya & Emo-Energy Reset</p>
+                                                <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
+                                                <p className="module-price">₹19,000 (standalone)</p>
+                                            </div>
+                                        </div>
+                                        <div className="module-actions">
+                                            <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/swadhyaya-and-emo-energy-reset-basic-online`}>Book Now <span className="arrow-icon">
+                                                <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span></Link>
+                                            {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
                                         </div>
                                     </div>
-                                    <div className="module-actions">
-                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/integral-chakra-psychology-advanced-module`}>Book Now <span className="arrow-icon">
-                                            <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span></Link>
-                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
-                                    </div>
-                                </div>
 
-                                <div className="module-item combined-module">
-                                    <div className="module-details">
-                                        <span className="checkmark-icon">
-                                            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
-                                        <div className="text-content">
-                                            <h4 className="module-title">Basic Module + Advanced Module</h4>
-                                            <p className="module-price">₹41,000<span className="original-price">₹49000</span></p>
-
+                                    <div className="module-item">
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <h4 className="module-title">Advanced Module</h4>
+                                                <p className="module-name">Integral Chakra Psychology</p>
+                                                <p className="module-description">Unlocking Your Highest Potentials</p>
+                                                <p className="module-price">₹30,000 (standalone)</p>
+                                            </div>
+                                        </div>
+                                        <div className="module-actions">
+                                            <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/integral-chakra-psychology-advanced-module`}>Book Now <span className="arrow-icon">
+                                                <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span></Link>
+                                            {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
                                         </div>
                                     </div>
-                                    <div className="module-actions">
-                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/combined-basic-module-advanced-module`}>Book Now <span className="arrow-icon">
-                                            <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span></Link>
-                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
+
+                                    <div className="module-item combined-module">
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <h4 className="module-title">Basic Module + Advanced Module</h4>
+                                                <p className="module-price">₹41,000<span className="original-price">₹49000</span></p>
+
+                                            </div>
+                                        </div>
+                                        <div className="module-actions">
+                                            <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/combined-basic-module-advanced-module`}>Book Now <span className="arrow-icon">
+                                                <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span></Link>
+                                            {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div className="title-earned">
-                                <div className="title-header">
-                                    <span className="title-icon"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M14.7176 12.2539L16.1582 20.361C16.1743 20.4565 16.1609 20.5546 16.1198 20.6423C16.0787 20.7299 16.0118 20.8029 15.928 20.8515C15.8443 20.9001 15.7477 20.9219 15.6512 20.9142C15.5547 20.9064 15.4629 20.8693 15.388 20.8079L11.9839 18.253C11.8195 18.1302 11.6199 18.0638 11.4148 18.0638C11.2096 18.0638 11.01 18.1302 10.8457 18.253L7.43585 20.807C7.36104 20.8683 7.26932 20.9053 7.17293 20.9131C7.07654 20.9209 6.98007 20.8991 6.89639 20.8506C6.8127 20.8022 6.74578 20.7293 6.70455 20.6419C6.66333 20.5544 6.64975 20.4564 6.66564 20.361L8.10526 12.2539" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                        <path d="M11.4108 13.3128C14.5617 13.3128 17.116 10.7585 17.116 7.60757C17.116 4.45666 14.5617 1.90234 11.4108 1.90234C8.25988 1.90234 5.70557 4.45666 5.70557 7.60757C5.70557 10.7585 8.25988 13.3128 11.4108 13.3128Z" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                    </span>
-                                    <p className="title-text">Title Earned</p>
+                                <div className="title-earned">
+                                    <div className="title-header">
+                                        <span className="title-icon"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.7176 12.2539L16.1582 20.361C16.1743 20.4565 16.1609 20.5546 16.1198 20.6423C16.0787 20.7299 16.0118 20.8029 15.928 20.8515C15.8443 20.9001 15.7477 20.9219 15.6512 20.9142C15.5547 20.9064 15.4629 20.8693 15.388 20.8079L11.9839 18.253C11.8195 18.1302 11.6199 18.0638 11.4148 18.0638C11.2096 18.0638 11.01 18.1302 10.8457 18.253L7.43585 20.807C7.36104 20.8683 7.26932 20.9053 7.17293 20.9131C7.07654 20.9209 6.98007 20.8991 6.89639 20.8506C6.8127 20.8022 6.74578 20.7293 6.70455 20.6419C6.66333 20.5544 6.64975 20.4564 6.66564 20.361L8.10526 12.2539" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                            <path d="M11.4108 13.3128C14.5617 13.3128 17.116 10.7585 17.116 7.60757C17.116 4.45666 14.5617 1.90234 11.4108 1.90234C8.25988 1.90234 5.70557 4.45666 5.70557 7.60757C5.70557 10.7585 8.25988 13.3128 11.4108 13.3128Z" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                        </span>
+                                        <p className="title-text">Title Earned</p>
+                                    </div>
+                                    <p className="earned-role">Assistant Yoga Psychotherapist</p>
+                                    <p className="completion-info">After completing Level 1</p>
                                 </div>
-                                <p className="earned-role">Assistant Yoga Psychotherapist</p>
-                                <p className="completion-info">After completing Level 1</p>
                             </div>
                         </div>
 
-                        {/* Level 2 Card */}
-                        <div className="program-card level-2">
-                            <div className="card-header">
-                                <div className="header-top">
-                                    <span className="level-tag">Level 2</span>
-                                    <div className="price-info">
-                                        <span className="current-price">₹45,000</span>
-                                    </div>
-                                </div>
-                                <p className="module-name">Higher Diploma in Yoga Psychotherapy & Counselling</p>
-                                <p className="program-subtitle">Professional Diploma in Holistic Healing</p>
-                                {/* <p className="upcoming-date">Upcoming Date : 1 Nov</p> */}
-                            </div>
+                        <div className="program-card-slide">
+                            {/* Level 2 Card */}
+                            <div className="program-card level-2">
+                                <div className="card-header">
+                                    <div className="header-top">
+                                        <span className="level-tag">Level 1</span>
+                                        <div className="price-info">
+                                            <span className="current-price">₹43,000</span>
 
-                            <div className="modules-list">
-                                <div className="module-item">
-                                    <div className="module-details">
-                                        <span className="checkmark-icon">
-                                            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
-                                        <div className="text-content">
-                                            <h4 className="module-title">Higher Diploma in Yoga Psychotherapy & Counselling</h4>
-                                            <p className="module-description">Professional Diploma in Holistic Healing </p>
-                                            <p className="module-price">₹45,000</p>
+                                            <span className="original-price">₹49000</span>
                                         </div>
                                     </div>
-                                    <div className="module-actions">
-                                        <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/higher-diploma-in-yoga-psychotherapy-Counselling`}>Book Now <span className="arrow-icon">
-                                            <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span></Link>
-                                        {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
+                                    <h3 className="program-title">Certificate Program in Yoga  Psychotherapy</h3>
+                                    <p className="program-subtitle">Professional Diploma in Holistic Healing</p>
+                                </div>
+
+                                <div className="modules-list">
+                                    <div className="module-item">
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Offline)</span></h4>
+                                                <p className="module-name">Swadhyaya & Emo-Energy Reset</p>
+                                                <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
+                                                <p className="module-price">₹21,000 (standalone)</p>
+                                            </div>
+                                        </div>
+                                        <div className="module-actions">
+                                            <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/swadhyaya-and-emo-energy-reset-basic-offline`}>Book Now <span className="arrow-icon">
+                                                <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span></Link>
+                                        </div>
+                                    </div>
+
+                                    <div className="module-item">
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <h4 className="module-title">Advanced Module</h4>
+                                                <p className="module-name">Integral Chakra Psychology</p>
+                                                <p className="module-description">Unlocking Your Highest Potentials</p>
+                                                <p className="module-price">₹30,000 (standalone)</p>
+                                            </div>
+                                        </div>
+                                        <div className="module-actions">
+                                            <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/integral-chakra-psychology-advanced-module`}>Book Now <span className="arrow-icon">
+                                                <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span></Link>
+                                        </div>
+                                    </div>
+
+                                    <div className="module-item combined-module">
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <h4 className="module-title">Basic Module + Advanced Module</h4>
+                                                <p className="module-price">₹43,000</p>
+                                            </div>
+                                        </div>
+                                        <div className="module-actions">
+                                            <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/combined-basic-module-advanced-module`}>Book Now <span className="arrow-icon">
+                                                <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span></Link>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div className="features-list">
-                                    {/* <p className="features-heading">Includes:</p> */}
-                                    <ul>
-                                        <li>
-                                            <span className="checkmark-icon">    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                            </span> Includes all Level 1 modules plus advanced training</li>
-                                        <li>
-                                            <span className="checkmark-icon">    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg></span>
-                                            Professional counselling techniques</li>
-                                        <li>
-                                            <span className="checkmark-icon">    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg></span>
-                                            Advanced holistic healing methodologies</li>
-                                        <li>
-                                            <span className="checkmark-icon">    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg></span>
-                                            Deep mind-body integration practices</li>
-                                        <li>
-                                            <span className="checkmark-icon">    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg></span>
-                                            Case-based experiential learning sessions</li>
-                                        <li>
-                                            <span className="checkmark-icon">    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg></span>
-                                            Certification in advanced holistic therapy</li>
-                                    </ul>
+                                <div className="title-earned">
+                                    <div className="title-header">
+                                        <span className="title-icon"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.7176 12.2539L16.1582 20.361C16.1743 20.4565 16.1609 20.5546 16.1198 20.6423C16.0787 20.7299 16.0118 20.8029 15.928 20.8515C15.8443 20.9001 15.7477 20.9219 15.6512 20.9142C15.5547 20.9064 15.4629 20.8693 15.388 20.8079L11.9839 18.253C11.8195 18.1302 11.6199 18.0638 11.4148 18.0638C11.2096 18.0638 11.01 18.1302 10.8457 18.253L7.43585 20.807C7.36104 20.8683 7.26932 20.9053 7.17293 20.9131C7.07654 20.9209 6.98007 20.8991 6.89639 20.8506C6.8127 20.8022 6.74578 20.7293 6.70455 20.6419C6.66333 20.5544 6.64975 20.4564 6.66564 20.361L8.10526 12.2539" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                            <path d="M11.4108 13.3128C14.5617 13.3128 17.116 10.7585 17.116 7.60757C17.116 4.45666 14.5617 1.90234 11.4108 1.90234C8.25988 1.90234 5.70557 4.45666 5.70557 7.60757C5.70557 10.7585 8.25988 13.3128 11.4108 13.3128Z" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                        </span>
+                                        <p className="title-text">Title Earned</p>
+                                    </div>
+                                    <p className="earned-role">Assistant Yoga Psychotherapist</p>
+                                    <p className="completion-info">After completing Level 1</p>
                                 </div>
                             </div>
+                        </div>
 
-                            <div className="title-earned">
-                                <div className="title-header">
-                                    <span className="title-icon"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M14.7176 12.2539L16.1582 20.361C16.1743 20.4565 16.1609 20.5546 16.1198 20.6423C16.0787 20.7299 16.0118 20.8029 15.928 20.8515C15.8443 20.9001 15.7477 20.9219 15.6512 20.9142C15.5547 20.9064 15.4629 20.8693 15.388 20.8079L11.9839 18.253C11.8195 18.1302 11.6199 18.0638 11.4148 18.0638C11.2096 18.0638 11.01 18.1302 10.8457 18.253L7.43585 20.807C7.36104 20.8683 7.26932 20.9053 7.17293 20.9131C7.07654 20.9209 6.98007 20.8991 6.89639 20.8506C6.8127 20.8022 6.74578 20.7293 6.70455 20.6419C6.66333 20.5544 6.64975 20.4564 6.66564 20.361L8.10526 12.2539" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                        <path d="M11.4108 13.3128C14.5617 13.3128 17.116 10.7585 17.116 7.60757C17.116 4.45666 14.5617 1.90234 11.4108 1.90234C8.25988 1.90234 5.70557 4.45666 5.70557 7.60757C5.70557 10.7585 8.25988 13.3128 11.4108 13.3128Z" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                    </span>
-                                    <p className="title-text">Title Earned</p>
+                        <div className="program-card-slide">
+                            {/* Level 1 & Level 2 Combined Card */}
+                            <div className="program-card combined-levels">
+                                <div className="card-header">
+                                    <div className="header-top">
+                                        <span className="level-tag">Level 2</span>
+                                        <div className="price-info">
+                                            <span className="current-price">₹45,000</span>
+
+                                        </div>
+                                    </div>
+                                    <p className="module-name">Higher Diploma in Yoga Psychotherapy & Counselling</p>
+                                    <p className="program-subtitle">Professional Diploma in Holistic Healing</p>
                                 </div>
-                                <p className="earned-role">Yoga Psychotherapist & Counsellor</p>
-                                <p className="completion-info">After completing Level 2</p>
+
+                                <div className="modules-list">
+                                    <div className="module-item combined-module">
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <h4 className="module-title">Higher Diploma in Yoga Psychotherapy & Counselling</h4>
+                                                <p className="module-name">Professional Diploma in Holistic Healing</p>
+                                                <p className="module-price">₹45,000</p>
+                                            </div>
+                                        </div>
+                                        <div className="module-actions">
+                                            <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/higher-diploma-in-yoga-psychotherapy-Counselling`}>Book Now <span className="arrow-icon">
+                                                <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span></Link>
+                                        </div>
+                                    </div>
+
+                                    <div className="module-item combined-module module_list">
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <p className="module-title">Includes all Level 1 modules plus advanced training</p>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <p className="module-title">Professional counselling techniques</p>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <p className="module-title">Advanced holistic healing methodologies</p>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <p className="module-title">Deep mind-body integration practices</p>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <p className="module-title">Case-based experiential learning sessions</p>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div className="module-details">
+                                            <span className="checkmark-icon">
+                                                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <div className="text-content">
+                                                <p className="module-title">Certification in advanced holistic therapy</p>
+
+                                            </div>
+
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+                                <br></br>
+                                <div className="title-earned">
+                                    <div className="title-header">
+                                        <span className="title-icon"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.7176 12.2539L16.1582 20.361C16.1743 20.4565 16.1609 20.5546 16.1198 20.6423C16.0787 20.7299 16.0118 20.8029 15.928 20.8515C15.8443 20.9001 15.7477 20.9219 15.6512 20.9142C15.5547 20.9064 15.4629 20.8693 15.388 20.8079L11.9839 18.253C11.8195 18.1302 11.6199 18.0638 11.4148 18.0638C11.2096 18.0638 11.01 18.1302 10.8457 18.253L7.43585 20.807C7.36104 20.8683 7.26932 20.9053 7.17293 20.9131C7.07654 20.9209 6.98007 20.8991 6.89639 20.8506C6.8127 20.8022 6.74578 20.7293 6.70455 20.6419C6.66333 20.5544 6.64975 20.4564 6.66564 20.361L8.10526 12.2539" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                            <path d="M11.4108 13.3128C14.5617 13.3128 17.116 10.7585 17.116 7.60757C17.116 4.45666 14.5617 1.90234 11.4108 1.90234C8.25988 1.90234 5.70557 4.45666 5.70557 7.60757C5.70557 10.7585 8.25988 13.3128 11.4108 13.3128Z" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                        </span>
+                                        <p className="title-text">Title Earned</p>
+                                    </div>
+                                    <p className="earned-role">Certified Yoga Psychotherapist</p>
+                                    <p className="completion-info">After completing Levels 1 & 2</p>
+                                </div>
                             </div>
                         </div>
                     </div>
+                </section>
 
-                    {/* Combined Level 1 & Level 2 Card - Full Width */}
-                    <div className="program-card combined-levels">
-                        <div className="card-header">
+                <section className="combined-programs-banner">
+                    <div className="combined-program-card">
+                        <div className="card-header-banner">
                             <div className="header-top">
                                 <span className="level-tag">Level 1 & Level 2</span>
                                 <div className="price-info">
@@ -493,37 +682,78 @@ export default function PsychotherapyDetail() {
                                     <span className="original-price">₹94000</span>
                                 </div>
                             </div>
-                            <p className="module-name">Combined Level 1 & Level 2 Programs</p>
-                            <p className="program-subtitle"></p>
-                            {/* <p className="upcoming-date">Upcoming Date : 1 Nov</p> */}
+                            <h3 className="program-title">Combined Level 1 <span style={{ color: '#CC4625' }}>(Online)</span> & Level 2 Programs</h3>
                         </div>
 
-                        <div className="modules-list">
-                            <div className="module-item combined-module">
-                                <div className="module-details">
-                                    <span className="checkmark-icon">
-                                        <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                            <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </span>
-                                    <div className="text-content">
-                                        <h4 className="module-title">Combined Module</h4>
-                                        <p className="module-name">Certificate Program in Yoga Psychotherapy (Level 1) + Higher Diploma in Yoga Psychotherapy & Counselling</p>
-                                        {/* <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p> */}
-                                    </div>
+                        <div className="white-box-content">
+                            <div className="module-details">
+                                <span className="checkmark-icon">
+                                    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </span>
+                                <div className="text-content">
+                                    <h4 className="module-name">Combined Module</h4>
+                                    <p className="module-description">Certificate Program in Yoga Psychotherapy (Level 1) + Higher Diploma in Yoga Psychotherapy & Counselling</p>
                                 </div>
-                                <div className="module-actions">
-                                    <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/level-1-and-level-2-combined`}>Book Now <span className="arrow-icon">
+                            </div>
+                            <div className="module-actions">
+                                <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/level-1-and-level-2-combined-online`}>
+                                    Book Now
+                                    <span className="arrow-icon">
                                         <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
-                                    </span></Link>
-                                    {/* <p className="module-upcoming-date">Upcoming Date : 1 Nov</p> */}
-                                </div>
+                                    </span>
+                                </Link>
                             </div>
                         </div>
+                    </div>
+                </section>
 
+                <section className="combined-programs-banner">
+                    <div className="combined-program-card">
+                        <div className="card-header-banner">
+                            <div className="header-top">
+                                <span className="level-tag">Level 1 & Level 2</span>
+                                <div className="price-info">
+                                    <span className="current-price">₹83,000</span>
+                                    <span className="original-price">₹96000</span>
+                                </div>
+                            </div>
+                            <h3 className="program-title">Combined Level 1 <span style={{ color: '#CC4625' }}>(Offline)</span> & Level 2 Programs</h3>
+                        </div>
+
+                        <div className="white-box-content">
+                            <div className="module-details">
+                                <span className="checkmark-icon">
+                                    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20.7288 9.50865C21.1631 11.6398 20.8536 13.8555 19.852 15.7861C18.8503 17.7167 17.2171 19.2456 15.2247 20.1178C13.2323 20.99 11.001 21.1528 8.90311 20.579C6.80517 20.0053 4.96735 18.7296 3.69611 16.9648C2.42488 15.2 1.79708 13.0528 1.9174 10.8811C2.03773 8.70948 2.89891 6.64471 4.35733 5.03116C5.81575 3.41761 7.78325 2.3528 9.93173 2.01431C12.0802 1.67582 14.2798 2.08411 16.1637 3.17109" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M8.55713 10.4608L11.4097 13.3134L20.9185 3.80469" stroke="#CA4625" strokeWidth="1.90174" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </span>
+                                <div className="text-content">
+                                    <h4 className="module-name">Combined Module</h4>
+                                    <p className="module-description">Certificate Program in Yoga Psychotherapy (Level 1) + Higher Diploma in Yoga Psychotherapy & Counselling</p>
+                                </div>
+                            </div>
+                            <div className="module-actions">
+                                <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/level-1-and-level-2-combined-offline`}>
+                                    Book Now
+                                    <span className="arrow-icon">
+                                        <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M0.799805 7.46745L7.46647 0.800781M7.46647 0.800781H0.799805M7.46647 0.800781V7.46745" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </span>
+                                </Link>
+                            </div>
+
+                        </div>
+
+                        <div className="white-box-content" style={{ paddingTop: '0px' }}>
+                            <p className="module-description" style={{ fontSize: "16px", color: "#000000", paddingTop: '0px' }}>Dates are tentative.</p>
+                        </div>
                     </div>
                 </section>
 
@@ -582,6 +812,8 @@ export default function PsychotherapyDetail() {
                         </div>
                     </div>
                 </section>
+
+
 
                 {/* Program Modules & Curriculum Section */}
                 <section className="curriculum-section">
@@ -824,13 +1056,11 @@ export default function PsychotherapyDetail() {
                                 <span className="button-text"><b>Call us:</b> +91 7738155500</span>
                             </a>
 
-                            <a href="tel:+91 83696 67701" className="contact-button call-button">
-                                <div className="button-icon">
-                                    <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M11.052 13.4065C11.2299 13.4882 11.4303 13.5068 11.6202 13.4594C11.8101 13.412 11.9781 13.3013 12.0967 13.1455L12.4025 12.745C12.5629 12.5311 12.771 12.3575 13.0102 12.2379C13.2494 12.1183 13.5131 12.056 13.7805 12.056H16.3644C16.8212 12.056 17.2593 12.2375 17.5824 12.5605C17.9054 12.8836 18.0869 13.3217 18.0869 13.7786V16.3624C18.0869 16.8193 17.9054 17.2574 17.5824 17.5804C17.2593 17.9035 16.8212 18.085 16.3644 18.085C12.2527 18.085 8.30944 16.4516 5.40206 13.5442C2.49468 10.6368 0.861328 6.69359 0.861328 2.58193C0.861328 2.12508 1.04281 1.68694 1.36585 1.3639C1.6889 1.04086 2.12704 0.859375 2.58389 0.859375H5.16773C5.62458 0.859375 6.06272 1.04086 6.38576 1.3639C6.7088 1.68694 6.89028 2.12508 6.89028 2.58193V5.16577C6.89028 5.43319 6.82802 5.69694 6.70843 5.93612C6.58884 6.17531 6.4152 6.38337 6.20126 6.54382L5.79818 6.84613C5.64006 6.96686 5.52862 7.13861 5.48277 7.33219C5.43693 7.52578 5.45951 7.72926 5.54669 7.90809C6.72378 10.2989 8.65972 12.2324 11.052 13.4065Z" stroke="white" strokeWidth="1.72256" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                </div>
-                                <span className="button-text"><b>Call us:</b> +91 83696 67701</span>
+                            <a href="tel:+918369667701" className="contact-button call-button">
+                                <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.052 13.4065C11.2299 13.4882 11.4303 13.5068 11.6202 13.4594C11.8101 13.412 11.9781 13.3013 12.0967 13.1455L12.4025 12.745C12.5629 12.5311 12.771 12.3575 13.0102 12.2379C13.2494 12.1183 13.5131 12.056 13.7805 12.056H16.3644C16.8212 12.056 17.2593 12.2375 17.5824 12.5605C17.9054 12.8836 18.0869 13.3217 18.0869 13.7786V16.3624C18.0869 16.8193 17.9054 17.2574 17.5824 17.5804C17.2593 17.9035 16.8212 18.085 16.3644 18.085C12.2527 18.085 8.30944 16.4516 5.40206 13.5442C2.49468 10.6368 0.861328 6.69359 0.861328 2.58193C0.861328 2.12508 1.04281 1.68694 1.36585 1.3639C1.6889 1.04086 2.12704 0.859375 2.58389 0.859375H5.16773C5.62458 0.859375 6.06272 1.04086 6.38576 1.3639C6.7088 1.68694 6.89028 2.12508 6.89028 2.58193V5.16577C6.89028 5.43319 6.82802 5.69694 6.70843 5.93612C6.58884 6.17531 6.4152 6.38337 6.20126 6.54382L5.79818 6.84613C5.64006 6.96686 5.52862 7.13861 5.48277 7.33219C5.43693 7.52578 5.45951 7.72926 5.54669 7.90809C6.72378 10.2989 8.65972 12.2324 11.052 13.4065Z" stroke="white" stroke-width="1.72256" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Call us: +918369667701
                             </a>
 
                             <a href="mailto:info@theyogainstitute.org" className="contact-button email-button">

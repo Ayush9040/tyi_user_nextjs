@@ -7,7 +7,9 @@ import Select from 'react-select';
 import { Country } from 'country-state-city';
 import { parsePhoneNumber, isValidPhoneNumber } from 'libphonenumber-js/max';
 import { signInWithPopup, signOut, GoogleAuthProvider } from 'firebase/auth';
-import { LoadScript, Autocomplete } from '@react-google-maps/api';
+import { LoadScript as LoadScriptOriginal, Autocomplete as AutocompleteOriginal } from '@react-google-maps/api';
+const LoadScript = LoadScriptOriginal as any;
+const Autocomplete = AutocompleteOriginal as any;
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -17,6 +19,8 @@ import { saveAuthTokens } from '../../lib/tokenUtils';
 import InputComponent from '../../components/InputComponent';
 import { countriesMap } from './countriesData';
 import { customStyles } from './customSelectStyles';
+import { useAppDispatch } from '../../Redux/hooks';
+import { loginUserSuccess } from '../../Redux/authSlice';
 import './styles.scss';
 
 // Create axios instance with X-Clientid header for all auth requests
@@ -31,6 +35,7 @@ const libraries: ('places')[] = ['places'];
 function SignIn() {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const dispatch = useAppDispatch();
     const navigate = (path: string) => router.push(path);
 
     // ---- State ----
@@ -144,12 +149,17 @@ function SignIn() {
     };
 
     // ---- Get user details ----
-    const getUserDetails = async (accessToken: string, type: string) => {
+    const getUserDetails = async (accessToken: string, ctEventValue: string) => {
         try {
-            const res = await authAxios.get(`${authBaseDomain}/authdoor/user/details`, { headers: { Authorization: `Bearer ${accessToken}` } });
-            if (res?.data) {
-                localStorage.setItem('userData', JSON.stringify(res.data));
-                localStorage.setItem('userEmail', res.data?.email || '');
+            const response = await authAxios.get(`${authBaseDomain}/user/me`, {
+                headers: { Authorization: `Bearer ${accessToken}` },
+            });
+            if (response?.data?.data) {
+                localStorage.setItem('userAppId', response.data.data._id || '');
+                localStorage.setItem('userData', JSON.stringify(response.data.data));
+                localStorage.setItem('userEmail', response.data.data?.email || '');
+                // Update Redux store with user details
+                dispatch(loginUserSuccess(response.data.data));
             }
         } catch (err) { console.error('getUserDetails error:', err); }
     };
@@ -631,6 +641,7 @@ function SignIn() {
                 </div>
             </div>
             <LoadScript googleMapsApiKey={mapKey} libraries={libraries}>
+                {/* @ts-ignore */}
                 <Autocomplete onLoad={onLoadAutocomplete} onPlaceChanged={onPlaceChanged}>
                     <div className="form_error1">
                         <div className="inp-label mg-t-20">Address <span>*</span></div>

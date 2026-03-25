@@ -116,14 +116,19 @@ export const metadata = {
     description: "Founded in 1918 by Shri Yogendra Ji, The Yoga Institute is the world's first yoga center, transforming lives and training 100,000+ teachers worldwide.",
     images: ['/assets/header/logo.svg'],
   },
-  // Favicon is automatically handled by Next.js from public/favicon.ico
-  // No need to specify icons metadata to avoid conflicts
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/favicon.ico',
+  },
   manifest: '/site.webmanifest',
   category: 'wellness',
 };
 
 import { CartProvider } from "@/context/CartContext";
 import { ToasterProvider } from "@/components/ToasterProvider";
+import ReduxProvider from "@/Redux/ReduxProvider";
+import AuthInitializer from "@/Redux/AuthInitializer";
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -206,12 +211,21 @@ export default function RootLayout({ children }: RootLayoutProps) {
             }
           `
         }} />
+        
+        {/* Razorpay Payment Gateway Script */}
+        <script
+          src="https://checkout.razorpay.com/v1/checkout.js"
+          async
+        />
       </head>
       <body className={`${inter.variable} ${openSansLocal.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
-        <CartProvider>
-          {children}
-          <ToasterProvider />
-        </CartProvider>
+        <ReduxProvider>
+          <AuthInitializer />
+          <CartProvider>
+            {children}
+            <ToasterProvider />
+          </CartProvider>
+        </ReduxProvider>
       </body>
     </html>
   );

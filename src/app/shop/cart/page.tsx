@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import styles from './styles.module.scss';
@@ -7,12 +7,36 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
+import { toast } from 'react-hot-toast';
+import { ShopProduct } from '@/services/shopApi';
 
 const CartPage = () => {
-    const { cartItems, updateQuantity, removeFromCart, cartTotal } = useCart();
+    const { cartItems, updateQuantity, removeFromCart, cartTotal, shippingAmount, grandTotal } = useCart();
     const router = useRouter();
 
-    const subtotal = cartTotal;
+
+
+    // Price Parser helper to ensure consistency
+    const parsePrice = (price: string | number): number => {
+        if (typeof price === 'number') return price;
+        const stringPrice = String(price);
+        const match = stringPrice.replace(/[₹,]/g, '').match(/[\d.]+/);
+        return match ? parseFloat(match[0]) : 0;
+    };
+
+    const handleQuantityUpdate = (item: any, newQty: number) => {
+        if (newQty < 1) return;
+        updateQuantity(item, newQty);
+    };
+
+    const safeToFixed = (val: any) => {
+        const num = Number(val);
+        return isNaN(num) ? "0.00" : num.toFixed(2);
+    };
+
+    const displaySubtotal = safeToFixed(cartTotal);
+    const displayShippingLimit = safeToFixed(shippingAmount);
+    const displayGrandTotal = safeToFixed(grandTotal);
 
     return (
         <div className={styles.pageWrapper}>
@@ -23,12 +47,23 @@ const CartPage = () => {
                     {/* Items Column */}
                     <div className={styles.itemsColumn}>
                         {cartItems.length === 0 ? (
-                            <div className={styles.emptyCartMessage}>
-                                <h2>Your cart is empty</h2>
-                                <p>Looks like you haven't added anything to your cart yet.</p>
-                                <Link href="/shop">
-                                    <button className={styles.btnAction}>Return To Shop</button>
-                                </Link>
+                            <div className={styles.emptyCartContainer}>
+                                <div className={styles.emptyCartContent}>
+                                    <div className={styles.emptyCartIcon}>
+                                        <Image 
+                                            src="/shop/icon/blackcart.svg" 
+                                            width={100} 
+                                            height={100} 
+                                            alt="Empty Cart"
+                                            className={styles.emptyIllustration}
+                                        />
+                                    </div>
+                                    <h2 className={styles.emptyTitle}>Your cart is currently empty</h2>
+                                    <p className={styles.emptyText}>Before you proceed to checkout, you must add some products to your shopping cart. You will find a lot of interesting products on our "Shop" page.</p>
+                                    <Link href="/shop" style={{ textDecoration: 'none' }}>
+                                        <button className={styles.btnReturn}>Return To Shop</button>
+                                    </Link>
+                                </div>
                             </div>
                         ) : (
                             <>
@@ -43,58 +78,77 @@ const CartPage = () => {
                                         </div>
                                     </div>
 
-                                    {/* Cart Rows */}
-                                    {cartItems.map(item => (
-                                        <div key={item.id} className={styles.cartItemRow}>
-                                            <div className={styles.productCell}>
-                                                <div className={styles.productImageWrapper}>
-                                                    <div className={styles.cancelIcon} onClick={() => removeFromCart(item.id)} />
-                                                    <Image
-                                                        src={item.image}
-                                                        alt={item.title}
-                                                        width={51}
-                                                        height={47}
-                                                        className={styles.productImage}
-                                                    />
-                                                </div>
-                                                <span className={styles.productName}>
-                                                    {item.title}
-                                                    {(item.size || item.color) && (
-                                                        <>
-                                                            {' '}
-                                                            •
-                                                            {item.size && ` Size: ${item.size}`}
-                                                            {item.color && ` Color: ${item.color}`}
-                                                        </>
-                                                    )}
-                                                </span>
-                                            </div>
+                                    {/* Cart Rows with Scrollable Container if > 5 */}
+                                    <div className={cartItems.length > 5 ? styles.scrollableItems : ''}>
+                                        {cartItems.map((item, idx) => {
+                                            const qty = item.quantity;
+                                            const price = parsePrice(item.price);
+                                            const rowKey = `${item.id}-${idx}`;
+                                            return (
+                                                <div key={rowKey} className={styles.cartItemRow}>
+                                                    <div className={styles.productCell}>
+                                                        <div className={styles.productImageWrapper}>
+                                                            <div className={styles.cancelIcon} onClick={() => removeFromCart(item)} />
+                                                            <Image
+                                                                src={item.image}
+                                                                alt={item.title}
+                                                                width={51}
+                                                                height={47}
+                                                                className={styles.productImage}
+                                                            />
+                                                        </div>
+                                                        <span className={styles.productName}>
+                                                            {item.title}
+                                                            {(item.size || item.color) && (
+                                                                <>
+                                                                    {' '}
+                                                                    •
+                                                                    {item.size && ` Size: ${item.size}`}
+                                                                    {item.color && ` Color: ${item.color}`}
+                                                                </>
+                                                            )}
+                                                        </span>
+                                                    </div>
 
-                                            <div className={styles.priceCell}>₹{typeof item.price === 'number' ? item.price.toFixed(2) : item.price}</div>
+                                                    <div className={styles.priceCell}>₹{safeToFixed(price)}</div>
 
-                                            <div className={styles.quantityCell}>
-                                                <div className={styles.quantityInput}>
-                                                    <span className={styles.qtyValue}>{item.quantity.toString().padStart(2, '0')}</span>
-                                                    <div className={styles.qtyArrows}>
-                                                        <button className={styles.arrowBtn} onClick={() => updateQuantity(item.id, item.quantity + 1)}>
-                                                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                                                <path d="M10.5 8.75L7 5.25L3.5 8.75" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                                            </svg>
-                                                        </button>
-                                                        <button className={styles.arrowBtn} onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}>
-                                                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                                                <path d="M10.5 5.25L7 8.75L3.5 5.25" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                                            </svg>
-                                                        </button>
+                                                    <div className={styles.quantityCell}>
+                                                        <div className={styles.quantityInput}>
+                                                            <span className={styles.qtyValue}>{qty.toString().padStart(2, '0')}</span>
+                                                            <div className={styles.qtyArrows}>
+                                                                <button
+                                                                    className={styles.arrowBtn}
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation();
+                                                                        handleQuantityUpdate(item, qty + 1);
+                                                                    }}
+                                                                >
+                                                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                                                        <path d="M10.5 8.75L7 5.25L3.5 8.75" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                                    </svg>
+                                                                </button>
+                                                                <button
+                                                                    className={styles.arrowBtn}
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation();
+                                                                        handleQuantityUpdate(item, Math.max(1, qty - 1));
+                                                                    }}
+                                                                >
+                                                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                                                        <path d="M10.5 5.25L7 8.75L3.5 5.25" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                                    </svg>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className={styles.subtotalCell}>
+                                                        ₹{safeToFixed(price * qty)}
                                                     </div>
                                                 </div>
-                                            </div>
-
-                                            <div className={styles.subtotalCell}>
-                                                ₹{(parseFloat(String(item.price).replace(/[₹,]/g, '')) * item.quantity).toFixed(2)}
-                                            </div>
-                                        </div>
-                                    ))}
+                                            );
+                                        })}
+                                    </div>
                                 </div>
 
                                 {/* Bottom Actions */}
@@ -102,7 +156,9 @@ const CartPage = () => {
                                     <Link href="/shop" style={{ textDecoration: 'none' }}>
                                         <button className={styles.btnAction}>Return To Shop</button>
                                     </Link>
-                                    <button className={styles.btnAction}>Update Cart</button>
+                                    <Link href="/shop" className={styles.addProduct}>
+                                        <span>+ Add product</span>
+                                    </Link>
                                 </div>
                             </>
                         )}
@@ -117,15 +173,17 @@ const CartPage = () => {
                                 <div className={styles.summaryRows}>
                                     <div className={styles.summaryRow}>
                                         <span className={styles.summaryLabel}>Subtotal:</span>
-                                        <span className={styles.summaryValue}>₹{subtotal.toFixed(2)}</span>
+                                        <span className={styles.summaryValue}>₹{displaySubtotal}</span>
                                     </div>
                                     <div className={styles.summaryRow}>
                                         <span className={styles.summaryLabel}>Shipping:</span>
-                                        <span className={styles.summaryValue}>Free</span>
+                                        <span className={styles.summaryValue}>
+                                            {shippingAmount === 0 ? 'Free' : `₹${displayShippingLimit}`}
+                                        </span>
                                     </div>
                                     <div className={`${styles.summaryRow} ${styles.totalRow}`}>
                                         <span className={styles.summaryLabel}>Total:</span>
-                                        <span className={styles.summaryValue}>₹{subtotal.toFixed(2)}</span>
+                                        <span className={styles.summaryValue}>₹{displayGrandTotal}</span>
                                     </div>
                                 </div>
 
@@ -150,6 +208,7 @@ const CartPage = () => {
                         </div>
                     )}
                 </div>
+
             </main>
 
             <Footer />

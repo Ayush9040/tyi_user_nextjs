@@ -357,7 +357,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
         <div className="blog-container">
           <div className='back_to_blogs_wrapper'>
             <Link href='/blogs' className='back_to_blogs_link'>
-              <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/back_to_blog.svg" alt="" width={18} height={15} style={{ marginRight: '3px' }} />
+              <Image src="/psychotherapy-counselling/images/back_to_blog.svg" alt="" width={18} height={15} style={{ marginRight: '3px' }} />
               Back to blogs
             </Link>
           </div>
@@ -414,7 +414,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
                   </div>
                   <div className='icons_wrapper_list'>
                     <Image
-                      src="/psychotherapy-counselling/psychotherapy-counselling/images/fb_icon.svg"
+                      src="/psychotherapy-counselling/images/fb_icon.svg"
                       alt="Share on Facebook"
                       onClick={handleFacebookShare}
                       style={{ cursor: 'pointer' }}
@@ -422,7 +422,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
                       height={30}
                     />
                     <Image
-                      src="/psychotherapy-counselling/psychotherapy-counselling/images/in_icon.svg"
+                      src="/psychotherapy-counselling/images/in_icon.svg"
                       alt="Share on LinkedIn"
                       onClick={handleLinkedInShare}
                       style={{ cursor: 'pointer' }}
@@ -430,7 +430,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
                       height={30}
                     />
                     <Image
-                      src="/psychotherapy-counselling/psychotherapy-counselling/images/whatsapp_icon.svg"
+                      src="/psychotherapy-counselling/images/whatsapp_icon.svg"
                       alt="Share on WhatsApp"
                       onClick={handleWhatsAppShare}
                       style={{ cursor: 'pointer' }}
@@ -481,21 +481,21 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
                     onClick={handleFacebookShare}
                     title="Share on Facebook"
                   >
-                    <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/fb_below.svg" alt="Share on Facebook" width={30} height={30} />
+                    <Image src="/psychotherapy-counselling/images/fb_below.svg" alt="Share on Facebook" width={30} height={30} />
                   </div>
                   <div
                     className="social-icon linkedin-icon"
                     onClick={handleLinkedInShare}
                     title="Share on LinkedIn"
                   >
-                    <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/below_in.svg" alt="Share on LinkedIn" width={30} height={30} />
+                    <Image src="/psychotherapy-counselling/images/below_in.svg" alt="Share on LinkedIn" width={30} height={30} />
                   </div>
                   <div
                     className="social-icon whatsapp-icon"
                     onClick={handleWhatsAppShare}
                     title="Share on WhatsApp"
                   >
-                    <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/below_wa.svg" alt="Share on WhatsApp" width={30} height={30} />
+                    <Image src="/psychotherapy-counselling/images/below_wa.svg" alt="Share on WhatsApp" width={30} height={30} />
                   </div>
                 </div>
               </div>
@@ -587,7 +587,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
 
                           <div className='comment-like_wrapper' style={{ cursor: 'pointer' }} onClick={() => handleLikeComment(comment._id)}>
                             <Image
-                              src={likedComments[comment._id] ? "/psychotherapy-counselling/psychotherapy-counselling/images/HeartRed.png" : "/psychotherapy-counselling/psychotherapy-counselling/images/Heart.svg"}
+                              src={likedComments[comment._id] ? "/psychotherapy-counselling/images/HeartRed.png" : "/psychotherapy-counselling/images/Heart.svg"}
                               alt="Like"
                               style={{ verticalAlign: 'middle' }}
                               width={16}
@@ -722,7 +722,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
             </div>
             <div className='course_below_section'>
               <h3 className='sidebar-heading' style={{ marginLeft: '30vw', marginBottom: '2rem' }}>Yoga Teacher Training Courses (YTTC)</h3>
-              
+
               {typeof window !== 'undefined' && isMobile ? (
                 <SliderMobile data={courseData} title="Yoga Teacher Training Courses (YTTC)" />
               ) : (
@@ -732,7 +732,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
               <div
                 className='view_courses_button'
                 onClick={() => router.push('/courses')}
-                style={{ 
+                style={{
                   cursor: 'pointer',
                   background: 'transparent',
                   color: '#000000',
@@ -753,7 +753,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
                 }}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  View all Courses <Image src="/psychotherapy-counselling/psychotherapy-counselling/images/icon_courses.svg" width={15} height={15} alt="" />
+                  View all Courses <Image src="/psychotherapy-counselling/images/icon_courses.svg" width={15} height={15} alt="" />
                 </span>
               </div>
             </div>
@@ -876,7 +876,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
           </div>
         )}
       </div>
-      
+
       {/* Footer */}
       <Footer />
     </div>
