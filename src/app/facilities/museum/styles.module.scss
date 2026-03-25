@@ -1,0 +1,934 @@
+// Museum Page Styles
+
+.pageWrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* ========== HERO SECTION ========== */
+.heroSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 20px;
+    gap: 60px;
+    width: 100%;
+    min-height: 562px;
+    background: linear-gradient(180deg, #FFE7D1 0%, rgba(255, 231, 209, 0) 42.92%);
+
+    @media (min-width: 768px) {
+        padding: 30px 40px;
+    }
+
+    @media (min-width: 1440px) {
+        padding: 30px 80px;
+    }
+}
+
+.heroBackground {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    height: 502px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 26.89%, rgba(0, 0, 0, 0.75) 100%), url('/facilities/museumbg.webp');
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    /* Glass overlay rectangle */
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 232, 212, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%);
+        border-radius: 16px;
+        pointer-events: none;
+    }
+}
+
+.heroContentGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+    gap: 24px;
+    z-index: 1;
+    width: 100%;
+    max-width: 1006px;
+    text-align: center;
+}
+
+.heroTextFrame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.heroTitle {
+    margin: 0;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.33;
+    text-align: center;
+    color: #FFFFFF;
+
+    @media (min-width: 768px) {
+        font-size: 42px;
+        line-height: 56px;
+    }
+}
+
+.heroDescription {
+    margin: 0;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+    color: #FFFFFF;
+    max-width: 1008px;
+
+    @media (min-width: 768px) {
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+/* ========== BACK NAVIGATION ========== */
+.backNav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 20px 0;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+
+    @media (min-width: 768px) {
+        padding: 30px 40px 0;
+    }
+
+    @media (min-width: 1440px) {
+        padding: 30px 80px 0;
+    }
+}
+
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #FF6347;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: rgba(255, 99, 71, 0.08);
+    }
+
+    svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+
+/* ========== VIRTUAL TOUR SECTION ========== */
+.tourSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 20px;
+    width: 100%;
+    background: #FFFFFF;
+
+    @media (min-width: 768px) {
+        padding: 40px 40px;
+    }
+
+    @media (min-width: 1440px) {
+        padding: 40px 80px;
+    }
+}
+
+.tourContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.tourHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.tourHeaderText {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.tourTitle {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    letter-spacing: -0.6px;
+    color: #FF6347;
+    width: 100%;
+
+    @media (min-width: 768px) {
+        font-size: 28px;
+    }
+}
+
+.tourSubtitle {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 23px;
+    text-align: center;
+    color: #333333;
+    max-width: 877px;
+    margin: 0;
+}
+
+.tourLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+        opacity: 0.8;
+    }
+
+    span {
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 21px;
+        text-decoration-line: underline;
+        color: #FF6347;
+    }
+}
+
+.tourGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 27px;
+    width: 100%;
+
+    @media (min-width: 1024px) {
+        flex-direction: row;
+        align-items: stretch;
+    }
+}
+
+.tourCardColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    width: 100%;
+
+    @media (min-width: 1024px) {
+        width: 353px;
+        min-width: 280px;
+        flex: 1;
+    }
+}
+
+.tourCard {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    gap: 18px;
+    width: 100%;
+    height: auto;
+    min-height: 220px;
+    border: 1px solid #D9D9D9;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: #FF6347;
+        box-shadow: 0 8px 24px rgba(255, 99, 71, 0.1);
+
+        .tourCardIcon {
+            background: rgba(255, 99, 71, 0.15);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        height: 220px;
+    }
+}
+
+.tourCardHeader {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.tourCardIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: #FFF1E4;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.tourCardHeading {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 150%;
+    color: #262626;
+    margin: 0;
+}
+
+.tourCardText {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 150%;
+    color: #333333;
+    margin: 0;
+}
+
+.tourImageWrapper {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media (min-width: 1024px) {
+        width: 521px;
+        min-width: 350px;
+        height: 463px;
+        flex: 1.5;
+    }
+}
+
+.tourPlayButton {
+    position: relative;
+    z-index: 2;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: scale(1.1);
+    }
+
+    svg {
+        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+    }
+}
+
+/* ========== GALLERY SECTION ========== */
+.gallerySection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 20px;
+    width: 100%;
+    background: #FFFFFF;
+
+    @media (min-width: 768px) {
+        padding: 40px 40px;
+    }
+
+    @media (min-width: 1440px) {
+        padding: 40px 80px;
+    }
+}
+
+.galleryContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 42px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.galleryHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 877px;
+}
+
+.galleryTitle {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 34px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: -0.6px;
+    color: #FF6347;
+    width: 100%;
+    justify-content: center;
+
+    @media (min-width: 768px) {
+        font-size: 28px;
+    }
+}
+
+.gallerySubtitle {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 23px;
+    text-align: center;
+    color: #333333;
+    margin: 0;
+
+    @media (min-width: 768px) {
+        font-size: 20px;
+    }
+}
+
+.galleryContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.galleryGridWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.galleryGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+
+    @media (min-width: 768px) {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 300px 300px;
+    }
+
+    @media (min-width: 1024px) {
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 300px 300px;
+        gap: 16px;
+    }
+}
+
+.galleryItem {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+
+    img {
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    &:hover img {
+        transform: scale(1.05);
+    }
+}
+
+.galleryTallLeft {
+    @media (min-width: 768px) {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(270deg, rgba(0, 0, 0, 0) 79.93%, rgba(0, 0, 0, 0.6) 100%);
+        z-index: 1;
+        pointer-events: none;
+    }
+}
+
+.galleryCenterTop {
+    min-height: 300px;
+
+    @media (min-width: 1024px) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+.galleryCenterBottom {
+    min-height: 300px;
+
+    @media (min-width: 1024px) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+.galleryTallRight {
+    @media (min-width: 768px) {
+        grid-row: 1 / 3;
+    }
+
+    @media (min-width: 1024px) {
+        grid-column: 3;
+        grid-row: 1 / 3;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(270deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 14.3%);
+        z-index: 1;
+        pointer-events: none;
+    }
+}
+
+.galleryArrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 1px;
+    z-index: 10;
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+        opacity: 0.7;
+    }
+
+    @media (max-width: 767px) {
+        display: none;
+    }
+}
+
+.galleryArrowRight {
+    left: auto;
+    right: 1px;
+}
+
+.galleryDots {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+}
+
+.galleryDot {
+    width: 6px;
+    height: 6px;
+    background: #BEBEBE;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &.activeDot {
+        width: 10px;
+        height: 10px;
+        background: #FF6347;
+    }
+}
+
+/* ========== LOCATION SECTION ========== */
+.locationSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 20px;
+    width: 100%;
+    background: #FFFFFF;
+
+    @media (min-width: 768px) {
+        padding: 40px 40px;
+    }
+
+    @media (min-width: 1440px) {
+        padding: 40px 80px;
+    }
+}
+
+.locationContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.locationHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.locationHeadingGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.locationTitle {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 34px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: -0.6px;
+    color: #FF6347;
+    justify-content: center;
+
+    @media (min-width: 768px) {
+        font-size: 28px;
+    }
+}
+
+.locationSubtitle {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 30px;
+    text-align: center;
+    color: #999999;
+    width: 100%;
+    margin: 0;
+
+    @media (min-width: 768px) {
+        font-size: 20px;
+    }
+}
+
+.locationContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+
+    @media (min-width: 1024px) {
+        flex-direction: row;
+        align-items: center;
+        gap: 46px;
+    }
+}
+
+.locationMapWrapper {
+    width: 100%;
+
+    @media (min-width: 1024px) {
+        width: 604px;
+        min-width: 604px;
+        height: 390px;
+        flex-shrink: 0;
+    }
+}
+
+.locationMap {
+    position: relative;
+    width: 604px;
+    height: 390px;
+    border-radius: 16px;
+    overflow: hidden;
+
+    @media (max-width: 1023px) {
+        width: 100%;
+        height: 350px;
+    }
+
+    iframe {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.viewMapButton {
+    position: absolute;
+    width: 151.53px;
+    height: 30.76px;
+    left: 18.78px;
+    top: 18.78px;
+    z-index: 10;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    // padding: 5.88px 11.76px;
+    gap: 9.8px;
+    background: #FFFFFF;
+    box-shadow: 0px 3.92px 3.92px rgba(0, 0, 0, 0.25);
+    border-radius: 3.92px;
+    // font-family: 'Inter';
+    // font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: #000000;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: #f8f8f8;
+        transform: translateY(-1px);
+    }
+}
+
+.placeCard {
+    position: absolute;
+    top: 80px;
+    left: 20px;
+    z-index: 9;
+    width: 380px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    pointer-events: auto;
+
+    @media (min-width: 1024px) {
+        left: 200px; // Shift right to match 'img1' exactly
+    }
+
+    @media (max-width: 767px) {
+        width: calc(100% - 40px);
+        left: 20px;
+    }
+}
+
+.placeCardContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.placeCardLeft {
+    flex: 1;
+}
+
+.placeCardTitle {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 28px;
+    color: #202124;
+    margin: 0 0 6px 0;
+}
+
+.placeCardRating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.ratingValue {
+    font-size: 16px;
+    color: #70757a;
+}
+
+.ratingStars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.reviewCount {
+    font-size: 16px;
+    color: #70757a;
+}
+
+.placeCardSub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    color: #70757a;
+    margin-bottom: 4px;
+}
+
+.placeCardStreet {
+    font-size: 16px;
+    color: #70757a;
+    margin-bottom: 4px;
+}
+
+.placeCardStatus {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.openStatus {
+    color: #188038;
+    font-weight: 400;
+}
+
+.closingTime {
+    color: #70757a;
+}
+
+.placeCardRight {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 20px;
+}
+
+.actionCircleBlue {
+    width: 48px;
+    height: 48px;
+    background: #E0F7FA; // Light Cyan background as in 'img1'
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+        background: #B2EBF2;
+    }
+}
+
+.actionCircleWhite {
+    width: 48px;
+    height: 48px;
+    background: #E0F7FA;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+        background: #B2EBF2;
+    }
+}
+
+.locationInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+
+    @media (min-width: 1024px) {
+        width: 630px;
+        flex: 1;
+    }
+}
+
+.locationHours {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 29px;
+    color: #000000;
+    margin: 0;
+    width: 100%;
+
+    @media (min-width: 768px) {
+        font-size: 24px;
+    }
+}
+
+.contactList {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+}
+
+.contactItem {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+}
+
+.contactIcon {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.contactText {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+    color: #000000;
+    margin: 0;
+
+    @media (min-width: 768px) {
+        font-size: 20px;
+    }
+}
