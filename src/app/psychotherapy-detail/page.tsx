@@ -6,12 +6,13 @@ import Footer from '@/components/Footer'
 import './styles.scss'
 import Link from 'next/link'
 
-import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endPoints'
 
 export default function PsychotherapyDetail() {
     const [activeTab, setActiveTab] = useState('basic');
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isDesktop, setIsDesktop] = useState(false);
+    const BASE_URL_BOOK_BUTTON = 'https://tyi-test.theyogainstitute.org/'
+    const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/'
 
     useEffect(() => {
         const handleResize = () => setIsDesktop(window.innerWidth > 768);
