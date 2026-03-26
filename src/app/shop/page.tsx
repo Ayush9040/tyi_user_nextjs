@@ -133,10 +133,41 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
    ============================================================ */
 const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, lastItemRef }: { products: any[]; isTShirt: boolean; onSelect: (p: any) => void; selectedProductId?: number | string, lastItemRef?: (node: any) => void }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
+    const [activeIdx, setActiveIdx] = useState(0);
+
+    const onScroll = useCallback(() => {
+        const el = scrollRef.current;
+        if (!el || window.innerWidth > 768) return; 
+
+        const cards = el.children;
+        if (cards.length < 2) return;
+        const firstCard = cards[0] as HTMLElement;
+        const cardWidth = firstCard.offsetWidth + 20; // 20px gap
+
+        const idx = Math.round(el.scrollLeft / cardWidth);
+        const nextIdx = Math.max(0, Math.min(idx, products.length - 1));
+        if (nextIdx !== activeIdx) {
+            setActiveIdx(nextIdx);
+        }
+    }, [activeIdx, products.length]);
+
+    const goTo = (idx: number) => {
+        const el = scrollRef.current;
+        if (!el) return;
+        const card = el.children[idx] as HTMLElement;
+        if (card) {
+            el.scrollTo({ left: card.offsetLeft - 20, behavior: 'smooth' }); // Adjust for side padding hint
+            setActiveIdx(idx);
+        }
+    };
 
     return (
         <div className={styles.carouselWrapper}>
-            <div className={isTShirt ? styles.tShirtGrid : styles.productGrid} ref={scrollRef}>
+            <div 
+                className={isTShirt ? styles.tShirtGrid : styles.productGrid} 
+                ref={scrollRef}
+                onScroll={onScroll}
+            >
                 {products.map((p) => (
                     isTShirt ? (
                         <TShirtCard
@@ -157,6 +188,21 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
                 {/* Sentinel for infinite scroll */}
                 <div ref={lastItemRef} style={{ width: '1px', flexShrink: 0, opacity: 0 }} />
             </div>
+
+            {/* Dots — only visible on mobile via CSS, and only if multiple products */}
+            {products.length > 1 && (
+                <div className={styles.carouselDots}>
+                    {products.slice(0, 15).map((_, idx) => ( // Cap dots if list is very long
+                        <button
+                            key={idx}
+                            className={`${styles.carouselDot} ${activeIdx === idx ? styles.carouselDotActive : styles.carouselDotInactive}`}
+                            onClick={() => goTo(idx)}
+                            aria-label={`Go to item ${idx + 1}`}
+                        />
+                    ))}
+                    {products.length > 15 && <span style={{fontSize: '10px', color: '#888', alignSelf: 'center'}}>...</span>}
+                </div>
+            )}
         </div>
     );
 };
@@ -824,7 +870,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
             </section>
 
             {/* Related Items Section */}
-            <div className={styles.relatedItemsSection}>
+            <div className={styles.tShirtRelatedItemsSection}>
                 <div className={styles.relatedSectionHeader}>
                     <div className={styles.orangeIndicator} />
                     <h2 className={styles.relatedHeading}>Related Item</h2>
@@ -832,70 +878,68 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
 
                 <div className={styles.relatedScrollWrapper} ref={relatedScrollRef} onScroll={handleRelatedScroll}>
                     <div className={styles.relatedGrid}>
-                        {relatedProducts.map((rp: any) => {
-                            const isRpInCart = cartItems.some(item => item.id === rp.id);
-                            return (
-                                <div key={rp.id} className={styles.relatedCard}>
-                                    <div 
-                                        className={styles.clickArea} 
-                                        onClick={() => onSelect(rp)}
-                                        style={{ cursor: 'pointer' }}
-                                    >
-                                        <div className={styles.relatedImgArea}>
-                                            <div className={styles.relatedCardBg} />
-                                            <Image
-                                                src={safeImageSrc(rp.image)}
-                                                alt={rp.title}
-                                                fill
-                                                className={styles.relatedProductImg}
-                                                sizes="(max-width: 768px) 100vw, 326px"
-                                            />
-                                            {(rp.special || rp.bestSelling) && (
-                                                <div className={styles.bestSellingBadgeRight}>
-                                                    <span className={styles.badgeFireIcon}>🔥</span>
-                                                    <span className={styles.badgeText}>Best Selling</span>
-                                                </div>
-                                            )}
+                        {relatedProducts.map((rp: any) => (
+                            <div key={rp.id} className={styles.relatedCard} onClick={() => onSelect && onSelect(rp)}>
+                                <div className={styles.relatedImgArea}>
+                                    <div className={styles.relatedCardBg} />
+                                    <Image src={safeImageSrc(rp.image)} alt={rp.title} width={326} height={297} className={styles.relatedProductImg} />
+                                    {(rp.special || rp.bestSelling) && (
+                                        <div className={styles.bestSellingBadgeRight}>
+                                            <span className={styles.badgeFireIcon}>🔥</span>
+                                            <span className={styles.badgeText}>Best Selling</span>
                                         </div>
-                                        <div className={styles.relatedInfo}>
-                                            <h3 className={styles.relatedTitle}>{truncate(rp.title, 70)}</h3>
-                                            <div className={styles.relatedPriceGroup}>
-                                                <span className={styles.relatedPrice}>
-                                                    {rp.price && (typeof rp.price === 'number' && rp.price > 0 || typeof rp.price === 'string' && rp.price.length > 0)
-                                                        ? (typeof rp.price === 'number' ? `₹ ${rp.price.toFixed(0)}` : (typeof rp.price === 'string' && !rp.price.startsWith('₹') ? `₹ ${rp.price}` : rp.price))
-                                                        : ""}
-                                                </span>
-                                            </div>
-                                            <p className={styles.relatedSubtitle}>{truncate(rp.desc, 70)}</p>
-                                        </div>
+                                    )}
+                                </div>
+                                <div className={styles.relatedInfo}>
+                                    <div className={styles.relatedTextMain}>
+                                        <h3 className={styles.relatedTitle}>{truncate(rp.title, 70)}</h3>
+                                        <p className={styles.relatedSubtitle}>{truncate(rp.desc, 70)}</p>
                                     </div>
-                                    <div className={styles.relatedBtnRow}>
-                                        <button 
-                                            className={`${styles.btnRelated} ${styles.btnRelatedAdd}`}
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
-                                                addToCart({ ...rp, variantId: vid });
-                                                toast.success("Added to cart!");
-                                            }}
-                                        >
-                                            Add Cart
-                                        </button>
-                                        <button 
-                                            className={`${styles.btnRelated} ${styles.btnRelatedBuy}`}
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
-                                                addToCart({ ...rp, variantId: vid });
-                                                router.push('/shop/cart');
-                                            }}
-                                        >
-                                            Buy Now
-                                        </button>
+                                    <div className={styles.relatedPriceGroup}>
+                                        <span className={styles.relatedPrice}>
+                                            {!rp.price || rp.price === 0 || rp.price === '0'
+                                                ? "₹ 0" 
+                                                : (typeof rp.price === 'number' 
+                                                    ? `₹ ${rp.price.toFixed(0)}` 
+                                                    : (typeof rp.price === 'string' && !rp.price.startsWith('₹') ? `₹ ${rp.price}` : rp.price))}
+                                        </span>
                                     </div>
                                 </div>
-                            );
-                        })}
+                                <div className={styles.relatedBtnRow}>
+                                    <button
+                                        className={`${styles.btnRelated} ${styles.btnRelatedAdd} ${cartItems.some((item: any) => item.id === rp.id) ? styles.btnRelatedAddActive : ''}`}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            if (cartItems.some((item: any) => item.id === rp.id)) {
+                                                router.push('/shop/cart');
+                                                return;
+                                            }
+                                            const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
+                                            addToCart({ ...rp, variantId: vid });
+                                        }}
+                                    >
+                                        <Image src={cartItems.some((item: any) => item.id === rp.id) ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} style={{ opacity: 0.4 }} />
+                                        <span className={cartItems.some((item: any) => item.id === rp.id) ? styles.btnRelatedAddTextActive : ''}>
+                                            {cartItems.some((item: any) => item.id === rp.id) ? 'Go Cart' : 'Add Cart'}
+                                        </span>
+                                    </button>
+                                    <button
+                                        className={`${styles.btnRelated} ${styles.btnRelatedBuy}`}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            const pIsInCart = cartItems.some((item: any) => item.id === rp.id);
+                                            if (!pIsInCart) {
+                                                const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
+                                                addToCart({ ...rp, variantId: vid });
+                                            }
+                                            router.push('/shop/cart');
+                                        }}
+                                    >
+                                        <span>Buy Now</span>
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
@@ -1121,7 +1165,11 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                         <h1 className={styles.tShirtName}>{product.title}</h1>
                         <div className={styles.tShirtPriceRatingRow}>
                             <span className={styles.tShirtPriceLarge}>
-                                {typeof product.price === 'number' ? `₹${product.price.toFixed(2)}` : (typeof product.price === 'string' && !product.price.startsWith('₹') ? `₹${product.price}` : product.price)}
+                                {!product.price || product.price === 0 
+                                    ? "₹0.00" 
+                                    : (typeof product.price === 'number' 
+                                        ? `₹${product.price.toFixed(2)}` 
+                                        : (typeof product.price === 'string' && !product.price.startsWith('₹') ? `₹${product.price}` : product.price))}
                             </span>
                             <div className={styles.tShirtRatingRow}>
                                 <div className={styles.ratingBox}>
@@ -1292,9 +1340,11 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                     </div>
                                     <div className={styles.relatedPriceGroup}>
                                         <span className={styles.relatedPrice}>
-                                            {p.price && (typeof p.price === 'number' && p.price > 0 || typeof p.price === 'string' && p.price.length > 0)
-                                                ? (typeof p.price === 'number' ? `₹ ${p.price.toFixed(0)}` : (typeof p.price === 'string' && !p.price.startsWith('₹') ? `₹ ${p.price}` : p.price))
-                                                : ""}
+                                            {!p.price || p.price === 0 || p.price === '0'
+                                                ? "₹ 0" 
+                                                : (typeof p.price === 'number' 
+                                                    ? `₹ ${p.price.toFixed(0)}` 
+                                                    : (typeof p.price === 'string' && !p.price.startsWith('₹') ? `₹ ${p.price}` : p.price))}
                                         </span>
                                     </div>
                                 </div>
@@ -1360,7 +1410,7 @@ const ShopPage = () => {
     const router = useRouter();
     const { addToCart, cartCount, cartItems } = useCart();
     const [activeSlide, setActiveSlide] = useState(0);
-    const [activeCategory, setActiveCategory] = useState('');
+    const [activeCategory, setActiveCategory] = useState<string | null>(null);
     const [selectedProduct, setSelectedProduct] = useState<any>(null);
 
     // Scroll to top when a product is selected for detailed view
@@ -1441,7 +1491,8 @@ const ShopPage = () => {
     const filterSectionRef = useRef<HTMLDivElement>(null);
 
     // Step 4 & 6: Handle category selection — API call on every click
-    const handleCategoryClick = useCallback(async (cat: string) => {
+    const handleCategoryClick = useCallback(async (cat: string | null) => {
+        const targetCat = cat || 'All Products';
         setActiveCategory(cat);
         setSelectedProduct(null);
         setLoading(true);
@@ -1455,14 +1506,14 @@ const ShopPage = () => {
         }
 
         try {
-            if (cat === 'All Products') {
+            if (targetCat === 'All Products') {
                 const data = await fetchShopProducts(12, 1);
                 setProducts(data);
                 if (data.length < 12) setHasMore(false);
             } else {
-                const catId = categoryMap[cat];
+                const catId = categoryMap[targetCat];
                 if (!catId) {
-                    setError(`Category "${cat}" not found`);
+                    setError(`Category "${targetCat}" not found`);
                     setLoading(false);
                     return;
                 }
@@ -1486,10 +1537,11 @@ const ShopPage = () => {
 
         try {
             let data: ShopProduct[] = [];
-            if (activeCategory === 'All Products') {
+            const targetCat = activeCategory || 'All Products';
+            if (targetCat === 'All Products') {
                 data = await fetchShopProducts(12, nextPage);
             } else {
-                const catId = categoryMap[activeCategory];
+                const catId = categoryMap[targetCat];
                 if (catId) {
                     data = await fetchProductsByCategoryId(catId, 12, nextPage);
                 }
@@ -1804,10 +1856,10 @@ const ShopPage = () => {
                         {selectedProduct.type === 'tshirt' ? (
                             <TShirtDetailedView
                                 product={selectedProduct}
-                                relatedProducts={relatedPool.filter(p =>
-                                    (p.category === selectedProduct.category || p.type === 'tshirt') &&
-                                    p.id !== selectedProduct.id
-                                ).slice(0, 3)}
+                                relatedProducts={[
+                                    ...relatedPool.filter(p => p.id !== selectedProduct.id && (p.category === selectedProduct.category || p.type === 'tshirt')),
+                                    ...relatedPool.filter(p => p.id !== selectedProduct.id && p.category !== selectedProduct.category && p.type !== 'tshirt')
+                                ].slice(0, 3)}
                                 onBack={() => setSelectedProduct(null)}
                                 onSelect={(p: any) => {
                                     setSelectedProduct(p);
@@ -1817,10 +1869,10 @@ const ShopPage = () => {
                         ) : (
                             <GenericProductDetailedView
                                 product={selectedProduct}
-                                relatedProducts={relatedPool.filter(p =>
-                                    p.category === selectedProduct.category &&
-                                    p.id !== selectedProduct.id
-                                ).slice(0, 3)}
+                                relatedProducts={[
+                                    ...relatedPool.filter(p => p.id !== selectedProduct.id && p.category === selectedProduct.category),
+                                    ...relatedPool.filter(p => p.id !== selectedProduct.id && p.category !== selectedProduct.category)
+                                ].slice(0, 3)}
                                 onBack={() => setSelectedProduct(null)}
                                 onSelect={(p: any) => {
                                     setSelectedProduct(p);
@@ -1869,7 +1921,7 @@ const ShopPage = () => {
                                             {derivedCategories.map((cat) => (
                                                 <button
                                                     key={cat}
-                                                    className={`${styles.categoryPill} ${ (cat === activeCategory || (cat === 'All Products' && activeCategory === '')) ? styles.pillActive : ''}`}
+                                                    className={`${styles.categoryPill} ${cat === activeCategory ? styles.pillActive : ''}`}
                                                     onClick={() => handleCategoryClick(cat)}
                                                 >
                                                     {cat}
@@ -1880,11 +1932,11 @@ const ShopPage = () => {
 
                                     {/* Filter icon — rigth */}
                                     <button
-                                        className={`${styles.filterIconButton} ${(activeCategory === '' || activeCategory === 'All Products') ? styles.filterIconPlain : ''}`}
+                                        className={`${styles.filterIconButton} ${(!activeCategory || activeCategory === 'All Products') ? styles.filterIconPlain : ''}`}
                                         aria-label="Filter"
                                     >
                                         <Image src="/shop/icon/filter.svg" alt="Filter" width={24} height={24} />
-                                        {(activeCategory !== '' && activeCategory !== 'All Products') && (
+                                        {(activeCategory && activeCategory !== 'All Products') && (
                                             <div className={styles.filterBadge}>1</div>
                                         )}
                                     </button>
@@ -1912,7 +1964,7 @@ const ShopPage = () => {
                                         Retry
                                     </button>
                                 </div>
-                            ) : (activeCategory === '') && !searchTerm.trim() ? (
+                            ) : (!activeCategory) && !searchTerm.trim() ? (
                                 <div id="landing-page-view" style={{ width: '100%' }}>
                                     <div style={{ marginBottom: '24px' }}></div>
 
@@ -2033,28 +2085,28 @@ const ShopPage = () => {
                                     <div className={styles.categoryHeaderRow}>
                                         {(activeCategory !== '') && !searchTerm && (
                                             <button 
-                                                className={styles.backToHomeBtn}
-                                                onClick={() => setActiveCategory('')}
-                                            >
-                                                <span>‹</span> Back to Home
-                                            </button>
+                                            className={styles.backToHomeBtn}
+                                            onClick={() => handleCategoryClick(null)}
+                                        >
+                                            <span>‹</span> Back to Home
+                                        </button>
                                         )}
                                         <h1 className={styles.tShirtMainHeading}>
                                             {searchTerm 
                                                 ? `Search Results for "${searchTerm}"` 
-                                                : (activeCategory === 'All Products' || activeCategory === '') 
+                                                : (!activeCategory || activeCategory === 'All Products') 
                                                     ? 'All Products' 
-                                                    : `All ${activeCategory.endsWith('s') ? activeCategory : activeCategory + 's'}`}
+                                                    : `All ${(activeCategory || '').endsWith('s') ? activeCategory : activeCategory + 's'}`}
                                         </h1>
                                     </div>
                                     {!hasItems ? (
                                         <div className={styles.noItemsMessage}>
-                                            <p>No items found{searchTerm ? ` for "${searchTerm}"` : ''} in {activeCategory} category.</p>
+                                            <p>No items found{searchTerm ? ` for "${searchTerm}"` : ''} in {activeCategory || 'this'} category.</p>
                                         </div>
                                     ) : (
                                         <CategoryProductGrid
                                             products={uniqueDisplayProducts}
-                                            isTShirt={activeCategory.toLowerCase().startsWith('t-shirt')}
+                                            isTShirt={(activeCategory || '').toLowerCase().startsWith('t-shirt')}
                                             selectedProductId={selectedProduct?.id}
                                             onSelect={(product: any) => setSelectedProduct(product)}
                                             lastItemRef={lastProductRef}

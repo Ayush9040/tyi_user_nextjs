@@ -1074,16 +1074,30 @@
     }
 
     @media (max-width: 768px) {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        display: grid;
-        overflow-x: visible;
-        padding-bottom: 24px;
-    }
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        scrollbar-width: none !important;
+        gap: 20px !important;
+        padding-bottom: 8px !important;
+        width: 100% !important;
 
-    @media (max-width: 480px) {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        &::-webkit-scrollbar {
+            display: none !important;
+        }
+
+        & > div, & > a, & > article {
+            flex-grow: 0 !important;
+            flex-shrink: 0 !important;
+            flex-basis: calc(100% - 40px) !important;
+            max-width: calc(100% - 40px) !important;
+            scroll-snap-align: center !important;
+            min-height: 100% !important;
+            display: flex;
+            flex-direction: column;
+        }
     }
 }
 
@@ -1112,14 +1126,14 @@
         display: flex;
         flex-direction: column;
         align-self: stretch;
-        height: auto; 
-        min-height: 100%; 
+        height: auto;
+        min-height: 100%;
 
         @media (max-width: 1100px) {
             /* Tablet: 2 cards */
             flex: 1 1 calc((100% - 16px) / 2);
             scroll-snap-align: start;
-            min-height: 100%; 
+            min-height: 100%;
         }
 
         @media (max-width: 768px) {
@@ -1127,7 +1141,7 @@
             flex: 0 0 calc(100% - 40px);
             max-width: calc(100% - 40px);
             scroll-snap-align: center;
-            min-height: 100%; 
+            min-height: 100%;
         }
     }
 }
@@ -1152,17 +1166,30 @@
     }
 
     @media (max-width: 768px) {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        overflow-x: visible;
-        padding-bottom: 24px;
-        width: 100%;
-    }
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        scrollbar-width: none !important;
+        gap: 20px !important;
+        padding-bottom: 8px !important;
+        width: 100% !important;
 
-    @media (max-width: 480px) {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        &::-webkit-scrollbar {
+            display: none !important;
+        }
+
+        & > div, & > a, & > article {
+            flex-grow: 0 !important;
+            flex-shrink: 0 !important;
+            flex-basis: calc(100% - 40px) !important;
+            max-width: calc(100% - 40px) !important;
+            scroll-snap-align: center !important;
+            min-height: 100% !important;
+            display: flex;
+            flex-direction: column;
+        }
     }
 }
 
@@ -1230,7 +1257,7 @@
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 16px;
-    width: 100%; 
+    width: 100%;
     max-width: 411px;
     // height: 570px !important;
     display: flex;
@@ -1244,7 +1271,7 @@
     box-sizing: border-box;
 
     @media (max-width: 768px) {
-        width: 100% !important; 
+        width: 100% !important;
         max-width: 100% !important;
         margin: 0 auto;
         height: auto !important;
@@ -1258,7 +1285,8 @@
         max-width: 100% !important;
     }
 
-    &:hover, &.highlighted {
+    &:hover,
+    &.highlighted {
         border: 2px solid #FF6347 !important;
         box-shadow: 0 0 0 1px rgba(255, 99, 71, 0.15), 0 4px 16px rgba(255, 99, 71, 0.10);
         background: #FFFBFA;
@@ -1266,14 +1294,16 @@
         .cardBtnCart {
             border-color: #FF6347 !important;
             color: #FF6347 !important;
+
             .btnTextCart {
-               color: #FF6347 !important;
+                color: #FF6347 !important;
             }
         }
 
         .cardBtnBuy {
             background: #FF6347 !important;
             border-color: #FF6347 !important;
+
             .cardBuyText {
                 color: #FFFFFF !important;
             }
@@ -1289,14 +1319,16 @@
     .cardBtnCart {
         border-color: #FF6347 !important;
         color: #FF6347 !important;
+
         .btnTextCart {
-           color: #FF6347 !important;
+            color: #FF6347 !important;
         }
     }
 
     .cardBtnBuy {
         background: #FF6347 !important;
         border-color: #FF6347 !important;
+
         .cardBuyText {
             color: #FFFFFF !important;
         }
@@ -1388,7 +1420,7 @@
 
 /* ── Info block ── */
 .productInfo {
-    padding: 0; 
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 6px; // Tighter title-to-desc gap
@@ -1467,14 +1499,13 @@
 }
 
 .productActions {
+    width: 100%;
+    margin-top: auto; // Force buttons to the bottom
+    margin-bottom: 0px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 15px; // 15px gap from user snippet
-    width: 100%;
-    margin-top: auto;
-    margin-bottom: 0; 
-    box-sizing: border-box;
 
     @media (max-width: 768px) {
         margin-bottom: 0; // Reset for mobile which has its own spacing
@@ -1492,17 +1523,17 @@
     @media (max-width: 768px) {
         display: flex;
         flex-direction: row;
-        justify-content: center;
+        justify-content: space-between !important; // Balanced spacing
         align-items: center;
         padding: 0;
-        gap: 15px;
-        width: 100%; // Changed from fixed 315px to fluid
-        max-width: 315px;
-        margin: 16px auto 0;
+        gap: 12px;
+        width: 100%;
+        margin: 16px 0 0;
+        box-sizing: border-box;
     }
 
     @media (max-width: 375px) {
-        gap: 8px; 
+        gap: 8px;
         max-width: 100%;
         padding: 0;
     }
@@ -1540,7 +1571,8 @@
         background: rgba(155, 155, 155, 0.04);
         border-color: #000000;
 
-        .btnTextCart, .cardCartText {
+        .btnTextCart,
+        .cardCartText {
             color: #000000;
         }
     }
@@ -1551,12 +1583,13 @@
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        padding: 0 14px;
+        padding: 0 10px;
 
-        flex: 1 !important; // Re-enabled flex for responsiveness
-        width: auto !important;
-        max-width: 150px;
-        height: 40px;
+        flex: 1 !important;
+        min-width: 0;
+        height: 40px !important; // Enforce identical height
+        box-sizing: border-box !important;
+        overflow: hidden; // Prevent text clip issues
 
         border: 1px solid #000000 !important;
         border-radius: 4px;
@@ -1569,7 +1602,8 @@
         gap: 6px;
         color: #000000 !important;
 
-        .btnTextCart, .btnText {
+        .btnTextCart,
+        .btnText {
             font-size: 14px !important;
             font-weight: 500 !important;
         }
@@ -1581,7 +1615,8 @@
         min-width: 0;
         padding: 0 6px;
 
-        .btnTextCart, .btnText {
+        .btnTextCart,
+        .btnText {
             font-size: 13px !important;
         }
     }
@@ -1722,12 +1757,13 @@
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        padding: 0 14px;
+        padding: 0 10px;
 
-        flex: 1 !important; // Re-enabled flex for responsiveness
-        width: auto !important;
-        max-width: 150px;
-        height: 40px;
+        flex: 1 !important;
+        min-width: 0;
+        height: 40px !important; // Enforce identical height
+        box-sizing: border-box !important;
+        overflow: hidden; // Prevent text clip issues
         gap: 6px;
         border-radius: 4px;
         background: #FF6347 !important;
@@ -1737,8 +1773,8 @@
             color: #FFFFFF !important;
             font-family: 'Inter', sans-serif;
             font-weight: 600;
-            font-size: 16px;
-            line-height: 24px;
+            font-size: 14px; // Use 14px for consistent height with Add Cart
+            line-height: normal; // Use normal for vertical centering
             text-align: center;
             white-space: nowrap;
         }
@@ -1841,6 +1877,7 @@
     .cardBuyText {
         color: #000000 !important;
         font-weight: 400 !important;
+
         @media (max-width: 768px) {
             color: #FFFFFF !important;
             font-weight: 600 !important;
@@ -1862,6 +1899,7 @@
     .cardBuyText {
         color: #FFFFFF !important;
         font-weight: 600 !important; // 600 from user snippet
+
         @media (max-width: 768px) {
             color: #FFFFFF !important;
             font-weight: 600 !important;
@@ -2856,7 +2894,7 @@
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 16px; // Updated from 10px
-    width: 100%; 
+    width: 100%;
     max-width: 411px;
     height: 570px !important; // Match standardized height
     display: flex;
@@ -2870,7 +2908,7 @@
     box-sizing: border-box;
 
     @media (max-width: 768px) {
-        width: 100% !important; 
+        width: 100% !important;
         max-width: 100% !important;
         margin: 0 auto;
         height: auto !important;
@@ -2884,7 +2922,8 @@
         max-width: 100% !important;
     }
 
-    &:hover, &.highlighted {
+    &:hover,
+    &.highlighted {
         border: 2px solid #FF6347 !important;
         box-shadow: 0 0 0 1px rgba(255, 99, 71, 0.15), 0 4px 16px rgba(255, 99, 71, 0.10);
         background: #FFFBFA;
@@ -2892,6 +2931,7 @@
         .cardBtn {
             border-color: #FF6347 !important;
             color: #FF6347 !important;
+
             .btnText {
                 color: #FF6347 !important;
             }
@@ -2900,6 +2940,7 @@
             &:nth-child(2) {
                 background: #FF6347 !important;
                 color: #FFFFFF !important;
+
                 .btnText {
                     color: #FFFFFF !important;
                 }
@@ -2916,6 +2957,7 @@
     .cardBtn {
         border-color: #FF6347 !important;
         color: #FF6347 !important;
+
         .btnText {
             color: #FF6347 !important;
         }
@@ -2924,6 +2966,7 @@
         &:nth-child(2) {
             background: #FF6347 !important;
             color: #FFFFFF !important;
+
             .btnText {
                 color: #FFFFFF !important;
             }
@@ -3211,7 +3254,7 @@
     gap: 60px;
     width: 100%;
     max-width: 1440px;
-    min-height: 682px;
+    min-height: 920px;
     height: auto;
     margin: 0 auto;
     background: #FFFFFF;
@@ -3305,7 +3348,7 @@
 .tShirtThumb {
     box-sizing: border-box;
     width: 170px;
-    height: 280px;
+    height: 284px;
     background: #FFFFFF;
     border: 1px solid #D9D9D9;
     border-radius: 4px;
@@ -3352,7 +3395,7 @@
 .tShirtMainView {
     position: relative;
     width: 500px;
-    height: 622px;
+    height: 888px;
     background: transparent;
     border-radius: 4px;
     padding: 20px;
@@ -3372,7 +3415,7 @@
     @media (max-width: 768px) {
         width: 100%;
         height: auto;
-        aspect-ratio: 1/1; 
+        aspect-ratio: 1/1;
         min-height: 340px;
         max-height: 500px;
         padding: 24px;
@@ -3652,6 +3695,21 @@
     @media (max-width: 768px) {
         width: 100%;
         padding: 16px;
+    }
+}
+
+.productDetailsTitle {
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+    color: #000000;
+    margin-bottom: 24px;
+    margin-top: 0px;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+        margin-bottom: 16px;
     }
 }
 
@@ -4044,11 +4102,15 @@
         flex-direction: row;
         width: 100%;
         max-width: 100%;
-        height: 40px; // Frame 2147225620
+        height: 40px;
         margin-top: 8px;
-        gap: 13px; // Frame 2147225620 gap
+        gap: 12px; 
         justify-content: center;
         padding: 0;
+
+        @media (max-width: 360px) {
+            gap: 8px;
+        }
     }
 }
 
@@ -4085,7 +4147,7 @@
 
     @media (max-width: 768px) {
         width: 100%;
-        max-width: 154px; 
+        max-width: 154px;
         height: 40px;
         flex: 1;
         min-width: 0;
@@ -4128,7 +4190,7 @@
 }
 
 .btnTShirtBuy {
-   background: #FF6347;
+    background: #FF6347;
     border: 1px solid #FF6347 !important;
     color: #FFFFFF !important;
     font-weight: 600 !important;
@@ -4195,16 +4257,25 @@
     gap: 24px;
     width: 100%;
     max-width: 1440px;
-    margin: 0 auto;
-    margin-top: 35px;
+    margin: 35px auto 40px auto;
     background: #FFFFFF;
     position: relative;
     overflow: visible; // Prevent button cropping
-    background: #FFFFFF;
-    box-sizing: border-box;
+
+    @media (max-width: 1440px) {
+        padding: 40px; // Standard consistent padding
+    }
 
     @media (max-width: 768px) {
         padding: 40px 16px;
+    }
+}
+
+.tShirtRelatedItemsSection {
+    @extend .relatedItemsSection;
+
+    @media (max-width: 1440px) {
+        padding: 40px 20px; // 20px buffer to prevent cropping
     }
 }
 
@@ -4274,22 +4345,34 @@
     }
 }
 
+.tShirtRelatedItemsSection {
+    @extend .relatedItemsSection;
+
+    @media (max-width: 1440px) {
+        padding: 40px 0; // Exactly on the guide line
+    }
+
+    .relatedGrid {
+        gap: 16px; // Tighter gap to prevent cropping at 0 padding
+    }
+}
+
 .relatedGrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-auto-rows: 1fr;
-    align-items: stretch; 
+    align-items: stretch; /* Ensure cards are same height */
     gap: 24px;
     width: 100%;
 
     @media (max-width: 1100px) {
         display: flex;
         flex-direction: row;
-        align-items: stretch;
-        justify-content: center; // Center cards if space allows
+        align-items: stretch !important; // Force cards to same height
+        justify-content: flex-start;
         gap: 16px;
-        width: 100%; // Spans across
-        min-width: max-content; // For auto scrolling to work
+        width: 100%;
+        min-width: max-content;
         padding-bottom: 8px;
     }
 }
@@ -4306,10 +4389,10 @@
     height: 100% !important;
     min-height: 600px; // Standardized taller baseline
     background: #FFFFFF;
-    border: 1px solid #D9D9D9; 
+    border: 1px solid #D9D9D9;
     border-radius: 16px;
     transition: all 0.3s ease;
-    flex-grow: 1; 
+    flex-grow: 1;
     overflow: visible; // Allow buttons/shadows to show
 
     @media (max-width: 1024px) {
@@ -4343,7 +4426,7 @@
 
     @media (max-width: 768px) {
         width: 100%;
-        height: 375px; 
+        height: 375px;
     }
 
     @media (max-width: 375px) {
@@ -4364,9 +4447,9 @@
     max-width: 326px;
     height: 297px;
     border-radius: 9px;
-    
+
     @media (max-width: 768px) {
-        max-width: 301px; 
+        max-width: 301px;
         height: 335px;
     }
 }
@@ -4415,8 +4498,9 @@
 .relatedPriceGroup {
     display: flex;
     flex-direction: row;
-    justify-content: flex-end; // Price aligned right in snippet
+    justify-content: flex-start; // Price aligned right in snippet
     align-items: center;
+    margin: 12px 0; // Provide some space from description
 }
 
 .relatedPrice {
@@ -4426,25 +4510,29 @@
     line-height: 24px;
     color: #FF6347;
 }
-
 .relatedBtnRow {
     display: flex;
     flex-direction: row;
-    gap: 15px; // Gap 15px from Frame 2147225489
+    gap: 15px; 
     width: 100%;
-    margin-top: auto;
-    margin-bottom: 0px; 
+    margin-top: auto !important; // Force to bottom
+    margin-bottom: 0px;
     justify-content: space-between;
+    align-items: center;
 
     @media (max-width: 768px) {
         margin-bottom: 0; // Reset for mobile
     }
 
     @media (max-width: 768px) {
-        max-width: 315px;
+        width: 100%;
         margin: 0 auto;
         height: 40px;
         gap: 12px;
+
+        @media (max-width: 360px) {
+            gap: 8px;
+        }
     }
 }
 
@@ -4466,7 +4554,9 @@
     min-width: 0;
 
     @media (max-width: 768px) {
-        width: 150px;
+        flex: 1 !important;
+        min-width: 0;
+        width: 100% !important;
         height: 40px;
         font-size: 14px;
         padding: 8px;
@@ -4542,8 +4632,14 @@
         background: rgba(155, 155, 155, 0.04) !important;
         border-color: #000000 !important;
         color: #000000;
-        span { color: #000000; }
-        img { opacity: 1; }
+
+        span {
+            color: #000000;
+        }
+
+        img {
+            opacity: 1;
+        }
     }
 }
 
@@ -4826,6 +4922,7 @@
         height: auto;
         gap: 20px;
     }
+
     @media (max-width: 1280px) {
         gap: 20px;
     }
@@ -4898,6 +4995,7 @@
     position: relative;
     cursor: pointer;
     overflow: hidden;
+    padding: 0; // Removed padding to let book fill more width/height
     transition: all 0.2s;
 
     &.activeBookThumb {
@@ -4929,10 +5027,10 @@
 .bookMainView {
     position: relative;
     width: 500px;
-    height: 614px;
+    height: 888px;
     background: transparent;
     border-radius: 4px;
-    padding: 24px;
+    padding: 0; // Removed padding to fill more space
 
     @media (max-width: 1280px) {
         width: 320px;
@@ -4984,6 +5082,7 @@
         max-width: 500px;
         padding-left: 0;
     }
+
     @media (max-width: 1280px) {
         width: 100%; // Fill available space
         max-width: unset;
@@ -5230,11 +5329,11 @@
 .detailValue {
     width: 100%;
     font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
+    // font-weight: 600;
     font-size: 14px;
     line-height: 20px;
     text-align: center;
-    color: #000000;
+    // color: #000000;
 }
 
 .detailValueSmall {
@@ -5335,7 +5434,7 @@
     font-size: 18px;
     line-height: 24px;
     font-feature-settings: 'pnum' on, 'lnum' on;
-    
+
     cursor: pointer;
     gap: 8px;
     transition: all 0.2s;
@@ -5349,10 +5448,9 @@
     }
 
     @media (max-width: 768px) {
-        width: 100%;
-        max-width: 154px; 
+        width: 100% !important;
         height: 40px;
-        flex: 1;
+        flex: 1 !important;
         min-width: 0;
         font-size: 14px;
         padding: 0 8px;
@@ -5373,8 +5471,8 @@
 }
 
 .btnBookAddInactive {
-   border: 1px solid #D9D9D9 !important;
-   color: #9B9B9B !important;
+    border: 1px solid #D9D9D9 !important;
+    color: #9B9B9B !important;
 }
 
 .btnBookBuy {
