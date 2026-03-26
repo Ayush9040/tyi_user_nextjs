@@ -382,15 +382,20 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         const local = calculateCartTotals(cartItems, shippingAmount);
         
         // REQUIREMENT: "amount should display from api"
-        // Use API totals if they are available and non-zero
+        const finalSubtotal = apiSubtotal > 0 ? apiSubtotal : local.subtotal;
+        
+        // Threshold: Free shipping for orders of ₹500 or more
+        const finalShipping = finalSubtotal >= 500 ? 0 : shippingAmount;
+        
         return {
             ...local,
-            subtotal: apiSubtotal > 0 ? apiSubtotal : local.subtotal,
-            grandTotal: apiGrandTotal > 0 ? apiGrandTotal : local.grandTotal
+            subtotal: finalSubtotal,
+            shipping: finalShipping,
+            grandTotal: apiGrandTotal > 0 ? apiGrandTotal : (finalSubtotal + finalShipping)
         };
     }, [cartItems, shippingAmount, apiSubtotal, apiGrandTotal]);
 
-    const { subtotal, totalQty, grandTotal } = totals;
+    const { subtotal, totalQty, grandTotal, shipping } = totals;
 
     return (
         <CartContext.Provider value={{
@@ -402,7 +407,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             cartCount: cartItems.length,
             totalQty,
             cartTotal: subtotal,
-            shippingAmount,
+            shippingAmount: shipping,
             grandTotal,
             cartId,
             isSyncing

@@ -22,9 +22,9 @@
     gap: 60px;
 
     width: 100%;
-    max-width: 1440px;
+    // max-width: 1440px;
     min-height: 592px;
-    margin: 0 auto;
+    // margin: 0 auto;
 
     background: linear-gradient(180deg, #FFE7D1 0%, rgba(255, 231, 209, 0) 42.92%);
 
@@ -1066,47 +1066,24 @@
     align-items: stretch;
     gap: 23px;
     width: 100%;
-    padding-bottom: 16px; // Breathing room for cards/shadows
+    padding-bottom: 32px;
 
     @media (max-width: 1023px) {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 16px;
     }
 
     @media (max-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        display: grid;
+        overflow-x: visible;
+        padding-bottom: 24px;
+    }
+
+    @media (max-width: 480px) {
         grid-template-columns: 1fr;
-        gap: 24px;
-    }
-
-    @media (max-width: 768px) {
-        /* Horizontal snap scroll — 1 card per view */
-        display: flex;
-        flex-direction: row;
-        align-items: stretch;
-        /* Ensures all cards match the height of the tallest one */
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-        gap: 16px;
-        padding-bottom: 12px; // Extra room for dots
-        width: 100%;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
-
-        &>div,
-        &>a,
-        &>article {
-            flex: 0 0 calc(100% - 40px);
-            max-width: calc(100% - 40px);
-            scroll-snap-align: center;
-            display: flex;
-            flex-direction: column;
-            align-self: stretch; 
-            height: auto; 
-            min-height: 100%; 
-        }
+        gap: 20px;
     }
 }
 
@@ -1174,33 +1151,19 @@
         gap: 16px;
     }
 
-        @media (max-width: 768px) {
-            display: flex;
-            flex-direction: row;
-            align-items: stretch;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: none;
-            gap: 16px;
-            padding-bottom: 12px;
-            width: 100%;
+    @media (max-width: 768px) {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        overflow-x: visible;
+        padding-bottom: 24px;
+        width: 100%;
+    }
 
-            &::-webkit-scrollbar {
-                display: none;
-            }
-
-            &>div,
-            &>a {
-                flex: 0 0 calc(100% - 40px);
-                max-width: calc(100% - 40px);
-                scroll-snap-align: center;
-                display: flex;
-                flex-direction: column;
-                align-self: stretch; 
-                height: auto; 
-                min-height: 100%; 
-            }
-        }
+    @media (max-width: 480px) {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
 }
 
 /* Carousel wrapper — allows dots to show below the grid */
@@ -1269,14 +1232,14 @@
     border-radius: 16px;
     width: 100%; 
     max-width: 411px;
-    height: 570px !important;
+    // height: 570px !important;
     display: flex;
     flex-direction: column;
     overflow: visible;
     flex-grow: 1;
     transition: all 0.3s ease;
     padding: 16px;
-    gap: 18px;
+    gap: 12px; // Tighter gap for img2 look
     position: relative;
     box-sizing: border-box;
 
@@ -1287,12 +1250,56 @@
         height: auto !important;
         min-height: 500px;
         padding: 12px;
-        gap: 12px;
+        gap: 16px;
     }
 
     @media (max-width: 375px) {
         width: 100% !important;
         max-width: 100% !important;
+    }
+
+    &:hover, &.highlighted {
+        border: 2px solid #FF6347 !important;
+        box-shadow: 0 0 0 1px rgba(255, 99, 71, 0.15), 0 4px 16px rgba(255, 99, 71, 0.10);
+        background: #FFFBFA;
+
+        .cardBtnCart {
+            border-color: #FF6347 !important;
+            color: #FF6347 !important;
+            .btnTextCart {
+               color: #FF6347 !important;
+            }
+        }
+
+        .cardBtnBuy {
+            background: #FF6347 !important;
+            border-color: #FF6347 !important;
+            .cardBuyText {
+                color: #FFFFFF !important;
+            }
+        }
+    }
+}
+
+.productCardSelected {
+    border: 2px solid #FF6347 !important;
+    box-shadow: 0 0 0 1px rgba(255, 99, 71, 0.15), 0 4px 16px rgba(255, 99, 71, 0.10);
+    background: #FFFBFA;
+
+    .cardBtnCart {
+        border-color: #FF6347 !important;
+        color: #FF6347 !important;
+        .btnTextCart {
+           color: #FF6347 !important;
+        }
+    }
+
+    .cardBtnBuy {
+        background: #FF6347 !important;
+        border-color: #FF6347 !important;
+        .cardBuyText {
+            color: #FFFFFF !important;
+        }
     }
 }
 
@@ -1384,9 +1391,8 @@
     padding: 0; 
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 6px; // Tighter title-to-desc gap
     width: 100%;
-    flex-grow: 1;
 }
 
 .productMeta {
@@ -1397,9 +1403,9 @@
 
 .productTitle {
     font-family: var(--font-inter), sans-serif;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 22px;
+    font-weight: 600; // Bolder title like img2
+    font-size: 18px; // Larger title
+    line-height: 24px;
     color: #000000;
     margin: 0;
     overflow: hidden;
@@ -1438,24 +1444,26 @@
     padding: 0px;
     gap: 0;
     width: 100%;
-    height: 24px;
-    margin-top: auto;
+    height: auto;
+    margin-top: 8px; // Tightened gap after desc
 }
 
 .productPrice {
     font-family: var(--font-inter), sans-serif;
     font-weight: 600;
-    font-size: 24px;
-    line-height: 24px;
+    font-size: 26px; // Larger price like img2
+    line-height: 30px;
     color: #FF6347;
 }
 
 .productActionsArea {
     width: 100%;
+    margin-top: auto; // Aligns buttons at the bottom of the card
     display: flex;
     justify-content: center;
     align-items: center;
     box-sizing: border-box;
+    padding-top: 8px;
 }
 
 .productActions {
@@ -1591,12 +1599,13 @@
 }
 
 .cardBtnCartSelected {
-    border: 1px solid #000000 !important;
-    color: #000000 !important;
+    border: 1px solid #FF6347 !important;
+    color: #FF6347 !important;
 
     @media (max-width: 768px) {
-        border: 1px solid #000000 !important;
+        border: 1px solid #FF6347 !important;
         background: #FFFFFF !important;
+        color: #FF6347 !important;
     }
 }
 
@@ -1699,11 +1708,11 @@
     }
 
     &:hover {
-        background: #000000;
-        border-color: #000000;
+        background: #FF6347 !important;
+        border-color: #FF6347 !important;
 
         .cardBuyText {
-            color: #FFFFFF;
+            color: #FFFFFF !important;
         }
     }
 
@@ -2838,101 +2847,10 @@
     text-align: left;
 }
 
-/* Product grids & carousels handled by consolidated styles above */
+/* Product grids & carousels — consolidated definitions are above (around line 1062).
+   Duplicate .productGrid removed to prevent horizontal scroll override on mobile. */
 
-/* PRODUCT GRIDS & CAROUSELS */
-.productGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 1fr;
-    gap: 32px;
-    width: 100%;
-
-    @media (max-width: 1100px) {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-    }
-
-    @media (max-width: 768px) {
-        display: flex;
-        flex-direction: row;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 16px;
-        padding-bottom: 4px;
-
-        /* Hide scrollbar */
-        -ms-overflow-style: none;
-        /* IE and Edge */
-        scrollbar-width: none;
-
-        /* Firefox */
-        &::-webkit-scrollbar {
-            display: none;
-            /* Chrome, Safari and Opera */
-        }
-
-        &>div {
-            flex: 0 0 calc(100vw - 32px);
-            max-width: 343px;
-            scroll-snap-align: center;
-        }
-    }
-
-    @media (max-width: 375px) {
-        &>div {
-            flex: 0 0 calc(100vw - 32px);
-        }
-    }
-}
-
-.tShirtGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 1fr;
-    column-gap: 23px;
-    row-gap: 24px;
-    width: 100%;
-
-    @media (max-width: 1200px) {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (max-width: 768px) {
-        display: flex;
-        flex-direction: row;
-        align-items: stretch;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 16px;
-        padding-bottom: 24px;
-        margin-bottom: 32px;
-        width: 100vw;
-        margin-left: -16px; // Adjust for page padding if any
-        padding-left: 16px;
-
-        /* Hide scrollbar */
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
-
-        &>div {
-            flex: 0 0 343px; // Explicit width from spec
-            scroll-snap-align: center;
-            display: flex;
-            flex-direction: column;
-        }
-    }
-
-    @media (max-width: 375px) {
-        &>div {
-            flex: 0 0 calc(100vw - 32px);
-        }
-    }
-}
+/* Duplicate .tShirtGrid also removed — consolidated definition is above (around line 1136). */
 
 .tShirtCard {
     background: #FFFFFF;
@@ -2958,12 +2876,58 @@
         height: auto !important;
         min-height: 500px;
         padding: 12px;
-        gap: 12px;
+        gap: 16px;
     }
 
     @media (max-width: 375px) {
         width: 100% !important;
         max-width: 100% !important;
+    }
+
+    &:hover, &.highlighted {
+        border: 2px solid #FF6347 !important;
+        box-shadow: 0 0 0 1px rgba(255, 99, 71, 0.15), 0 4px 16px rgba(255, 99, 71, 0.10);
+        background: #FFFBFA;
+
+        .cardBtn {
+            border-color: #FF6347 !important;
+            color: #FF6347 !important;
+            .btnText {
+                color: #FF6347 !important;
+            }
+
+            // If it's the second child (Buy Now) and highlighted, turn solid
+            &:nth-child(2) {
+                background: #FF6347 !important;
+                color: #FFFFFF !important;
+                .btnText {
+                    color: #FFFFFF !important;
+                }
+            }
+        }
+    }
+}
+
+.tShirtCardSelected {
+    border: 2px solid #FF6347 !important;
+    box-shadow: 0 0 0 1px rgba(255, 99, 71, 0.15), 0 4px 16px rgba(255, 99, 71, 0.10);
+    background: #FFFBFA;
+
+    .cardBtn {
+        border-color: #FF6347 !important;
+        color: #FF6347 !important;
+        .btnText {
+            color: #FF6347 !important;
+        }
+
+        // If it's the second child (Buy Now) and selected, turn solid
+        &:nth-child(2) {
+            background: #FF6347 !important;
+            color: #FFFFFF !important;
+            .btnText {
+                color: #FFFFFF !important;
+            }
+        }
     }
 }
 
@@ -3003,8 +2967,7 @@
     padding: 14px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    flex-grow: 1;
+    gap: 6px; // TIGHTER GAPS AS REQUESTED
 }
 
 .cardTextContent {
@@ -3054,6 +3017,7 @@
 
 .cardActionsArea {
     width: 100%;
+    margin-top: auto; // Keep buttons at the bottom
     display: flex;
     justify-content: center;
     align-items: center;

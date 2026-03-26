@@ -133,59 +133,6 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
    ============================================================ */
 const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, lastItemRef }: { products: any[]; isTShirt: boolean; onSelect: (p: any) => void; selectedProductId?: number | string, lastItemRef?: (node: any) => void }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
-    const [activeIdx, setActiveIdx] = useState(0);
-    const [itemsPerView, setItemsPerView] = useState(1);
-    const [numDots, setNumDots] = useState(products.length);
-
-    useEffect(() => {
-        const update = () => {
-            const width = window.innerWidth;
-            let ipv = 1;
-            if (width > 1100) ipv = 3;
-            else if (width > 768) ipv = 2;
-            else ipv = 1;
-
-            if (ipv > products.length) ipv = products.length;
-
-            setItemsPerView(ipv);
-            setNumDots(Math.ceil(products.length / ipv));
-        };
-        update();
-        window.addEventListener('resize', update);
-        return () => window.removeEventListener('resize', update);
-    }, [products.length]);
-
-    const handleScroll = useCallback(() => {
-        const el = scrollRef.current;
-        if (!el) return;
-        const firstCard = el.firstElementChild as HTMLElement;
-        if (!firstCard) return;
-        const cardWidth = firstCard.offsetWidth + 16; // card width + gap
-        const idx = Math.round(el.scrollLeft / (cardWidth * itemsPerView));
-        const newIdx = Math.max(0, Math.min(idx, numDots - 1));
-        if (newIdx !== activeIdx) setActiveIdx(newIdx);
-    }, [numDots, activeIdx, itemsPerView]);
-
-    useEffect(() => {
-        const el = scrollRef.current;
-        if (!el) return;
-        el.addEventListener('scroll', handleScroll, { passive: true });
-        return () => el.removeEventListener('scroll', handleScroll);
-    }, [handleScroll]);
-
-    const goTo = (idx: number) => {
-        const el = scrollRef.current;
-        if (!el) return;
-        const firstCard = el.firstElementChild as HTMLElement;
-        if (!firstCard) return;
-        const cardWidth = firstCard.offsetWidth + 16;
-        el.scrollTo({ left: idx * cardWidth * itemsPerView, behavior: 'smooth' });
-        setActiveIdx(idx);
-    };
-
-    const maxDots = 12;
-    const numPages = Math.ceil(products.length / itemsPerView);
-    const pagesToShow = Array.from({ length: Math.min(numPages, maxDots) });
 
     return (
         <div className={styles.carouselWrapper}>
@@ -210,20 +157,6 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
                 {/* Sentinel for infinite scroll */}
                 <div ref={lastItemRef} style={{ width: '1px', flexShrink: 0, opacity: 0 }} />
             </div>
-            {/* Pagination dots — only visible on mobile/tablet, and only if multiple products */}
-            {products.length > 1 && (
-                <div className={styles.carouselDots}>
-                    {Array.from({ length: numDots }).map((_, idx) => (
-                        <button
-                            key={idx}
-                            className={`${styles.carouselDot} ${activeIdx === idx ? styles.carouselDotActive : styles.carouselDotInactive}`}
-                            onClick={() => goTo(idx)}
-                            aria-label={`Go to page ${idx + 1}`}
-                        />
-                    ))}
-                    {numDots > 12 && <span className={styles.moreDots}>...</span>}
-                </div>
-            )}
         </div>
     );
 };
@@ -350,15 +283,14 @@ const ProductCard = (props: ProductCardProps) => {
                 <div className={styles.productInfo}>
                     <h3 className={styles.productTitle}>{truncate(title, 70)}</h3>
 
-                    <div className={styles.productPriceRow}>
-                        <span className={styles.productPrice}>
-                             {price && (typeof price === 'number' && price > 0 || typeof price === 'string' && price.length > 0)
-                                ? (typeof price === 'number' ? `₹ ${price.toFixed(0)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price))
-                                : ""}
-                        </span>
-                    </div>
-
                     <p className={styles.productDesc}>{truncate(desc, 70)}</p>
+                    {(price !== undefined && price !== null) && (
+                        <div className={styles.productPriceRow}>
+                            <span className={styles.productPrice}>
+                                {typeof price === 'number' ? `₹ ${price.toFixed(2)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${parseFloat(price.replace(/[₹,]/g, '')).toFixed(2)}` : price)}
+                            </span>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -464,12 +396,12 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
                 </div>
                 <div className={styles.cardInfo}>
                     <h3 className={styles.cardTitle}>{truncate(title, 70)}</h3>
-                    <span className={styles.cardPrice}>
-                        {price && (typeof price === 'number' && price > 0 || typeof price === 'string' && price.length > 0)
-                            ? (typeof price === 'number' ? `₹ ${price.toFixed(0)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${price}` : price))
-                            : ""}
-                    </span>
                     <p className={styles.cardDesc}>{truncate(desc, 70)}</p>
+                    {(price !== undefined && price !== null) && (
+                        <span className={styles.cardPrice}>
+                            {typeof price === 'number' ? `₹ ${price.toFixed(2)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${parseFloat(price.replace(/[₹,]/g, '')).toFixed(2)}` : price)}
+                        </span>
+                    )}
                 </div>
             </div>
 
@@ -1586,16 +1518,16 @@ const ShopPage = () => {
                 return [
                     {
                         id: 100,
-                        heading: 'Curated Yogic Texts for Study, Practice, and Teaching',
-                        description: 'Explore authentic yoga books covering asana, pranayama, philosophy, and lifestyle—handpicked to support learning from beginner to teacher level.',
+                        heading: 'Authentic Yoga Merchandise Crafted for Practitioners',
+                        description: 'Wear your practice—comfortable, breathable yoga apparel designed by The Yoga Institute for every session.',
                         image: '/shop/yellow-man.webp',
                         imageAlt: 'Yoga Apparel',
                         targetCategory: 'T-Shirts'
                     },
                     {
                         id: 101,
-                        heading: 'Authentic Yoga Merchandise Crafted for Practitioners',
-                        description: 'Wear your practice—comfortable, breathable yoga apparel designed by The Yoga Institute.',
+                        heading: 'Sustainable Apparel for Conscious Living',
+                        description: 'High-quality cotton t-shirts that reflect the philosophy of yoga—simple, elegant, and durable.',
                         image: '/shop/red-girl.webp',
                         imageAlt: 'Yoga Apparel',
                         targetCategory: 'T-Shirts'
@@ -1663,10 +1595,72 @@ const ShopPage = () => {
 
     const current = currentHeroSlides[activeSlide] || heroSlides[0];
 
+    // Pool for related products: combine initial load with currently loaded products
+    const relatedPool = useMemo(() => {
+        const combined = [...allProducts];
+        products.forEach(p => {
+            if (!combined.some(item => item.id === p.id)) {
+                combined.push(p);
+            }
+        });
+        return combined;
+    }, [allProducts, products]);
+
     const bestSellerBooksList = useMemo(
         () => products.filter(p => p.group === 'bestSellerBooks'),
         [products]
     );
+
+    // Compute the featured product for the current hero slide
+    const heroFeaturedProduct = useMemo(() => {
+        const targetCat = (current as any).targetCategory;
+        const currentTitle = current.heading.toLowerCase();
+        const currentImage = current.image.toLowerCase();
+
+        if (targetCat) {
+            const catLower = targetCat.toLowerCase().replace(/s$/, ''); // normalize: 'T-Shirts' -> 't-shirt'
+            
+            // Search in relatedPool which contains everything loaded so far
+            const matched = relatedPool.filter(
+                (p: ShopProduct) => {
+                    if (!p.category) return false;
+                    const pCatLower = p.category.toLowerCase().replace(/s$/, '');
+                    return p.category === targetCat || pCatLower === catLower || pCatLower.startsWith(catLower) || catLower.startsWith(pCatLower);
+                }
+            );
+
+            if (matched.length > 0) {
+                // Try to find a product that matches the image or heading better than just picking [0]
+                const keywordInImage = currentImage.split('/').pop()?.split('.')[0].replace(/[-_]/g, ' '); // e.g. 'yellow man'
+                const bestMatch = matched.find(p => {
+                    const title = p.title.toLowerCase();
+                    if (keywordInImage && (title.includes(keywordInImage) || keywordInImage.includes(title))) return true;
+                    // Check if parts of the hero heading match the product title
+                    if (title.includes('sutra') && currentImage.includes('sutra')) return true;
+                    if (title.includes('yellow') && currentImage.includes('yellow')) return true;
+                    return false;
+                });
+
+                return bestMatch || matched[0];
+            }
+        }
+
+        // Fallback: If it's a book slide, try to find a book. If T-shirt slide, try to find a T-shirt.
+        if (targetCat?.toLowerCase().includes('t-shirt')) {
+            const anyTShirt = relatedPool.find(p => p.category?.toLowerCase().includes('t-shirt') || p.type === 'tshirt');
+            if (anyTShirt) return anyTShirt;
+        } else if (targetCat?.toLowerCase().includes('book')) {
+            const anyBook = relatedPool.find(p => p.category?.toLowerCase().includes('book') || p.type === 'book');
+            if (anyBook) return anyBook;
+        }
+
+        return relatedPool[0] || allProducts[0] || null;
+    }, [current, relatedPool, allProducts]);
+
+    const heroProductInCart = useMemo(() => {
+        if (!heroFeaturedProduct) return false;
+        return cartItems.some(item => String(item.id) === String(heroFeaturedProduct.id));
+    }, [heroFeaturedProduct, cartItems]);
 
     const newReleasesList = useMemo(
         () => products.filter(p => p.group === 'newReleases'),
@@ -1684,15 +1678,6 @@ const ShopPage = () => {
     );
 
     // Pool for related products: combine initial load with currently loaded products
-    const relatedPool = useMemo(() => {
-        const combined = [...allProducts];
-        products.forEach(p => {
-            if (!combined.some(item => item.id === p.id)) {
-                combined.push(p);
-            }
-        });
-        return combined;
-    }, [allProducts, products]);
 
     const getFilteredProducts = () => {
         let baseProducts: ShopProduct[] = [];
@@ -1748,58 +1733,38 @@ const ShopPage = () => {
                                         <button
                                             className={activeCategory === 'All Products' ? styles.btnOutline : styles.btnOutlineTShirt}
                                             onClick={() => {
-                                                const targetCat = (current as any).targetCategory;
-                                                const candidatePool = targetCat 
-                                                    ? allProducts.filter((p: ShopProduct) => p.category === targetCat || p.category?.toLowerCase() === targetCat.toLowerCase())
-                                                    : (bestSellerBooksList.length > 0 ? bestSellerBooksList : allProducts);
-                                                
-                                                const featuredProduct = candidatePool[0] || allProducts[0];
-                                                if (featuredProduct) {
-                                                    const fIsInCart = cartItems.some(item => String(item.id) === String(featuredProduct.id));
-                                                    if (fIsInCart) {
-                                                        toast.success("Item already in cart!");
-                                                        router.push('/shop/cart');
-                                                        return;
-                                                    }
-                                                    const vid = (featuredProduct.variants && featuredProduct.variants.length > 0) ? featuredProduct.variants[0]._id : undefined;
-                                                    addToCart({ ...featuredProduct, variantId: vid });
-                                                } else {
+                                                if (!heroFeaturedProduct) {
                                                     toast.error("Product not available currently");
+                                                    return;
                                                 }
+                                                if (heroProductInCart) {
+                                                    toast.success("Item already in cart!");
+                                                    router.push('/shop/cart');
+                                                    return;
+                                                }
+                                                const vid = (heroFeaturedProduct.variants && heroFeaturedProduct.variants.length > 0) ? heroFeaturedProduct.variants[0]._id : undefined;
+                                                addToCart({ ...heroFeaturedProduct, variantId: vid });
                                             }}
                                         >
                                             <span className={styles.btnIconWrapper}>
                                                 <Image src="/shop/icon/orangecart.svg" alt="" width={20} height={20} />
                                             </span>
                                             <span className={`${styles.btnText} ${styles.btnTextOrange}`}>
-                                                {cartItems.some(item => {
-                                                    const targetCat = (current as any).targetCategory;
-                                                    const featured = targetCat 
-                                                        ? allProducts.filter(p => p.category === targetCat || p.category?.toLowerCase() === targetCat.toLowerCase())[0] 
-                                                        : (bestSellerBooksList[0] || allProducts[0]);
-                                                    return featured && String(item.id) === String(featured.id);
-                                                }) ? 'Go Cart' : 'Add Cart'}
+                                                {heroProductInCart ? 'Go Cart' : 'Add Cart'}
                                             </span>
                                         </button>
                                         <button
                                             className={activeCategory === 'All Products' ? styles.btnFilled : styles.btnFilledTShirt}
                                             onClick={() => {
-                                                const targetCat = (current as any).targetCategory;
-                                                const candidatePool = targetCat 
-                                                    ? allProducts.filter((p: ShopProduct) => p.category === targetCat || p.category?.toLowerCase() === targetCat.toLowerCase())
-                                                    : (bestSellerBooksList.length > 0 ? bestSellerBooksList : allProducts);
-
-                                                const featuredProduct = candidatePool[0] || allProducts[0];
-                                                if (featuredProduct) {
-                                                    const fIsInCart = cartItems.some(item => String(item.id) === String(featuredProduct.id));
-                                                    if (!fIsInCart) {
-                                                        const vid = (featuredProduct.variants && featuredProduct.variants.length > 0) ? featuredProduct.variants[0]._id : undefined;
-                                                        addToCart({ ...featuredProduct, variantId: vid });
-                                                    }
-                                                    router.push('/shop/cart');
-                                                } else {
+                                                if (!heroFeaturedProduct) {
                                                     toast.error("Product not available currently");
+                                                    return;
                                                 }
+                                                if (!heroProductInCart) {
+                                                    const vid = (heroFeaturedProduct.variants && heroFeaturedProduct.variants.length > 0) ? heroFeaturedProduct.variants[0]._id : undefined;
+                                                    addToCart({ ...heroFeaturedProduct, variantId: vid });
+                                                }
+                                                router.push('/shop/cart');
                                             }}
                                         >
                                             <span className={styles.btnTextWhite}>Buy Now</span>
@@ -1904,7 +1869,7 @@ const ShopPage = () => {
                                             {derivedCategories.map((cat) => (
                                                 <button
                                                     key={cat}
-                                                    className={`${styles.categoryPill} ${cat === 'All Products' && activeCategory === 'All Products' ? styles.pillActive : ''}`}
+                                                    className={`${styles.categoryPill} ${ (cat === activeCategory || (cat === 'All Products' && activeCategory === '')) ? styles.pillActive : ''}`}
                                                     onClick={() => handleCategoryClick(cat)}
                                                 >
                                                     {cat}
@@ -1915,11 +1880,11 @@ const ShopPage = () => {
 
                                     {/* Filter icon — rigth */}
                                     <button
-                                        className={`${styles.filterIconButton} ${(activeCategory !== 'All Products') ? styles.filterIconPlain : ''}`}
+                                        className={`${styles.filterIconButton} ${(activeCategory === '' || activeCategory === 'All Products') ? styles.filterIconPlain : ''}`}
                                         aria-label="Filter"
                                     >
                                         <Image src="/shop/icon/filter.svg" alt="Filter" width={24} height={24} />
-                                        {activeCategory === 'All Products' && (
+                                        {(activeCategory !== '' && activeCategory !== 'All Products') && (
                                             <div className={styles.filterBadge}>1</div>
                                         )}
                                     </button>
@@ -1947,7 +1912,7 @@ const ShopPage = () => {
                                         Retry
                                     </button>
                                 </div>
-                            ) : (!activeCategory || activeCategory === 'All Products') && !searchTerm.trim() ? (
+                            ) : (activeCategory === '') && !searchTerm.trim() ? (
                                 <div id="landing-page-view" style={{ width: '100%' }}>
                                     <div style={{ marginBottom: '24px' }}></div>
 
@@ -2066,16 +2031,20 @@ const ShopPage = () => {
                             ) : (
                                 <div style={{ width: '100%' }}>
                                     <div className={styles.categoryHeaderRow}>
-                                        {(activeCategory !== 'All Products' && activeCategory !== '') && !searchTerm && (
+                                        {(activeCategory !== '') && !searchTerm && (
                                             <button 
                                                 className={styles.backToHomeBtn}
-                                                onClick={() => handleCategoryClick('All Products')}
+                                                onClick={() => setActiveCategory('')}
                                             >
                                                 <span>‹</span> Back to Home
                                             </button>
                                         )}
                                         <h1 className={styles.tShirtMainHeading}>
-                                            {searchTerm ? `Search Results for "${searchTerm}"` : activeCategory === 'All Products' ? 'All Products' : `All ${activeCategory}`}
+                                            {searchTerm 
+                                                ? `Search Results for "${searchTerm}"` 
+                                                : (activeCategory === 'All Products' || activeCategory === '') 
+                                                    ? 'All Products' 
+                                                    : `All ${activeCategory.endsWith('s') ? activeCategory : activeCategory + 's'}`}
                                         </h1>
                                     </div>
                                     {!hasItems ? (
@@ -2085,7 +2054,7 @@ const ShopPage = () => {
                                     ) : (
                                         <CategoryProductGrid
                                             products={uniqueDisplayProducts}
-                                            isTShirt={activeCategory === 'T-Shirts'}
+                                            isTShirt={activeCategory.toLowerCase().startsWith('t-shirt')}
                                             selectedProductId={selectedProduct?.id}
                                             onSelect={(product: any) => setSelectedProduct(product)}
                                             lastItemRef={lastProductRef}
