@@ -480,7 +480,7 @@ const CheckoutPage = () => {
                                 <div className={styles.costsTable}>
                                     <div className={styles.costRow}>
                                         <span className={styles.costLabel}>Subtotal:</span>
-                                        <span className={styles.costValue}>₹{subtotal.toFixed(2)}</span>
+                                        <span className={styles.costValue}>₹{cartTotal.toFixed(2)}</span>
                                     </div>
                                     <div className={`${styles.costRow} ${styles.shippingRow}`}>
                                         <span className={styles.costLabel}>Shipping:</span>

@@ -88,7 +88,7 @@ const mapCartItems = (items: any[]): CartItem[] => {
  * REQUIREMENT 8: calculateCartTotals 
  * REQUIREMENT 5: Recalculate totalQty
  */
-const calculateCartTotals = (items: CartItem[], shipping: number = 0) => {
+const calculateCartTotals = (items: CartItem[], shippingFromApi: number = 0) => {
     const subtotal = items.reduce((sum, item) => {
         const p = typeof item.price === 'number' ? item.price : parseFloat(String(item.price).replace(/[₹,]/g, '')) || 0;
         return sum + (p * (Number(item.quantity) || 0));
@@ -98,24 +98,30 @@ const calculateCartTotals = (items: CartItem[], shipping: number = 0) => {
         const q = Number(item.quantity || (item as any).qty || 0);
         return sum + (isNaN(q) ? 0 : q);
     }, 0);
-    const grandTotal = subtotal + (Number(shipping) || 0);
 
-    console.log("[CartContext] Totals Recalculated:", { 
-        uniqueProducts: items.length, 
-        totalUnits: totalQty, 
-        subtotal 
-    });
+    // Prefer API shipping if available, otherwise use default with threshold
+    let actualShipping = shippingFromApi > 0 ? shippingFromApi : (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : DEFAULT_SHIPPING);
+    
+    // Safety check: if items exist but subtotal is 0, still apply shipping
+    if (items.length > 0 && subtotal === 0) {
+        actualShipping = DEFAULT_SHIPPING;
+    }
+
+    const grandTotal = subtotal + actualShipping;
 
     return {
         subtotal,
         totalQty,
-        shipping,
+        shipping: actualShipping,
         grandTotal
     };
 };
 
 import { getActiveCart, createCart, updateCart, getAuthToken, CartItemPayload } from '@/services/cartApi';
 import { useRouter, usePathname } from 'next/navigation';
+
+const DEFAULT_SHIPPING = 100;
+const FREE_SHIPPING_THRESHOLD = 500;
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -323,11 +329,25 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             return updateQuantity(existingItem, newQty);
         }
 
+        let itemPrice = product.price;
+
+        // If product has variants, try to resolve the specific price for this variant
+        if (product.variants && product.variantId) {
+            const variant = product.variants.find((v: any) => String(v._id) === String(product.variantId));
+            if (variant) {
+                itemPrice = variant.prices?.INR?.priceAfterDiscount || 
+                            variant.prices?.INR?.price || 
+                            variant.price || 
+                            product.price;
+                console.log(`[CartContext] Resolved variant price for ${product.title}: ${itemPrice}`);
+            }
+        }
+
         const newItem: CartItem = {
             id: String(product.id || product._id),
             variantId: product.variantId ? String(product.variantId) : undefined,
             title: product.title,
-            price: product.price,
+            price: itemPrice,
             image: product.image,
             quantity: Number(quantity) || 1,
             size: product.size,
@@ -379,19 +399,23 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const totals = useMemo(() => {
+        // Use standard calculation, passing shippingAmount state if it comes from API
         const local = calculateCartTotals(cartItems, shippingAmount);
         
-        // REQUIREMENT: "amount should display from api"
+        // Respect API overrides if provided (Requirement: "amount should display from api")
         const finalSubtotal = apiSubtotal > 0 ? apiSubtotal : local.subtotal;
         
-        // Threshold: Free shipping for orders of ₹500 or more
-        const finalShipping = finalSubtotal >= 500 ? 0 : shippingAmount;
+        // Final shipping should use local calculation (with threshold) unless API specifically gave us a total
+        // local.shipping already has logic for DEFAULT_SHIPPING and threshold
+        const finalShipping = (shippingAmount > 0 && shippingAmount !== DEFAULT_SHIPPING) ? shippingAmount : local.shipping;
         
+        const finalGrandTotal = apiGrandTotal > 0 ? apiGrandTotal : (finalSubtotal + finalShipping);
+
         return {
-            ...local,
             subtotal: finalSubtotal,
+            totalQty: local.totalQty,
             shipping: finalShipping,
-            grandTotal: apiGrandTotal > 0 ? apiGrandTotal : (finalSubtotal + finalShipping)
+            grandTotal: finalGrandTotal
         };
     }, [cartItems, shippingAmount, apiSubtotal, apiGrandTotal]);
 

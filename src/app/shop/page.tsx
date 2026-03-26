@@ -554,7 +554,6 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
     }, [relatedProducts.length]);
     const relatedScrollRef = useRef<HTMLDivElement>(null);
 
-    // Get current variant ID based on selections
     const getCurrentVariantId = () => {
         if (!product.variants || !Array.isArray(product.variants)) return undefined;
         const colorName = colorVariants.find((v: any) => v.id === selectedColor)?.color;
@@ -564,6 +563,15 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
         );
         return match?._id;
     };
+
+    const currentPrice = useMemo(() => {
+        const vid = getCurrentVariantId();
+        if (vid && product.variants) {
+            const v = product.variants.find((vr: any) => vr._id === vid);
+            if (v) return v.prices?.INR?.priceAfterDiscount || v.prices?.INR?.price || v.price || product.price;
+        }
+        return product.price;
+    }, [selectedSize, selectedColor, product]);
 
     // Sync state when product changes
     useEffect(() => {
@@ -693,8 +701,8 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                         <h1 className={styles.tShirtName}>{product.title || "Round-Neck Comfort Fit T-Shirt"}</h1>
                         <div className={styles.tShirtPriceRatingRow}>
                             <span className={styles.tShirtPriceLarge}>
-                                {product.price && (typeof product.price === 'number' && product.price > 0 || typeof product.price === 'string' && product.price.length > 0)
-                                    ? (typeof product.price === 'number' ? `₹ ${product.price.toFixed(0)}` : (typeof product.price === 'string' && !product.price.startsWith('₹') ? `₹ ${product.price}` : product.price))
+                                {currentPrice && (typeof currentPrice === 'number' && currentPrice > 0 || typeof currentPrice === 'string' && currentPrice.length > 0)
+                                    ? (typeof currentPrice === 'number' ? `₹ ${currentPrice.toFixed(0)}` : (typeof currentPrice === 'string' && !currentPrice.startsWith('₹') ? `₹ ${currentPrice}` : currentPrice))
                                     : ""}
                             </span>
                             <div className={styles.tShirtRatingRow}>
@@ -818,6 +826,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                         await addToCart(
                                             {
                                                 ...product,
+                                                price: currentPrice,
                                                 variantId: variantId,
                                                 size: selectedSize,
                                                 color: colorName,
@@ -853,6 +862,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                     await addToCart(
                                         {
                                             ...product,
+                                            price: currentPrice,
                                             variantId: variantId,
                                             size: selectedSize,
                                             color: colorName,
