@@ -123,6 +123,11 @@ const navLinks: NavLink[] = [
     href: '/blogs',
   },
   {
+    id: 'publications',
+    label: 'Publications',
+    href: '/publications',
+  },
+  {
     id: 'about',
     label: 'About',
     href: '/know-us-better',
@@ -283,11 +288,17 @@ const ActionButtons = ({ className }: { className?: string }) => {
 
   const handleLogout = () => {
     if (typeof window !== 'undefined') {
+      localStorage.removeItem('accessToken');
       localStorage.removeItem('authorizationToken');
+      localStorage.removeItem('AuthorizationToken');
       localStorage.removeItem('refreshToken');
       localStorage.removeItem('userData');
       localStorage.removeItem('userEmail');
       localStorage.removeItem('userAppId');
+      localStorage.removeItem('tyi-cart');
+      localStorage.removeItem('tyi-cart-id');
+      localStorage.removeItem('cart_items');
+      localStorage.removeItem('cart_total');
     }
     const domain = typeof window !== 'undefined' && window.location.hostname.includes('theyogainstitute.org')
       ? '.theyogainstitute.org'
