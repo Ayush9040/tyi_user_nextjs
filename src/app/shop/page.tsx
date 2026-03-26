@@ -1666,52 +1666,54 @@ const ShopPage = () => {
     // Compute the featured product for the current hero slide
     const heroFeaturedProduct = useMemo(() => {
         const targetCat = (current as any).targetCategory;
-        const currentTitle = current.heading.toLowerCase();
         const currentImage = current.image.toLowerCase();
 
-        if (targetCat) {
-            const catLower = targetCat.toLowerCase().replace(/s$/, ''); // normalize: 'T-Shirts' -> 't-shirt'
-            
-            // Search in relatedPool which contains everything loaded so far
-            const matched = relatedPool.filter(
-                (p: ShopProduct) => {
-                    if (!p.category) return false;
-                    const pCatLower = p.category.toLowerCase().replace(/s$/, '');
-                    return p.category === targetCat || pCatLower === catLower || pCatLower.startsWith(catLower) || catLower.startsWith(pCatLower);
-                }
-            );
+        if (!targetCat) return relatedPool[0] || allProducts[0] || null;
 
-            if (matched.length > 0) {
-                // Try to find a product that matches the image or heading better than just picking [0]
-                const keywordInImage = currentImage.split('/').pop()?.split('.')[0].replace(/[-_]/g, ' '); // e.g. 'yellow man'
-                const bestMatch = matched.find(p => {
-                    const title = p.title.toLowerCase();
-                    if (keywordInImage && (title.includes(keywordInImage) || keywordInImage.includes(title))) return true;
-                    // Check if parts of the hero heading match the product title
-                    if (title.includes('sutra') && currentImage.includes('sutra')) return true;
-                    if (title.includes('yellow') && currentImage.includes('yellow')) return true;
-                    return false;
-                });
+        // Normalize category for comparison
+        const catLower = targetCat.toLowerCase().replace(/s$/, '');
 
-                return bestMatch || matched[0];
+        // Filter products matching the hero slide's category
+        const matched = relatedPool.filter(
+            (p: ShopProduct) => {
+                if (!p.category) return false;
+                const pCatLower = p.category.toLowerCase().replace(/s$/, '');
+                return p.category === targetCat || pCatLower === catLower || pCatLower.startsWith(catLower) || catLower.startsWith(pCatLower);
             }
+        );
+
+        if (matched.length === 0) {
+            return relatedPool[0] || allProducts[0] || null;
         }
 
-        // Fallback: If it's a book slide, try to find a book. If T-shirt slide, try to find a T-shirt.
-        if (targetCat?.toLowerCase().includes('t-shirt')) {
-            const anyTShirt = relatedPool.find(p => p.category?.toLowerCase().includes('t-shirt') || p.type === 'tshirt');
-            if (anyTShirt) return anyTShirt;
-        } else if (targetCat?.toLowerCase().includes('book')) {
-            const anyBook = relatedPool.find(p => p.category?.toLowerCase().includes('book') || p.type === 'book');
-            if (anyBook) return anyBook;
-        }
+        // Extract keyword from the hero image filename (e.g. 'patanjali-yoga-sutra' or 'yellow-man')
+        const imageFilename = currentImage.split('/').pop()?.split('.')[0]?.replace(/[-_]/g, ' ') || '';
+        const imageKeywords = imageFilename.split(' ').filter(w => w.length > 2); // meaningful words
 
-        return relatedPool[0] || allProducts[0] || null;
+        // Try to find the best match by checking if any product title contains image keywords
+        const bestMatch = matched.find(p => {
+            const title = p.title.toLowerCase();
+            // Check if ANY image keyword appears in the product title
+            return imageKeywords.some(keyword => title.includes(keyword));
+        });
+
+        if (bestMatch) return bestMatch;
+
+        // Fallback: return the first matched product in the category
+        return matched[0];
     }, [current, relatedPool, allProducts]);
 
     const heroProductInCart = useMemo(() => {
         if (!heroFeaturedProduct) return false;
-        return cartItems.some(item => String(item.id) === String(heroFeaturedProduct.id));
+        const heroId = String(heroFeaturedProduct.id || '');
+        const heroVid = (heroFeaturedProduct.variants && heroFeaturedProduct.variants.length > 0) 
+            ? String(heroFeaturedProduct.variants[0]._id || '') 
+            : '';
+        // Check if any cart item matches by product ID (with or without variant)
+        return cartItems.some(item => {
+            const itemId = String(item.id || '');
+            return itemId === heroId;
+        });
     }, [heroFeaturedProduct, cartItems]);
 
     const newReleasesList = useMemo(

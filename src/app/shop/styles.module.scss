@@ -1198,13 +1198,17 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 0; // No gap on desktop (dots hidden)
     width: 100%;
+
+    @media (max-width: 768px) {
+        gap: 16px; // Space for dots on mobile only
+    }
 }
 
 /* Carousel dots — visible on all screens if multiple pages */
 .carouselDots {
-    display: flex;
+    display: none; // Hidden by default on desktop/tablet
     flex-direction: row;
     justify-content: center;
     align-items: center;
@@ -1214,6 +1218,10 @@
     min-height: 44px;
     margin-top: -10px;
     z-index: 5;
+
+    @media (max-width: 768px) {
+        display: flex; // Only show dots on mobile
+    }
 }
 
 .carouselDot {
@@ -1439,7 +1447,8 @@
     font-size: 18px; // Larger title
     line-height: 24px;
     color: #000000;
-    margin: 0;
+    // margin: 0;
+    margin: 10px;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
@@ -1500,12 +1509,17 @@
 
 .productActions {
     width: 100%;
-    margin-top: auto; // Force buttons to the bottom
+    margin-top: auto;
     margin-bottom: 0px;
     box-sizing: border-box;
     display: flex;
     flex-direction: row;
     align-items: center;
+    gap: 15px; // Default gap — always have space between buttons
+
+    @media (min-width: 1440px) {
+        gap: 20px;
+    }
 
     @media (max-width: 768px) {
         margin-bottom: 0; // Reset for mobile which has its own spacing
@@ -4090,7 +4104,11 @@
     align-items: center;
     justify-content: flex-start;
     padding: 0px;
-    gap: 15px; // New gap from user snippet
+    gap: 15px; 
+
+    @media (min-width: 1440px) {
+        gap: 20px; // Extra space for high-res screens
+    }
 
     @media (max-width: 1024px) {
         justify-content: center;
@@ -4519,6 +4537,10 @@
     margin-bottom: 0px;
     justify-content: space-between;
     align-items: center;
+
+    @media (min-width: 1440px) {
+        gap: 20px; // Extra space for high-res screens
+    }
 
     @media (max-width: 768px) {
         margin-bottom: 0; // Reset for mobile
