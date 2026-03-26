@@ -3,6 +3,7 @@ export interface BlogPost {
   title: string;
   slug: string;
   featuredImage: string;
+  thumbnailImage?: string; // Added this
   excerpt?: string;
 }
 

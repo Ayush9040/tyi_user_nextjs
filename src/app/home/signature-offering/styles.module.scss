@@ -23,6 +23,8 @@ $font-family-decorative: 'Joti One', serif;
 
 .outerSection {
   position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 .signatureOffering {
@@ -519,7 +521,7 @@ $font-family-decorative: 'Joti One', serif;
   color: $signature-decorative-text;
   pointer-events: none;
   z-index: 10;
-   // Hide on mobile
+  // Hide on mobile
   opacity: 0.9; // Make it visible but not too strong
 }
 
@@ -702,9 +704,11 @@ $font-family-decorative: 'Joti One', serif;
     padding: 60px 80px;
     padding-bottom: 0px;
   }
+
   .content {
     gap: 64px;
   }
+
   .imageWrapper {
     width: 100%;
     max-width: 100%; // layout_P3RXTE width (exact)
@@ -722,7 +726,7 @@ $font-family-decorative: 'Joti One', serif;
 // ============================================
 @media (min-width: 1440px) {
   .signatureOffering {
-    padding: 60px 80px;
+    padding: 60px 20px;
   }
 
   .container {
@@ -824,7 +828,7 @@ $font-family-decorative: 'Joti One', serif;
     position: absolute;
     left: 0px; // layout_BM00JQ x: -7 (exact)
     top: 0; // layout_BM00JQ y: 0 (exact)
-    width: 241px; // layout_BM00JQ width (exact)
+    width: 150px; // layout_BM00JQ width (exact)
     height: 59px; // layout_BM00JQ height (exact)
     font-family: $font-family-decorative;
     font-weight: 400;
