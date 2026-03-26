@@ -62,7 +62,13 @@ function mapToShopProduct(item: any): ShopProduct {
     categoryId: item.categoryId?._id,
     title: item.name || 'Untitled Product',
     desc: item.description || '',
-    price: item.prices?.INR?.priceAfterDiscount || item.prices?.INR?.price || 0,
+    price: item.prices?.INR?.priceAfterDiscount || 
+           item.prices?.INR?.price || 
+           item.prices?.INR?.mrp || 
+           item.prices?.INR?.discountedPrice || 
+           item.variants?.[0]?.prices?.INR?.priceAfterDiscount ||
+           item.variants?.[0]?.prices?.INR?.price ||
+           0,
     image: finalImage,
     category: normalizedCategory,
     type: type,
