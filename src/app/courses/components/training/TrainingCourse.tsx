@@ -456,15 +456,17 @@ export default function TrainingCourse({ block, isFirstTrainingCourse = false }:
             </section>
 
             {isFirstTrainingCourse && (
-                <div className={styles.hindiTextBar}>
-                    <Image
-                        src="/assets/courses/hindi-text.svg"
-                        alt="Hindi decorative text"
-                        width={280}
-                        height={74}
-                        className={styles.hindiTextImage}
-                        priority
-                    />
+                <div className={styles.hindiTextBarWrapper}>
+                    <div className={styles.hindiTextBar}>
+                        <Image
+                            src="/assets/courses/hindi-text.svg"
+                            alt="Hindi decorative text"
+                            width={280}
+                            height={74}
+                            className={styles.hindiTextImage}
+                            priority
+                        />
+                    </div>
                 </div>
             )}
         </section>

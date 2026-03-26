@@ -138,28 +138,29 @@ const ExperienceCard = () => {
                     </div>
                 </div>
             </section>
-            <button
-                type="button"
-                className={styles.backToTop}
-                aria-label="Back to top"
-                onClick={() => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: 'smooth',
-                    })
-                }}
-            >
-                <span className={styles.backToTopCircle} />
-
-                <span className={styles.backToTopIcon}>
-                    <Image
-                        src="/assets/courses/back-to-top.svg"
-                        alt=""
-                        fill
-                        aria-hidden
-                    />
-                </span>
-            </button>
+            <div className={styles.backToTopWrapper}>
+                <button
+                    type="button"
+                    className={styles.backToTop}
+                    aria-label="Back to top"
+                    onClick={() => {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth',
+                        })
+                    }}
+                >
+                    <span className={styles.backToTopCircle} />
+                    <span className={styles.backToTopIcon}>
+                        <Image
+                            src="/assets/courses/back-to-top.svg"
+                            alt=""
+                            fill
+                            aria-hidden
+                        />
+                    </span>
+                </button>
+            </div>
 
         </section>
     )

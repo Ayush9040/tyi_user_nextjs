@@ -50,8 +50,9 @@ $font-family-primary: var(--font-inter), 'Inter';
   align-self: stretch;
   padding: 10px 60px 10px 24px;
   gap: 10px;
-  max-width: 100%;
+  max-width: 1440px;
   width: 100%;
+  margin: 0 auto;
   box-sizing: border-box;
   position: relative;
 
