@@ -826,6 +826,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                         await addToCart(
                                             {
                                                 ...product,
+                                                image: selectedImage,
                                                 price: currentPrice,
                                                 variantId: variantId,
                                                 size: selectedSize,
@@ -862,6 +863,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                     await addToCart(
                                         {
                                             ...product,
+                                            image: selectedImage,
                                             price: currentPrice,
                                             variantId: variantId,
                                             size: selectedSize,
@@ -1281,6 +1283,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                     await addToCart(
                                         {
                                             ...product,
+                                            image: mainImage,
                                             variantId: vid
                                         },
                                         quantity
@@ -1307,6 +1310,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                 await addToCart(
                                     {
                                         ...product,
+                                        image: mainImage,
                                         variantId: vid
                                     },
                                     quantity

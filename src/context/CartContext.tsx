@@ -74,7 +74,7 @@ const mapCartItems = (items: any[]): CartItem[] => {
             variantId: vId ? String(vId) : undefined,
             title: p?.name || p?.title || 'Product',
             price: itemPrice,
-            image: apiItem.image || p?.productThumbnail || (p?.productImage && p.productImage[0]) || '',
+            image: apiItem.image || (resolvedVariant && typeof resolvedVariant === 'object' && (Array.isArray(resolvedVariant.image) ? resolvedVariant.image[0] : resolvedVariant.image)) || p?.productThumbnail || (p?.productImage && p.productImage[0]) || '',
             quantity: q,
             size: apiItem.size || resolvedVariant?.attributes?.size,
             color: apiItem.color || resolvedVariant?.attributes?.color,
