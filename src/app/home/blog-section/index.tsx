@@ -1,8 +1,12 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { fetchBlogPosts } from "./api";
 import styles from "./styles.module.scss";
+import { BlogPost } from "./types";
 
 const CTA_ICON = "/assets/blog/arr_blog.svg";
 
@@ -17,17 +21,30 @@ const SECTION_COPY = {
 const getBlogHref = (slug: string) =>
   slug ? `/blogs/${slug}` : "/blogs";
 
-const BlogSection = async () => {
-  const blogs = await fetchBlogPosts(4);
+const BlogSection = () => {
+  const [blogs, setBlogs] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  if (!blogs.length) {
-    return null;
-  }
+  useEffect(() => {
+    const loadBlogs = async () => {
+      try {
+        const data = await fetchBlogPosts(4);
+        setBlogs(data);
+      } catch (error) {
+        console.error("Error fetching blogs:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadBlogs();
+  }, []);
+
+  if (loading) return null;
+  if (!blogs.length) return null;
 
   return (
     <section className={styles.section}>
       <header className={styles.header}>
-        {/* <span className={styles.eyebrow}>{SECTION_COPY.eyebrow}</span> */}
         <h2 className={styles.title}>{SECTION_COPY.title}</h2>
         <p className={styles.description}>{SECTION_COPY.description}</p>
       </header>
@@ -54,7 +71,7 @@ const BlogSection = async () => {
               aria-label={`Read blog ${blog.title}`}
             >
               <Image
-                src={blog.featuredImage}
+                src={blog.thumbnailImage || blog.featuredImage}
                 alt={blog.title}
                 fill
                 sizes="(max-width: 768px) 80vw, (max-width: 1200px) 45vw, 22vw"

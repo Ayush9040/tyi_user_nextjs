@@ -25,6 +25,8 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 
 .outerSection {
   position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 .whatsNew {
@@ -522,7 +524,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
 // ============================================
 @media (min-width: 1440px) {
   .whatsNew {
-    padding: 50px 80px; // Exact padding from Figma
+    padding: 50px 0px; // Exact padding from Figma
   }
 
   .title {

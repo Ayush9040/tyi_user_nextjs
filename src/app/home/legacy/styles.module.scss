@@ -17,6 +17,8 @@ $font-family: 'Inter', 'Open Sans', sans-serif;
   // background-color: $legacy-bg;
   padding: 30px 16px;
   position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 .container {

@@ -14,14 +14,14 @@ $font-family-primary: var(--font-inter), 'Inter';
 
 .tyi-header {
   background: $tyi-shell; // Reverted back to peach for global
-  border-bottom: 1px solid rgba(43, 31, 25, 0.12);
-  box-shadow: 0 12px 32px rgba(18, 6, 0, 0.08);
+  // border-bottom: 1px solid rgba(43, 31, 25, 0.12);
+  // box-shadow: 0 12px 32px rgba(18, 6, 0, 0.08);
   font-family: $font-family-primary;
   position: sticky;
   top: 0;
   z-index: 10000; // Extremely high to stay above all page content
   backdrop-filter: blur(10px);
-  overflow: visible; 
+  overflow: visible;
   width: 100%;
 
   // Variant for Corporate/Locate-Us - ONLY on Desktop
@@ -55,6 +55,8 @@ $font-family-primary: var(--font-inter), 'Inter';
   margin: 0 auto;
   box-sizing: border-box;
   position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
 
   .variant-two-tone & {
     padding: 0;
@@ -501,6 +503,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   margin-left: 4px;
   filter: brightness(0) saturate(100%) invert(48%) sepia(85%) show-header-chevron(100%) saturate(100%) hue-rotate(338deg) brightness(101%) contrast(101%); // Salmon color filter
   transition: transform 0.2s ease;
+
   &.open {
     transform: rotate(180deg);
   }
@@ -582,17 +585,21 @@ $font-family-primary: var(--font-inter), 'Inter';
   .tyi-header-nav-item {
     font-size: 12px;
   }
+
   .tyi-header-nav-label {
     padding: 8px 4px;
   }
+
   .tyi-header-actions {
     gap: 6px;
   }
-  .tyi-header-program-btn, 
+
+  .tyi-header-program-btn,
   .tyi-header-login-btn {
     padding: 8px 12px;
     font-size: 13px;
   }
+
   .tyi-header-user-name {
     font-size: 13px;
   }

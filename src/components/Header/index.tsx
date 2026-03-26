@@ -351,7 +351,7 @@ const ActionButtons = ({ className }: { className?: string }) => {
            
            {dropdownOpen && (
              <div className="tyi-header-profile-menu">
-                <Link href="/user-profile" className="tyi-header-profile-menu-item">User Profile</Link>
+                <span className="tyi-header-profile-menu-item" style={{ cursor: 'default', opacity: 0.7 }}>User Profile</span>
                 <button onClick={handleLogout} className="tyi-header-profile-menu-item logout-btn">Logout</button>
              </div>
            )}

@@ -6,6 +6,8 @@
   align-items: center;
   gap: 55px;
   font-family: "Inter", sans-serif;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 .header {
@@ -89,7 +91,7 @@
   inset-inline: 26px;
   bottom: 28px;
   z-index: 2;
-  font-size: 19px;
+  font-size: 23px;
   line-height: 1.35;
   font-weight: 600;
   // Limit to 3 lines
@@ -160,7 +162,7 @@
     padding-bottom: 30px;
   }
 
-  
+
 
   .description {
     font-size: 15px;
@@ -199,12 +201,12 @@
   .ctaRowMobile {
     // display: block;
     display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  color: #f04535;
-  font-weight: 600;
-  font-size: 18px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #f04535;
+    font-weight: 600;
+    font-size: 18px;
   }
 
   .ctaRow {
@@ -225,8 +227,14 @@
 
 @media(min-width: 1023px) {
   .card {
-    height: 470px !important;
-    border-radius: 20px;
+    height: 477px !important;
+    border-radius: 28px;
   }
 }
 
+@media(min-width: 1500px) {
+  .card {
+    height: 510px !important;
+    border-radius: 28px;
+  }
+}

@@ -1,7 +1,7 @@
 import { BlogApiResponse, BlogPost } from "./types";
 
 const BLOG_API_URL =
-  "https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=10";
+  "https://tyi-test.theyogainstitute.org/cms-redis-api/v1/post?page=1&limit=10";
 
 const FALLBACK_IMAGE = "/assets/blog/blog-card-placeholder.svg";
 
@@ -14,13 +14,15 @@ const sanitizeImage = (value?: string): string => {
 };
 
 const normalizeBlogPost = (raw: any, index: number): BlogPost => {
+  const thumbnailImage = sanitizeImage(raw?.thumbnailImage);
   const featuredImage = sanitizeImage(
     raw?.featured_image ||
-      raw?.featuredImage ||
-      raw?.coverImage ||
-      raw?.image ||
-      raw?.mediaUrl ||
-      raw?.featuredImageUrl
+    raw?.featuredImage ||
+    raw?.coverImage ||
+    raw?.image ||
+    raw?.mediaUrl ||
+    raw?.featuredImageUrl ||
+    raw?.thumbnailImage
   );
 
   const title = raw?.title?.trim()?.length
@@ -32,6 +34,7 @@ const normalizeBlogPost = (raw: any, index: number): BlogPost => {
     title,
     slug: raw?.slug || raw?._id || "",
     featuredImage,
+    thumbnailImage,
     excerpt: raw?.excerpt || raw?.meta_description || "",
   };
 };
@@ -71,6 +74,8 @@ export const fetchBlogPosts = async (
       console.warn("Blog API returned non-200 status", response.status);
       return [];
     }
+
+    console.log("Blog API response", response);
 
     const payload = (await response.json()) as BlogApiResponse;
     const items = extractPosts(payload)

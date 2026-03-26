@@ -17,18 +17,32 @@ const safeImageSrc = (src: unknown): string => {
     return FALLBACK_IMG;
 };
 
+// Razorpay Interface Definition
+declare global {
+    interface Window {
+        Razorpay: any;
+    }
+}
+
 const CheckoutPage = () => {
-    const { cartItems, cartTotal, removeFromCart, cartId, clearCart } = useCart();
+    const { 
+        cartItems, 
+        cartTotal, 
+        removeFromCart, 
+        cartId, 
+        clearCart, 
+        grandTotal,
+        shippingAmount,
+        isSyncing 
+    } = useCart();
     const router = useRouter();
 
-    // Redirect to sign-in if not authenticated
-    useEffect(() => {
-        const token = getAuthToken();
-        if (!token) {
-            toast.error('Please login to proceed with checkout', { id: 'checkout-auth' });
-            router.push(`/sign-in?returnUrl=${encodeURIComponent('/shop/checkout')}`);
-        }
-    }, [router]);
+    // Total should reflect the final grand total from CartContext
+    const finalOrderAmount = grandTotal;
+    const isFreeOrder = finalOrderAmount === 0 && cartItems.length > 0;
+
+    const [isOrderPlaced, setIsOrderPlaced] = useState(false);
+    const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
     // Billing form state
     const [billing, setBilling] = useState({
@@ -45,7 +59,18 @@ const CheckoutPage = () => {
         notes: '',
     });
 
-    const [isPlacingOrder, setIsPlacingOrder] = useState(false);
+    // Helper to parse price reliably
+    const parsePrice = (price: string | number): number => {
+        if (typeof price === 'number') return price;
+        const stringPrice = String(price);
+        const match = stringPrice.replace(/[₹,]/g, '').match(/[\d.]+/);
+        return match ? parseFloat(match[0]) : 0;
+    };
+
+    // Derived subtotal for display
+    const subtotal = cartItems.reduce((sum, item) => {
+        return sum + parsePrice(item.price) * (item.quantity);
+    }, 0);
 
     // Pre-fill form from stored user data
     useEffect(() => {
@@ -77,21 +102,27 @@ const CheckoutPage = () => {
         setBilling(prev => ({ ...prev, [name]: value }));
     };
 
-    const parsePrice = (price: string | number): number => {
-        if (typeof price === 'number') return price;
-        const stringPrice = String(price);
-        const match = stringPrice.replace(/[₹,]/g, '').match(/[\d.]+/);
-        return match ? parseFloat(match[0]) : 0;
-    };
-
-    const subtotal = cartItems.reduce((sum, item) => {
-        return sum + parsePrice(item.price) * (item.quantity);
-    }, 0);
+    // Ensure Razorpay script is in DOM if not already there 
+    useEffect(() => {
+        const scriptId = 'razorpay-checkout-js';
+        if (!document.getElementById(scriptId)) {
+            const script = document.createElement('script');
+            script.id = scriptId;
+            script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+            script.async = true;
+            document.body.appendChild(script);
+        }
+    }, []);
 
     const handlePlaceOrder = async () => {
         // Validate required fields
         if (!billing.firstName || !billing.lastName || !billing.email || !billing.phone || !billing.city || !billing.state || !billing.pincode || !billing.addressLine1) {
             toast.error('Please fill in all required fields', { id: 'checkout-validation' });
+            return;
+        }
+
+        if (isSyncing) {
+            toast.error('Syncing your cart... please wait a second.');
             return;
         }
 
@@ -103,19 +134,102 @@ const CheckoutPage = () => {
         }
 
         setIsPlacingOrder(true);
+
+        if (isFreeOrder) {
+            try {
+                // For free orders, simulate an API call and show success
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setIsOrderPlaced(true);
+                clearCart();
+                toast.success('Order placed successfully! 🎉', { id: 'order-success' });
+            } catch (err) {
+                console.error('Failed to place free order:', err);
+                toast.error('Failed to process order. Please try again.');
+            } finally {
+                setIsPlacingOrder(false);
+            }
+            return;
+        }
+
+        // For paid orders, trigger Razorpay
         try {
-            // In production, call order creation API here
-            // For now, show success and redirect
-            clearCart();
-            toast.success('Order placed successfully! 🎉', {
-                id: 'order-success',
-                duration: 4000,
+            const isRazorpayLoaded = await new Promise((resolve) => {
+                const checkCount = 0;
+                const checkScript = () => {
+                    if (window.Razorpay) {
+                        resolve(true);
+                    } else if (checkCount > 10) { // Approx 2 seconds
+                        resolve(false);
+                    } else {
+                        setTimeout(checkScript, 200);
+                    }
+                };
+                checkScript();
             });
-            router.push('/shop');
+
+            if (!isRazorpayLoaded) {
+                toast.error('Payment gateway is taking longer than expected. Please check your connection and try again.');
+                setIsPlacingOrder(false);
+                return;
+            }
+
+            const amountInPaise = Math.round(finalOrderAmount * 100);
+
+            const options = {
+                key: 'rzp_test_hWMewRlYQKgJIk',
+                amount: amountInPaise,
+                currency: 'INR',
+                name: 'The Yoga Institute',
+                description: 'Shop Order Purchase',
+                image: '/assets/header/logo.svg',
+                handler: async function (response: any) {
+                    if (response.razorpay_payment_id) {
+                        toast.success('Payment Successful! Processing Order... 🎉', { id: 'payment-processing' });
+                        
+                        setTimeout(() => {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                            setIsOrderPlaced(true);
+                            clearCart();
+                            setIsPlacingOrder(false);
+                        }, 1000);
+                    } else {
+                        toast.error('Payment verification failed.');
+                        setIsPlacingOrder(false);
+                    }
+                },
+                modal: {
+                    ondismiss: function() {
+                        setIsPlacingOrder(false);
+                    }
+                },
+                prefill: {
+                    name: `${billing.firstName} ${billing.lastName}`,
+                    email: billing.email,
+                    contact: billing.phone,
+                },
+                notes: {
+                    address: billing.addressLine1,
+                    notes: billing.notes,
+                },
+                theme: {
+                    color: '#FF6347',
+                },
+            };
+
+            const rzp = new window.Razorpay(options);
+            rzp.on('payment.failed', ((response: any) => {
+                console.error('Payment failed:', response);
+                toast.error(`Payment Failed: ${response.error.description || 'Transaction could not be completed.'}`, { 
+                    duration: 6000 
+                });
+                setIsPlacingOrder(false);
+            }) as any);
+
+            rzp.open();
         } catch (err) {
-            console.error('Failed to place order:', err);
-            toast.error('Failed to place order. Please try again.', { id: 'order-fail' });
-        } finally {
+            console.error('Razorpay initialization error:', err);
+            toast.error('An error occurred while opening the payment gateway.');
             setIsPlacingOrder(false);
         }
     };
@@ -125,7 +239,53 @@ const CheckoutPage = () => {
             <Header />
 
             <main className={styles.checkoutHero}>
-                {cartItems.length === 0 ? (
+                {isOrderPlaced ? (
+                    <div className={styles.successContainer}>
+                        <div className={styles.successCard}>
+                            <div className={styles.successIconWrapper}>
+                                <div className={styles.successCheckmark}>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <h1 className={styles.successTitle}>Thank you for your order!</h1>
+                            <p className={styles.successSubtitle}>Your order has been placed successfully. A confirmation email has been sent to <strong>{billing.email}</strong></p>
+                            
+                            <div className={styles.successGrid}>
+                                <div className={styles.successInfoBlock}>
+                                    <h3>Shipping Address</h3>
+                                    <p>{billing.firstName} {billing.lastName}</p>
+                                    <p>{billing.addressLine1}</p>
+                                    {billing.addressLine2 && <p>{billing.addressLine2}</p>}
+                                    <p>{billing.city}, {billing.state} {billing.pincode}</p>
+                                    <p>{billing.country}</p>
+                                </div>
+                                <div className={styles.successInfoBlock}>
+                                    <h3>Order Summary</h3>
+                                    <div className={styles.successSummaryRow}>
+                                        <span>Subtotal:</span>
+                                        <span>₹{subtotal.toFixed(2)}</span>
+                                    </div>
+                                    <div className={styles.successSummaryRow}>
+                                        <span>Shipping:</span>
+                                        <span>{shippingAmount === 0 ? 'Free' : `₹${shippingAmount.toFixed(2)}`}</span>
+                                    </div>
+                                    <div className={`${styles.successSummaryRow} ${styles.successTotal}`}>
+                                        <span>Total:</span>
+                                        <span>₹{grandTotal.toFixed(2)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className={styles.successActions}>
+                                <Link href="/shop" className={styles.btnContinue}>
+                                    Continue Shopping
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                ) : cartItems.length === 0 ? (
                     <div className={styles.emptyStateContainer}>
                         <div className={styles.emptyStateTitle}>Your cart is empty</div>
                         <p className={styles.emptyStateText}>
@@ -320,15 +480,17 @@ const CheckoutPage = () => {
                                 <div className={styles.costsTable}>
                                     <div className={styles.costRow}>
                                         <span className={styles.costLabel}>Subtotal:</span>
-                                        <span className={styles.costValue}>₹{subtotal.toFixed(2)}</span>
+                                        <span className={styles.costValue}>₹{cartTotal.toFixed(2)}</span>
                                     </div>
                                     <div className={`${styles.costRow} ${styles.shippingRow}`}>
                                         <span className={styles.costLabel}>Shipping:</span>
-                                        <span className={styles.costValue}>Free</span>
+                                        <span className={styles.costValue}>
+                                            {shippingAmount === 0 ? 'Free' : `₹${shippingAmount.toFixed(2)}`}
+                                        </span>
                                     </div>
                                     <div className={styles.totalRow}>
                                         <span className={styles.totalLabel}>Total:</span>
-                                        <span className={styles.totalValue}>₹{subtotal.toFixed(2)}</span>
+                                        <span className={styles.totalValue}>₹{grandTotal.toFixed(2)}</span>
                                     </div>
                                 </div>
 
@@ -341,7 +503,7 @@ const CheckoutPage = () => {
                                         onClick={handlePlaceOrder}
                                         disabled={isPlacingOrder}
                                     >
-                                        {isPlacingOrder ? 'Placing...' : 'Place Order'}
+                                        {isPlacingOrder ? 'Placing...' : (isFreeOrder ? 'Confirm Order' : 'Place Order')}
                                     </button>
                                 </div>
 

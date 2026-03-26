@@ -114,29 +114,31 @@ export default function Experience() {
           <Link href="/testimonials" className={styles.exploreLink}>
             <span className={styles.exploreText}>Explore more</span>
             <Image
-                src="/icons/arrow_tilt.svg"
-                alt="Arrow Right"
-                width={20}
-                height={20}
-                className={styles.chevronIcon}
-                aria-hidden="true"
-              />
+              src="/icons/arrow_tilt.svg"
+              alt="Arrow Right"
+              width={20}
+              height={20}
+              className={styles.chevronIcon}
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
         <CarouselClient
-      items={experienceCards} autoplayInterval={5000} visibleCount={5} direction="ltr"
-    />
-      </div>
-      <div className={styles.experienceBgContainer}>
-        <Image
-          src="/assets/experience/dharna.svg"
-          alt="Experience Background"
-          width={210}
-          height={60}
-          className={styles.experienceBg}
+          items={experienceCards} autoplayInterval={5000} visibleCount={5} direction="ltr"
         />
+
+        <div className={styles.experienceBgContainer}>
+          <Image
+            src="/assets/experience/dharna.svg"
+            alt="Experience Background"
+            width={210}
+            height={60}
+            className={styles.experienceBg}
+          />
+        </div>
       </div>
+
     </section>
   )
 }

@@ -16,6 +16,8 @@ $font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   overflow: hidden;
   padding: 120px 16px 0px;
   padding-top: 30px;
+  max-width: 1440px;
+  margin: 0 auto;
 
   @media (min-width: 768px) {
     padding: 140px 24px 120px;
@@ -192,4 +194,3 @@ $font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
     display: block;
   }
 }
-
