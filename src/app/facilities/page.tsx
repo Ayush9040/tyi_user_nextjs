@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import styles from './styles.module.scss';
@@ -14,6 +15,7 @@ const tabs = [
 
 const FacilitiesPage = () => {
     const [activeTab, setActiveTab] = useState("All");
+    const router = useRouter();
 
 
     return (
@@ -48,7 +50,13 @@ const FacilitiesPage = () => {
                                     <button
                                         key={tab}
                                         className={`${styles.tabButton} ${activeTab === tab ? styles.active : ''}`}
-                                        onClick={() => setActiveTab(tab)}
+                                        onClick={() => {
+                                            if (tab === "Museum") {
+                                                router.push('/facilities/museum');
+                                            } else {
+                                                setActiveTab(tab);
+                                            }
+                                        }}
                                     >
                                         {tab}
                                     </button>
@@ -617,58 +625,12 @@ const FacilitiesPage = () => {
                 )}
 
 
-                {/* Museum Detail View - Show in "All" or "Museum" tab */}
-                {/* {(activeTab === "All" || activeTab === "Museum") && (
-                    <section className={styles.hostelDetailSection}>
-                        <div className={styles.mainHeader}>
-                            <h2 className={styles.hostelTitle} style={{ color: '#FF6347' }}>Museum of Yoga</h2>
-                            <p className={styles.hostelSubtitle}>
-                                Experience the rich heritage and 100-year legacy of The Yoga Institute through rare artifacts, historical documents, and interactive exhibits.
-                            </p>
-                        </div>
-
-                        <div className={styles.featureLayout}>
-                            <div className={styles.featureImageWrapper}>
-                                <Image
-                                    src="/facilities/herobg.webp"
-                                    alt="Yoga Museum"
-                                    fill
-                                    style={{ objectFit: 'cover' }}
-                                />
-                            </div>
-                            <div className={styles.featureContent}>
-                                <h3 className={styles.featureTitle}>A Legacy Preserved for Generations</h3>
-                                <p className={styles.featureDesc}>
-                                    The museum showcases the evolution of modern yoga through the life and works of our founders. 
-                                    Visitors can explore authentic yogic literature, vintage photographs, and scientific 
-                                    research that helped bridge traditional wisdom with modern understanding.
-                                </p>
-                                <div className={styles.featureGrid}>
-                                    {[
-                                        { title: "Historical Artifacts", text: "Rare items from the Institute's 100+ year journey.", icon: "/facilities/icon/quietfocused.svg" },
-                                        { title: "Rare Manuscripts", text: "Traditional yogic texts and founder's original writings.", icon: "/facilities/icon/ventilatedrooms.svg" },
-                                        { title: "Scientific Evolution", text: "Exhibits on yoga research and medical validation.", icon: "/facilities/icon/safeandsecure.svg" },
-                                        { title: "Interactive Exhibits", text: "Educational displays on yogic practices and philosophy.", icon: "/facilities/icon/wifi.svg" }
-                                    ].map((item, i) => (
-                                        <div key={i} className={styles.gridBox}>
-                                            <div className={styles.iconCircle}>
-                                                <Image src={item.icon} alt={item.title} width={32} height={32} />
-                                            </div>
-                                            <h4 className={styles.boxTitle}>{item.title}</h4>
-                                            <p className={styles.boxText}>{item.text}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                )} */}
 
                 {/* Category Fallback - only show for specialized tabs that aren't built yet */}
                 {activeTab !== "Hostels" && activeTab !== "Conference Room" && activeTab !== "Library" && 
                  activeTab !== "Book Store" && activeTab !== "Yoga Halls" && activeTab !== "Rooftop Space" && 
                  activeTab !== "Dinning Hall" && activeTab !== "Nature Trail" && activeTab !== "Gazebo" && 
-                 activeTab !== "Kailashpati Tree" && activeTab !== "All" && (
+                 activeTab !== "Kailashpati Tree" && activeTab !== "Museum" && activeTab !== "All" && (
                     <div style={{ textAlign: 'center', padding: '100px 0', color: '#595959' }}>
                         <h2 style={{ fontSize: '32px', marginBottom: '16px' }}>{activeTab}</h2>
                         <p>Detailed information for {activeTab} is currently being updated. Please check back soon!</p>

@@ -139,14 +139,16 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
 
     useEffect(() => {
         const update = () => {
-            const isTablet = window.innerWidth > 768 && window.innerWidth <= 1100;
-            if (isTablet && products.length > 1) {
-                setItemsPerView(Math.ceil(products.length / 2));
-                setNumDots(2);
-            } else {
-                setItemsPerView(1);
-                setNumDots(products.length);
-            }
+            const width = window.innerWidth;
+            let ipv = 1;
+            if (width > 1100) ipv = 3;
+            else if (width > 768) ipv = 2;
+            else ipv = 1;
+
+            if (ipv > products.length) ipv = products.length;
+
+            setItemsPerView(ipv);
+            setNumDots(Math.ceil(products.length / ipv));
         };
         update();
         window.addEventListener('resize', update);
@@ -2063,9 +2065,19 @@ const ShopPage = () => {
                                 </div>
                             ) : (
                                 <div style={{ width: '100%' }}>
-                                    <h1 className={styles.tShirtMainHeading}>
-                                        {searchTerm ? `Search Results for "${searchTerm}"` : activeCategory === 'All Products' ? 'All Products' : `All ${activeCategory}`}
-                                    </h1>
+                                    <div className={styles.categoryHeaderRow}>
+                                        {(activeCategory !== 'All Products' && activeCategory !== '') && !searchTerm && (
+                                            <button 
+                                                className={styles.backToHomeBtn}
+                                                onClick={() => handleCategoryClick('All Products')}
+                                            >
+                                                <span>‹</span> Back to Home
+                                            </button>
+                                        )}
+                                        <h1 className={styles.tShirtMainHeading}>
+                                            {searchTerm ? `Search Results for "${searchTerm}"` : activeCategory === 'All Products' ? 'All Products' : `All ${activeCategory}`}
+                                        </h1>
+                                    </div>
                                     {!hasItems ? (
                                         <div className={styles.noItemsMessage}>
                                             <p>No items found{searchTerm ? ` for "${searchTerm}"` : ''} in {activeCategory} category.</p>

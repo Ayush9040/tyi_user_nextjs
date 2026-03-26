@@ -122,10 +122,28 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
     const pathname = usePathname();
-    const [cartItems, setCartItems] = useState<CartItem[]>([]);
+    const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+        if (typeof window === 'undefined') return [];
+        // Only load if token exists
+        const token = typeof window !== 'undefined' ? (
+             localStorage.getItem('accessToken') ||
+             localStorage.getItem('authorizationToken') ||
+             localStorage.getItem('AuthorizationToken')
+        ) : null;
+        
+        if (!token) return [];
+        const savedCart = localStorage.getItem('tyi-cart');
+        try {
+            return savedCart ? JSON.parse(savedCart) : [];
+        } catch (e) {
+            return [];
+        }
+    });
     const [cartId, setCartId] = useState<string | null>(null);
     const [isSyncing, setIsSyncing] = useState(false);
     const [shippingAmount, setShippingAmount] = useState(0);
+    const [apiSubtotal, setApiSubtotal] = useState(0);
+    const [apiGrandTotal, setApiGrandTotal] = useState(0);
 
     const getItemKey = (item: any) => {
         // Robustly handle both API models (_id) and local CartItem (id)
@@ -164,6 +182,17 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
     // Load cart from localStorage on mount and fetch from API if logged in
     useEffect(() => {
+        const token = getAuthToken();
+        
+        // If no token, we should NOT have items in the cart (Auth required for Ecommerce)
+        if (!token) {
+            setCartItems([]);
+            setCartId(null);
+            localStorage.removeItem('tyi-cart');
+            localStorage.removeItem('tyi-cart-id');
+            return;
+        }
+
         const savedCart = localStorage.getItem('tyi-cart');
         const savedCartId = localStorage.getItem('tyi-cart-id');
 
@@ -188,10 +217,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
                         setCartId(apiCart._id);
                         localStorage.setItem('tyi-cart-id', apiCart._id);
                         
-                        // REQUIREMENT: Handle shipping amount from API
-                        if ((apiCart as any).shippingAmount !== undefined) {
-                            setShippingAmount(Number((apiCart as any).shippingAmount));
-                        }
+                        // REQUIREMENT: Handle amounts from API
+                        setShippingAmount(Number((apiCart as any).shippingAmount || 0));
+                        setApiSubtotal(Number((apiCart as any).subTotal || 0));
+                        setApiGrandTotal(Number((apiCart as any).total || (apiCart as any).grandTotal || 0));
 
                         if (Array.isArray(apiCart.items)) {
                             const mappedItems = mapCartItems(apiCart.items);
@@ -238,15 +267,15 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
                 if (payloads.length === 0) return;
                 const newCart = await createCart(payloads);
                 setCartId(newCart._id);
-                if ((newCart as any).shippingAmount !== undefined) {
-                    setShippingAmount(Number((newCart as any).shippingAmount));
-                }
+                setShippingAmount(Number((newCart as any).shippingAmount || 0));
+                setApiSubtotal(Number((newCart as any).subTotal || 0));
+                setApiGrandTotal(Number((newCart as any).total || (newCart as any).grandTotal || 0));
             } else {
                 const updatedCart = await updateCart(currentCart._id, payloads);
                 setCartId(updatedCart._id);
-                if ((updatedCart as any).shippingAmount !== undefined) {
-                    setShippingAmount(Number((updatedCart as any).shippingAmount));
-                }
+                setShippingAmount(Number((updatedCart as any).shippingAmount || 0));
+                setApiSubtotal(Number((updatedCart as any).subTotal || 0));
+                setApiGrandTotal(Number((updatedCart as any).total || (updatedCart as any).grandTotal || 0));
             }
         } catch (err: any) {
             console.error("Sync to API failed", err);
@@ -350,10 +379,16 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const totals = useMemo(() => {
-        const results = calculateCartTotals(cartItems, shippingAmount);
-        console.log("[CartContext] Recalculated totals:", results, "for", cartItems.length, "items");
-        return results;
-    }, [cartItems, shippingAmount]);
+        const local = calculateCartTotals(cartItems, shippingAmount);
+        
+        // REQUIREMENT: "amount should display from api"
+        // Use API totals if they are available and non-zero
+        return {
+            ...local,
+            subtotal: apiSubtotal > 0 ? apiSubtotal : local.subtotal,
+            grandTotal: apiGrandTotal > 0 ? apiGrandTotal : local.grandTotal
+        };
+    }, [cartItems, shippingAmount, apiSubtotal, apiGrandTotal]);
 
     const { subtotal, totalQty, grandTotal } = totals;
 
@@ -364,8 +399,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             removeFromCart,
             updateQuantity,
             clearCart,
-            cartCount: cartItems.length, // REQUIREMENT: Mismatch fix (Show unique products)
-            totalQty, // Total units for calculation
+            cartCount: cartItems.length,
+            totalQty,
             cartTotal: subtotal,
             shippingAmount,
             grandTotal,
