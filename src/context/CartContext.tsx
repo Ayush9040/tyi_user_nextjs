@@ -13,6 +13,7 @@ export interface CartItem {
     type?: string;
     size?: string;
     color?: string;
+    weight?: number; // Weight in grams (from product.weight or variant.attributes.weight)
 }
 
 interface CartContextType {
@@ -68,6 +69,20 @@ const mapCartItems = (items: any[]): CartItem[] => {
         const q = Number(apiItem.quantity || (apiItem as any).qty || 1);
         const itemPrice = apiItem.price || p?.prices?.INR?.priceAfterDiscount || p?.prices?.INR?.price || 0;
         const vId = resolvedVariant?._id || resolvedVariant?.id || resolvedVariant;
+
+        // Extract weight: variant weight takes priority, then product weight
+        // Normalize weight to grams: if weight is very small (e.g., < 20), assume it's in KG and convert to grams
+        const rawVariantWeight = (resolvedVariant && typeof resolvedVariant === 'object')
+            ? Number(resolvedVariant.attributes?.weight || resolvedVariant.weight) || 0
+            : 0;
+        const rawProductWeight = Number(p?.weight) || 0;
+        let itemWeight = rawVariantWeight || rawProductWeight;
+        
+        // KG to Grams conversion heuristic: If weight > 0 and < 20, assume it is KG. 
+        // (Most products won't be < 20 grams, and most products won't be > 20 KG)
+        if (itemWeight > 0 && itemWeight < 20) {
+            itemWeight = itemWeight * 1000;
+        }
         
         return {
             id: String(p?._id || p?.id || p),
@@ -79,7 +94,8 @@ const mapCartItems = (items: any[]): CartItem[] => {
             size: apiItem.size || resolvedVariant?.attributes?.size,
             color: apiItem.color || resolvedVariant?.attributes?.color,
             category: p?.category,
-            type: p?.type
+            type: p?.type,
+            weight: itemWeight
         };
     });
 };
@@ -87,7 +103,55 @@ const mapCartItems = (items: any[]): CartItem[] => {
 /** 
  * REQUIREMENT 8: calculateCartTotals 
  * REQUIREMENT 5: Recalculate totalQty
+ * Shipping is now calculated based on total weight of items in the cart.
  */
+
+import { getActiveCart, createCart, updateCart, getAuthToken, CartItemPayload } from '@/services/cartApi';
+import { useRouter, usePathname } from 'next/navigation';
+
+// Weight-based shipping rate slabs (weight in grams)
+const SHIPPING_SLABS = [
+    { maxWeight: 500, rate: 50 },     // Up to 500g: ₹50
+    { maxWeight: 1000, rate: 80 },    // 501g - 1kg: ₹80
+    { maxWeight: 2000, rate: 100 },   // 1kg - 2kg: ₹100
+    { maxWeight: 5000, rate: 150 },   // 2kg - 5kg: ₹150
+    { maxWeight: Infinity, rate: 200 } // Above 5kg: ₹200
+];
+
+const DEFAULT_SHIPPING = 50; // Minimum shipping charge fallback
+const FREE_SHIPPING_THRESHOLD = 5000; // Free shipping above ₹5000 subtotal
+
+/**
+ * Calculate shipping based on total weight of cart items.
+ * Uses weight-based slab rates.
+ */
+const calculateShippingByWeight = (items: CartItem[]): number => {
+    const totalWeight = items.reduce((sum, item) => {
+        const w = Number(item.weight) || 0;
+        const q = Number(item.quantity) || 1;
+        return sum + (w * q);
+    }, 0);
+
+    console.log(`[CartContext] Total weight calculation:`, {
+        totalWeight,
+        items: items.map(i => ({ title: i.title, weight: i.weight, qty: i.quantity }))
+    });
+
+    // If no weights are found or total is 0, but we have items, use default shipping
+    if (totalWeight === 0 && items.length > 0) {
+        return DEFAULT_SHIPPING;
+    }
+
+    // Find the appropriate slab
+    for (const slab of SHIPPING_SLABS) {
+        if (totalWeight <= slab.maxWeight) {
+            return slab.rate;
+        }
+    }
+
+    return SHIPPING_SLABS[SHIPPING_SLABS.length - 1].rate;
+};
+
 const calculateCartTotals = (items: CartItem[], shippingFromApi: number = 0) => {
     const subtotal = items.reduce((sum, item) => {
         const p = typeof item.price === 'number' ? item.price : parseFloat(String(item.price).replace(/[₹,]/g, '')) || 0;
@@ -99,12 +163,25 @@ const calculateCartTotals = (items: CartItem[], shippingFromApi: number = 0) => 
         return sum + (isNaN(q) ? 0 : q);
     }, 0);
 
-    // Prefer API shipping if available, otherwise use default with threshold
-    let actualShipping = shippingFromApi > 0 ? shippingFromApi : (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : DEFAULT_SHIPPING);
+    // Weight-based shipping calculation
+    const weightBasedShipping = calculateShippingByWeight(items);
+
+    // Prefer API shipping if available, otherwise use weight-based calculation
+    let actualShipping = shippingFromApi > 0 ? shippingFromApi : weightBasedShipping;
     
+    // Free shipping for high-value orders
+    if (subtotal >= FREE_SHIPPING_THRESHOLD && items.length > 0) {
+        actualShipping = 0;
+    }
+
     // Safety check: if items exist but subtotal is 0, still apply shipping
     if (items.length > 0 && subtotal === 0) {
         actualShipping = DEFAULT_SHIPPING;
+    }
+
+    // If no items, no shipping
+    if (items.length === 0) {
+        actualShipping = 0;
     }
 
     const grandTotal = subtotal + actualShipping;
@@ -116,12 +193,6 @@ const calculateCartTotals = (items: CartItem[], shippingFromApi: number = 0) => 
         grandTotal
     };
 };
-
-import { getActiveCart, createCart, updateCart, getAuthToken, CartItemPayload } from '@/services/cartApi';
-import { useRouter, usePathname } from 'next/navigation';
-
-const DEFAULT_SHIPPING = 100;
-const FREE_SHIPPING_THRESHOLD = 500;
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -343,6 +414,21 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             }
         }
 
+        // Resolve weight: variant weight > product weight
+        let itemWeight = Number(product.weight) || 0;
+        if (product.variants && product.variantId) {
+            const variant = product.variants.find((v: any) => String(v._id) === String(product.variantId));
+            if (variant) {
+                const variantWeight = Number(variant.attributes?.weight || variant.weight) || 0;
+                if (variantWeight > 0) itemWeight = variantWeight;
+            }
+        }
+        
+        // KG to Grams conversion heuristic
+        if (itemWeight > 0 && itemWeight < 20) {
+            itemWeight = itemWeight * 1000;
+        }
+
         const newItem: CartItem = {
             id: String(product.id || product._id),
             variantId: product.variantId ? String(product.variantId) : undefined,
@@ -353,7 +439,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             size: product.size,
             color: product.color,
             category: product.category,
-            type: product.type
+            type: product.type,
+            weight: itemWeight
         };
 
         setCartItems(prev => {
@@ -399,16 +486,23 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const totals = useMemo(() => {
-        // Use standard calculation, passing shippingAmount state if it comes from API
-        const local = calculateCartTotals(cartItems, shippingAmount);
+        // Compute weight-based shipping from local state
+        const local = calculateCartTotals(cartItems);
         
-        // Respect API overrides if provided (Requirement: "amount should display from api")
+        // Use API values for subtotal/total if they exist, otherwise local
         const finalSubtotal = apiSubtotal > 0 ? apiSubtotal : local.subtotal;
         
-        // Final shipping should use local calculation (with threshold) unless API specifically gave us a total
-        // local.shipping already has logic for DEFAULT_SHIPPING and threshold
-        const finalShipping = (shippingAmount > 0 && shippingAmount !== DEFAULT_SHIPPING) ? shippingAmount : local.shipping;
-        
+        // Shipping Logic: 
+        // 1. If API provides a shipping amount that is DIFFERENT from our default/placeholder (50), use it.
+        // 2. Otherwise, use our calculated weight-based shipping.
+        // 3. Free shipping threshold still applies globally.
+        let finalShipping = (shippingAmount > 0 && shippingAmount !== 50) ? shippingAmount : local.shipping;
+
+        // Apply free shipping threshold if not already free
+        if (finalSubtotal >= FREE_SHIPPING_THRESHOLD && finalSubtotal > 0) {
+            finalShipping = 0;
+        }
+
         const finalGrandTotal = apiGrandTotal > 0 ? apiGrandTotal : (finalSubtotal + finalShipping);
 
         return {
