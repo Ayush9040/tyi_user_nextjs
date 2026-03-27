@@ -11,7 +11,7 @@ import { toast } from 'react-hot-toast';
 import { ShopProduct } from '@/services/shopApi';
 
 const CartPage = () => {
-    const { cartItems, updateQuantity, removeFromCart, cartTotal, shippingAmount, grandTotal } = useCart();
+    const { cartItems, updateQuantity, removeFromCart, cartTotal, shippingAmount, grandTotal, formatPrice } = useCart();
     const router = useRouter();
 
 
@@ -26,6 +26,13 @@ const CartPage = () => {
 
     const handleQuantityUpdate = (item: any, newQty: number) => {
         if (newQty < 1) return;
+        
+        const stockLimit = Number(item.stock || 0);
+        if (stockLimit > 0 && newQty > stockLimit) {
+            toast.error(`Maximum stock limit reached (${stockLimit})`, { id: 'cart-qty-limit' });
+            return;
+        }
+
         updateQuantity(item, newQty);
     };
 
@@ -34,9 +41,9 @@ const CartPage = () => {
         return isNaN(num) ? "0.00" : num.toFixed(2);
     };
 
-    const displaySubtotal = safeToFixed(cartTotal);
-    const displayShippingLimit = safeToFixed(shippingAmount);
-    const displayGrandTotal = safeToFixed(grandTotal);
+    const displaySubtotal = formatPrice(cartTotal);
+    const displayShippingLimit = formatPrice(shippingAmount);
+    const displayGrandTotal = formatPrice(grandTotal);
 
     return (
         <div className={styles.pageWrapper}>
@@ -79,7 +86,7 @@ const CartPage = () => {
                                     </div>
 
                                     {/* Cart Rows with Scrollable Container if > 5 */}
-                                    <div className={cartItems.length > 5 ? styles.scrollableItems : ''}>
+                                    <div className={`${styles.scrollableItems} ${cartItems.length > 5 ? styles.withScroll : ''}`}>
                                         {cartItems.map((item, idx) => {
                                             const qty = item.quantity;
                                             const price = parsePrice(item.price);
@@ -110,7 +117,7 @@ const CartPage = () => {
                                                         </span>
                                                     </div>
 
-                                                    <div className={styles.priceCell}>₹{safeToFixed(price)}</div>
+                                                    <div className={styles.priceCell}>{formatPrice(price)}</div>
 
                                                     <div className={styles.quantityCell}>
                                                         <div className={styles.quantityInput}>
@@ -143,7 +150,7 @@ const CartPage = () => {
                                                     </div>
 
                                                     <div className={styles.subtotalCell}>
-                                                        ₹{safeToFixed(price * qty)}
+                                                        {formatPrice(price * qty)}
                                                     </div>
                                                 </div>
                                             );
@@ -167,23 +174,25 @@ const CartPage = () => {
                     {/* Summary Column */}
                     {cartItems.length > 0 && (
                         <div className={styles.summaryColumn}>
+
+
                             <div className={styles.cartTotalCard}>
                                 <h2 className={styles.totalTitle}>Cart Total</h2>
 
                                 <div className={styles.summaryRows}>
                                     <div className={styles.summaryRow}>
                                         <span className={styles.summaryLabel}>Subtotal:</span>
-                                        <span className={styles.summaryValue}>₹{displaySubtotal}</span>
+                                        <span className={styles.summaryValue}>{displaySubtotal}</span>
                                     </div>
                                     <div className={styles.summaryRow}>
                                         <span className={styles.summaryLabel}>Shipping:</span>
                                         <span className={styles.summaryValue}>
-                                            {shippingAmount === 0 ? 'Free' : `₹${displayShippingLimit}`}
+                                            {shippingAmount === 0 ? 'Free' : displayShippingLimit}
                                         </span>
                                     </div>
                                     <div className={`${styles.summaryRow} ${styles.totalRow}`}>
                                         <span className={styles.summaryLabel}>Total:</span>
-                                        <span className={styles.summaryValue}>₹{displayGrandTotal}</span>
+                                        <span className={styles.summaryValue}>{displayGrandTotal}</span>
                                     </div>
                                 </div>
 

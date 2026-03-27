@@ -6,16 +6,22 @@ import Footer from '@/components/Footer'
 import './styles.scss'
 import Link from 'next/link'
 
+import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endPoints'
 
 export default function PsychotherapyDetail() {
     const [activeTab, setActiveTab] = useState('basic');
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isDesktop, setIsDesktop] = useState(false);
-    const BASE_URL_BOOK_BUTTON = 'https://tyi-test.theyogainstitute.org/'
-    const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/'
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedDateIndex, setSelectedDateIndex] = useState(3);
+    const [isMobile, setIsMobile] = useState(false);
+    const [selectedModuleUrl, setSelectedModuleUrl] = useState('');
 
     useEffect(() => {
-        const handleResize = () => setIsDesktop(window.innerWidth > 768);
+        const handleResize = () => {
+            setIsDesktop(window.innerWidth > 768);
+            setIsMobile(window.innerWidth <= 480);
+        };
         handleResize();
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
@@ -240,19 +246,6 @@ export default function PsychotherapyDetail() {
         // }
     ];
 
-    // Calculate visible slides (2.5 slides visible on desktop, 1 on mobile)
-    const [isMobile, setIsMobile] = useState(false);
-
-    useEffect(() => {
-        const checkMobile = () => {
-            setIsMobile(window.innerWidth <= 480);
-        };
-
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-
-        return () => window.removeEventListener('resize', checkMobile);
-    }, []);
 
     const slidesToShow = isMobile ? 1.2 : 2.5;
     const slideWidth = 100 / slidesToShow; // 40% per slide on desktop, 100% on mobile
@@ -260,6 +253,15 @@ export default function PsychotherapyDetail() {
     const maxSlides = Math.ceil(sliderData.length / slidesToMove);
 
     const currentModule = moduleData[activeTab as keyof typeof moduleData];
+
+    const upcomingDates = [
+        { date: "20th Apr to 13th Jun 2026", mode: "Online & OnCampus", active: false },
+        { date: "22nd Jun to 15th Aug 2026", mode: "Online & OnCampus", active: false },
+        { date: "17th Aug to 10th Oct 2026", mode: "Online & OnCampus", active: false },
+        { date: "12th Oct to 5th Dec 2026", mode: "Online & OnCampus", active: true },
+        { date: "7th Dec to 30th Jan 2027", mode: "Online & OnCampus", active: false },
+    ];
+
     return (
         <div className="psychotherapy-detail-page">
             <main className="psychotherapy-detail-container">
@@ -288,7 +290,7 @@ export default function PsychotherapyDetail() {
                         <div className="hero-image">
                             <div className="image-card">
                                 <Image
-                                    src="/hero-bg.png"
+                                    src="/psychotherapy-counselling/hero-bg.png"
                                     alt="Mountain sunset background"
                                     className="hero-bg-img"
                                     width={480}
@@ -343,7 +345,7 @@ export default function PsychotherapyDetail() {
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Online)</span></h4>
+                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Online)</span> <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/swadhyaya-and-emo-energy-reset-basic-online'); setIsModalOpen(true); }}>View Dates</span></h4>
                                                 <p className="module-name">Swadhyaya & Emo-Energy Reset</p>
                                                 <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
                                                 <p className="module-price">₹19,000 (standalone)</p>
@@ -368,7 +370,7 @@ export default function PsychotherapyDetail() {
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Advanced Module</h4>
+                                                <h4 className="module-title">Advanced Module <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/integral-chakra-psychology-advanced-module'); setIsModalOpen(true); }}>View Dates</span></h4>
                                                 <p className="module-name">Integral Chakra Psychology</p>
                                                 <p className="module-description">Unlocking Your Highest Potentials</p>
                                                 <p className="module-price">₹30,000 (standalone)</p>
@@ -449,7 +451,7 @@ export default function PsychotherapyDetail() {
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Offline)</span></h4>
+                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Offline)</span> <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/swadhyaya-and-emo-energy-reset-basic-offline'); setIsModalOpen(true); }}>View Dates</span></h4>
                                                 <p className="module-name">Swadhyaya & Emo-Energy Reset</p>
                                                 <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
                                                 <p className="module-price">₹21,000 (standalone)</p>
@@ -473,7 +475,7 @@ export default function PsychotherapyDetail() {
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Advanced Module</h4>
+                                                <h4 className="module-title">Advanced Module <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/integral-chakra-psychology-advanced-module'); setIsModalOpen(true); }}>View Dates</span></h4>
                                                 <p className="module-name">Integral Chakra Psychology</p>
                                                 <p className="module-description">Unlocking Your Highest Potentials</p>
                                                 <p className="module-price">₹30,000 (standalone)</p>
@@ -551,7 +553,7 @@ export default function PsychotherapyDetail() {
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Higher Diploma in Yoga Psychotherapy & Counselling</h4>
+                                                <h4 className="module-title">Higher Diploma in Yoga<span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/higher-diploma-in-yoga-psychotherapy-Counselling'); setIsModalOpen(true); }}>View Dates</span> Psychotherapy & Counselling </h4>
                                                 <p className="module-name">Professional Diploma in Holistic Healing</p>
                                                 <p className="module-price">₹45,000</p>
                                             </div>
@@ -1076,6 +1078,58 @@ export default function PsychotherapyDetail() {
                     </div>
                 </section>
 
+                {isModalOpen && (
+                    <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
+                        <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                            <div className="modal-header">
+                                <h3 className="modal-title">Upcoming Dates</h3>
+                                <button className="close-button" onClick={() => setIsModalOpen(false)}>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M18 6L6 18M6 6L18 18" stroke="#101828" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div className="dates-grid">
+                                {upcomingDates.map((item, index) => (
+                                    <div 
+                                        key={index} 
+                                        className={`date-card ${selectedDateIndex === index ? 'active' : ''}`}
+                                        onClick={() => setSelectedDateIndex(index)}
+                                    >
+                                        <div className="date-info">
+                                            <div className="icon">
+                                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M15.8333 3.33333H4.16667C3.24619 3.33333 2.5 4.07953 2.5 5V16.6667C2.5 17.5871 3.24619 18.3333 4.16667 18.3333H15.8333C16.7538 18.3333 17.5 17.5871 17.5 16.6667V5C17.5 4.07953 16.7538 3.33333 15.8333 3.33333Z" stroke="#888888" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M13.3335 1.66667V5M6.66683 1.66667V5M2.5 8.33333H17.5" stroke="#888888" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <rect x="5.8335" y="11.6667" width="1.66667" height="1.66667" rx="0.5" stroke="#888888" strokeWidth="1.5" />
+                                                    <rect x="9.1665" y="11.6667" width="1.66667" height="1.66667" rx="0.5" stroke="#888888" strokeWidth="1.5" />
+                                                    <rect x="12.5" y="11.6667" width="1.66667" height="1.66667" rx="0.5" stroke="#888888" strokeWidth="1.5" />
+                                                </svg>
+                                            </div>
+                                            <span className="text">{item.date}</span>
+                                        </div>
+                                        <div className="mode-info">
+                                            <div className="icon">
+                                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M2.5 17.5H17.5M4.16667 17.5V5.83333C4.16667 5.39131 4.34226 4.96738 4.65482 4.65482C4.96738 4.34226 5.39131 4.16667 5.83333 4.16667H14.1667C14.6087 4.16667 15.0326 4.34226 15.3452 4.65482C15.6577 4.96738 15.8333 5.39131 15.8333 5.83333V17.5M7.5 7.5H8.33333M7.5 10.8333H8.33333M7.5 14.1667H8.33333M11.6667 7.5H12.5M11.6667 10.8333H12.5M11.6667 14.1667H12.5" stroke="#888888" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </div>
+                                            <span className="text">{item.mode}</span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="modal-footer">
+                                <button className="enroll-button" onClick={() => window.open(`${BASE_URL_BOOK_BUTTON}${selectedModuleUrl}`, '_blank')}>
+                                    Enroll Course
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M4.1665 10H15.8332M15.8332 10L10.8332 5M15.8332 10L10.8332 15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
             </main>
 
             <Footer />
