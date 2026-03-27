@@ -240,6 +240,7 @@ interface ProductCardProps {
     category?: string;
     type?: string;
     variants?: any[];
+    weight?: number;
     onSelect?: (product: any) => void;
     isSelected?: boolean;
 }
@@ -248,7 +249,7 @@ const ProductCard = (props: ProductCardProps) => {
     const {
         id, title, desc, price, image: rawImage,
         featured, bestSelling, special, type, category,
-        variants = [], onSelect, isSelected
+        variants = [], weight, onSelect, isSelected
     } = props;
     const image = safeImageSrc(rawImage);
     const { addToCart, cartItems } = useCart();
@@ -270,10 +271,12 @@ const ProductCard = (props: ProductCardProps) => {
             const variantId = firstVariant?._id;
             const size = firstVariant?.attributes?.size;
             const color = firstVariant?.attributes?.color;
+            const variantWeight = firstVariant?.attributes?.weight ? Number(firstVariant.attributes.weight) : undefined;
 
             await addToCart({ 
                 id, title, desc, price, image, type, category, 
-                variantId, size, color 
+                variantId, size, color, weight: variantWeight || weight,
+                variants
             }, 1);
         } finally {
             setIsAdding(false);
@@ -289,10 +292,12 @@ const ProductCard = (props: ProductCardProps) => {
             const variantId = firstVariant?._id;
             const size = firstVariant?.attributes?.size;
             const color = firstVariant?.attributes?.color;
+            const variantWeight = firstVariant?.attributes?.weight ? Number(firstVariant.attributes.weight) : undefined;
 
             await addToCart({ 
                 id, title, desc, price, image, type, category, 
-                variantId, size, color 
+                variantId, size, color, weight: variantWeight || weight,
+                variants
             }, 1);
             router.push('/shop/cart');
         } finally {
@@ -392,10 +397,12 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
         const variantId = firstVariant?._id;
         const size = firstVariant?.attributes?.size;
         const color = firstVariant?.attributes?.color;
+        const variantWeight = firstVariant?.attributes?.weight ? Number(firstVariant.attributes.weight) : undefined;
 
         addToCart({ 
             id, title, desc, price, image, type: 'tshirt', 
-            variantId, size, color 
+            variantId, size, color, weight: variantWeight,
+            variants
         }, 1);
     };
 
@@ -406,10 +413,12 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
             const variantId = firstVariant?._id;
             const size = firstVariant?.attributes?.size;
             const color = firstVariant?.attributes?.color;
+            const variantWeight = firstVariant?.attributes?.weight ? Number(firstVariant.attributes.weight) : undefined;
 
             addToCart({ 
                 id, title, desc, price, image, type: 'tshirt', 
-                variantId, size, color 
+                variantId, size, color, weight: variantWeight,
+                variants
             }, 1);
         }
         router.push('/shop/cart');
@@ -826,6 +835,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                         await addToCart(
                                             {
                                                 ...product,
+                                                image: selectedImage,
                                                 price: currentPrice,
                                                 variantId: variantId,
                                                 size: selectedSize,
@@ -862,6 +872,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                     await addToCart(
                                         {
                                             ...product,
+                                            image: selectedImage,
                                             price: currentPrice,
                                             variantId: variantId,
                                             size: selectedSize,
@@ -1281,6 +1292,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                     await addToCart(
                                         {
                                             ...product,
+                                            image: mainImage,
                                             variantId: vid
                                         },
                                         quantity
@@ -1307,6 +1319,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                 await addToCart(
                                     {
                                         ...product,
+                                        image: mainImage,
                                         variantId: vid
                                     },
                                     quantity
