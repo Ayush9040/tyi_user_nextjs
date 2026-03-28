@@ -10,6 +10,10 @@
   background: #FFEAD7;
   /* margin: 0 auto; */
   box-sizing: border-box;
+
+  @media (max-width: 1100px) {
+    padding: 40px 32px;
+  }
 }
 
 .certContainer {
@@ -178,6 +182,10 @@
   gap: 32px 23px; // 32px row, 23px col gap as per spec
   width: 100%;
   max-width: 343px;
+
+  @media (max-width:375px) {
+    gap: 20px 12px;
+  }
 }
 
 .certLogoWrapperMobile {
@@ -188,6 +196,11 @@
   justify-content: center;
   background: transparent;
   cursor: pointer;
+
+  @media (max-width: 375px) {
+    width: 135px;
+    height: 135px;
+  }
 }
 
 .certLogoInnerMobile {
@@ -241,7 +254,7 @@
 /* Tablet Overrides */
 @media (max-width: 1280px) and (min-width: 769px) {
   .certificationSection {
-    padding: 40px 40px;
+    padding: 40px 32px;
   }
   .certMainArea {
     gap: 24px;
@@ -254,8 +267,8 @@
     gap: 20px;
   }
   .certLogoWrapper {
-    width: 140px;
-    height: 140px;
+    width: 120px;
+    height: 120px;
   }
 }
 

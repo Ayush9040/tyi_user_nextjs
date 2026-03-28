@@ -99,18 +99,18 @@ const testimonialsData = [
         name: "Malavika Krishnamurthy",
         image: "/course-detail/icons/testimonial.svg",
         mobileImage: "/course-detail/icons/testimonial.svg",
-        text: "It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn't end there until I underwent a 3 Months Advanced Teachers' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute is truly transformative.",
+        text: "Being part of The Yoga Institute has been a true privilege. From a 7-day health camp to advanced teacher training, every program deepened my practice. Traveling from Hyderabad to Mumbai was always worth it.",
         mobileText: "It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn't end there until I underwent a 3 Months Advanced Teachers' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute is truly transformative.",
-        fullText: "It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn't end there until I underwent a 3 Months Advanced Teachers' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute is truly transformative."
+        fullText: "Being part of The Yoga Institute has been a true privilege. From a 7-day health camp to advanced teacher training, every program deepened my practice. Traveling from Hyderabad to Mumbai was always worth it."
     },
     {
         id: 2,
         name: "Malavika Krishnamurthy",
         image: "/course-detail/icons/testimonial.svg",
         mobileImage: "/course-detail/icons/testimonial.svg",
-        text: "Enrolling in the yoga therapy course is indeed my life’s best decision. The course content is well structured and comprehensive providing in-depth knowledge, sharing deep insights...",
+        text: "Being part of The Yoga Institute has been a true privilege. From a 7-day health camp to advanced teacher training, every program deepened my practice. Traveling from Hyderabad to Mumbai was always worth it.",
         mobileText: "It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn't end there until I underwent a 3 Months Advanced Teachers' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute is truly transformative.",
-        fullText: "Enrolling in the yoga therapy course is indeed my life’s best decision. The course content is well structured and comprehensive providing in-depth knowledge, sharing deep insights through expert talks and learning practical application through case studies.\n\nA special mention to my course instructor Dr. Taruna Kardak, whose knowledge, dedication and passion on the subject truly inspired me. I feel lucky that this course happened to me. I strongly recommend everyone interested to enroll for the yoga therapy course."
+        fullText: "Being part of The Yoga Institute has been a true privilege. From a 7-day health camp to advanced teacher training, every program deepened my practice. Traveling from Hyderabad to Mumbai was always worth it."
     },
     {
         id: 3,
@@ -278,6 +278,7 @@ export default function CourseDetailPage() {
     const [showUpcomingDatesModal, setShowUpcomingDatesModal] = useState(false)
     const [selectedDateOption, setSelectedDateOption] = useState(0)
     const [selectedCertificate, setSelectedCertificate] = useState(0)
+    const [selectedProgramCard, setSelectedProgramCard] = useState(0)
     const [isMobileUniqueOfferings, setIsMobileUniqueOfferings] = useState(false)
     const [isMobile, setIsMobile] = useState(false)
     const [uniqueOfferingsActiveIndex, setUniqueOfferingsActiveIndex] = useState(0)
@@ -394,11 +395,11 @@ export default function CourseDetailPage() {
     })) || []
 
     const benefitsSection = getSection(CourseSectionType.BENEFITS)
-    const benefits = benefitsSection?.cards?.map((card: any) => ({
+    const benefits = benefitsSection?.cards?.map((card: any, index: number) => ({
         title: card.title,
-        description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || '',
+        description: (typeof card.desc === 'string' ? card.desc.replace(/&nbsp;|<[^>]*>?/gm, ' ') : '') || '',
         icon: card.icon || '/icons/bhavas-of-buddhi.svg',
-        image: card.imageURL
+        image: card.imageURL || card.image || `/course-detail/journey${(index % 3) + 1}.webp`
     })) || []
 
     const journeySection = getSection(CourseSectionType.JOURNEY)
@@ -878,9 +879,9 @@ export default function CourseDetailPage() {
 
     useEffect(() => {
         const updateMobile = () => {
-            const width = typeof window !== 'undefined' ? window.innerWidth : 1024
-            setIsMobileUniqueOfferings(width <= 1024)
-            setIsMobile(width <= 1024)
+            const width = typeof window !== 'undefined' ? window.innerWidth : 768
+            setIsMobileUniqueOfferings(width <= 768)
+            setIsMobile(width <= 768)
         }
         updateMobile()
         window.addEventListener('resize', updateMobile)
@@ -1086,7 +1087,10 @@ export default function CourseDetailPage() {
                                         
                                         <div className={styles.programCardsGrid}>
                                             {/* Card 1: Experienced Instructors */}
-                                            <div className={`${styles.programCard} ${styles.highlighted}`}>
+                                            <div 
+                                                className={`${styles.programCard} ${selectedProgramCard === 0 ? styles.highlighted : ''}`}
+                                                onClick={() => setSelectedProgramCard(0)}
+                                            >
                                                 <div className={styles.programCardHeader}>
                                                     <div className={styles.programCardIconWrapper}>
                                                         <Image 
@@ -1105,7 +1109,10 @@ export default function CourseDetailPage() {
                                             </div>
 
                                             {/* Card 2: Flexible learning Options */}
-                                            <div className={styles.programCard}>
+                                            <div 
+                                                className={`${styles.programCard} ${selectedProgramCard === 1 ? styles.highlighted : ''}`}
+                                                onClick={() => setSelectedProgramCard(1)}
+                                            >
                                                 <div className={styles.programCardHeader}>
                                                     <div className={styles.programCardIconWrapper}>
                                                         <Image 
@@ -1124,7 +1131,10 @@ export default function CourseDetailPage() {
                                             </div>
 
                                             {/* Card 3: Recognized Certification */}
-                                            <div className={styles.programCard}>
+                                            <div 
+                                                className={`${styles.programCard} ${selectedProgramCard === 2 ? styles.highlighted : ''}`}
+                                                onClick={() => setSelectedProgramCard(2)}
+                                            >
                                                 <div className={styles.programCardHeader}>
                                                     <div className={styles.programCardIconWrapper}>
                                                         <Image 
@@ -1143,7 +1153,10 @@ export default function CourseDetailPage() {
                                             </div>
 
                                             {/* Card 4: Comfortable Stay */}
-                                            <div className={styles.programCard}>
+                                            <div 
+                                                className={`${styles.programCard} ${selectedProgramCard === 3 ? styles.highlighted : ''}`}
+                                                onClick={() => setSelectedProgramCard(3)}
+                                            >
                                                 <div className={styles.programCardHeader}>
                                                     <div className={styles.programCardIconWrapper}>
                                                         <Image 
@@ -1336,7 +1349,10 @@ export default function CourseDetailPage() {
                                                     {/* Program detail description could go here if needed, but per img2 we show cards */}
                                                     <div className={styles.programCardsGrid}>
                                                         {/* Card 1: Experienced Instructors */}
-                                                        <div className={`${styles.programCard} ${styles.highlighted}`}>
+                                                        <div 
+                                                            className={`${styles.programCard} ${selectedProgramCard === 0 ? styles.highlighted : ''}`}
+                                                            onClick={() => setSelectedProgramCard(0)}
+                                                        >
                                                             <div className={styles.programCardHeader}>
                                                                 <div className={styles.programCardIconWrapper}>
                                                                     <Image 
@@ -1355,7 +1371,10 @@ export default function CourseDetailPage() {
                                                         </div>
 
                                                         {/* Card 2: Flexible learning Options */}
-                                                        <div className={styles.programCard}>
+                                                        <div 
+                                                            className={`${styles.programCard} ${selectedProgramCard === 1 ? styles.highlighted : ''}`}
+                                                            onClick={() => setSelectedProgramCard(1)}
+                                                        >
                                                             <div className={styles.programCardHeader}>
                                                                 <div className={styles.programCardIconWrapper}>
                                                                     <Image 
@@ -1374,7 +1393,10 @@ export default function CourseDetailPage() {
                                                         </div>
 
                                                         {/* Card 3: Recognized Certification */}
-                                                        <div className={styles.programCard}>
+                                                        <div 
+                                                            className={`${styles.programCard} ${selectedProgramCard === 2 ? styles.highlighted : ''}`}
+                                                            onClick={() => setSelectedProgramCard(2)}
+                                                        >
                                                             <div className={styles.programCardHeader}>
                                                                 <div className={styles.programCardIconWrapper}>
                                                                     <Image 
@@ -1393,7 +1415,10 @@ export default function CourseDetailPage() {
                                                         </div>
 
                                                         {/* Card 4: Comfortable Stay */}
-                                                        <div className={styles.programCard}>
+                                                        <div 
+                                                            className={`${styles.programCard} ${selectedProgramCard === 3 ? styles.highlighted : ''}`}
+                                                            onClick={() => setSelectedProgramCard(3)}
+                                                        >
                                                             <div className={styles.programCardHeader}>
                                                                 <div className={styles.programCardIconWrapper}>
                                                                     <Image 
@@ -1708,7 +1733,7 @@ export default function CourseDetailPage() {
                                         className={styles.viewMoreLink}
                                         onClick={() => setIsCurriculumExpanded(!isCurriculumExpanded)}
                                     >
-                                        {isCurriculumExpanded ? 'View less' : 'Explore in detail >>'}
+                                        {isCurriculumExpanded ? 'View less' : 'View more'}
                                     </button>
                                 </div>
                             )}
@@ -1759,8 +1784,8 @@ export default function CourseDetailPage() {
                                                                     <Image
                                                                         src={benefit.icon}
                                                                         alt={benefit.title}
-                                                                        width={32}
-                                                                        height={32}
+                                                                        width={24}
+                                                                        height={24}
                                                                         className={styles.benefitIcon}
                                                                         unoptimized
                                                                     />
@@ -1818,8 +1843,8 @@ export default function CourseDetailPage() {
                                                         <Image
                                                             src={benefit.icon}
                                                             alt={benefit.title}
-                                                            width={isActive ? 32 : 24}
-                                                            height={isActive ? 32 : 24}
+                                                            width={24}
+                                                            height={24}
                                                             className={styles.benefitIcon}
                                                             unoptimized
                                                         />
