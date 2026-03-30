@@ -1082,8 +1082,9 @@
         scroll-snap-type: x mandatory !important;
         scrollbar-width: none !important;
         gap: 20px !important;
-        padding-bottom: 8px !important;
-        width: 100% !important;
+        padding: 20px !important;
+        margin: -20px 0 0 -20px !important;
+        width: calc(100% + 40px) !important;
 
         &::-webkit-scrollbar {
             display: none !important;
@@ -1110,9 +1111,10 @@
     overflow-x: auto !important;
     scroll-snap-type: x mandatory !important;
     scrollbar-width: none !important;
-    gap: 40px !important; // Increased gap as requested
-    padding-bottom: 8px !important;
-    width: 100% !important;
+    gap: 40px !important; 
+    padding: 20px !important;
+    margin: -20px 0 0 -20px !important;
+    width: calc(100% + 40px) !important;
 
     &::-webkit-scrollbar {
         display: none !important;
@@ -1174,8 +1176,9 @@
         scroll-snap-type: x mandatory !important;
         scrollbar-width: none !important;
         gap: 20px !important;
-        padding-bottom: 8px !important;
-        width: 100% !important;
+        padding: 20px !important;
+        margin: -20px 0 0 -20px !important;
+        width: calc(100% + 40px) !important;
 
         &::-webkit-scrollbar {
             display: none !important;
@@ -1201,9 +1204,10 @@
     align-items: center;
     gap: 0; // No gap on desktop (dots hidden)
     width: 100%;
+    overflow: visible;
 
-    @media (max-width: 768px) {
-        gap: 16px; // Space for dots on mobile only
+    @media (max-width: 1100px) {
+        gap: 16px; // Space for dots on mobile and tablet
     }
 }
 
@@ -1220,8 +1224,8 @@
     margin-top: -10px;
     z-index: 5;
 
-    @media (max-width: 768px) {
-        display: flex; // Only show dots on mobile
+    @media (max-width: 1100px) {
+        display: flex; // Show dots on mobile and tablet
     }
 }
 
@@ -1295,8 +1299,8 @@
 
     &:hover,
     &.highlighted {
-        border: 2px solid #FF6347 !important;
-        box-shadow: 0 0 0 1px rgba(255, 99, 71, 0.15), 0 4px 16px rgba(255, 99, 71, 0.10);
+        border-color: #FF6347 !important;
+        box-shadow: 0 0 0 1px #FF6347, 0 4px 16px rgba(255, 99, 71, 0.10);
         background: #FFFBFA;
 
         .cardBtnCart {
@@ -1320,8 +1324,8 @@
 }
 
 .productCardSelected {
-    border: 2px solid #FF6347 !important;
-    box-shadow: 0 0 0 1px rgba(255, 99, 71, 0.15), 0 4px 16px rgba(255, 99, 71, 0.10);
+    border-color: #FF6347 !important;
+    box-shadow: 0 0 0 1px #FF6347, 0 4px 16px rgba(255, 99, 71, 0.10);
     background: #FFFBFA;
 
     .cardBtnCart {
@@ -1448,7 +1452,7 @@
     line-height: 24px;
     color: #000000;
     // margin: 0;
-    margin: 10px;
+    margin: 10px 0;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
@@ -2965,8 +2969,8 @@
 }
 
 .tShirtCardSelected {
-    border: 2px solid #FF6347 !important;
-    box-shadow: 0 0 0 1px rgba(255, 99, 71, 0.15), 0 4px 16px rgba(255, 99, 71, 0.10);
+    border-color: #FF6347 !important;
+    box-shadow: 0 0 0 1px #FF6347, 0 4px 16px rgba(255, 99, 71, 0.10);
     background: #FFFBFA;
 
     .cardBtn {
@@ -4425,9 +4429,10 @@
         align-items: stretch !important; // Force cards to same height
         justify-content: flex-start;
         gap: 16px;
-        width: 100%;
+        width: calc(100% + 40px);
         min-width: max-content;
-        padding-bottom: 8px;
+        padding: 20px !important;
+        margin: -20px 0 0 -20px !important;
     }
 }
 

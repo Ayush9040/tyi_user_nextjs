@@ -111,7 +111,7 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
                     />
                 ))}
             </div>
-            {/* Dots — only visible on mobile via CSS, and only if multiple products */}
+            {/* Dots — only visible on mobile/tablet via CSS, and only if multiple products */}
             {products.length > 1 && (
                 <div className={styles.carouselDots}>
                     {Array.from({ length: numDots }).map((_, idx) => (
@@ -137,7 +137,7 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
 
     const onScroll = useCallback(() => {
         const el = scrollRef.current;
-        if (!el || window.innerWidth > 768) return; 
+        if (!el || window.innerWidth > 1100) return; 
 
         const cards = el.children;
         if (cards.length < 2) return;
@@ -189,7 +189,7 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
                 <div ref={lastItemRef} style={{ width: '1px', flexShrink: 0, opacity: 0 }} />
             </div>
 
-            {/* Dots — only visible on mobile via CSS, and only if multiple products */}
+            {/* Dots — only visible on mobile/tablet via CSS, and only if multiple products */}
             {products.length > 1 && (
                 <div className={styles.carouselDots}>
                     {products.slice(0, 15).map((_, idx) => ( // Cap dots if list is very long
