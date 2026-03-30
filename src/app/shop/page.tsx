@@ -111,7 +111,7 @@ const ProductCarousel = ({ products, onSelect, selectedProductId }: { products: 
                     />
                 ))}
             </div>
-            {/* Dots — only visible on mobile via CSS, and only if multiple products */}
+            {/* Dots — only visible on mobile/tablet via CSS, and only if multiple products */}
             {products.length > 1 && (
                 <div className={styles.carouselDots}>
                     {Array.from({ length: numDots }).map((_, idx) => (
@@ -137,7 +137,7 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
 
     const onScroll = useCallback(() => {
         const el = scrollRef.current;
-        if (!el || window.innerWidth > 768) return; 
+        if (!el) return; 
 
         const cards = el.children;
         if (cards.length < 2) return;
@@ -189,7 +189,7 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
                 <div ref={lastItemRef} style={{ width: '1px', flexShrink: 0, opacity: 0 }} />
             </div>
 
-            {/* Dots — only visible on mobile via CSS, and only if multiple products */}
+            {/* Dots — only visible on mobile/tablet via CSS, and only if multiple products */}
             {products.length > 1 && (
                 <div className={styles.carouselDots}>
                     {products.slice(0, 15).map((_, idx) => ( // Cap dots if list is very long
@@ -200,7 +200,6 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
                             aria-label={`Go to item ${idx + 1}`}
                         />
                     ))}
-                    {products.length > 15 && <span style={{fontSize: '10px', color: '#888', alignSelf: 'center'}}>...</span>}
                 </div>
             )}
         </div>
@@ -241,6 +240,7 @@ interface ProductCardProps {
     type?: string;
     variants?: any[];
     weight?: number;
+    stock?: number;
     onSelect?: (product: any) => void;
     isSelected?: boolean;
 }
@@ -249,10 +249,10 @@ const ProductCard = (props: ProductCardProps) => {
     const {
         id, title, desc, price, image: rawImage,
         featured, bestSelling, special, type, category,
-        variants = [], weight, onSelect, isSelected
+        variants = [], weight, stock, onSelect, isSelected
     } = props;
+    const { addToCart, cartItems, formatPrice } = useCart();
     const image = safeImageSrc(rawImage);
-    const { addToCart, cartItems } = useCart();
     const router = useRouter();
     const [isAdding, setIsAdding] = useState(false);
 
@@ -338,7 +338,7 @@ const ProductCard = (props: ProductCardProps) => {
                     {(price !== undefined && price !== null) && (
                         <div className={styles.productPriceRow}>
                             <span className={styles.productPrice}>
-                                {typeof price === 'number' ? `₹ ${price.toFixed(2)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${parseFloat(price.replace(/[₹,]/g, '')).toFixed(2)}` : price)}
+                                {formatPrice(Number(price))}
                             </span>
                         </div>
                     )}
@@ -380,9 +380,9 @@ const ProductCard = (props: ProductCardProps) => {
 /* ============================================================
    T-SHIRT CARD COMPONENT
    ============================================================ */
-const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, bestSelling, variants, onSelect, isSelected }: any) => {
+const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, bestSelling, variants, onSelect, isSelected, stock }: any) => {
     const image = safeImageSrc(rawTShirtImage);
-    const { addToCart, cartItems } = useCart();
+    const { addToCart, cartItems, formatPrice } = useCart();
     const router = useRouter();
 
     const isInCart = cartItems.some(item => item.id === id);
@@ -402,7 +402,7 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
         addToCart({ 
             id, title, desc, price, image, type: 'tshirt', 
             variantId, size, color, weight: variantWeight,
-            variants
+            variants, stock
         }, 1);
     };
 
@@ -418,7 +418,7 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
             addToCart({ 
                 id, title, desc, price, image, type: 'tshirt', 
                 variantId, size, color, weight: variantWeight,
-                variants
+                variants, stock
             }, 1);
         }
         router.push('/shop/cart');
@@ -454,7 +454,7 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
                     <p className={styles.cardDesc}>{truncate(desc, 70)}</p>
                     {(price !== undefined && price !== null) && (
                         <span className={styles.cardPrice}>
-                            {typeof price === 'number' ? `₹ ${price.toFixed(2)}` : (typeof price === 'string' && !price.startsWith('₹') ? `₹ ${parseFloat(price.replace(/[₹,]/g, '')).toFixed(2)}` : price)}
+                            {formatPrice(Number(price))}
                         </span>
                     )}
                 </div>
@@ -493,7 +493,7 @@ const TShirtCard = ({ id, title, desc, price, image: rawTShirtImage, special, be
    T-SHIRT DETAILED VIEW
    ============================================================ */
 const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any) => {
-    const { addToCart, cartItems } = useCart();
+    const { addToCart, cartItems, formatPrice } = useCart();
     const router = useRouter();
     const defaultImages = [
         safeImageSrc(product.image) || '/shop/tshirt/detailedcart/yellowtshirt.webp',
@@ -710,9 +710,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                         <h1 className={styles.tShirtName}>{product.title || "Round-Neck Comfort Fit T-Shirt"}</h1>
                         <div className={styles.tShirtPriceRatingRow}>
                             <span className={styles.tShirtPriceLarge}>
-                                {currentPrice && (typeof currentPrice === 'number' && currentPrice > 0 || typeof currentPrice === 'string' && currentPrice.length > 0)
-                                    ? (typeof currentPrice === 'number' ? `₹ ${currentPrice.toFixed(0)}` : (typeof currentPrice === 'string' && !currentPrice.startsWith('₹') ? `₹ ${currentPrice}` : currentPrice))
-                                    : ""}
+                                {formatPrice(Number(currentPrice || 0))}
                             </span>
                             <div className={styles.tShirtRatingRow}>
                                 <div className={styles.ratingBox}>
@@ -814,7 +812,13 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                         <div className={styles.quantityPicker}>
                             <button className={`${styles.qtyBtn} ${styles.minus}`} onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</button>
                             <div className={styles.qtyValue}>{quantity}</div>
-                            <button className={`${styles.qtyBtn} ${styles.plus}`} onClick={() => setQuantity(q => q + 1)}>+</button>
+                            <button className={`${styles.qtyBtn} ${styles.plus}`} onClick={() => {
+                                if (product.stock && quantity >= product.stock) {
+                                    toast.error(`Only ${product.stock} items available`);
+                                    return;
+                                }
+                                setQuantity(q => q + 1);
+                            }}>+</button>
                         </div>
                         <div className={styles.tShirtActionBtns}>
                             <button
@@ -840,6 +844,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                                 variantId: variantId,
                                                 size: selectedSize,
                                                 color: colorName,
+                                                stock: product.stock
                                             },
                                             Number(quantity)
                                         );
@@ -877,6 +882,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                             variantId: variantId,
                                             size: selectedSize,
                                             color: colorName,
+                                            stock: product.stock
                                         },
                                         quantity
                                     );
@@ -918,11 +924,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                     </div>
                                     <div className={styles.relatedPriceGroup}>
                                         <span className={styles.relatedPrice}>
-                                            {!rp.price || rp.price === 0 || rp.price === '0'
-                                                ? "₹ 0" 
-                                                : (typeof rp.price === 'number' 
-                                                    ? `₹ ${rp.price.toFixed(0)}` 
-                                                    : (typeof rp.price === 'string' && !rp.price.startsWith('₹') ? `₹ ${rp.price}` : rp.price))}
+                                            {formatPrice(Number(rp.price || 0))}
                                         </span>
                                     </div>
                                 </div>
@@ -936,7 +938,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
                                                 return;
                                             }
                                             const vid = (rp.variants && rp.variants.length > 0) ? rp.variants[0]._id : undefined;
-                                            addToCart({ ...rp, variantId: vid });
+                                            addToCart({ ...rp, variantId: vid, stock: rp.stock });
                                         }}
                                     >
                                         <Image src={cartItems.some((item: any) => item.id === rp.id) ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} style={{ opacity: 0.4 }} />
@@ -1031,7 +1033,7 @@ const TShirtDetailedView = ({ product, onBack, onSelect, relatedProducts }: any)
    GENERIC PRODUCT DETAILED VIEW
    ============================================================ */
 const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts }: any) => {
-    const { addToCart, cartItems } = useCart();
+    const { addToCart, cartItems, formatPrice } = useCart();
     const router = useRouter();
     const safeProductImage = safeImageSrc(product.image);
     const [mainImage, setMainImage] = useState(safeProductImage);
@@ -1186,19 +1188,12 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                         <h1 className={styles.tShirtName}>{product.title}</h1>
                         <div className={styles.tShirtPriceRatingRow}>
                             <span className={styles.tShirtPriceLarge}>
-                                {!product.price || product.price === 0 
-                                    ? "₹0.00" 
-                                    : (typeof product.price === 'number' 
-                                        ? `₹${product.price.toFixed(2)}` 
-                                        : (typeof product.price === 'string' && !product.price.startsWith('₹') ? `₹${product.price}` : product.price))}
+                                {formatPrice(Number(product.price || 0))}
                             </span>
                             <div className={styles.tShirtRatingRow}>
-                                <div className={styles.ratingBox}>
-                                     <Image src="/shop/icon/star.svg" alt="" width={22} height={21} className={styles.starIcon} />
-                                     <span className={styles.ratingValue}>4.3</span>
-                                 </div>
-                                 <div className={styles.stockDivider} />
-                                 <span className={styles.inStockText}>In Stock</span>
+                                 <span className={product.stock > 0 ? styles.inStockText : styles.outOfStockText}>
+                                     {product.stock > 0 ? (product.stock < 10 ? `Only ${product.stock} left` : 'In Stock') : 'Out of Stock'}
+                                 </span>
                             </div>
                         </div>
                     </div>
@@ -1213,42 +1208,63 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                         <>
                             {/* Horizontal Spec Cards Row */}
                             <div className={styles.productDetailsGrid}>
-                                <div className={styles.specCardsRow}>
-                                    {bookDetails.map((detail, idx) => (
-                                        <div key={idx} className={styles.detailCard}>
-                                            <div className={styles.detailCardInner}>
-                                                <span className={styles.detailLabel}>{detail.label}</span>
-                                                <div className={styles.detailContent}>
-                                                    <div className={styles.detailIcon}>
-                                                        <Image src={detail.icon} alt="" width={24} height={24} style={{ filter: 'invert(48%) sepia(87%) saturate(1915%) hue-rotate(338deg) brightness(101%) contrast(101%)' }} />
+                                <div className={styles.scrollWrapper}>
+                                    <div className={styles.specCardsRow} id="specCardsScroll">
+                                        {bookDetails.map((detail, idx) => (
+                                            <div key={idx} className={styles.detailCard}>
+                                                <div className={styles.detailCardInner}>
+                                                    <span className={styles.detailLabel}>{detail.label}</span>
+                                                    <div className={styles.detailContent}>
+                                                        <div className={styles.detailIcon}>
+                                                            <Image src={detail.icon} alt="" width={24} height={24} style={{ filter: 'invert(48%) sepia(87%) saturate(1915%) hue-rotate(338deg) brightness(101%) contrast(101%)' }} />
+                                                        </div>
+                                                        <span className={styles.detailValueSmall}>{detail.value}</span>
                                                     </div>
-                                                    <span className={styles.detailValueSmall}>{detail.value}</span>
                                                 </div>
                                             </div>
-                                        </div>
-                                    ))}
+                                        ))}
+                                    </div>
+                                    <button
+                                        className={styles.rightChevron}
+                                        onClick={() => {
+                                            const el = document.getElementById('specCardsScroll');
+                                            if (el) el.scrollBy({ left: 160, behavior: 'smooth' });
+                                        }}
+                                        aria-label="Scroll right"
+                                    >
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <polyline points="9 18 15 12 9 6" />
+                                        </svg>
+                                    </button>
                                 </div>
                             </div>
 
                             {/* Technical Details Box */}
                             <div className={styles.productDetailsContainer}>
-                                <h3 className={`${styles.productDetailsTitle} ${styles.textCenter}`}>Product Details</h3>
-                                <div className={styles.detailsList}>
-                                    {/* Combined Centered List */}
-                                    {[...bookTechnicalSpecs.left, ...bookTechnicalSpecs.right]
-                                        .slice(0, showMore ? undefined : 8)
-                                        .map((item, index) => (
-                                            <div key={index} className={styles.detailItemCentered}>
-                                                <span className={styles.detailKey}>{item.key}:</span>{" "}
-                                                <span className={styles.detailValue}>{item.value}</span>
+                                <h3 className={styles.productDetailsTitle}>Product Details</h3>
+                                <div className={styles.detailsGrid}>
+                                    <div className={styles.detailsColumn}>
+                                        {bookTechnicalSpecs.left.slice(0, showMore ? undefined : 4).map((item, index) => (
+                                            <div key={index} className={styles.detailItemRow}>
+                                                <span className={styles.detailKeyBold}>{item.key}:</span>{" "}
+                                                <span className={styles.detailValueSlim}>{item.value}</span>
                                             </div>
                                         ))}
+                                    </div>
+                                    <div className={styles.detailsColumn}>
+                                        {bookTechnicalSpecs.right.slice(0, showMore ? undefined : 4).map((item, index) => (
+                                            <div key={index} className={styles.detailItemRow}>
+                                                <span className={styles.detailKeyBold}>{item.key}:</span>{" "}
+                                                <span className={styles.detailValueSlim}>{item.value}</span>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                                 <p
-                                    className={`${styles.toggle} ${styles.textCenter} ${styles.w100}`}
+                                    className={styles.viewMoreToggle}
                                     onClick={() => setShowMore(!showMore)}
                                 >
-                                    {showMore ? "View less" : "View more"}
+                                    {showMore ? "View Less" : "View More"}
                                 </p>
                             </div>
                         </>
@@ -1275,7 +1291,13 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                         <div className={styles.quantityPicker}>
                             <button className={`${styles.qtyBtn} ${styles.minus}`} onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</button>
                             <div className={styles.qtyValue}>{quantity}</div>
-                            <button className={`${styles.qtyBtn} ${styles.plus}`} onClick={() => setQuantity(q => q + 1)}>+</button>
+                            <button className={`${styles.qtyBtn} ${styles.plus}`} onClick={() => {
+                                if (product.stock && quantity >= product.stock) {
+                                    toast.error(`Only ${product.stock} items available`);
+                                    return;
+                                }
+                                setQuantity(q => q + 1);
+                            }}>+</button>
                         </div>
                     </div>
 
@@ -1363,11 +1385,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                     </div>
                                     <div className={styles.relatedPriceGroup}>
                                         <span className={styles.relatedPrice}>
-                                            {!p.price || p.price === 0 || p.price === '0'
-                                                ? "₹ 0" 
-                                                : (typeof p.price === 'number' 
-                                                    ? `₹ ${p.price.toFixed(0)}` 
-                                                    : (typeof p.price === 'string' && !p.price.startsWith('₹') ? `₹ ${p.price}` : p.price))}
+                                            {formatPrice(Number(p.price || 0))}
                                         </span>
                                     </div>
                                 </div>
@@ -1381,7 +1399,7 @@ const GenericProductDetailedView = ({ product, onBack, onSelect, relatedProducts
                                                 return;
                                             }
                                             const vid = (p.variants && p.variants.length > 0) ? p.variants[0]._id : undefined;
-                                            addToCart({ ...p, variantId: vid });
+                                            addToCart({ ...p, variantId: vid, stock: p.stock });
                                         }}
                                     >
                                         <Image src={cartItems.some((item: any) => item.id === p.id) ? "/shop/icon/blackcart.svg" : "/shop/icon/blackcart.svg"} alt="" width={18} height={18} style={{ opacity: 0.4 }} />
@@ -1815,7 +1833,6 @@ const ShopPage = () => {
                                                     return;
                                                 }
                                                 if (heroProductInCart) {
-                                                    toast.success("Item already in cart!");
                                                     router.push('/shop/cart');
                                                     return;
                                                 }
@@ -1884,7 +1901,7 @@ const ShopPage = () => {
                                 relatedProducts={[
                                     ...relatedPool.filter(p => p.id !== selectedProduct.id && (p.category === selectedProduct.category || p.type === 'tshirt')),
                                     ...relatedPool.filter(p => p.id !== selectedProduct.id && p.category !== selectedProduct.category && p.type !== 'tshirt')
-                                ].slice(0, 3)}
+                                ].slice(0, 10)}
                                 onBack={() => setSelectedProduct(null)}
                                 onSelect={(p: any) => {
                                     setSelectedProduct(p);
@@ -1897,7 +1914,7 @@ const ShopPage = () => {
                                 relatedProducts={[
                                     ...relatedPool.filter(p => p.id !== selectedProduct.id && p.category === selectedProduct.category),
                                     ...relatedPool.filter(p => p.id !== selectedProduct.id && p.category !== selectedProduct.category)
-                                ].slice(0, 3)}
+                                ].slice(0, 10)}
                                 onBack={() => setSelectedProduct(null)}
                                 onSelect={(p: any) => {
                                     setSelectedProduct(p);

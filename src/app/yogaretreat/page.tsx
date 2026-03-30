@@ -298,11 +298,18 @@ const YogaRetreatPage = () => {
     const [activeSpecialIndex, setActiveSpecialIndex] = useState(0);
     const [isSpecialExpanded, setIsSpecialExpanded] = useState(false);
 
-    // API Retreats State
+    const [isMobile, setIsMobile] = useState(false);
     const [retreats, setRetreats] = useState<Retreat[]>([]);
     const [retreatsLoading, setRetreatsLoading] = useState(true);
     const [retreatsError, setRetreatsError] = useState<string | null>(null);
     const router = useRouter();
+
+    useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     const handleScroll = () => {
         if (gridRef.current) {

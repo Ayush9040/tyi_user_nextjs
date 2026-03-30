@@ -1,0 +1,274 @@
+.certificationSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 80px;
+  gap: 24px;
+  width: 100%;
+  /* max-width: 1440px; */
+  min-height: 562px;
+  background: #FFEAD7;
+  /* margin: 0 auto; */
+  box-sizing: border-box;
+
+  @media (max-width: 1100px) {
+    padding: 40px 32px;
+  }
+}
+
+.certContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 32px;
+  width: 100%;
+  max-width: 1280px;
+  height: auto;
+}
+
+.certHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 16px;
+  width: 100%;
+  max-width: 1280px;
+  text-align: center;
+}
+
+.certTitle {
+  width: 100%;
+  max-width: 1280px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: -0.01em;
+  color: #1D2026;
+  margin: 0;
+}
+
+.certSubtitle {
+  width: 100%;
+  max-width: 1280px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #262626;
+  margin: 0;
+}
+
+.certMainArea {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 32px;
+  width: 100%;
+  max-width: 1280px;
+}
+
+.certMainImageWrapper {
+  width: 478px;
+  height: 369px;
+  position: relative;
+  filter: drop-shadow(0px 0px 30px rgba(0, 0, 0, 0.25));
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.certMainImage {
+  object-fit: contain;
+}
+
+/* Desktop Logos Section - Maintained */
+.certLogosSectionDesktop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 22px;
+  flex: 1;
+  width: 100%;
+  max-width: 770px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.certLogosScrollContainer {
+  width: 100%;
+  overflow: visible;
+}
+
+.certLogosRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 0px;
+  gap: 43px;
+  width: 100%;
+}
+
+.certLogoWrapper {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.certLogo {
+  object-fit: contain;
+}
+
+.paginationDots {
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 0px;
+  gap: 4px;
+  height: 10px;
+  margin-top: 10px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #BEBEBE;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.activeDot {
+  width: 10px;
+  height: 10px;
+  background: #F54900;
+}
+
+/* ==================== MOBILE (High Fidelity Figma Spec) ==================== */
+.certLogosSectionMobile {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    gap: 32px; // Frame 2147225260 gap
+  }
+}
+
+.certLogosGridMobile {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 23px; // 32px row, 23px col gap as per spec
+  width: 100%;
+  max-width: 343px;
+
+  @media (max-width:375px) {
+    gap: 20px 12px;
+  }
+}
+
+.certLogoWrapperMobile {
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+
+  @media (max-width: 375px) {
+    width: 135px;
+    height: 135px;
+  }
+}
+
+.certLogoInnerMobile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .certificationSection {
+    padding: 30px 16px; 
+    min-height: 868px; // as per Frame 2147225382
+    background: #FFEAD7;
+  }
+
+  .certContainer {
+    gap: 24px;
+  }
+
+  .certTitle {
+    font-size: 24px;
+    line-height: 31px;
+    height: 63px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .certSubtitle {
+    font-size: 18px;
+    line-height: 24px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .certMainArea {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .certMainImageWrapper {
+    width: 343px; 
+    height: 265px;
+    border-radius: 12px;
+    filter: drop-shadow(0px 0px 30px rgba(0, 0, 0, 0.25));
+  }
+}
+
+/* Tablet Overrides */
+@media (max-width: 1280px) and (min-width: 769px) {
+  .certificationSection {
+    padding: 40px 32px;
+  }
+  .certMainArea {
+    gap: 24px;
+  }
+  .certMainImageWrapper {
+    width: 400px;
+    height: 310px;
+  }
+  .certLogosRow {
+    gap: 20px;
+  }
+  .certLogoWrapper {
+    width: 120px;
+    height: 120px;
+  }
+}
+

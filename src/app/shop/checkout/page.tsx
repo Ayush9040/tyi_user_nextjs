@@ -33,7 +33,10 @@ const CheckoutPage = () => {
         clearCart, 
         grandTotal,
         shippingAmount,
-        isSyncing 
+        isSyncing,
+        setPhoneNumber,
+        phoneNumber,
+        formatPrice
     } = useCart();
     const router = useRouter();
 
@@ -100,6 +103,10 @@ const CheckoutPage = () => {
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setBilling(prev => ({ ...prev, [name]: value }));
+        
+        if (name === 'phone') {
+            setPhoneNumber(value);
+        }
     };
 
     // Ensure Razorpay script is in DOM if not already there 
@@ -179,7 +186,7 @@ const CheckoutPage = () => {
             const options = {
                 key: 'rzp_test_hWMewRlYQKgJIk',
                 amount: amountInPaise,
-                currency: 'INR',
+                currency: grandTotal > 0 ? (phoneNumber.startsWith('+') && !phoneNumber.startsWith('+91') ? 'USD' : 'INR') : 'INR',
                 name: 'The Yoga Institute',
                 description: 'Shop Order Purchase',
                 image: '/assets/header/logo.svg',
@@ -265,15 +272,15 @@ const CheckoutPage = () => {
                                     <h3>Order Summary</h3>
                                     <div className={styles.successSummaryRow}>
                                         <span>Subtotal:</span>
-                                        <span>₹{subtotal.toFixed(2)}</span>
+                                        <span>{formatPrice(subtotal)}</span>
                                     </div>
                                     <div className={styles.successSummaryRow}>
                                         <span>Shipping:</span>
-                                        <span>{shippingAmount === 0 ? 'Free' : `₹${shippingAmount.toFixed(2)}`}</span>
+                                        <span>{shippingAmount === 0 ? 'Free' : formatPrice(shippingAmount)}</span>
                                     </div>
                                     <div className={`${styles.successSummaryRow} ${styles.successTotal}`}>
                                         <span>Total:</span>
-                                        <span>₹{grandTotal.toFixed(2)}</span>
+                                        <span>{formatPrice(grandTotal)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -457,7 +464,7 @@ const CheckoutPage = () => {
                                                     </h3>
                                                     <span className={styles.itemQty}>x{item.quantity}</span>
                                                     <span className={styles.itemPrice}>
-                                                        ₹{(price * item.quantity).toFixed(2)}
+                                                        {formatPrice(price * item.quantity)}
                                                     </span>
                                                 </div>
                                                 <button
@@ -480,17 +487,17 @@ const CheckoutPage = () => {
                                 <div className={styles.costsTable}>
                                     <div className={styles.costRow}>
                                         <span className={styles.costLabel}>Subtotal:</span>
-                                        <span className={styles.costValue}>₹{cartTotal.toFixed(2)}</span>
+                                        <span className={styles.costValue}>{formatPrice(cartTotal)}</span>
                                     </div>
                                     <div className={`${styles.costRow} ${styles.shippingRow}`}>
                                         <span className={styles.costLabel}>Shipping:</span>
                                         <span className={styles.costValue}>
-                                            {shippingAmount === 0 ? 'Free' : `₹${shippingAmount.toFixed(2)}`}
+                                            {shippingAmount === 0 ? 'Free' : formatPrice(shippingAmount)}
                                         </span>
                                     </div>
                                     <div className={styles.totalRow}>
                                         <span className={styles.totalLabel}>Total:</span>
-                                        <span className={styles.totalValue}>₹{grandTotal.toFixed(2)}</span>
+                                        <span className={styles.totalValue}>{formatPrice(grandTotal)}</span>
                                     </div>
                                 </div>
 

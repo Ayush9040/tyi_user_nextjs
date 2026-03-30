@@ -9,6 +9,7 @@ import Link from 'next/link'
 import styles from './styles.module.scss'
 import { useState, useRef, useEffect } from 'react'
 import { useParams } from 'next/navigation'
+import Certification from './components/Certification'
 
 interface CourseSection {
     type: number
@@ -61,7 +62,189 @@ interface CourseData {
     duration?: string
 }
 
-const TESTIMONIAL_CHAR_LIMIT = 150
+const truncateAtWorthIt = (text: string) => {
+    if (!text) return { truncatedText: "", hasMore: false };
+    const cutOff = "worth it.";
+    const cutOffLower = cutOff.toLowerCase();
+    const textLower = text.toLowerCase();
+    const index = textLower.indexOf(cutOffLower);
+    
+    if (index !== -1) {
+        const truncated = text.substring(0, index + cutOff.length);
+        // Compare trimmed lengths to avoid whitespace issues
+        const hasMoreContent = text.trim().length > truncated.trim().length + 5; 
+        return {
+            truncatedText: truncated,
+            hasMore: hasMoreContent
+        };
+    }
+    
+    // Fallback if "worth it." is not found (approx character limit for 3 lines)
+    if (text.length > 222) {
+        return {
+            truncatedText: text.substring(0, 219) + "...",
+            hasMore: true
+        };
+    }
+    
+    return {
+        truncatedText: text,
+        hasMore: false
+    };
+};
+
+const testimonialsData = [
+    {
+        id: 1,
+        name: "Malavika Krishnamurthy",
+        image: "/course-detail/icons/testimonial.svg",
+        mobileImage: "/course-detail/icons/testimonial.svg",
+        text: "Being part of The Yoga Institute has been a true privilege. From a 7-day health camp to advanced teacher training, every program deepened my practice. Traveling from Hyderabad to Mumbai was always worth it.",
+        mobileText: "It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn't end there until I underwent a 3 Months Advanced Teachers' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute is truly transformative.",
+        fullText: "Being part of The Yoga Institute has been a true privilege. From a 7-day health camp to advanced teacher training, every program deepened my practice. Traveling from Hyderabad to Mumbai was always worth it."
+    },
+    {
+        id: 2,
+        name: "Malavika Krishnamurthy",
+        image: "/course-detail/icons/testimonial.svg",
+        mobileImage: "/course-detail/icons/testimonial.svg",
+        text: "Being part of The Yoga Institute has been a true privilege. From a 7-day health camp to advanced teacher training, every program deepened my practice. Traveling from Hyderabad to Mumbai was always worth it.",
+        mobileText: "It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn't end there until I underwent a 3 Months Advanced Teachers' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute is truly transformative.",
+        fullText: "Being part of The Yoga Institute has been a true privilege. From a 7-day health camp to advanced teacher training, every program deepened my practice. Traveling from Hyderabad to Mumbai was always worth it."
+    },
+    {
+        id: 3,
+        name: "Malavika Krishnamurthy",
+        image: "/course-detail/icons/testimonial.svg",
+        mobileImage: "/course-detail/icons/testimonial.svg",
+        text: "My TTC journey at The Yoga Institute led me to the Yoga Therapy Course, and continuing with it felt less like a decision and more like something that was always meant to be...",
+        mobileText: "It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn't end there until I underwent a 3 Months Advanced Teachers' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute is truly transformative.",
+        fullText: "My TTC journey at The Yoga Institute led me to the Yoga Therapy Course, and continuing with it felt less like a decision and more like something that was always meant to be.\n\nNot only were the course and guest lectures beautifully designed, there was something deeply impactful in the way Taruna ma'am taught and shared real cases. She instilled the wisdom of acknowledging “it is what it is,” while continuing to shape an action plan, with the belief that everything can be managed. It’s amazing how the repetition of these teachings throughout the program, in different ways and moments, has settled as a strong base within me. These core reminders worked like magic, becoming the foundation of everything I do—especially in Ahara, where awareness and mindfulness came together naturally."
+    }
+];
+
+const videoTestimonialsData = [
+    {
+        name: "Malavika Krishnamurthy",
+        text: "Being part of The Yoga Institute has been a true privilege. Traveling from Hyderabad to Mumbai was always worth it.",
+        image: "/course-detail/malavika1.webp"
+    },
+    {
+        name: "Malavika Krishnamurthy",
+        text: "Being part of The Yoga Institute has been a true privilege. Traveling from Hyderabad to Mumbai was always worth it.",
+        image: "/course-detail/malavika2.webp"
+    },
+    {
+        name: "Malavika Krishnamurthy",
+        text: "Being part of The Yoga Institute has been a true privilege. Traveling from Hyderabad to Mumbai was always worth it.",
+        image: "/course-detail/malavika1.webp"
+    },
+    {
+        name: "Malavika Krishnamurthy",
+        text: "Being part of The Yoga Institute has been a true privilege. Traveling from Hyderabad to Mumbai was always worth it.",
+        image: "/course-detail/malavika2.webp"
+    }
+];
+
+const TestimonialCard = ({ testimonial, isActive, isPrev, isNext, onClick, isExpanded, onToggle }: any) => {
+    const cardClasses = [styles.testimonialCard];
+    if (isActive) cardClasses.push(styles.active);
+    if (isPrev) cardClasses.push(styles.prev);
+    if (isNext) cardClasses.push(styles.next);
+    if (isExpanded) cardClasses.push(styles.expanded);
+
+    const fullContent = testimonial.fullText || testimonial.text || "";
+    const { truncatedText, hasMore } = truncateAtWorthIt(fullContent);
+    const { truncatedText: mobileTruncated, hasMore: mobileHasMore } = truncateAtWorthIt(testimonial.mobileText || fullContent);
+
+    return (
+        <div 
+            className={cardClasses.join(' ')} 
+            onClick={onClick}
+        >
+            <div className={styles.imageContainer}>
+                <Image 
+                    src={testimonial.image} 
+                    alt={testimonial.name} 
+                    width={127} 
+                    height={127} 
+                    className={`${styles.profileImage} ${styles.desktopOnly}`}
+                    unoptimized
+                />
+                <Image 
+                    src={testimonial.mobileImage || testimonial.image} 
+                    alt={testimonial.name} 
+                    width={100} 
+                    height={100} 
+                    className={`${styles.profileImage} ${styles.mobileOnly}`}
+                    unoptimized
+                />
+            </div>
+            <div className={styles.cardContent}>
+                <h3 className={styles.name}>{testimonial.name}</h3>
+                <div className={styles.textContainer}>
+                    <p className={`${styles.text} ${isExpanded ? styles.isExpanded : ''}`}>
+                        <span className={styles.desktopText}>
+                            {isExpanded ? fullContent : truncatedText}
+                            {hasMore && !isExpanded && (
+                                <span 
+                                    className={styles.readMore}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        e.preventDefault();
+                                        onToggle(testimonial.id, e);
+                                    }}
+                                >
+                                    ... Read more
+                                </span>
+                            )}
+                            {isExpanded && (
+                                <span 
+                                    className={styles.readMore}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        e.preventDefault();
+                                        onToggle(testimonial.id, e);
+                                    }}
+                                >
+                                    &nbsp;Show less
+                                </span>
+                            )}
+                        </span>
+                        <span className={styles.mobileText}>
+                            {isExpanded ? (testimonial.mobileText || fullContent) : mobileTruncated}
+                            {mobileHasMore && !isExpanded && (
+                                <span 
+                                    className={styles.readMore}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        e.preventDefault();
+                                        onToggle(testimonial.id, e);
+                                    }}
+                                >
+                                    ... Read more
+                                </span>
+                            )}
+                            {isExpanded && (
+                                <span 
+                                    className={styles.readMore}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        e.preventDefault();
+                                        onToggle(testimonial.id, e);
+                                    }}
+                                >
+                                    &nbsp;Show less
+                                </span>
+                            )}
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    );
+};
+
 
 export default function CourseDetailPage() {
     const params = useParams()
@@ -73,7 +256,7 @@ export default function CourseDetailPage() {
     const [expandedModule, setExpandedModule] = useState<number | null>(0)
     const [isCurriculumExpanded, setIsCurriculumExpanded] = useState(false)
     const [isScheduleExpanded, setIsScheduleExpanded] = useState(false)
-    const [testimonialPage, setTestimonialPage] = useState(1)
+    const [testimonialPage, setTestimonialPage] = useState(Math.floor(testimonialsData.length / 2))
     const [expandedTestimonials, setExpandedTestimonials] = useState<Set<number>>(new Set())
 
     const toggleTestimonial = (index: number) => {
@@ -94,22 +277,54 @@ export default function CourseDetailPage() {
     const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null)
     const [showUpcomingDatesModal, setShowUpcomingDatesModal] = useState(false)
     const [selectedDateOption, setSelectedDateOption] = useState(0)
-    const [selectedMentor, setSelectedMentor] = useState(0)
     const [selectedCertificate, setSelectedCertificate] = useState(0)
+    const [selectedProgramCard, setSelectedProgramCard] = useState(0)
     const [isMobileUniqueOfferings, setIsMobileUniqueOfferings] = useState(false)
     const [isMobile, setIsMobile] = useState(false)
     const [uniqueOfferingsActiveIndex, setUniqueOfferingsActiveIndex] = useState(0)
     const [journeyActiveIndex, setJourneyActiveIndex] = useState(0)
     const [summaryActiveIndex, setSummaryActiveIndex] = useState(0)
     const [facilitiesActiveIndex, setFacilitiesActiveIndex] = useState(0)
-    const [mentorsActiveIndex, setMentorsActiveIndex] = useState(0)
     const uniqueOfferingsScrollRef = useRef<HTMLDivElement | null>(null)
     const summaryScrollRef = useRef<HTMLDivElement | null>(null)
     const journeyScrollRef = useRef<HTMLDivElement | null>(null)
     const facilitiesScrollRef = useRef<HTMLDivElement | null>(null)
-    const mentorsScrollRef = useRef<HTMLDivElement | null>(null)
     const testimonialsScrollRef = useRef<HTMLDivElement | null>(null)
-    const uniqueOfferingsCardRefs = useRef<HTMLDivElement[]>([])
+    const videoTestimonialsScrollRef = useRef<HTMLDivElement | null>(null)
+    const [videoTestimonialPage, setVideoTestimonialPage] = useState(0)
+    const [selectedTestimonial, setSelectedTestimonial] = useState<any>(null)
+    const [isPaused, setIsPaused] = useState(false)
+    const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+    const isProgrammaticScrollRef = useRef(false)
+    const animationRef = useRef<number | null>(null)
+
+
+
+
+
+    const handleDotClick = (index: number) => {
+        if (!testimonialsScrollRef.current) return;
+
+        isProgrammaticScrollRef.current = true;
+        testimonialsScrollRef.current.style.scrollSnapType = 'none';
+
+        setTestimonialPage(index);
+
+        requestAnimationFrame(() => {
+            const container = testimonialsScrollRef.current;
+            if (!container) return;
+            const cards = container.children;
+            const targetCard = cards[index] as HTMLElement;
+            if (!targetCard) return;
+
+            const containerWidth = container.clientWidth;
+            const cardWidth = targetCard.offsetWidth;
+            const cardLeft = targetCard.offsetLeft;
+            const targetScroll = cardLeft - (containerWidth - cardWidth) / 2;
+
+            smoothScrollTo(container, targetScroll, 600);
+        });
+    };
 
     useEffect(() => {
         const fetchCourse = async () => {
@@ -129,25 +344,124 @@ export default function CourseDetailPage() {
         if (slug) fetchCourse()
     }, [slug])
 
-    const getSection = (type: number) => courseData?.sections?.find((s: CourseSection) => s.type === type)
+    const getSection = (type: number) => courseData?.sections?.find((s: CourseSection) => s.type == type)
+
+    // Data parsing for sections - moved up so they are available in swipe/scroll handlers
+    const uniqueOfferingsSection = getSection(CourseSectionType.UNIQUE_OFFERINGS)
+    const designOfferings = [
+        {
+            title: "Direct Guidance from the Source",
+            description: "You will have an opportunity to directly interact with our Guru Dr. Hansaji Yogendra.",
+            image: `/course-detail/offerings1.webp`
+        },
+        {
+            title: "Expert-Led Training",
+            description: "Develop clarity, focus, and emotional balance through guided meditation.",
+            image: `/course-detail/offerings2.webp`
+        },
+        {
+            title: "Masters-Led Training",
+            description: "Learn conscious breathing techniques to enhance energy and awareness.",
+            image: `/course-detail/offerings3.webp`
+        }
+    ];
+
+    // Always use the designOfferings data for title, description, and image
+    const uniqueOfferings = designOfferings;
+
+    const faqSection = getSection(CourseSectionType.FAQ)
+    const faqData = faqSection?.questions || []
+
+    const curriculumSection = getSection(CourseSectionType.COURSE_CURRICULUM)
+    const curriculumModules = curriculumSection?.chapters?.map((chapter: any, index: number) => ({
+        id: index,
+        title: chapter.title,
+        subtitle: (typeof chapter.desc === 'string' ? chapter.desc.replace(/<[^>]*>?/gm, '') : '') || '',
+        meta: chapter.durationText || `Module ${index + 1} - 2 Hours to Complete`,
+        content: chapter.subChapters?.map((sub: any) => ({
+            icon: (sub as any).icon || '/icons/bhavas-of-buddhi.svg',
+            title: (sub as any).title,
+            description: (typeof (sub as any).desc === 'string' ? (sub as any).desc.replace(/<[^>]*>?/gm, '') : '') || ''
+        }))
+    })) || []
+
+    const certificationsSection = getSection(CourseSectionType.CERTIFICATE)
+    const certificates = certificationsSection?.certificates?.map((c: any) => ({
+        title: c.name,
+        image: c.imageURL,
+        benefits: c.points?.map((p: any) => `${p.title} - ${p.desc}`),
+        logo: c.secondaryImage || c.imageURL,
+        agency: c.agency || ''
+    })) || []
+
+    const benefitsSection = getSection(CourseSectionType.BENEFITS)
+    const benefits = benefitsSection?.cards?.map((card: any, index: number) => ({
+        title: card.title,
+        description: (typeof card.desc === 'string' ? card.desc.replace(/&nbsp;|<[^>]*>?/gm, ' ') : '') || '',
+        icon: card.icon || '/icons/bhavas-of-buddhi.svg',
+        image: card.imageURL || card.image || `/course-detail/journey${(index % 3) + 1}.webp`
+    })) || []
+
+    const journeySection = getSection(CourseSectionType.JOURNEY)
+    const designJourneyCards = [
+        {
+            title: "Teach With Confidence",
+            description: "Safely guide asana, pranayama, and meditation for every student.",
+            image: `/course-detail/journey1.webp`
+        },
+        {
+            title: "Deepen Your Practice",
+            description: "Build a daily sadhana rooted in yoga, kriyas, and mindful living.",
+            image: `/course-detail/journey2.webp`
+        },
+        {
+            title: "Continue Your Journey",
+            description: "Build a daily sadhana rooted in yoga, kriyas, and mindful living.",
+            image: `/course-detail/journey3.webp`
+        }
+    ];
+    // Always use the design journey cards data
+    const journeyCardsData = designJourneyCards;
+
+    const facilitiesData = [
+        {
+            title: 'Hostel',
+            description: 'Comfortable on-campus stay designed for rest, discipline, and focused learning.',
+            image: '/course-detail/hostel.webp'
+        },
+        {
+            title: 'Library',
+            description: 'A quiet, curated library supporting deep study, reflection, and lifelong learning.',
+            image: '/course-detail/library.webp'
+        },
+        {
+            title: 'Yogic Halls',
+            description: 'Dedicated yogic halls designed for silent, disciplined, and mindful practice.',
+            image: '/course-detail/yogic_hall.webp'
+        },
+        {
+            title: 'Rooftop Space',
+            description: 'A serene rooftop space connecting practice with nature, light, and stillness.',
+            image: '/course-detail/rooftop_space.webp'
+        }
+    ]
+
 
     const tabs = React.useMemo(() => {
         if (!courseData?.sections) return []
+
         const availableTabs: string[] = []
-        courseData.sections.forEach(section => {
-            switch (section.type) {
-                case CourseSectionType.OVERVIEW: availableTabs.push('Overview'); break
-                case CourseSectionType.UNIQUE_OFFERINGS: availableTabs.push('Unique Offerings'); break
-                case CourseSectionType.COURSE_CURRICULUM: availableTabs.push('Curriculum'); break
-                case CourseSectionType.CERTIFICATE: availableTabs.push('Certificate'); break
-                case CourseSectionType.REFUND_POLICY: availableTabs.push('Refund Policy'); break
-                default: break
-            }
-        })
-        // Fallback check for refund policy by title if type not explicitly 10
-        if (!availableTabs.includes('Refund Policy') && courseData.sections.some(s => s.title?.toLowerCase().includes('refund'))) {
-            availableTabs.push('Refund Policy')
-        }
+        const sections = courseData.sections
+
+        // Check for sections in preferred order
+        if (sections.some(s => s.type == CourseSectionType.OVERVIEW)) availableTabs.push('Overview')
+        if (sections.some(s => s.type == CourseSectionType.UNIQUE_OFFERINGS)) availableTabs.push('Unique Offerings')
+        if (sections.some(s => s.type == CourseSectionType.COURSE_CURRICULUM)) availableTabs.push('Curriculum')
+        if (sections.some(s => s.type == CourseSectionType.CERTIFICATE)) availableTabs.push('Certification')
+        
+        // Refund Policy - always show
+        availableTabs.push('Refund Policy')
+
         return availableTabs
     }, [courseData?.sections])
 
@@ -168,7 +482,7 @@ export default function CourseDetailPage() {
             'Overview': 'overview',
             'Unique Offerings': 'unique-offerings',
             'Curriculum': 'curriculum',
-            'Certificate': 'certification',
+            'Certification': 'certification',
             'Refund Policy': 'refund-policy'
         }
 
@@ -210,7 +524,7 @@ export default function CourseDetailPage() {
                         'overview': 'Overview',
                         'unique-offerings': 'Unique Offerings',
                         'curriculum': 'Curriculum',
-                        'certification': 'Certificate',
+                        'certification': 'Certification',
                         'refund-policy': 'Refund Policy'
                     }
 
@@ -281,19 +595,23 @@ export default function CourseDetailPage() {
         const isRightSwipe = distance < -minSwipeDistance
 
         if (activeSwipeSection === 'testimonials') {
-            if (isLeftSwipe && testimonialPage < testimonialsData.length - 1) {
-                setTestimonialPage(testimonialPage + 1)
-            }
             if (isRightSwipe && testimonialPage > 0) {
-                setTestimonialPage(testimonialPage - 1)
+                handleDotClick(testimonialPage - 1)
+            } else if (isLeftSwipe && testimonialPage < testimonialsData.length - 1) {
+                handleDotClick(testimonialPage + 1)
             }
-        } else if (activeSwipeSection === 'mentors') {
-            const maxMentorsPage = Math.ceil((mentors.length - 1) / 2) - 1
-            if (isLeftSwipe && mentorsActiveIndex < maxMentorsPage) {
-                setMentorsActiveIndex(mentorsActiveIndex + 1)
-            }
-            if (isRightSwipe && mentorsActiveIndex > 0) {
-                setMentorsActiveIndex(mentorsActiveIndex - 1)
+        } else if (activeSwipeSection === 'video-testimonials') {
+            const container = videoTestimonialsScrollRef.current;
+            if (container) {
+                if (isRightSwipe && videoTestimonialPage > 0) {
+                    const next = videoTestimonialPage - 1;
+                    setVideoTestimonialPage(next);
+                    container.scrollTo({ left: next * (container.scrollWidth / videoTestimonialsData.length), behavior: 'smooth' });
+                } else if (isLeftSwipe && videoTestimonialPage < videoTestimonialsData.length - 1) {
+                    const next = videoTestimonialPage + 1;
+                    setVideoTestimonialPage(next);
+                    container.scrollTo({ left: next * (container.scrollWidth / videoTestimonialsData.length), behavior: 'smooth' });
+                }
             }
         } else if (activeSwipeSection === 'journey') {
             if (isLeftSwipe && journeyActiveIndex < journeyCardsData.length - 1) {
@@ -329,6 +647,17 @@ export default function CourseDetailPage() {
         setTouchEnd(null)
         setActiveSwipeSection(null)
     }
+
+    // Effect to center the middle card on mount
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            const middle = Math.floor(testimonialsData.length / 2);
+            handleDotClick(middle);
+        }, 800);
+        return () => clearTimeout(timer);
+    }, []);
+    
+    // Auto-scroll logic deleted for now to allow manual control focus
 
     const onMouseDown = (e: React.MouseEvent, section: string) => {
         setIsDragging(true)
@@ -367,21 +696,6 @@ export default function CourseDetailPage() {
             }
             if (isRightSwipe && summaryActiveIndex > 0) {
                 setSummaryActiveIndex(summaryActiveIndex - 1)
-            }
-        } else if (activeSwipeSection === 'mentors') {
-            const maxMentorsPage = Math.ceil((mentors.length - 1) / 2) - 1
-            if (isLeftSwipe && mentorsActiveIndex < maxMentorsPage) {
-                setMentorsActiveIndex(mentorsActiveIndex + 1)
-            }
-            if (isRightSwipe && mentorsActiveIndex > 0) {
-                setMentorsActiveIndex(mentorsActiveIndex - 1)
-            }
-        } else if (activeSwipeSection === 'journey') {
-            if (isLeftSwipe && journeyActiveIndex < journeyCardsData.length - 1) {
-                setJourneyActiveIndex(journeyActiveIndex + 1)
-            }
-            if (isRightSwipe && journeyActiveIndex > 0) {
-                setJourneyActiveIndex(journeyActiveIndex - 1)
             }
         } else if (activeSwipeSection === 'facilities') {
             if (isLeftSwipe && facilitiesActiveIndex < facilitiesData.length - 1) {
@@ -451,22 +765,104 @@ export default function CourseDetailPage() {
         }
     };
 
-    const handleMentorsScroll = () => {
-        if (mentorsScrollRef.current) {
-            const { scrollLeft, clientWidth } = mentorsScrollRef.current;
-            const newIndex = Math.round(scrollLeft / clientWidth);
-            if (newIndex !== mentorsActiveIndex) {
-                setMentorsActiveIndex(newIndex);
-            }
+    const handleTestimonialsScroll = () => {
+        if (isProgrammaticScrollRef.current) return;
+
+        if (scrollTimeoutRef.current) {
+            clearTimeout(scrollTimeoutRef.current);
         }
+
+        scrollTimeoutRef.current = setTimeout(() => {
+            if (testimonialsScrollRef.current) {
+                const container = testimonialsScrollRef.current;
+                const { scrollLeft, clientWidth } = container;
+                const cards = container.children;
+                if (!cards.length) return;
+
+                const trackCenter = scrollLeft + clientWidth / 2;
+                let closestIndex = 0;
+                let minDistance = Infinity;
+
+                for (let i = 0; i < cards.length; i++) {
+                    const card = cards[i] as HTMLElement;
+                    const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                    const distance = Math.abs(trackCenter - cardCenter);
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closestIndex = i;
+                    }
+                }
+
+                if (closestIndex !== testimonialPage) {
+                    setTestimonialPage(closestIndex);
+                }
+            }
+        }, 150);
     };
 
-    const handleTestimonialsScroll = () => {
-        if (testimonialsScrollRef.current) {
-            const { scrollLeft, clientWidth } = testimonialsScrollRef.current;
+    const smoothScrollTo = (container: HTMLElement, targetScroll: number, duration = 600) => {
+        if (animationRef.current) {
+            cancelAnimationFrame(animationRef.current);
+        }
+
+        const startScroll = container.scrollLeft;
+        const distance = targetScroll - startScroll;
+        
+        if (Math.abs(distance) < 1) {
+            isProgrammaticScrollRef.current = false;
+            return;
+        }
+
+        const startTime = performance.now();
+
+        const easeInOutCubic = (t: number) => {
+            return t < 0.5
+                ? 4 * t * t * t
+                : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        };
+
+        const animate = (currentTime: number) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easedProgress = easeInOutCubic(progress);
+
+            container.scrollLeft = startScroll + distance * easedProgress;
+
+            if (progress < 1) {
+                animationRef.current = requestAnimationFrame(animate);
+            } else {
+                animationRef.current = null;
+                if (testimonialsScrollRef.current) {
+                    testimonialsScrollRef.current.style.scrollSnapType = 'x mandatory';
+                }
+                setTimeout(() => {
+                    isProgrammaticScrollRef.current = false;
+                }, 200);
+            }
+        };
+
+        animationRef.current = requestAnimationFrame(animate);
+    };
+
+
+
+    useEffect(() => {
+        if (selectedTestimonial || isPaused) return;
+
+        const intervalId = setInterval(() => {
+            const nextIndex = (testimonialPage + 1) % testimonialsData.length;
+            handleDotClick(nextIndex);
+        }, 6500);
+
+        return () => clearInterval(intervalId);
+    }, [testimonialPage, selectedTestimonial, isPaused, testimonialsData.length]);
+
+    const handleVideoTestimonialsScroll = () => {
+        if (videoTestimonialsScrollRef.current) {
+            const { scrollLeft, clientWidth } = videoTestimonialsScrollRef.current;
             const newIndex = Math.round(scrollLeft / clientWidth);
-            if (newIndex !== testimonialPage) {
-                setTestimonialPage(newIndex);
+            if (newIndex !== videoTestimonialPage) {
+                setVideoTestimonialPage(newIndex);
             }
         }
     };
@@ -483,9 +879,9 @@ export default function CourseDetailPage() {
 
     useEffect(() => {
         const updateMobile = () => {
-            const width = typeof window !== 'undefined' ? window.innerWidth : 1024
-            setIsMobileUniqueOfferings(width < 768)
-            setIsMobile(width < 1024)
+            const width = typeof window !== 'undefined' ? window.innerWidth : 768
+            setIsMobileUniqueOfferings(width <= 768)
+            setIsMobile(width <= 768)
         }
         updateMobile()
         window.addEventListener('resize', updateMobile)
@@ -495,17 +891,6 @@ export default function CourseDetailPage() {
     useEffect(() => {
         // Scroll Index logic removed for uniqueOfferings as it now uses transforms
     }, [])
-
-    const uniqueOfferingsSection = getSection(CourseSectionType.UNIQUE_OFFERINGS)
-    const uniqueOfferings = uniqueOfferingsSection?.cards?.map((card: any) => ({
-        icon: card.icon || '/icons/one-on-one-guidence.svg',
-        title: card.title,
-        description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || ''
-    })) || []
-
-    const faqSection = getSection(CourseSectionType.FAQ)
-    const faqData = faqSection?.questions || []
-
     if (loading) {
         return <div className={styles.loading}>Loading course details...</div>
     }
@@ -514,108 +899,13 @@ export default function CourseDetailPage() {
         return <div className={styles.error}>Course not found.</div>
     }
 
-    const curriculumSection = getSection(CourseSectionType.COURSE_CURRICULUM)
-    const curriculumModules = curriculumSection?.chapters?.map((chapter: any, index: number) => ({
-        id: index,
-        title: chapter.title,
-        subtitle: (typeof chapter.desc === 'string' ? chapter.desc.replace(/<[^>]*>?/gm, '') : '') || '',
-        meta: chapter.durationText || `Module ${index + 1} - 2 Hours to Complete`,
-        content: chapter.subChapters?.map((sub: any) => ({
-            icon: (sub as any).icon || '/icons/bhavas-of-buddhi.svg',
-            title: (sub as any).title,
-            description: (typeof (sub as any).desc === 'string' ? (sub as any).desc.replace(/<[^>]*>?/gm, '') : '') || ''
-        }))
-    })) || []
-
-    const mentorsSection = getSection(CourseSectionType.MENTOR)
-    const mentors = mentorsSection?.mentors?.map((m: any) => ({
-        name: m.name,
-        title: m.career,
-        image: m.image,
-        description: (typeof m.desc === 'string' ? m.desc.replace(/<[^>]*>?/gm, '') : '') || ''
-    })) || []
-
-    const certificationsSection = getSection(CourseSectionType.CERTIFICATE)
-    const certificates = certificationsSection?.certificates?.map((c: any) => ({
-        title: c.name,
-        image: c.imageURL,
-        benefits: c.points?.map((p: any) => `${p.title} - ${p.desc}`),
-        logo: c.secondaryImage || c.imageURL, // Try secondaryImage for logo
-        agency: c.agency || ''
-    })) || []
-
-    // const benefitsSection = getSection(CourseSectionType.BENEFITS)
-    // const benefits = benefitsSection?.cards?.map((card: any) => ({
-    //     title: card.title,
-    //     description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || '',
-    //     icon: card.icon || '/icons/bhavas-of-buddhi.svg',
-    //     image: card.imageURL 
-
-    // })) || []
-
-
-    const benefitsSection = getSection(CourseSectionType.BENEFITS)
-    const benefits = benefitsSection?.cards?.map((card: any) => ({
-        title: card.title,
-        description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || '',
-        icon: card.icon || '/icons/bhavas-of-buddhi.svg',
-        image: card.imageURL
-
-    })) || []
-
-    console.log('debug: benefitsSection', benefitsSection)
-
-    const journeySection = getSection(CourseSectionType.JOURNEY)
-    const journeyCardsData = journeySection?.cards?.map((card: any) => ({
-        title: card.title,
-        description: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || '',
-        icon: card.icon || '/icons/bhavas-of-buddhi.svg'
-    })) || []
-
-    const facilitiesData = [
-        {
-            title: 'Hostel',
-            description: 'Comfortable on-campus stay designed for rest, discipline, and focused learning.',
-            image: '/course-detail/hostel.webp'
-        },
-        {
-            title: 'Library',
-            description: 'A quiet, curated library supporting deep study, reflection, and lifelong learning.',
-            image: '/course-detail/library.webp'
-        },
-        {
-            title: 'Yogic Halls',
-            description: 'Dedicated yogic halls designed for silent, disciplined, and mindful practice.',
-            image: '/course-detail/yogic_hall.webp'
-        },
-        {
-            title: 'Rooftop Space',
-            description: 'A serene rooftop space connecting practice with nature, light, and stillness.',
-            image: '/course-detail/rooftop_space.webp'
-        }
-    ]
-
-    const testimonialsData = [
-        {
-            name: 'Malavika Krishnamurthy',
-            text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
-            image: '/course-detail/testimonial.webp'
-        },
-        {
-            name: 'Malavika Krishnamurthy',
-            text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
-            image: '/course-detail/testimonial.webp'
-        },
-        {
-            name: 'Malavika Krishnamurthy',
-            text: 'It is a great privilege to be a part of The Yoga Institute. I was lucky enough to begin with a 7 Day Health Camp in 2014 then 1 month TTC & 21 days health camp. My quest to better myself didn\'t end there until I underwent a 3 Months Advanced Teachers\' Training Course. For all the above programmes, I have travelled from Hyderabad to Mumbai. The serenity at the Institute II the above programmes...',
-            image: '/course-detail/testimonial.webp'
-        }
-    ]
-
     const programDetails = getSection(CourseSectionType.OVERVIEW)
     const mainBanner = courseData.bannerImages?.[0] || '/course-detail/hero_section.webp'
-    const nextBatchDate = courseData.startDates?.[0] || 'TBA'
+    const rawNextBatchDate = courseData.startDates?.[0] || 'TBA'
+    // Format date to match img1 feel (concise, if it's a range just show the start)
+    const nextBatchDate = rawNextBatchDate.includes(' to ') 
+        ? rawNextBatchDate.split(' to ')[0] 
+        : rawNextBatchDate
     const minFees = courseData.fees?.[0]?.amount || '0'
     const teachingMethod = courseData.fees?.[0]?.mode || 'Offline'
     const mainLanguage = courseData.languages?.[0] || 'English'
@@ -639,7 +929,10 @@ export default function CourseDetailPage() {
         schedule: (typeof card.desc === 'string' ? card.desc.replace(/<[^>]*>?/gm, '') : '') || ''
     })) || []
 
-    const refundPolicySection = courseData.sections?.find(s => s.type === CourseSectionType.REFUND_POLICY || s.title?.toLowerCase().includes('refund'))
+    const refundPolicySection = courseData?.sections?.find(s => 
+        s.type == CourseSectionType.REFUND_POLICY || 
+        (s.title && /refund/i.test(s.title))
+    )
 
     // Split schedule data into two roughly equal columns
     const splitIndex = Math.ceil(scheduleData.length / 2)
@@ -676,6 +969,7 @@ export default function CourseDetailPage() {
                                 {/* Next Batch Information */}
                                 <div className={styles.nextBatchMobile}>
                                     <span className={styles.nextBatchTextMobile}>Next Batch: {nextBatchDate}</span>
+                                    <div className={styles.separatorMobile}></div>
                                     <button
                                         className={styles.viewAllLinkMobile}
                                         onClick={() => setShowUpcomingDatesModal(true)}
@@ -790,10 +1084,96 @@ export default function CourseDetailPage() {
                                 {programDetails && (
                                     <div id="overview" className={styles.programDetailsMobile}>
                                         <h2 className={styles.programDetailsTitleMobile}>{programDetails?.title || 'Program Details'}</h2>
-                                        <div
-                                            className={styles.programDescriptionMobile}
-                                            dangerouslySetInnerHTML={{ __html: programDetails?.desc || '' }}
-                                        />
+                                        
+                                        <div className={styles.programCardsGrid}>
+                                            {/* Card 1: Experienced Instructors */}
+                                            <div 
+                                                className={`${styles.programCard} ${selectedProgramCard === 0 ? styles.highlighted : ''}`}
+                                                onClick={() => setSelectedProgramCard(0)}
+                                            >
+                                                <div className={styles.programCardHeader}>
+                                                    <div className={styles.programCardIconWrapper}>
+                                                        <Image 
+                                                            src="/course-detail/icons/experienced.svg" 
+                                                            alt="" 
+                                                            width={12} 
+                                                            height={12} 
+                                                            className={styles.programCardIconImg}
+                                                        />
+                                                    </div>
+                                                    <h3 className={styles.programCardTitle}>Experienced Instructors</h3>
+                                                </div>
+                                                <p className={styles.programCardDescription}>
+                                                    Every class is guided by certified teachers, helping you master alignment, and flow confidently.
+                                                </p>
+                                            </div>
+
+                                            {/* Card 2: Flexible learning Options */}
+                                            <div 
+                                                className={`${styles.programCard} ${selectedProgramCard === 1 ? styles.highlighted : ''}`}
+                                                onClick={() => setSelectedProgramCard(1)}
+                                            >
+                                                <div className={styles.programCardHeader}>
+                                                    <div className={styles.programCardIconWrapper}>
+                                                        <Image 
+                                                            src="/course-detail/icons/flexible.svg" 
+                                                            alt="" 
+                                                            width={12} 
+                                                            height={12} 
+                                                            className={styles.programCardIconImg}
+                                                        />
+                                                    </div>
+                                                    <h3 className={styles.programCardTitle}>Flexible learning Options</h3>
+                                                </div>
+                                                <p className={styles.programCardDescription}>
+                                                    Choose between online and on-campus formats to suit your personal schedule.
+                                                </p>
+                                            </div>
+
+                                            {/* Card 3: Recognized Certification */}
+                                            <div 
+                                                className={`${styles.programCard} ${selectedProgramCard === 2 ? styles.highlighted : ''}`}
+                                                onClick={() => setSelectedProgramCard(2)}
+                                            >
+                                                <div className={styles.programCardHeader}>
+                                                    <div className={styles.programCardIconWrapper}>
+                                                        <Image 
+                                                            src="/course-detail/icons/recognized.svg" 
+                                                            alt="" 
+                                                            width={12} 
+                                                            height={12} 
+                                                            className={styles.programCardIconImg}
+                                                        />
+                                                    </div>
+                                                    <h3 className={styles.programCardTitle}>Recognized Certification</h3>
+                                                </div>
+                                                <p className={styles.programCardDescription}>
+                                                    Earn a globally valid certification accredited by several international yoga bodies.
+                                                </p>
+                                            </div>
+
+                                            {/* Card 4: Comfortable Stay */}
+                                            <div 
+                                                className={`${styles.programCard} ${selectedProgramCard === 3 ? styles.highlighted : ''}`}
+                                                onClick={() => setSelectedProgramCard(3)}
+                                            >
+                                                <div className={styles.programCardHeader}>
+                                                    <div className={styles.programCardIconWrapper}>
+                                                        <Image 
+                                                            src="/course-detail/icons/comfortable.svg" 
+                                                            alt="" 
+                                                            width={12} 
+                                                            height={12} 
+                                                            className={styles.programCardIconImg}
+                                                        />
+                                                    </div>
+                                                    <h3 className={styles.programCardTitle}>Comfortable Stay</h3>
+                                                </div>
+                                                <p className={styles.programCardDescription}>
+                                                    Experience a disciplined, serene, and restorative stay at our Mumbai campus.
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
                                 )}
 
@@ -947,28 +1327,126 @@ export default function CourseDetailPage() {
                                             </div>
                                         </div>
 
-                                        {/* Navigation Tabs */}
-                                        <div className={styles.tabsContainer}>
-                                            {tabs.map((tab: string) => (
-                                                <button
-                                                    key={tab}
-                                                    className={`${styles.tab} ${activeTab === tab ? styles.activeTab : ''}`}
-                                                    onClick={() => handleTabClick(tab)}
-                                                >
-                                                    {tab}
-                                                </button>
-                                            ))}
-                                        </div>
-
-                                        {programDetails && (
-                                            <div id="overview" className={styles.programDetails}>
-                                                <h2 className={styles.programDetailsTitle}>{programDetails?.title || 'Program Details'}</h2>
-                                                <div
-                                                    className={styles.programDescription}
-                                                    dangerouslySetInnerHTML={{ __html: programDetails?.desc || '' }}
-                                                />
+                                        {/* Tabs and Details Group */}
+                                        <div className={styles.tabsAndDetailsGroup}>
+                                            {/* Navigation Tabs */}
+                                            <div className={styles.tabsContainer}>
+                                                {tabs.map((tab: string) => (
+                                                    <button
+                                                        key={tab}
+                                                        className={`${styles.tab} ${activeTab === tab ? styles.activeTab : ''}`}
+                                                        onClick={() => handleTabClick(tab)}
+                                                    >
+                                                        {tab}
+                                                    </button>
+                                                ))}
                                             </div>
-                                        )}
+
+                                            {programDetails && (
+                                                <div id="overview" className={styles.programDetails}>
+                                                    <h2 className={styles.programDetailsTitle}>{programDetails?.title || 'Program Details'}</h2>
+                                                    
+                                                    {/* Program detail description could go here if needed, but per img2 we show cards */}
+                                                    <div className={styles.programCardsGrid}>
+                                                        {/* Card 1: Experienced Instructors */}
+                                                        <div 
+                                                            className={`${styles.programCard} ${selectedProgramCard === 0 ? styles.highlighted : ''}`}
+                                                            onClick={() => setSelectedProgramCard(0)}
+                                                        >
+                                                            <div className={styles.programCardHeader}>
+                                                                <div className={styles.programCardIconWrapper}>
+                                                                    <Image 
+                                                                        src="/course-detail/icons/experienced.svg" 
+                                                                        alt="" 
+                                                                        width={18} 
+                                                                        height={18} 
+                                                                        className={styles.programCardIconImg}
+                                                                    />
+                                                                </div>
+                                                                <h3 className={styles.programCardTitle}>Experienced Instructors</h3>
+                                                            </div>
+                                                            <p className={styles.programCardDescription}>
+                                                                Every class is guided by certified teachers, helping you master alignment, and flow confidently.
+                                                            </p>
+                                                        </div>
+
+                                                        {/* Card 2: Flexible learning Options */}
+                                                        <div 
+                                                            className={`${styles.programCard} ${selectedProgramCard === 1 ? styles.highlighted : ''}`}
+                                                            onClick={() => setSelectedProgramCard(1)}
+                                                        >
+                                                            <div className={styles.programCardHeader}>
+                                                                <div className={styles.programCardIconWrapper}>
+                                                                    <Image 
+                                                                        src="/course-detail/icons/flexible.svg" 
+                                                                        alt="" 
+                                                                        width={18} 
+                                                                        height={18} 
+                                                                        className={styles.programCardIconImg}
+                                                                    />
+                                                                </div>
+                                                                <h3 className={styles.programCardTitle}>Flexible learning Options</h3>
+                                                            </div>
+                                                            <p className={styles.programCardDescription}>
+                                                                Every class is guided by certified teachers, helping you master alignment, and flow confidently.
+                                                            </p>
+                                                        </div>
+
+                                                        {/* Card 3: Recognized Certification */}
+                                                        <div 
+                                                            className={`${styles.programCard} ${selectedProgramCard === 2 ? styles.highlighted : ''}`}
+                                                            onClick={() => setSelectedProgramCard(2)}
+                                                        >
+                                                            <div className={styles.programCardHeader}>
+                                                                <div className={styles.programCardIconWrapper}>
+                                                                    <Image 
+                                                                        src="/course-detail/icons/recognized.svg" 
+                                                                        alt="" 
+                                                                        width={18} 
+                                                                        height={18} 
+                                                                        className={styles.programCardIconImg}
+                                                                    />
+                                                                </div>
+                                                                <h3 className={styles.programCardTitle}>Recognized Certification</h3>
+                                                            </div>
+                                                            <p className={styles.programCardDescription}>
+                                                                Every class is guided by certified teachers, helping you master alignment, and flow confidently.
+                                                            </p>
+                                                        </div>
+
+                                                        {/* Card 4: Comfortable Stay */}
+                                                        <div 
+                                                            className={`${styles.programCard} ${selectedProgramCard === 3 ? styles.highlighted : ''}`}
+                                                            onClick={() => setSelectedProgramCard(3)}
+                                                        >
+                                                            <div className={styles.programCardHeader}>
+                                                                <div className={styles.programCardIconWrapper}>
+                                                                    <Image 
+                                                                        src="/course-detail/icons/comfortable.svg" 
+                                                                        alt="" 
+                                                                        width={18} 
+                                                                        height={18} 
+                                                                        className={styles.programCardIconImg}
+                                                                    />
+                                                                </div>
+                                                                <h3 className={styles.programCardTitle}>Comfortable Stay</h3>
+                                                            </div>
+                                                            <p className={styles.programCardDescription}>
+                                                                Every class is guided by certified teachers, helping you master alignment, and flow confidently.
+                                                            </p>
+                                                        </div>
+                                                    </div>
+
+                                                    {/* Original description if present */}
+                                                    {programDetails?.desc && (
+                                                        <div
+                                                            className={styles.programDescription}
+                                                            dangerouslySetInnerHTML={{ __html: programDetails.desc }}
+                                                        />
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
                                     </div>
 
                                     <div className={styles.heroBottomRight}>
@@ -1030,13 +1508,15 @@ export default function CourseDetailPage() {
                 </section>
 
                 {/* Our Unique Offerings Section */}
-                {uniqueOfferingsSection && (
-                    <section id="unique-offerings" className={styles.uniqueOfferingsSection} key="unique-offerings">
+                {uniqueOfferings.length > 0 && (
+                    <section id="unique-offerings" className={styles.uniqueOfferingsSectionOuter} key="unique-offerings">
                         <div className={styles.uniqueOfferingsContainer}>
-                            <h2 className={styles.uniqueOfferingsTitle}>{uniqueOfferingsSection.title}</h2>
-                            <p className={styles.uniqueOfferingsSubtitle}>
-                                With over 1,00,000 successfully certified students, the 500-Hour Yoga Teacher Training
-                            </p>
+                            <div className={styles.uniqueOfferingsHeader}>
+                                <h2 className={styles.uniqueOfferingsTitle}>{uniqueOfferingsSection?.title || 'Our Unique Offerings'}</h2>
+                                <p className={styles.uniqueOfferingsSubtitle}>
+                                    {uniqueOfferingsSection?.subTitle || `With over 1,00,000 successfully certified students, the ${courseData.title}`}
+                                </p>
+                            </div>
 
                             {isMobileUniqueOfferings ? (
                                 <div className={styles.uniqueOffersMobileSliderWrapper}>
@@ -1046,28 +1526,26 @@ export default function CourseDetailPage() {
                                         onScroll={handleUniqueOfferingsScroll}
                                     >
                                         <div className={styles.uniqueOffersSliderTrack}>
-                                            {uniqueOfferings.map((offer: { icon: string; title: string; description: string }, index: number) => (
+                                            {uniqueOfferings.map((offer: { image: string; title: string; description: string }, index: number) => (
                                                 <div
                                                     key={`uo-${index}`}
                                                     className={`${styles.offeringCard} ${styles.uniqueOffersSliderCard}`}
                                                 >
-                                                    <div className={styles.offeringCardHeader}>
-                                                        <div className={styles.offeringIconWrapper}>
-                                                            <Image
-                                                                src={offer.icon}
-                                                                alt=""
-                                                                width={40}
-                                                                height={40}
-                                                                className={styles.offeringIcon}
-                                                                unoptimized
-                                                                draggable={false}
-                                                            />
-                                                        </div>
-                                                        <div className={styles.offeringCardTitleWrapper}>
-                                                            <h3 className={styles.offeringCardTitle}>{offer.title}</h3>
-                                                        </div>
+                                                    <div className={styles.offeringImageWrapper}>
+                                                        <Image
+                                                            src={offer.image}
+                                                            alt=""
+                                                            width={370}
+                                                            height={178}
+                                                            className={styles.offeringImage}
+                                                            unoptimized
+                                                            draggable={false}
+                                                        />
                                                     </div>
-                                                    <p className={styles.offeringCardDescription}>{offer.description}</p>
+                                                    <div className={styles.offeringCardContent}>
+                                                        <h3 className={styles.offeringCardTitle}>{offer.title}</h3>
+                                                        <p className={styles.offeringCardDescription}>{offer.description}</p>
+                                                    </div>
                                                 </div>
                                             ))}
                                         </div>
@@ -1094,199 +1572,175 @@ export default function CourseDetailPage() {
                                     </div>
                                 </div>
                             ) : (
-                                <div className={styles.uniqueOfferingsGrid}>
-                                    {uniqueOfferings.map((offer: { icon: string; title: string; description: string }, index: number) => (
-                                        <div key={index} className={styles.offeringCard}>
-                                            <div className={styles.offeringCardHeader}>
-                                                <div className={styles.offeringIconWrapper}>
+                                <div className={styles.uniqueOfferingsDesktopWrapper}>
+                                    <div
+                                        className={styles.uniqueOfferingsGrid}
+                                        ref={uniqueOfferingsScrollRef}
+                                        onScroll={handleUniqueOfferingsScroll}
+                                    >
+                                        {uniqueOfferings.map((offer: { image: string; title: string; description: string }, index: number) => (
+                                            <div key={index} className={`${styles.offeringCard} ${index === 0 ? styles.highlighted : ''}`}>
+                                                <div className={styles.offeringImageWrapper}>
                                                     <Image
-                                                        src={offer.icon}
+                                                        src={offer.image}
                                                         alt=""
-                                                        width={40}
-                                                        height={40}
-                                                        className={styles.offeringIcon}
+                                                        width={370}
+                                                        height={178}
+                                                        className={styles.offeringImage}
                                                         unoptimized
                                                     />
                                                 </div>
-                                                <div className={styles.offeringCardTitleWrapper}>
+                                                <div className={styles.offeringCardContent}>
                                                     <h3 className={styles.offeringCardTitle}>{offer.title}</h3>
+                                                    <p className={styles.offeringCardDescription}>{offer.description}</p>
                                                 </div>
                                             </div>
-                                            <p className={styles.offeringCardDescription}>{offer.description}</p>
+                                        ))}
+                                    </div>
+                                    {uniqueOfferings.length > 3 && (
+                                        <div className={styles.uniqueOffersIndicators}>
+                                            {uniqueOfferings.map((_: any, index: number) => (
+                                                <button
+                                                    key={`uodd-${index}`}
+                                                    className={`${styles.uniqueOffersIndicator} ${uniqueOfferingsActiveIndex === index ? styles.uniqueOffersIndicatorActive : ''}`}
+                                                    onClick={() => {
+                                                        if (uniqueOfferingsScrollRef.current) {
+                                                            const container = uniqueOfferingsScrollRef.current;
+                                                            // Calculate index offset considering 3 cards visible
+                                                            container.scrollTo({
+                                                                left: index * (410 + 24),
+                                                                behavior: 'smooth'
+                                                            });
+                                                        }
+                                                    }}
+                                                    aria-label={`Slide ${index + 1}`}
+                                                />
+                                            ))}
                                         </div>
-                                    ))}
+                                    )}
                                 </div>
                             )}
                         </div>
+                        <span className={styles.uniqueOfferingsDecorativeText}>अष्टांग</span>
                     </section>
                 )}
 
                 {/* Course Curriculum Section */}
                 {curriculumSection && (
                     <section id="curriculum" className={styles.curriculumSectionOuter} key="curriculum">
-                        <div className={styles.curriculumSection}>
-                            <div className={styles.curriculumContainer}>
-                                <div className={styles.curriculumHeader}>
-                                    <div className={styles.curriculumLogo}>
-                                        <span className={styles.ashtangaText}>अष्टांग</span>
+                        <div className={styles.curriculumContainer}>
+                            <div className={styles.curriculumHeader}>
+                                <div className={styles.curriculumLogo}>
+                                    <span className={styles.ashtangaText}>अष्टांग</span>
+                                </div>
+                                <div className={styles.curriculumHeaderContent}>
+                                    <h2 className={styles.curriculumTitle}>{curriculumSection.title || 'Course Curriculum'}</h2>
+                                    <div className={styles.curriculumSubtitleWrapper}>
+                                        <p className={styles.curriculumSubtitle}>
+                                            {curriculumSection.subTitle || (typeof curriculumSection.desc === 'string' ? curriculumSection.desc.replace(/&nbsp;|<[^>]*>?/gm, ' ') : `200 hrs Yoga TTC Batch 1`)}
+                                        </p>
+                                        <Link href="#" className={styles.viewFullSyllabusLink}>
+                                            View Full Syllabus
+                                            <Image
+                                                src="/icons/arrow_tilt.svg"
+                                                alt=""
+                                                width={16}
+                                                height={16}
+                                                className={styles.tiltArrowIcon}
+                                                unoptimized
+                                            />
+                                        </Link>
                                     </div>
-                                    <div className={styles.curriculumHeaderContent}>
-                                        <h2 className={styles.curriculumTitle}>{curriculumSection.title}</h2>
-                                        <div className={styles.curriculumSubtitleWrapper}>
-                                            <p className={styles.curriculumSubtitle}>{curriculumSection.subTitle || (typeof curriculumSection.desc === 'string' ? curriculumSection.desc.replace(/<[^>]*>?/gm, '') : '')}</p>
-                                            <Link href="#" className={styles.viewFullSyllabusLink}>
-                                                View Full Syllabus
+                                </div>
+                            </div>
+
+                            <div className={styles.curriculumModulesList}>
+                                {curriculumModules.slice(0, isCurriculumExpanded ? curriculumModules.length : 3).map((module: any) => (
+                                    <div
+                                        key={module.id}
+                                        className={`${styles.curriculumModule} ${expandedModule === module.id ? styles.isExpanded : ''}`}
+                                    >
+                                        <div
+                                            className={styles.moduleHeader}
+                                            onClick={() => toggleModule(module.id)}
+                                        >
+                                            <div className={styles.moduleHeaderLeft}>
+                                                <h3 className={styles.moduleTitle}>{module.title}</h3>
+                                                {expandedModule !== module.id ? (
+                                                    <div className={styles.moduleMeta}>
+                                                        <div className={styles.moduleMetaItem}>
+                                                            <Image
+                                                                src="/icons/clock.svg"
+                                                                alt=""
+                                                                width={18}
+                                                                height={18}
+                                                                className={styles.clockIcon}
+                                                                unoptimized
+                                                            />
+                                                            <span className={styles.moduleMetaText}>{module.meta || 'Module 1 - 2 Hours to Complete'}</span>
+                                                        </div>
+                                                        <span className={styles.metaDot}>•</span>
+                                                        <span className={styles.moduleCongratulationsText}>
+                                                            Congratulations on reaching this milestone.
+                                                        </span>
+                                                    </div>
+                                                ) : (
+                                                    <p className={styles.moduleDescription}>
+                                                        {module.subtitle || 'Congratulations on reaching this milestone. Watch the Introduction video and review the Capstone Overview before you begin.'}
+                                                    </p>
+                                                )}
+                                            </div>
+                                            <div className={`${styles.moduleChevron} ${expandedModule === module.id ? styles.isChevronOpen : ''}`}>
                                                 <Image
-                                                    src="/icons/arrow_tilt.svg"
+                                                    src="/icons/course_arrow.svg"
                                                     alt=""
-                                                    width={16}
-                                                    height={16}
-                                                    className={styles.arrowIcon}
+                                                    width={34}
+                                                    height={34}
                                                     unoptimized
                                                 />
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className={styles.curriculumModules}>
-                                    {curriculumModules.slice(0, isCurriculumExpanded ? curriculumModules.length : 3).map((module: any) => (
-                                        <div
-                                            key={module.id}
-                                            className={`${styles.curriculumModule} ${expandedModule === module.id ? styles.expanded : ''}`}
-                                        >
-                                            <div
-                                                className={styles.moduleHeader}
-                                                onClick={() => toggleModule(module.id)}
-                                            >
-                                                <div className={styles.moduleHeaderContent}>
-                                                    <h3 className={styles.moduleTitle}>{module.title}</h3>
-                                                    {module.subtitle && (
-                                                        <p className={styles.moduleSubtitle}>{module.subtitle}</p>
-                                                    )}
-                                                    <div className={styles.moduleMeta}>
-                                                        <Image
-                                                            src="/icons/clock.svg"
-                                                            alt=""
-                                                            width={16}
-                                                            height={16}
-                                                            className={styles.clockIcon}
-                                                            unoptimized
-                                                        />
-                                                        <span className={styles.moduleMetaText}>{module.meta}</span>
-                                                    </div>
-                                                </div>
-                                                <div className={`${styles.moduleToggle} ${expandedModule === module.id ? styles.moduleToggleOpen : ''}`}>
-                                                    <Image
-                                                        src="/icons/course_arrow.svg"
-                                                        alt=""
-                                                        width={34}
-                                                        height={34}
-                                                        className={styles.courseArrowIcon}
-                                                        unoptimized
-                                                    />
-                                                </div>
                                             </div>
+                                        </div>
 
-                                            {expandedModule === module.id && module.content && (
-                                                <div className={styles.moduleContent}>
-                                                    {module.content.map((item: { icon: string; title: string; description: string }, index: number) => (
-                                                        <div key={index} className={styles.moduleItem}>
-                                                            <div className={styles.moduleItemIcon}>
-                                                                <Image
-                                                                    src={item.icon}
-                                                                    alt=""
-                                                                    width={24}
-                                                                    height={24}
-                                                                    className={styles.moduleIcon}
-                                                                    unoptimized
-                                                                />
-                                                            </div>
-                                                            <div className={styles.moduleItemContent}>
-                                                                <h4 className={styles.moduleItemTitle}>{item.title}</h4>
-                                                                <p className={styles.moduleItemDescription}>{item.description}</p>
-                                                            </div>
+                                        {expandedModule === module.id && module.content && (
+                                            <div className={styles.moduleBody}>
+                                                {module.content.map((topic: any, tIdx: number) => (
+                                                    <div key={`topic-${tIdx}`} className={styles.topicItem}>
+                                                        <div className={styles.topicIconWrapper}>
+                                                            <Image
+                                                                src={topic.icon || '/icons/curriculum_topic.svg'}
+                                                                alt=""
+                                                                width={18}
+                                                                height={18}
+                                                                className={styles.topicIcon}
+                                                                unoptimized
+                                                            />
                                                         </div>
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                                {curriculumModules.length > 3 && (
-                                    <div className={styles.viewMoreContainer}>
-                                        <button
-                                            onClick={() => setIsCurriculumExpanded(!isCurriculumExpanded)}
-                                            className={styles.viewMoreLink}
-                                        >
-                                            {isCurriculumExpanded ? 'View less' : 'View more'}
-                                        </button>
+                                                        <div className={styles.topicTextContent}>
+                                                            <h4 className={styles.topicTitle}>{topic.title}</h4>
+                                                            <p className={styles.topicDescription}>{topic.description}</p>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
                                     </div>
-                                )}
-                            </div>
-                        </div>
-                    </section>
-                )}
-
-                {/* Daily Schedule Section */}
-                {scheduleData.length > 0 && (
-                    <section className={styles.dailyScheduleOuter}>
-                        <div className={styles.dailyScheduleSection}>
-                            <h2 className={styles.dailyScheduleTitle}>{scheduleSection?.title || 'Daily Schedule'}</h2>
-                            <p className={styles.dailyScheduleSubtitle}>
-                                {scheduleSection?.subTitle || (typeof scheduleSection?.desc === 'string' ? scheduleSection.desc.replace(/<[^>]*>?/gm, '') : '') || 'Build, deepen, and master your yoga practice with confidence.'}
-                            </p>
-
-                            <div className={styles.scheduleTables}>
-                                {/* Morning Schedule */}
-                                <div className={styles.scheduleTable}>
-                                    <div className={styles.scheduleTableHeader}>
-                                        <div className={styles.scheduleHeaderCell}>Timing</div>
-                                        <div className={styles.scheduleHeaderCell}>Schedule</div>
-                                    </div>
-                                    {morningSchedule.slice(0, isScheduleExpanded ? undefined : 6).map((item: any, index: number) => (
-                                        <div
-                                            key={index}
-                                            className={`${styles.scheduleRow} ${index % 2 === 0 ? styles.scheduleRowWhite : styles.scheduleRowPeach}`}
-                                        >
-                                            <div className={styles.scheduleCell}>{item.timing}</div>
-                                            <div className={styles.scheduleCell}>{item.schedule}</div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                {/* Afternoon Schedule - Always shown, but truncated by default */}
-                                <div className={styles.scheduleTable}>
-                                    <div className={styles.scheduleTableHeader}>
-                                        <div className={styles.scheduleHeaderCell}>Timing</div>
-                                        <div className={styles.scheduleHeaderCell}>Schedule</div>
-                                    </div>
-                                    {afternoonSchedule.slice(0, isScheduleExpanded ? undefined : 6).map((item: any, index: number) => (
-                                        <div
-                                            key={index}
-                                            className={`${styles.scheduleRow} ${index % 2 === 0 ? styles.scheduleRowWhite : styles.scheduleRowPeach}`}
-                                        >
-                                            <div className={styles.scheduleCell}>{item.timing}</div>
-                                            <div className={styles.scheduleCell}>{item.schedule}</div>
-                                        </div>
-                                    ))}
-                                </div>
+                                ))}
                             </div>
 
-                            {/* View More/Less Button - Show if ANY column has more than 6 items */}
-                            {(morningSchedule.length > 6 || afternoonSchedule.length > 6) && (
-                                <div className={styles.viewMoreContainer} style={{ marginTop: '24px' }}>
+                            {curriculumModules.length > 3 && (
+                                <div className={styles.viewMoreContainer}>
                                     <button
-                                        onClick={() => setIsScheduleExpanded(!isScheduleExpanded)}
                                         className={styles.viewMoreLink}
+                                        onClick={() => setIsCurriculumExpanded(!isCurriculumExpanded)}
                                     >
-                                        {isScheduleExpanded ? 'View less' : 'View more'}
+                                        {isCurriculumExpanded ? 'View less' : 'View more'}
                                     </button>
                                 </div>
                             )}
                         </div>
                     </section>
                 )}
+
 
                 {/* Benefits Beyond the Mat Section */}
                 {benefitsSection && (
@@ -1330,8 +1784,8 @@ export default function CourseDetailPage() {
                                                                     <Image
                                                                         src={benefit.icon}
                                                                         alt={benefit.title}
-                                                                        width={32}
-                                                                        height={32}
+                                                                        width={24}
+                                                                        height={24}
                                                                         className={styles.benefitIcon}
                                                                         unoptimized
                                                                     />
@@ -1389,8 +1843,8 @@ export default function CourseDetailPage() {
                                                         <Image
                                                             src={benefit.icon}
                                                             alt={benefit.title}
-                                                            width={isActive ? 32 : 24}
-                                                            height={isActive ? 32 : 24}
+                                                            width={24}
+                                                            height={24}
                                                             className={styles.benefitIcon}
                                                             unoptimized
                                                         />
@@ -1421,169 +1875,45 @@ export default function CourseDetailPage() {
                 {journeySection && (
                     <section id="journey" className={styles.journeySectionOuter}>
                         <div className={styles.journeySection}>
-                            <h2 className={styles.journeyTitle}>{journeySection.title}</h2>
-                            <p className={styles.journeySubtitle}>
-                                {journeySection.subTitle || (typeof journeySection.desc === 'string' ? journeySection.desc.split('<h3')[0].replace(/<[^>]*>?/gm, '') : '') || 'Build, deepen, and master your yoga practice with confidence.'}
-                            </p>
+                            <div className={styles.journeyHeader}>
+                                <h2 className={styles.journeyTitle}>{journeySection.title || 'Your Journey Beyond Certification'}</h2>
+                                <p className={styles.journeySubtitle}>
+                                    {journeySection.subTitle || 'Build, deepen, and master your yoga practice with confidence'}
+                                </p>
+                            </div>
 
-                            {/* Three Benefit Cards */}
-                            {/* Three Benefit Cards */}
-                            {isMobile ? (
-                                <div className={styles.journeyMobileSliderWrapper}>
-                                    <div
-                                        className={styles.journeyMobileSlider}
-                                        ref={journeyScrollRef}
-                                        onScroll={handleJourneyScroll}
-                                    >
-                                        <div className={styles.journeyMobileTrack}>
-                                            {journeyCardsData.map((card: { icon: string; title: string; description: string }, index: number) => (
-                                                <div key={index} className={styles.journeyMobileCard}>
-                                                    <div className={styles.journeyMobileCardHeader}>
-                                                        <div className={styles.journeyCardIcon}>
-                                                            <Image
-                                                                src={card.icon}
-                                                                alt={card.title}
-                                                                width={32}
-                                                                height={32}
-                                                                className={styles.journeyIcon}
-                                                                unoptimized
-                                                                draggable={false}
-                                                            />
-                                                        </div>
-                                                        <h3 className={styles.journeyCardTitle}>{card.title}</h3>
-                                                    </div>
-                                                    <p className={styles.journeyCardDescription}>{card.description}</p>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                    <div className={styles.journeyPagination}>
-                                        {journeyCardsData.map((_: any, index: number) => (
-                                            <button
-                                                key={index}
-                                                className={`${styles.journeyDot} ${journeyActiveIndex === index ? styles.activeJourneyDot : ''}`}
-                                                onClick={() => {
-                                                    if (journeyScrollRef.current) {
-                                                        const container = journeyScrollRef.current;
-                                                        container.scrollTo({
-                                                            left: index * container.clientWidth,
-                                                            behavior: 'smooth'
-                                                        });
-                                                    }
-                                                }}
-                                                aria-label={`Go to slide ${index + 1}`}
-                                            />
-                                        ))}
-                                    </div>
+                            <div className={styles.journeyContent}>
+                                <div className={styles.masteryHeader}>
+                                    <h3 className={styles.masteryTitle}>From Learning to Lifelong Mastery</h3>
                                 </div>
-                            ) : (
-                                <div className={styles.journeyCards}>
+
+                                <div className={styles.journeyCardsNew}>
                                     {journeyCardsData.map((card: any, index: number) => (
-                                        <div key={index} className={styles.journeyCard}>
-                                            <div className={styles.journeyCardIcon}>
+                                        <div key={index} className={styles.journeyCardNew}>
+                                            <div className={styles.journeyCardImageWrapper}>
                                                 <Image
-                                                    src={card.icon}
+                                                    src={card.image}
                                                     alt={card.title}
-                                                    width={32}
-                                                    height={32}
-                                                    className={styles.journeyIcon}
+                                                    fill
+                                                    className={styles.journeyCardBg}
                                                     unoptimized
                                                 />
+                                                <div className={styles.journeyCardOverlay} />
                                             </div>
-                                            <h3 className={styles.journeyCardTitle}>{card.title}</h3>
-                                            <p className={styles.journeyCardDescription}>{card.description}</p>
+                                            <div className={styles.journeyCardContentNew}>
+                                                <h3 className={styles.journeyCardTitleNew}>{card.title}</h3>
+                                                <p className={styles.journeyCardDescriptionNew}>{card.description}</p>
+                                            </div>
                                         </div>
                                     ))}
                                 </div>
-                            )}
-
-                            {/* From Learning to Lifelong Mastery */}
-                            <div className={styles.masterySection}>
-                                <h3 className={styles.masteryTitle}>{typeof journeySection.desc === 'string' && journeySection.desc.includes('<h3') ? journeySection.desc.match(/<h3[^>]*>(.*?)<\/h3>/)?.[1] : 'From Learning to Lifelong Mastery'}</h3>
-                                <div className={styles.masteryDescription} dangerouslySetInnerHTML={{ __html: (typeof journeySection.desc === 'string' ? (journeySection.desc.split('</h3>')[1] || journeySection.desc) : '') || '' }} />
                             </div>
-
-                            {/* Image Examples */}
-                            {isMobile ? (
-                                <div className={styles.journeyImagesMobile}>
-                                    <div className={styles.journeyImagesRowTop}>
-                                        <div className={styles.journeyImageWrapperMobileMain}>
-                                            <Image
-                                                src={courseData.bannerImages?.[0] || "/course-detail/mobile/learning-1.svg"}
-                                                alt="Yoga practice"
-                                                width={400}
-                                                height={300}
-                                                className={styles.journeyImage}
-                                                unoptimized
-                                            />
-                                        </div>
-                                    </div>
-                                    <div className={styles.journeyImagesRowBottom}>
-                                        <div className={styles.journeyImageWrapperMobileSmall}>
-                                            <Image
-                                                src="/course-detail/mobile/learning-2.svg"
-                                                alt="Yoga practice - asanas"
-                                                width={400}
-                                                height={300}
-                                                className={styles.journeyImage}
-                                                unoptimized
-                                            />
-                                        </div>
-                                        <div className={styles.journeyImageWrapperMobileSmall}>
-                                            <Image
-                                                src="/course-detail/mobile/learning-3.svg"
-                                                alt="Yoga practice - group meditation"
-                                                width={400}
-                                                height={300}
-                                                className={styles.journeyImage}
-                                                unoptimized
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className={styles.journeyImages}>
-                                    <div className={styles.journeyImageWrapper}>
-                                        <Image
-                                            src={courseData.bannerImages?.[0] || "/course-detail/learning-1.webp"}
-                                            alt="Yoga practice"
-                                            width={400}
-                                            height={300}
-                                            className={styles.journeyImage}
-                                            unoptimized
-                                        />
-                                    </div>
-                                    <div className={styles.journeyImageWrapper}>
-                                        <Image
-                                            src={courseData.bannerImages?.[1] || "/course-detail/learning-2.webp"}
-                                            alt="Yoga practice"
-                                            width={400}
-                                            height={300}
-                                            className={styles.journeyImage}
-                                            unoptimized
-                                        />
-                                    </div>
-                                    <div className={styles.journeyImageWrapper}>
-                                        <Image
-                                            src={courseData.bannerImages?.[2] || "/course-detail/learning-3.webp"}
-                                            alt="Yoga practice"
-                                            width={400}
-                                            height={300}
-                                            className={styles.journeyImage}
-                                            unoptimized
-                                        />
-                                    </div>
-                                </div>
-                            )}
                         </div>
                     </section>
                 )}
 
                 {/* Facilities of the Institute Section */}
                 <section className={styles.facilitiesSectionOuter}>
-                    <div className={styles.facilitiesLogo}>
-                        <span className={styles.pratyaharaText}>प्रत्याहार</span>
-                    </div>
                     <div className={styles.facilitiesSection}>
                         <div className={styles.facilitiesHeader}>
                             <div className={styles.facilitiesHeaderContent}>
@@ -1591,7 +1921,7 @@ export default function CourseDetailPage() {
                                 <p className={styles.facilitiesSubtitle}>
                                     Spaces designed to support learning, practice, and inner growth
                                 </p>
-                                <Link href="#" className={styles.exploreMoreLink}>
+                                <button className={styles.exploreMoreLink}>
                                     Explore more
                                     <Image
                                         src="/icons/arrow_tilt.svg"
@@ -1601,422 +1931,199 @@ export default function CourseDetailPage() {
                                         className={styles.arrowIcon}
                                         unoptimized
                                     />
-                                </Link>
+                                </button>
                             </div>
                         </div>
-                        {isMobile ? (
-                            <div className={styles.facilitiesMobileSliderWrapper}>
-                                <div
-                                    className={styles.facilitiesMobileSlider}
-                                    ref={facilitiesScrollRef}
-                                    onScroll={handleFacilitiesScroll}
-                                >
-                                    <div className={styles.facilitiesMobileTrack}>
-                                        {facilitiesData.map((facility: any, index: number) => (
-                                            <div key={index} className={styles.facilitiesMobileCard}>
-                                                <div className={styles.facilityImageWrapper}>
-                                                    <Image
-                                                        src={facility.image}
-                                                        alt={facility.title}
-                                                        width={300}
-                                                        height={200}
-                                                        className={styles.facilityImage}
-                                                        unoptimized
-                                                        draggable={false}
-                                                    />
-                                                </div>
-                                                <div className={styles.facilityCardContent}>
-                                                    <h3 className={styles.facilityCardTitle}>{facility.title}</h3>
-                                                    <p className={styles.facilityCardDescription}>{facility.description}</p>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                                <div className={styles.facilitiesPagination}>
-                                    {facilitiesData.map((_: any, index: number) => (
-                                        <button
-                                            key={index}
-                                            className={`${styles.paginationDot} ${facilitiesActiveIndex === index ? styles.activeDot : ''}`}
-                                            onClick={() => {
-                                                if (facilitiesScrollRef.current) {
-                                                    const container = facilitiesScrollRef.current;
-                                                    container.scrollTo({
-                                                        left: index * container.clientWidth,
-                                                        behavior: 'smooth'
-                                                    });
-                                                }
-                                            }}
-                                            aria-label={`Go to slide ${index + 1}`}
-                                        />
-                                    ))}
-                                </div>
-                            </div>
-                        ) : (
-                            <div className={styles.facilitiesCardsWrapper}>
-                                <div className={styles.facilitiesCards}>
+
+                        {/* Facilities Cards - Desktop Grid / Mobile Slider */}
+                        <div className={isMobile ? styles.facilitiesMobileSliderWrapper : styles.facilitiesCardsWrapper}>
+                            <div 
+                                className={isMobile ? styles.facilitiesMobileSlider : styles.facilitiesCards}
+                                ref={isMobile ? facilitiesScrollRef : undefined}
+                                onScroll={isMobile ? handleFacilitiesScroll : undefined}
+                                onTouchStart={isMobile ? (e) => onTouchStart(e, 'facilities') : undefined}
+                                onTouchMove={isMobile ? onTouchMove : undefined}
+                                onTouchEnd={isMobile ? onTouchEnd : undefined}
+                            >
+                                <div className={isMobile ? styles.facilitiesMobileTrack : styles.facilitiesGridInner}>
                                     {facilitiesData.map((facility: any, index: number) => (
-                                        <div key={index} className={styles.facilityCard}>
+                                        <div key={index} className={isMobile ? styles.facilitiesMobileCard : styles.facilityCard}>
                                             <div className={styles.facilityImageWrapper}>
                                                 <Image
                                                     src={facility.image}
                                                     alt={facility.title}
-                                                    width={300}
-                                                    height={200}
+                                                    width={297}
+                                                    height={173}
                                                     className={styles.facilityImage}
                                                     unoptimized
                                                 />
                                             </div>
                                             <div className={styles.facilityCardContent}>
                                                 <h3 className={styles.facilityCardTitle}>{facility.title}</h3>
-                                                <p className={styles.facilityCardDescription}>{facility.description}</p>
+                                                <div className={styles.facilityCardDescFrame}>
+                                                    <p className={styles.facilityCardDescription}>{facility.description}</p>
+                                                </div>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                             </div>
+
+                            {/* Pagination Dots - Visible on mobile if length > 1, or desktop if more than 4 items */}
+                            {(isMobile ? facilitiesData.length > 1 : facilitiesData.length > 4) && (
+                                <div className={styles.facilitiesPagination}>
+                                    {facilitiesData.map((_: any, index: number) => (
+                                        <div
+                                            key={index}
+                                            className={`${styles.facilityDot} ${facilitiesActiveIndex === index ? styles.activeFacilityDot : ''}`}
+                                            onClick={() => {
+                                                if (isMobile && facilitiesScrollRef.current) {
+                                                    const container = facilitiesScrollRef.current;
+                                                    container.scrollTo({
+                                                        left: index * container.clientWidth,
+                                                        behavior: 'smooth'
+                                                    });
+                                                } else {
+                                                    setFacilitiesActiveIndex(index);
+                                                }
+                                            }}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                        {isMobile && (
+                            <div className={styles.pratyaharaText}>
+                                प्रत्याहार
+                            </div>
                         )}
                     </div>
                 </section>
 
-                {/* Meet Our Mentors Section */}
-                {mentorsSection && (
-                    <section id="mentors" className={styles.mentorsSectionOuter}>
-                        <div className={styles.mentorsSection}>
-                            <div className={styles.mentorsContainer}>
-                                <h2 className={styles.mentorsTitle}>{mentorsSection.title}</h2>
-                                <p className={styles.mentorsSubtitle}>
-                                    {mentorsSection.subTitle || (typeof mentorsSection.desc === 'string' ? mentorsSection.desc.replace(/<[^>]*>?/gm, '') : '') || 'Learn from experienced teachers dedicated to guiding your yogic journey.'}
-                                </p>
 
-                                {/* Main Mentor Profile */}
-                                <div className={styles.mainMentorProfile}>
-                                    {mentors.length > 0 && selectedMentor < mentors.length && (
-                                        <>
-                                            <div className={styles.mainMentorImageWrapper}>
-                                                <Image
-                                                    src={mentors[selectedMentor].image}
-                                                    alt={mentors[selectedMentor].name}
-                                                    width={552}
-                                                    height={346}
-                                                    className={styles.mainMentorImage}
-                                                    unoptimized
-                                                />
-                                            </div>
-                                            <div className={styles.mainMentorContent}>
-                                                <h3 className={styles.mainMentorName}>{mentors[selectedMentor].name}</h3>
-                                                <p className={styles.mainMentorTitle}>{mentors[selectedMentor].title}</p>
-                                                <p className={styles.mainMentorDescription}>
-                                                    {mentors[selectedMentor].description}
-                                                </p>
-
-                                                {/* Other Mentors Thumbnails - Moved inside content container */}
-                                                {isMobile ? (
-                                                    <div className={styles.otherMentorsMobileSliderWrapper}>
-                                                        <div
-                                                            className={styles.otherMentorsMobileSlider}
-                                                            ref={mentorsScrollRef}
-                                                            onScroll={handleMentorsScroll}
-                                                        >
-                                                            <div className={styles.otherMentorsMobileTrack}>
-                                                                {mentors.filter((_: any, i: number) => i !== selectedMentor).map((mentor: any, index: number, array: any[]) => {
-                                                                    if (index % 2 === 0) {
-                                                                        const nextMentor = array[index + 1]
-                                                                        return (
-                                                                            <div key={index} className={styles.otherMentorsMobileSlide}>
-                                                                                <div
-                                                                                    className={styles.mentorThumbnailMobile}
-                                                                                    onClick={() => setSelectedMentor(mentors.indexOf(mentor))}
-                                                                                >
-                                                                                    <Image
-                                                                                        src={mentor.image}
-                                                                                        alt={mentor.name}
-                                                                                        width={151}
-                                                                                        height={167}
-                                                                                        className={styles.mentorThumbnailImage}
-                                                                                        unoptimized
-                                                                                        draggable={false}
-                                                                                    />
-                                                                                </div>
-                                                                                {nextMentor && (
-                                                                                    <div
-                                                                                        className={styles.mentorThumbnailMobile}
-                                                                                        onClick={() => setSelectedMentor(mentors.indexOf(nextMentor))}
-                                                                                    >
-                                                                                        <Image
-                                                                                            src={nextMentor.image}
-                                                                                            alt={nextMentor.name}
-                                                                                            width={151}
-                                                                                            height={167}
-                                                                                            className={styles.mentorThumbnailImage}
-                                                                                            unoptimized
-                                                                                        />
-                                                                                    </div>
-                                                                                )}
-                                                                            </div>
-                                                                        )
-                                                                    }
-                                                                    return null
-                                                                })}
-                                                            </div>
-                                                        </div>
-                                                        <div className={styles.journeyPagination}>
-                                                            {Array.from({ length: Math.ceil((mentors.length - 1) / 2) }).map((_: any, index: number) => (
-                                                                <button
-                                                                    key={index}
-                                                                    className={`${styles.paginationDot} ${mentorsActiveIndex === index ? styles.activeDot : ''}`}
-                                                                    onClick={() => {
-                                                                        if (mentorsScrollRef.current) {
-                                                                            const container = mentorsScrollRef.current;
-                                                                            container.scrollTo({
-                                                                                left: index * container.clientWidth,
-                                                                                behavior: 'smooth'
-                                                                            });
-                                                                        }
-                                                                    }}
-                                                                    aria-label={`Go to page ${index + 1}`}
-                                                                />
-                                                            ))}
-                                                        </div>
-                                                    </div>
-                                                ) : (
-                                                    <div className={styles.otherMentors}>
-                                                        {mentors.map((mentor: any, index: number) => {
-                                                            if (index === selectedMentor) return null
-                                                            return (
-                                                                <div
-                                                                    key={index}
-                                                                    className={styles.mentorThumbnail}
-                                                                    onClick={() => setSelectedMentor(index)}
-                                                                >
-                                                                    <Image
-                                                                        src={mentor.image}
-                                                                        alt={mentor.name}
-                                                                        fill
-                                                                        className={styles.mentorThumbnailImage}
-                                                                        unoptimized
-                                                                    />
-                                                                </div>
-                                                            )
-                                                        })}
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                )}
 
                 {/* Testimonials From Our Students Section */}
-                <section className={styles.testimonialsSectionOuter}>
-                    <div className={styles.testimonialsSection}>
-                        <div className={styles.testimonialsLogo}>
-                            <span className={styles.dhaaranaText}>धारणा</span>
-                        </div>
-                        <div className={styles.testimonialsContainer}>
-                            <h2 className={styles.testimonialsTitle}>Testimonials From Our Students</h2>
-                            <p className={styles.testimonialsSubtitle}>
-                                Hear directly from students who experienced the transformation
-                            </p>
+                <section className={styles.carouselSection}>
+                    <div className={styles.testimonialsHeader}>
+                        <h2 className={styles.testimonialsTitle}>Testimonials From Our Students</h2>
+                        <p className={styles.testimonialsSubtitle}>Hear directly from students who experienced the transformation</p>
+                    </div>
 
-                            {isMobile ? (
-                                <div className={styles.testimonialsMobileSliderWrapper}>
-                                    <div
-                                        className={styles.testimonialsMobileSlider}
-                                        ref={testimonialsScrollRef}
-                                        onScroll={handleTestimonialsScroll}
-                                    >
-                                        <div className={styles.testimonialsMobileTrack}>
-                                            {testimonialsData.map((testimonial: any, index: number) => (
-                                                <div key={index} className={styles.testimonialsMobileCard}>
-                                                    <div className={styles.testimonialMobileCardInner} style={{ border: '1px solid #FFBE9D', background: '#FDF6F1' }}>
-                                                        <div className={styles.testimonialProfileWrapperMobile}>
-                                                            <Image
-                                                                src={testimonial.image}
-                                                                alt="Student"
-                                                                width={80}
-                                                                height={80}
-                                                                className={styles.testimonialProfileImage}
-                                                                unoptimized
-                                                                draggable={false}
-                                                            />
-                                                        </div>
-                                                        <h3 className={styles.testimonialNameMobile}>{testimonial.name}</h3>
-                                                        <p className={styles.testimonialTextMobile}>
-                                                            {testimonial.text.length > TESTIMONIAL_CHAR_LIMIT
-                                                                ? expandedTestimonials.has(index)
-                                                                    ? <>{testimonial.text}{' '}<button onClick={(e) => { e.stopPropagation(); toggleTestimonial(index) }} className={styles.readMoreLink}>Read Less</button></>
-                                                                    : <>{testimonial.text.slice(0, TESTIMONIAL_CHAR_LIMIT)}...{' '}<button onClick={(e) => { e.stopPropagation(); toggleTestimonial(index) }} className={styles.readMoreLink}>Read More</button></>
-                                                                : testimonial.text
-                                                            }
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            ))}
+                    <div 
+                        className={styles.sliderContainer}
+                        onMouseEnter={() => setIsPaused(true)}
+                        onMouseLeave={() => setIsPaused(false)}
+                    >
+                        <div 
+                            className={styles.cardsTrack}
+                            ref={testimonialsScrollRef}
+                            onScroll={() => handleTestimonialsScroll()}
+                            onTouchStart={(e) => onTouchStart(e, 'testimonials')}
+                            onTouchMove={onTouchMove}
+                            onTouchEnd={onTouchEnd}
+                        >
+                            {testimonialsData.map((item: any, index: number) => {
+                                const len = testimonialsData.length;
+                                const isActive = index === testimonialPage;
+                                const isPrev = index === (testimonialPage - 1 + len) % len;
+                                const isNext = index === (testimonialPage + 1) % len;
+                                
+                                return (
+                                    <TestimonialCard
+                                        key={item.id || index}
+                                        testimonial={item}
+                                        isActive={isActive}
+                                        isPrev={isPrev}
+                                        isNext={isNext}
+                                        onClick={() => handleDotClick(index)}
+                                        isExpanded={expandedTestimonials.has(item.id)}
+                                        onToggle={toggleTestimonial}
+                                    />
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    {testimonialsData.length > 2 && (
+                        <div className={styles.pagination}>
+                            {testimonialsData.map((_: any, index: number) => (
+                                <button
+                                    key={index}
+                                    className={`${styles.dot} ${index === testimonialPage ? styles.activeDot : ''}`}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        handleDotClick(index);
+                                    }}
+                                    aria-label={`Go to testimonial ${index + 1}`}
+                                />
+                            ))}
+                        </div>
+                    )}
+
+
+                    {/* Bottom Row: Video Testimonials */}
+                    <div className={styles.testimonialsVideoGroup}>
+                        <div 
+                            className={styles.testimonialsVideoRow}
+                            ref={videoTestimonialsScrollRef}
+                            onScroll={handleVideoTestimonialsScroll}
+                            onTouchStart={(e) => onTouchStart(e, 'video-testimonials')}
+                            onTouchMove={onTouchMove}
+                            onTouchEnd={onTouchEnd}
+                        >
+                            {videoTestimonialsData.map((item, index) => (
+                                <div key={index} className={styles.videoTestimonialCard}>
+                                    <div className={styles.videoThumbnailContainer}>
+                                        <Image
+                                            src={item.image}
+                                            alt={item.name}
+                                            fill
+                                            className={styles.videoThumbnail}
+                                            unoptimized
+                                        />
+                                        <div className={styles.videoPlayOverlay}>
+                                            <div className={styles.playIconBg}>
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <path d="M7 6V18L17 12L7 6Z" fill="#181818" />
+                                                </svg>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div className={styles.testimonialsPagination}>
-                                        {testimonialsData.map((_: any, index: number) => (
-                                            <button
-                                                key={index}
-                                                className={`${styles.testimonialDot} ${testimonialPage === index ? styles.activeTestimonialDot : ''}`}
-                                                onClick={() => {
-                                                    if (testimonialsScrollRef.current) {
-                                                        const container = testimonialsScrollRef.current;
-                                                        container.scrollTo({
-                                                            left: index * container.clientWidth,
-                                                            behavior: 'smooth'
-                                                        });
-                                                    }
-                                                }}
-                                                aria-label={`Go to testimonial ${index + 1}`}
-                                            />
-                                        ))}
+                                    <div className={styles.videoCardContent}>
+                                        <h3 className={styles.testimonialCardName}>{item.name}</h3>
+                                        <p className={styles.testimonialCardText}>{item.text}</p>
                                     </div>
                                 </div>
-                            ) : (
-                                <div
-                                    className={styles.testimonialsCarouselContainer}
-                                    onTouchStart={(e) => onTouchStart(e, 'testimonials')}
-                                    onTouchMove={onTouchMove}
-                                    onTouchEnd={onTouchEnd}
-                                    onMouseDown={(e) => onMouseDown(e, 'testimonials')}
-                                    onMouseMove={onMouseMove}
-                                    onMouseUp={onMouseUp}
-                                    onMouseLeave={onMouseLeave}
-                                >
-                                    <div
-                                        className={styles.testimonialsCarousel}
-                                        style={{
-                                            transform: `translateX(calc(50% - ${testimonialPage * 615 + 292.5}px))`
-                                        }}
-                                    >
-                                        {testimonialsData.map((testimonial: any, index: number) => (
-                                            <div
-                                                key={index}
-                                                className={`${styles.testimonialCardWrapper} ${testimonialPage === index ? styles.activeTestimonialWrapper : ''}`}
-                                                onClick={() => setTestimonialPage(index)}
-                                                style={{ cursor: 'pointer' }}
-                                            >
-                                                <div className={styles.testimonialCard}>
-                                                    <div className={styles.testimonialProfileWrapper}>
-                                                        <Image
-                                                            src={testimonial.image}
-                                                            alt="Student"
-                                                            width={80}
-                                                            height={80}
-                                                            className={styles.testimonialProfileImage}
-                                                            unoptimized
-                                                            draggable={false}
-                                                        />
-                                                    </div>
-                                                    <h3 className={styles.testimonialName}>{testimonial.name}</h3>
-                                                    <p className={styles.testimonialText}>
-                                                        {testimonial.text.length > TESTIMONIAL_CHAR_LIMIT
-                                                            ? expandedTestimonials.has(index)
-                                                                ? <>{testimonial.text}{' '}<button onClick={(e) => { e.stopPropagation(); toggleTestimonial(index) }} className={styles.readMoreLink}>Read Less</button></>
-                                                                : <>{testimonial.text.slice(0, TESTIMONIAL_CHAR_LIMIT)}...{' '}<button onClick={(e) => { e.stopPropagation(); toggleTestimonial(index) }} className={styles.readMoreLink}>Read More</button></>
-                                                            : testimonial.text
-                                                        }
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    <div className={styles.testimonialsPagination}>
-                                        {testimonialsData.map((_: any, index: number) => (
-                                            <button
-                                                key={index}
-                                                className={`${styles.testimonialDot} ${testimonialPage === index ? styles.activeTestimonialDot : ''}`}
-                                                onClick={() => setTestimonialPage(index)}
-                                                aria-label={`Go to testimonial ${index + 1}`}
-                                            />
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
+                            ))}
                         </div>
+
+                        {/* Pagination Dots for Video Group - Only if more than 2 */}
+                        {videoTestimonialsData.length > (isMobile ? 1 : 2) && (
+                            <div className={styles.testimonialsPagination}>
+                                {Array.from({ length: Math.ceil(videoTestimonialsData.length / (isMobile ? 1 : 2)) }).map((_, dotIndex) => (
+                                    <div 
+                                        key={dotIndex} 
+                                        className={`${styles.testimonialDot} ${videoTestimonialPage === dotIndex ? styles.activeTestimonialDot : ''}`}
+                                        onClick={() => {
+                                            if (videoTestimonialsScrollRef.current) {
+                                                const container = videoTestimonialsScrollRef.current;
+                                                container.scrollTo({
+                                                    left: dotIndex * container.clientWidth,
+                                                    behavior: 'smooth'
+                                                });
+                                                setVideoTestimonialPage(dotIndex);
+                                            }
+                                        }}
+                                    />
+                                ))}
+                            </div>
+                        )}
                     </div>
                 </section>
 
-                {/* Globally Recognised Certification Section */}
-                {certificationsSection && (
-                    <section id="certification" className={styles.certificationSectionOuter}>
-                        <div className={styles.certificationSection}>
-                            <div className={styles.certificationContainer}>
-                                <h2 className={styles.certificationTitle}>{certificationsSection.title}</h2>
-                                <p className={styles.certificationSubtitle}>
-                                    {certificationsSection.subTitle || (typeof certificationsSection.desc === 'string' ? certificationsSection.desc.replace(/<[^>]*>?/gm, '') : '') || 'A credential respected by yoga institutions and professionals worldwide.'}
-                                </p>
-
-                                <div className={styles.certificationContent}>
-                                    {certificates.length > 0 && selectedCertificate < certificates.length && (
-                                        <>
-                                            {/* Left Side - Certificate Image */}
-                                            <div className={styles.certificateImageWrapper}>
-                                                <Image
-                                                    key={certificates[selectedCertificate].image}
-                                                    src={certificates[selectedCertificate].image}
-                                                    alt={certificates[selectedCertificate].title}
-                                                    width={600}
-                                                    height={450}
-                                                    className={styles.certificateImage}
-                                                    unoptimized
-                                                />
-                                            </div>
-
-                                            {/* Right Side - Certification Details */}
-                                            <div className={styles.certificationDetails}>
-                                                <h3 className={styles.certificationDetailsTitle}>
-                                                    {certificates[selectedCertificate].title}
-                                                </h3>
-
-                                                <div className={styles.certificationBenefits}>
-                                                    {certificates[selectedCertificate].benefits?.map((benefit: string, index: number) => (
-                                                        <div key={index} className={styles.certificationBenefitItem}>
-                                                            <span className={styles.certificationCheckmark}>✔</span>
-                                                            <span className={styles.certificationBenefitText}>
-                                                                {benefit}
-                                                            </span>
-                                                        </div>
-                                                    ))}
-                                                </div>
-
-                                                {/* Certification Logos - Moved inside details to stay on the right */}
-                                                <div className={styles.certificationLogos}>
-                                                    {certificates.map((cert: any, index: number) => {
-                                                        if (index === selectedCertificate) return null
-                                                        return (
-                                                            <div
-                                                                key={index}
-                                                                className={`${styles.certificationLogo} ${selectedCertificate === index ? styles.activeCertificationLogo : ''}`}
-                                                                onClick={() => setSelectedCertificate(index)}
-                                                                style={{ cursor: 'pointer' }}
-                                                            >
-                                                                <Image
-                                                                    src={cert.logo}
-                                                                    alt={cert.agency}
-                                                                    width={120}
-                                                                    height={80}
-                                                                    className={styles.logoImage}
-                                                                    unoptimized
-                                                                />
-                                                            </div>
-                                                        )
-                                                    })}
-                                                </div>
-                                            </div>
-                                        </>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                )}
+                <section className={styles.certificationSection}>
+                    <Certification />
+                </section>
 
                 {/* FAQ Section */}
                 {faqSection && (
@@ -2027,9 +2134,9 @@ export default function CourseDetailPage() {
                         <div className={styles.faqContainer}>
                             <div className={styles.faqHeader}>
                                 <div className={styles.faqHeaderContent}>
-                                    <h2 className={styles.faqTitle}>{faqSection.title}</h2>
+                                    <h2 className={styles.faqTitle}>{faqSection?.title}</h2>
                                     <p className={styles.faqSubtitle}>
-                                        {faqSection.subTitle || (typeof faqSection.desc === 'string' ? faqSection.desc.replace(/<[^>]*>?/gm, '') : '') || 'Find answers to the most common questions about us.'}
+                                        {faqSection?.subTitle || (typeof faqSection?.desc === 'string' ? faqSection?.desc.replace(/<[^>]*>?/gm, '') : '') || 'Find answers to the most common questions about us.'}
                                     </p>
                                 </div>
                             </div>
@@ -2070,22 +2177,17 @@ export default function CourseDetailPage() {
                 {refundPolicySection && (
                     <section id="refund-policy" className={styles.faqSection}>
                         <div className={styles.faqContainer}>
-                            <h2 className={styles.faqTitle}>{refundPolicySection.title}</h2>
+                            <h2 className={styles.faqTitle}>{refundPolicySection?.title}</h2>
                             <div
                                 className={styles.faqAnswer}
                                 style={{ display: 'block', padding: '20px 0' }}
-                                dangerouslySetInnerHTML={{ __html: refundPolicySection.desc || '' }}
+                                dangerouslySetInnerHTML={{ __html: refundPolicySection?.desc || '' }}
                             />
                         </div>
                     </section>
                 )}
 
-            </main >
-            <Footer />
-
-            {/* Upcoming Dates Modal */}
-            {
-                showUpcomingDatesModal && (
+                {showUpcomingDatesModal && (
                     <>
                         <div
                             className={styles.modalOverlay}
@@ -2140,9 +2242,10 @@ export default function CourseDetailPage() {
                             </div>
                         </div>
                     </>
-                )
-            }
-        </div >
+                )}
+            </main>
+            <Footer />
+        </div>
     )
 }
 
