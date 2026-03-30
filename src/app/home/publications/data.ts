@@ -26,13 +26,13 @@ export const publicationsData: PublicationsData = {
       id: 1,
       title: "Yoga For All",
       description:
-        "This collection of yoga Asanas, Pranayamas, and Kriyas will help the reader explore their physical and mental well-being / health. It offers guidelines and benefits for each asana, making it easy to practice on your own at home. It covers techniques that address each part of the body. It revisits the idea of yoga and presents it in an all-inclusive role where the person is considered in totality. It makes yoga easy and accessible for everyone irrespective of gender, body type, ability or age.",
+        "This collection of yoga Asanas, Pranayamas, and Kriyas will help the reader explore their physical and mental well-being / health. Provides clear guidance and benefits for each asana, making home practice easy. It covers techniques that address each part of the body. It revisits the idea of yoga and presents it in an all-inclusive role where the person is considered in totality. It makes yoga easy and accessible for everyone irrespective of gender, body type, ability or age. • Detailed Instructions on Asana, Pranayama, Kriya • Covers Traditional Practices • Simple Asana Variations Included",
       features: [
         "Detailed Instructions on Asana, Pranayama, Kriya",
         "Covers Traditional Practices",
         "Simple Asana Variations Included",
       ],
-      image: "/assets/publications/yoga-for-all-book-1.svg",
+      image: "/assets/publications/blog_home_1.png",
       imageAlt: "Yoga For All book cover by Dr. Hansaji Yogendra",
       buyButtonText: "Buy Now",
       buyButtonLink: "#",
@@ -44,13 +44,13 @@ export const publicationsData: PublicationsData = {
       id: 2,
       title: "Yoga For All",
       description:
-        "This collection of Yoga Asanas, Pranayamas, and Kriyas supports complete physical and mental well-being. It provides clear instructions, benefits, and simple variations, making traditional yogic easy to practice at home for all - regardless of age, ability, or body type.",
+        "This collection of yoga Asanas, Pranayamas, and Kriyas will help the reader explore their physical and mental well-being / health. Provides clear guidance and benefits for each asana, making home practice easy. It covers techniques that address each part of the body. It revisits the idea of yoga and presents it in an all-inclusive role where the person is considered in totality. It makes yoga easy and accessible for everyone irrespective of gender, body type, ability or age. • Detailed Instructions on Asana, Pranayama, Kriya • Covers Traditional Practices • Simple Asana Variations Included",
       features: [
         "Clear step-by-step instructions",
         "Benefits for each practice",
         "Accessible for all levels",
       ],
-      image: "/assets/publications/yoga-for-all-book-2.svg",
+      image: "/assets/publications/blog_home_1.png",
       imageAlt: "Yoga For All book cover by Dr. Jayadeva Yogendra",
       buyButtonText: "Buy Now",
       buyButtonLink: "#",
@@ -62,13 +62,13 @@ export const publicationsData: PublicationsData = {
       id: 3,
       title: "Yoga Essentials",
       description:
-        "A comprehensive guide to yoga essentials covering fundamental asanas, pranayama techniques, and meditation practices. This book serves as a perfect companion for both beginners and advanced practitioners seeking to deepen their understanding of yoga.",
+        "This collection of yoga Asanas, Pranayamas, and Kriyas will help the reader explore their physical and mental well-being / health. Provides clear guidance and benefits for each asana, making home practice easy. It covers techniques that address each part of the body. It revisits the idea of yoga and presents it in an all-inclusive role where the person is considered in totality. It makes yoga easy and accessible for everyone irrespective of gender, body type, ability or age. • Detailed Instructions on Asana, Pranayama, Kriya • Covers Traditional Practices • Simple Asana Variations Included",
       features: [
         "Fundamental Asanas Guide",
         "Pranayama Techniques",
         "Meditation Practices",
       ],
-      image: "/assets/publications/yoga-essentials-book.png",
+      image: "/assets/publications/blog_home_1.png",
       imageAlt: "Yoga Essentials book cover",
       buyButtonText: "Buy Now",
       buyButtonLink: "#",

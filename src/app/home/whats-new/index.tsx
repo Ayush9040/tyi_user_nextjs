@@ -17,6 +17,12 @@ const defaultImage = '/assets/whats-new/card-1-image.png';
 // Client Component - Fetches data on client side (visible in Network tab)
 const WhatsNew = () => {
   const [whatsNewCards, setWhatsNewCards] = useState<WhatsNewCard[]>([])
+  const [isMounted, setIsMounted] = useState(false)
+
+  // Set mounted state
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   // Fetch data on component mount
   useEffect(() => {
@@ -79,7 +85,7 @@ const WhatsNew = () => {
     fetchData();
   }, []);
 
-  if (!whatsNewCards.length) {
+  if (!isMounted || !whatsNewCards.length) {
     return null;
   }
 

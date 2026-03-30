@@ -28,8 +28,13 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
   align-items: center;
   overflow: hidden; // Prevent carousel items from overflowing
   position: relative;
+
+}
+
+.expContainer {
   max-width: 1440px;
   margin: 0 auto;
+  position: relative;
 }
 
 // Header Section
@@ -313,7 +318,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // ============================================
 @media (min-width: 1024px) {
   .experience {
-    padding: 60px 80px;
+    padding: 60px 0px;
   }
 
   .container {
@@ -415,7 +420,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
     display: block;
     position: absolute;
     left: 0;
-    bottom: 0px;
+    bottom: -60px;
   }
 }
 
@@ -424,7 +429,7 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
 // ============================================
 @media (min-width: 1440px) {
   .experience {
-    padding: 60px 100px;
+    padding: 60px 0px;
   }
 
   .description {

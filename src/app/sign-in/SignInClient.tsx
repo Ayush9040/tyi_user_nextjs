@@ -1,17 +1,17 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import axios from 'axios';
-import Select from 'react-select';
-import { Country } from 'country-state-city';
-import { parsePhoneNumber, isValidPhoneNumber } from 'libphonenumber-js/max';
+const Select = dynamic(() => import('react-select'), {
+  ssr: false,
+});
 import { signInWithPopup, signOut, GoogleAuthProvider } from 'firebase/auth';
 import { LoadScript as LoadScriptOriginal, Autocomplete as AutocompleteOriginal } from '@react-google-maps/api';
 const LoadScript = LoadScriptOriginal as any;
 const Autocomplete = AutocompleteOriginal as any;
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer, toast } from 'react-toastify';import Image from 'next/image';import 'react-toastify/dist/ReactToastify.css';
 
 import { auth, googleAuthProvider } from './firebaseConfig';
 import { authBaseDomain, cmsBaseDomain, mapApiKey, authServerClientId } from '../../lib/appSettings';
@@ -58,6 +58,7 @@ function SignIn() {
     const [isCountryContainer, SetIsCountryContainer] = useState(false);
     const [isAlreadyRegistered, SetIsAlreadyRegistered] = useState(false);
     const [hideVerify, setHideVerify] = useState(false);
+    const [isMapEnabled, setIsMapEnabled] = useState(false);
     const [isMobileVerified, setIsMobileVerified] = useState(false);
     const [isToast, setIsToast] = useState(false);
     const [getemail, setGetEmail] = useState('');
@@ -125,15 +126,13 @@ function SignIn() {
     };
     const validatePhoneNumber = (pn: string) => {
         const errors: string[] = [];
-        try {
-            const parsed = parsePhoneNumber(pn);
-            if (!parsed) { errors.push('Invalid phone number format.'); return errors; }
-            const area = parsed.nationalNumber.slice(0, 3);
-            let skip = area === '555' ? 1 : 0;
-            if (!isValidPhoneNumber(pn) && skip === 0) errors.push('Phone number is not valid for the selected country.');
-            if (parsed && /(\d)\1{6,}/.test(parsed.nationalNumber)) errors.push('Phone number contains invalid patterns.');
-        } catch (e) {
+        const cleanNumber = pn.replace(/\D/g, '');
+        if (!/^[0-9]{10,15}$/.test(cleanNumber)) {
             errors.push('Invalid phone number format.');
+            return errors;
+        }
+        if (/([0-9])\1{6,}/.test(cleanNumber)) {
+            errors.push('Phone number contains invalid patterns.');
         }
         return errors;
     };
@@ -520,7 +519,7 @@ function SignIn() {
     const handleSignOut = async () => { try { await signOut(auth); } catch (e) { console.error(e); } };
     const openLink = (url: string) => window.open(url, '_blank');
 
-    const getUpdatedCountries = useMemo(() => Country.getAllCountries().map((c) => ({ value: c.isoCode, label: c.name })), []);
+    const getUpdatedCountries = useMemo(() => countriesMap.map((c) => ({ value: c.value, label: c.label })), []);
 
     // ---- Effects ----
     useEffect(() => {
@@ -531,6 +530,12 @@ function SignIn() {
     }, []);
 
     useEffect(() => { window.scrollTo(0, 0); }, []);
+
+    useEffect(() => {
+        if (pageIndex === '3' || pageIndex === '4') {
+            setIsMapEnabled(true);
+        }
+    }, [pageIndex]);
 
     // ---- Render helpers ----
     const renderOtpInputs = (handler: (el: any, idx: number) => void) => (
@@ -640,18 +645,28 @@ function SignIn() {
                     {formData?.errorIndex == 14 && <div style={{ color: '#FF3B30' }}>Enter a valid Pin Code</div>}
                 </div>
             </div>
-            <LoadScript googleMapsApiKey={mapKey} libraries={libraries}>
-                {/* @ts-ignore */}
-                <Autocomplete onLoad={onLoadAutocomplete} onPlaceChanged={onPlaceChanged}>
-                    <div className="form_error1">
-                        <div className="inp-label mg-t-20">Address <span>*</span></div>
-                        <div className={formData?.errorIndex == 5 ? 'form-inp err-inp custom_style_input_add' : 'form-inp custom_style_input_add'}>
-                            <InputComponent type="text" placeholder="Enter the complete address" form={formData} setField={setFormData} keyName="address1" errorCheck={setEmpty} />
+            {isMapEnabled ? (
+                <LoadScript googleMapsApiKey={mapKey} libraries={libraries}>
+                    {/* @ts-ignore */}
+                    <Autocomplete onLoad={onLoadAutocomplete} onPlaceChanged={onPlaceChanged}>
+                        <div className="form_error1">
+                            <div className="inp-label mg-t-20">Address <span>*</span></div>
+                            <div className={formData?.errorIndex == 5 ? 'form-inp err-inp custom_style_input_add' : 'form-inp custom_style_input_add'}>
+                                <InputComponent type="text" placeholder="Enter the complete address" form={formData} setField={setFormData} keyName="address1" errorCheck={setEmpty} />
+                            </div>
+                            {formData?.errorIndex == 5 && <div style={{ color: '#FF3B30' }}>Select a valid address</div>}
                         </div>
-                        {formData?.errorIndex == 5 && <div style={{ color: '#FF3B30' }}>Select a valid address</div>}
+                    </Autocomplete>
+                </LoadScript>
+            ) : (
+                <div className="form_error1" onFocus={() => setIsMapEnabled(true)}>
+                    <div className="inp-label mg-t-20">Address <span>*</span></div>
+                    <div className={formData?.errorIndex == 5 ? 'form-inp err-inp custom_style_input_add' : 'form-inp custom_style_input_add'}>
+                        <InputComponent type="text" placeholder="Enter the complete address" form={formData} setField={setFormData} keyName="address1" errorCheck={setEmpty} />
                     </div>
-                </Autocomplete>
-            </LoadScript>
+                    {formData?.errorIndex == 5 && <div style={{ color: '#FF3B30' }}>Select a valid address</div>}
+                </div>
+            )}
             <div className='alumni'>
                 <div className="inp-label" style={{ marginBottom: '8px', color: '#000' }}>Are you an alumni?</div>
                 <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
@@ -701,11 +716,11 @@ function SignIn() {
         <div className="signin-form" onClick={() => SetIsCountryContainer(false)}>
             <ToastContainer />
             <div className="logo_img">
-                <img src="/assets/sign/logo_login.svg" alt="primary-logo" loading="lazy" />
+                <Image src="/assets/sign/logo_login.svg" alt="primary-logo" width={200} height={100} priority />
             </div>
             <div className="signin-container">
                 <div className="signin-logo">
-                    <img src="/assets/sign/logo_login.svg" alt="TYI Logo" loading="lazy" />
+                    <Image src="/assets/sign/logo_login.svg" alt="TYI Logo" width={200} height={100} priority />
                 </div>
                 {(pageIndex == '3' && isToast) &&
                     <div className="error-alert">
@@ -733,7 +748,7 @@ function SignIn() {
                                         &nbsp;Continue with Google
                                     </div>
                                     <div className="google-badge" onClick={() => { setEmailLogin(true); setFormData({ ...formData, otp: '' }); }}>
-                                        <img src='/assets/sign/email_login.svg' />
+                                        <Image src='/assets/sign/email_login.svg' alt="Email login icon" width={24} height={24} />
                                         &nbsp;Continue with Mail
                                     </div>
                                 </div>
@@ -763,7 +778,7 @@ function SignIn() {
                             </>}
                             {pageIndex == '2' && <>
                                 <div className="back-link" onClick={() => setPageIndex('1')}>
-                                    <img src='/assets/sign/left_Arr_login.svg' /> Back
+                                    <Image src='/assets/sign/left_Arr_login.svg' alt="Back arrow" width={16} height={16} /> Back
                                 </div>
                                 <div className="sub-header wish" style={{ fontWeight: '700', padding: '12px 0 4px 0' }}>Namaste 🙏 OTP Sent to your Mobile Number</div>
                                 <div className="sub-header otp-sent" style={{ fontWeight: '400', fontSize: '14px', marginTop: '9px' }}>
@@ -792,7 +807,7 @@ function SignIn() {
                             <>
                                 {pageIndexEmail == '1' && <>
                                     <div className="back-link" onClick={() => { setEmailLogin(false); setPageIndex('1'); }}>
-                                        <img src='/assets/sign/left_Arr_login.svg' /> Back
+                                        <Image src='/assets/sign/left_Arr_login.svg' alt="Back arrow" width={16} height={16} /> Back
                                     </div>
 
                                     <div className="header email_header_mob">Log In Or Sign up to TYI Account</div>
@@ -810,7 +825,7 @@ function SignIn() {
                                 </>}
                                 {pageIndexEmail == '2' && <>
                                     <div className="back-link" onClick={() => setPageIndexEmail('1')}>
-                                        <img src='/assets/sign/left_Arr_login.svg' /> Back
+                                        <Image src='/assets/sign/left_Arr_login.svg' alt="Back arrow" width={16} height={16} /> Back
                                     </div>
                                     <div className="sub-header wish" style={{ fontWeight: '700', padding: '12px 0 4px 0' }}>Namaste 🙏 Please verify your email address</div>
                                     <div className="sub-header otp-sent" style={{ fontWeight: '400', fontSize: '14px', marginTop: '9px' }}>

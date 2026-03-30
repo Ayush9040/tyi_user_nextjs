@@ -115,6 +115,7 @@ $font-family-decorative: 'Joti One', serif;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-height: 400px;
 }
 
 // Top Cards Container (Simple cards without images)
@@ -156,18 +157,23 @@ $font-family-decorative: 'Joti One', serif;
 // Mobile Card Image Wrapper (at top of card)
 .mobileCardImageWrapper {
   width: 100%;
-  height: 297px;
-  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
   overflow: hidden;
-  border-radius: 16px 16px 0 0;
   background: #ECF0F3;
+}
+
+.mobileAccordionExpanded .mobileCardImageWrapper {
+  grid-template-rows: 1fr;
 }
 
 .mobileCardImage {
   width: 100%;
-  height: 100%;
+  height: 297px; // Restore original height
   object-fit: cover;
   object-position: center;
+  min-height: 0;
 }
 
 // Mobile Card Content (below image)
@@ -210,6 +216,22 @@ $font-family-decorative: 'Joti One', serif;
 // Expanded state header padding
 .mobileAccordionExpanded .mobileCardHeader {
   padding: 24px;
+}
+
+// Mobile Expanded Content Body
+.mobileExpandedBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+  overflow: hidden;
+}
+
+.mobileAccordionExpanded .mobileExpandedBody {
+  grid-template-rows: 1fr;
+}
+
+.mobileExpandedInner {
+  min-height: 0;
 }
 
 // Mobile Expanded Content
@@ -330,12 +352,7 @@ $font-family-decorative: 'Joti One', serif;
 }
 
 // Collapsed Item (layout_INLLQS)
-.accordionItemCollapsed {
-  background: transparent;
-  border: none;
-}
-
-.collapsedItem {
+.accordionHeader {
   width: 100%;
   padding: 24px; // layout_INLLQS padding (exact)
   background: transparent;
@@ -390,6 +407,21 @@ $font-family-decorative: 'Joti One', serif;
   color: $signature-text-primary;
   margin: 0;
   flex: 1;
+}
+
+.accordionBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+  overflow: hidden;
+}
+
+.accordionItemExpanded .accordionBody {
+  grid-template-rows: 1fr;
+}
+
+.accordionBodyInner {
+  min-height: 0;
 }
 
 // Expanded Content (layout_8WUNY6)
@@ -447,7 +479,7 @@ $font-family-decorative: 'Joti One', serif;
 // View More Button Container (layout_UMLD2J)
 .viewMoreContainer {
   width: 100%;
-  padding: 24px 24px 24px 76px; // layout_UMLD2J padding (exact)
+  padding: 24px 24px 0px 76px; // layout_UMLD2J padding (exact)
   margin-top: 0;
 }
 
@@ -574,6 +606,7 @@ $font-family-decorative: 'Joti One', serif;
     flex-direction: row;
     gap: 48px;
     align-items: flex-start;
+    min-height: 500px;
   }
 
   // .accordionContainer {
@@ -626,7 +659,7 @@ $font-family-decorative: 'Joti One', serif;
 @media (min-width: 1024px) {
   .signatureOffering {
     padding: 60px 32px;
-    padding-bottom: 0px;
+    padding-bottom: 60px;
   }
 
   .container {
@@ -657,6 +690,7 @@ $font-family-decorative: 'Joti One', serif;
 
   .content {
     gap: 19px; // layout_PJASZ1 gap (exact)
+    min-height: 550px;
   }
 
   .accordionContainer {
@@ -664,6 +698,7 @@ $font-family-decorative: 'Joti One', serif;
     flex-direction: column;
     flex: 0 0 471.05px; // layout_PSBUH7 width (exact)
     width: 471.05px;
+    min-height: 600px;
   }
 
   .accordionTitle {
@@ -702,11 +737,12 @@ $font-family-decorative: 'Joti One', serif;
 @media(min-width: 1200px) {
   .signatureOffering {
     padding: 60px 80px;
-    padding-bottom: 0px;
+    padding-bottom: 60px;
   }
 
   .content {
     gap: 64px;
+    min-height: 600px;
   }
 
   .imageWrapper {
@@ -760,6 +796,7 @@ $font-family-decorative: 'Joti One', serif;
     flex-direction: row;
     gap: 64px; // layout_PJASZ1 gap (exact)
     align-items: flex-start;
+    min-height: 600px;
   }
 
   .accordionContainer {

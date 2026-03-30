@@ -102,76 +102,24 @@ $font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   }
 }
 
-.storeButton {
+.storeLink {
   display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  border-radius: 12px;
-  background: #111214;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  text-decoration: none;
-  color: $text-primary;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  min-width: 200px;
-  justify-content: flex-start;
-  border: 1px solid #DDDDDD;
+  transition: transform 0.2s ease, filter 0.2s ease;
 
   &:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.1);
+  }
+
+  &:active {
     transform: translateY(-2px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-  }
-
-  @media(min-width: 368px) {
-    min-width: 168px;
-  }
-
-  @media(min-width: 768px) {
-    min-width: 200px;
   }
 }
 
-.storeIcon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.storeText {
-  font-family: $font;
-  display: flex;
-  flex-direction: column;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-
-  @media(min-width: 368px) {
-    font-size: 7px;
-  }
-
-  @media(min-width: 768px) {
-    font-size: 11px;
-  }
-
-  strong {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: normal;
-    color: $text-primary;
-    text-transform: none;
-
-    @media(min-width: 368px) {
-      font-size: 12px;
-    }
-
-    @media(min-width: 768px) {
-      font-size: 16px;
-    }
-
-  }
+.storeImage {
+  height: 48px;
+  width: auto;
+  border-radius: 8px;
 }
 
 .mockupWrapper {

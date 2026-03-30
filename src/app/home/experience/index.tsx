@@ -104,29 +104,31 @@ export default function Experience() {
 
   return (
     <section className={styles.experience} role="region" aria-label="The Yoga Institute Experience">
-      <div className={styles.container}>
-        {/* Header Section */}
-        <div className={styles.header}>
-          <h2 className={styles.title}>The Yoga Institute Experience</h2>
-          <p className={styles.description}>
-            These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
-          </p>
-          <Link href="/testimonials" className={styles.exploreLink}>
-            <span className={styles.exploreText}>Explore more</span>
-            <Image
-              src="/icons/arrow_tilt.svg"
-              alt="Arrow Right"
-              width={20}
-              height={20}
-              className={styles.chevronIcon}
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
+      <div className={styles.expContainer}>
+        <div className={styles.container}>
+          {/* Header Section */}
+          <div className={styles.header}>
+            <h2 className={styles.title}>The Yoga Institute Experience</h2>
+            <p className={styles.description}>
+              These initiatives nurture mindfulness and harmony, inspiring positive change within and beyond your community. Join the experience today!
+            </p>
+            <Link href="/testimonials" className={styles.exploreLink}>
+              <span className={styles.exploreText}>Explore more</span>
+              <Image
+                src="/icons/arrow_tilt.svg"
+                alt="Arrow Right"
+                width={20}
+                height={20}
+                className={styles.chevronIcon}
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
 
-        <CarouselClient
-          items={experienceCards} autoplayInterval={5000} visibleCount={5} direction="ltr"
-        />
+          <CarouselClient
+            items={experienceCards} autoplayInterval={5000} visibleCount={5} direction="ltr"
+          />
+        </div>
 
         <div className={styles.experienceBgContainer}>
           <Image

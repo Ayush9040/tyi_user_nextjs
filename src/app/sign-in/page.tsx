@@ -1,10 +1,10 @@
-import { Suspense } from 'react';
-import SignInClient from './SignInClient';
+import dynamic from 'next/dynamic';
+
+const SignInClient = dynamic(() => import('./SignInClient'), {
+  ssr: false,
+  loading: () => <div>Loading...</div>,
+});
 
 export default function SignInPage() {
-    return (
-        <Suspense fallback={<div>Loading...</div>}>
-            <SignInClient />
-        </Suspense>
-    );
+  return <SignInClient />;
 }

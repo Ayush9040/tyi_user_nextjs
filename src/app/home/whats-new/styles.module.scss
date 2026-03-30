@@ -247,7 +247,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   width: 100%;
   max-width: 314px; // Exact width from Figma
   text-align: center; // Center aligned
-  min-height: 80px; // Exact height from Figma
+  min-height: 20px; // Exact height from Figma
 }
 
 // Card CTA Button - Exact Figma styling (layout_TF5C39)
@@ -267,7 +267,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
   color: $whatsnew-text-primary; // Black text
   width: fit-content;
   transition: all 0.3s ease;
-  margin-top: auto;
+  // margin-top: auto;
 
 
   // &:hover {
@@ -428,7 +428,7 @@ $image-border-radius: 20.649999618530273px; // Exact from Figma
     text-align: center; // Center aligned as per Figma
     max-width: 800px; // Allow more width for centered content
     margin: 0 auto; // Center the header container
-    margin-top: 20px;
+    margin-top: 0px;
   }
 
   .title {

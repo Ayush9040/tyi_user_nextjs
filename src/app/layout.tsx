@@ -144,6 +144,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//fonts.gstatic.com" />
 
+        {/* Preconnect to critical third parties for sign-in and payments */}
+        <link rel="preconnect" href="https://firebaseapp.com" />
+        <link rel="preconnect" href="https://checkout.razorpay.com" />
+        <link rel="preconnect" href="https://purecatamphetamine.github.io" />
+        <link rel="preconnect" href="https://www.googleapis.com" />
+
         {/* Critical CSS inline to avoid render blocking */}
         <style dangerouslySetInnerHTML={{
           __html: `

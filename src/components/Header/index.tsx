@@ -328,34 +328,13 @@ const ActionButtons = ({ className }: { className?: string }) => {
       </SmartLink>
 
       {isLoggedIn ? (
-        <div className="tyi-header-profile-dropdown-container">
-           <button 
-             onClick={() => setDropdownOpen(!dropdownOpen)} 
-             className="tyi-header-profile-btn"
-           >
-             <div className="tyi-header-profile-avatar-wrapper">
-                <Image src="/assets/header/user_login.svg" width={24} height={24} alt="" />
-             </div>
-             <div className="tyi-header-profile-text">
-                <span className="tyi-header-greeting">Namaste</span>
-                <span className="tyi-header-user-name">{userName}</span>
-             </div>
-             <Image 
-                src="/assets/header/chevron-down.svg" 
-                width={12} 
-                height={12} 
-                alt="" 
-                className={`tyi-header-profile-chevron ${dropdownOpen ? 'open' : ''}`}
-             />
-           </button>
-           
-           {dropdownOpen && (
-             <div className="tyi-header-profile-menu">
-                <span className="tyi-header-profile-menu-item" style={{ cursor: 'default', opacity: 0.7 }}>User Profile</span>
-                <button onClick={handleLogout} className="tyi-header-profile-menu-item logout-btn">Logout</button>
-             </div>
-           )}
-        </div>
+        <button
+          onClick={handleLogout}
+          className="tyi-header-login-btn tyi-header-logout-btn"
+          aria-label="Logout"
+        >
+          Logout
+        </button>
       ) : (
         <Link href="/sign-in" className="tyi-header-login-btn">
           Login/Signup

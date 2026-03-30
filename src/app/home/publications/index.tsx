@@ -8,29 +8,11 @@ import { publicationsData, PublicationSlide } from './data'
 
 type TabType = 'books' | 'magazine'
 
-// API Response Interface
-interface ApiProduct {
-  _id: string
-  name: string
-  description: string
-  productImage: string[]
-  productThumbnail: string
-  keyPoints: string[]
-  price: number
-  priceInternational: number
-}
-
-interface ApiResponse {
-  success: boolean
-  count: number
-  data: ApiProduct[]
-}
+// API Response Interface - Removed as we're using static data
 
 export default function Publications() {
   const [activeTab, setActiveTab] = useState<TabType>('books')
   const [activeSlideIndex, setActiveSlideIndex] = useState(0)
-  const [booksFromApi, setBooksFromApi] = useState<PublicationSlide[]>([])
-  const [isLoadingBooks, setIsLoadingBooks] = useState(true)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const slideRefs = useRef<(HTMLDivElement | null)[]>([])
   const [isMounted, setIsMounted] = useState(false)
@@ -40,60 +22,9 @@ export default function Publications() {
   const isAutoplayScrollingRef = useRef(false)
   const activeSlideIndexRef = useRef(0)
 
-  // Fetch books from API
-  useEffect(() => {
-    const fetchBooks = async () => {
-      try {
-        setIsLoadingBooks(true)
-        const response = await fetch(
-          'https://tyi-test.theyogainstitute.org/ecom-api/v1/product/productsbycategory/626bb3a23916070012713dd1?page=1&limit=12'
-        )
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch books')
-        }
-
-        const apiData: ApiResponse = await response.json()
-
-        // Take first 3 items and transform to PublicationSlide format
-        const transformedBooks: PublicationSlide[] = apiData.data.slice(0, 3).map((product, index) => ({
-          id: index + 1,
-          title: product.name,
-          description: product.description || 'No description available.',
-          features: product.keyPoints && product.keyPoints.length > 0
-            ? product.keyPoints
-            : [
-              'Comprehensive yoga guide',
-              'Traditional practices included',
-              'Easy to follow instructions'
-            ],
-          image: product.productImage && product.productImage.length > 0
-            ? product.productImage[0]
-            : product.productThumbnail || '/assets/publications/default-book.svg',
-          imageAlt: `${product.name} book cover`,
-          buyButtonText: 'Buy Now',
-          buyButtonLink: `#`,
-          exploreButtonText: 'Explore in detail',
-          exploreButtonLink: `#`,
-          purchaseInfo: `Purchase '${product.name}' - Available here.`,
-        }))
-
-        setBooksFromApi(transformedBooks)
-      } catch (error) {
-        console.error('Error fetching books:', error)
-        // Fallback to static data on error
-        setBooksFromApi(publicationsData.books)
-      } finally {
-        setIsLoadingBooks(false)
-      }
-    }
-
-    fetchBooks()
-  }, [])
-
   const currentSlides: PublicationSlide[] =
     activeTab === 'books'
-      ? (booksFromApi.length > 0 ? booksFromApi : publicationsData.books)
+      ? publicationsData.books
       : publicationsData.magazine
 
   // Manual scroll to slide - ONLY called by dot clicks
@@ -330,7 +261,7 @@ export default function Publications() {
 
   // Start/stop autoplay when tab or slides change
   useEffect(() => {
-    if (activeTab === 'books' && currentSlides.length > 1 && !isLoadingBooks) {
+    if (activeTab === 'books' && currentSlides.length > 1) {
       // Wait a bit before starting autoplay
       const timer = setTimeout(() => {
         startAutoplay()
@@ -343,7 +274,7 @@ export default function Publications() {
     } else {
       stopAutoplay()
     }
-  }, [activeTab, currentSlides.length, isLoadingBooks, startAutoplay, stopAutoplay])
+  }, [activeTab, currentSlides.length, startAutoplay, stopAutoplay])
 
   // Handle tab change
   const handleTabChange = (tab: TabType) => {
@@ -365,6 +296,8 @@ export default function Publications() {
       // Don't use scrollIntoView as it can cause page scroll
     }, 100)
   }
+
+  if (!isMounted) return null
 
   return (
     <section className={styles.publicationsSection}>
@@ -424,13 +357,13 @@ export default function Publications() {
                     aria-label={`Slide ${index + 1} of ${currentSlides.length}`}
                   >
                     {/* Left Column - Book/Magazine Image */}
-                    <div className={styles.slideImageWrapper}>
+                    <div className={`${styles.slideImageWrapper} ${activeTab === 'magazine' ? styles.slideImageWrapperMagazine : ''}`}>
                       <Image
                         src={slide.image}
                         alt={slide.imageAlt}
                         width={400}
                         height={500}
-                        className={`${styles.slideImage} ${activeTab === 'books' ? styles.slideImageBooks : ''}`}
+                        className={`${styles.slideImage} ${activeTab === 'books' ? styles.slideImageBooks : styles.slideImageMagazine}`}
                         priority={index === activeSlideIndex}
                         loading={index === activeSlideIndex ? 'eager' : 'lazy'}
                         onError={(e) => {
@@ -486,7 +419,7 @@ export default function Publications() {
             </div>
 
             {/* Mobile: Dots between image and content - Fixed position, outside scrolling container */}
-            {currentSlides.length > 1 && (
+            {activeTab === 'books' && currentSlides.length > 1 && (
               <div className={styles.dotsMobile}>
                 {currentSlides.map((_, index) => (
                   <button
@@ -512,7 +445,7 @@ export default function Publications() {
           </div>
 
           {/* Dot Navigation - Desktop only - Only show if more than one slide */}
-          {currentSlides.length > 1 && (
+          {activeTab === 'books' && currentSlides.length > 1 && (
             <div className={styles.dots}>
               {currentSlides.map((_, index) => (
                 <button
