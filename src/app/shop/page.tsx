@@ -137,7 +137,7 @@ const CategoryProductGrid = ({ products, isTShirt, onSelect, selectedProductId, 
 
     const onScroll = useCallback(() => {
         const el = scrollRef.current;
-        if (!el || window.innerWidth > 1100) return; 
+        if (!el) return; 
 
         const cards = el.children;
         if (cards.length < 2) return;
