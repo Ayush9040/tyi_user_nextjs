@@ -5,7 +5,212 @@ import Footer from '@/components/Footer';
 import styles from './styles.module.scss';
 import ImageOriginal from 'next/image';
 const Image = ImageOriginal as any;
-import YogaResearch from './YogaResearch';
+
+
+const YogaResearch = () => {
+    return (
+        <div className={styles.researchContainer}>
+            {/* Category Tabs/Cards */}
+            {/* <div className={styles.researchTabsWrapper}>
+                <div className={styles.researchTabCard}>
+                    <span className={styles.researchTabHeading}>Therapeutic Yoga</span>
+                </div>
+                <div className={styles.researchTabCard}>
+                    <span className={styles.researchTabHeading}>Yoga Indology</span>
+                </div>
+                <div className={styles.researchTabCard}>
+                    <span className={styles.researchTabHeading}>Yoga Education</span>
+                </div>
+                <div className={`${styles.researchTabCard} ${styles.active}`}>
+                    <span className={styles.researchTabHeading}>Lifestyle & Mind Research</span>
+                </div>
+            </div> */}
+
+            {/* Detail Sections */}
+            <section className={styles.researchDetailSection}>
+                <div className={styles.researchDetailRow}>
+                    <div className={styles.researchImageWrapper}>
+                        <Image
+                            src="/publications/therapeuticyoga.webp"
+                            alt="Research on Therapeutic Yoga"
+                            width={620}
+                            height={430}
+                        />
+                    </div>
+                    <div className={styles.researchTextContent}>
+                        <h2 className={styles.researchDetailTitle}>Research on Therapeutic Yoga</h2>
+                        <ul className={styles.researchList}>
+                            <li>
+                                <strong>1951-</strong> Harvard Scientists and UNESCO experts came to the Institute for research on the effects of Yoni Mudra. Harvard scientists and UNESCO experts, Dr. Theresa Browne and Dr. J. B. Milovanovich at The Yoga Institute
+                            </li>
+                            <li>
+                                <strong>1988-</strong> Data from health camps like Yoga for Asthma and Bronchitis, Yoga for Diabetes and Yoga for Orthopaedic conditions were collected. Analysis and results were later published into books.
+                            </li>
+                            <li>
+                                <strong>1993-</strong> Data from health camps for management of stress, psychosomatic and psychogenic diseases published in &apos;Cyclopaedia Yoga Vol. III&apos;.
+                            </li>
+                            <li>
+                                <strong>2012-</strong> Research on &ldquo;Stress Management in Mothers of Students Appearing for Competitive Examinations through Yoga.&rdquo;
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            {/* Indology Section - Image on Right */}
+            <section className={styles.researchDetailSection}>
+                <div className={`${styles.researchDetailRow} `}>
+                    <div className={styles.researchTextContent}>
+                        <h2 className={styles.researchDetailTitle}>Research on Yoga Indology</h2>
+                        <ul className={styles.researchList}>
+                            <li>
+                                <strong>1987-</strong> Cyclopaedia Yoga Vol. I based on research on Asanas from old texts and 70 years experience. Cyclopaedia Yoga (Volume 1)
+                            </li>
+                            <li>
+                                <strong>2006-</strong> Cyclopaedia Yoga Vol. IV released with special information demystifying Yoga and Mysticism.
+                            </li>
+                            <li>
+                                <strong>2009-</strong> Ph.D thesis on &lsquo;Yoga as Mentioned in the Ancient Upanisads&rsquo; by Dr. Patanjali J. Yogendra.
+                            </li>
+                        </ul>
+                    </div>
+                    <div className={styles.researchImageWrapper}>
+                        <Image
+                            src="/publications/indology.webp"
+                            alt="Research on Yoga Indology"
+                            width={620}
+                            height={430}
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* Education Section */}
+            <section className={styles.researchDetailSection}>
+                <div className={styles.researchDetailRow}>
+                    <div className={styles.researchImageWrapper}>
+                        <Image
+                            src="/publications/yogaeducation.webp"
+                            alt="Research on Yoga Education"
+                            width={620}
+                            height={430}
+                        />
+                    </div>
+                    <div className={styles.researchTextContent}>
+                        <h2 className={styles.researchDetailTitle}>Research on Yoga Education</h2>
+                        <ul className={styles.researchList}>
+                            <li>
+                                <strong>1989-</strong> Research on Yoga Education published in Cyclopaedia Yoga Vol. II emphasizing on application of Bhavas in daily life.
+                            </li>
+                            <li>
+                                <strong>1991-</strong> NCERT Approval of National Syllabus on Yoga after discussion with Dr. Jayadeva and Smt. Hansaji Yogendra.
+                            </li>
+                            <li>
+                                <strong>2009-</strong> Research on Yoga Way of Life and Bhavas as the basis of an experiment in teaching yoga to BMC school children to evaluate changes in anxiety, self concepts and self control levels of adolescents through the efficacy of yoga education.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            {/* Milestones Section */}
+            <section className={styles.milestonesSection}>
+                <div className={styles.milestonesHeader}>
+                    <h2 className={styles.milestonesTitle}>Research Milestones</h2>
+                    <p className={styles.milestonesSubtitle}>Key moments in our 94+ year journey of scientific exploration</p>
+                </div>
+                <div className={styles.milestonesGrid}>
+                    <div className={styles.milestoneCard}>
+                        <div className={styles.milestoneImage}>
+                            <Image
+                                src="/publications/research1.webp"
+                                alt="Therapeutic Yoga"
+                                width={297}
+                                height={173}
+                            />
+                        </div>
+                        <div className={styles.milestoneContent}>
+                            <h3>Therapeutic Yoga</h3>
+                            <p>Evidence-based protocols for managing chronic conditions and promoting holistic health.</p>
+                        </div>
+                    </div>
+                    <div className={styles.milestoneCard}>
+                        <div className={styles.milestoneImage}>
+                            <Image
+                                src="/publications/research2.webp"
+                                alt="Yoga Indology"
+                                width={297}
+                                height={173}
+                            />
+                        </div>
+                        <div className={styles.milestoneContent}>
+                            <h3>Yoga Indology</h3>
+                            <p>Preserving and interpreting ancient yogic texts for contemporary understanding and practice.</p>
+                        </div>
+                    </div>
+                    <div className={styles.milestoneCard}>
+                        <div className={styles.milestoneImage}>
+                            <Image
+                                src="/publications/research3.webp"
+                                alt="Yoga Education"
+                                width={297}
+                                height={173}
+                            />
+                        </div>
+                        <div className={styles.milestoneContent}>
+                            <h3>Yoga Education</h3>
+                            <p>Developing effective teaching methodologies and curriculum for yoga education worldwide.</p>
+                        </div>
+                    </div>
+                    <div className={styles.milestoneCard}>
+                        <div className={styles.milestoneImage}>
+                            <Image
+                                src="/publications/research4.webp"
+                                alt="Lifestyle & Mind Research"
+                                width={297}
+                                height={173}
+                            />
+                        </div>
+                        <div className={styles.milestoneContent}>
+                            <h3>Lifestyle & Mind Research</h3>
+                            <p>Exploring yoga&apos;s impact on daily living, mental well-being, and sustainable lifestyle choices.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* CTA Section */}
+            <section className={styles.researchCta}>
+                <div className={styles.researchCtaContainer}>
+                    <div className={styles.researchCtaImage}>
+                        <Image
+                            src="/publications/yogaconvention.webp"
+                            alt="Convention"
+                            width={261}
+                            height={160}
+                        />
+                    </div>
+                    <div className={styles.researchCtaContent}>
+                        <div className={styles.researchCtaTextGroup}>
+                            <h3 className={styles.researchCtaTitle}>
+                                Find out more on the about the nine decades of research work in Yoga conducted at The Yoga Institute at the World Householders’ Yoga Convention.
+                            </h3>
+                            <p className={styles.researchCtaSubtitle}>
+                                Join us on 25th and 26th December 2012 to celebrate the 94th Foundation Day of the Yoga Institute!
+                            </p>
+                        </div>
+                        <div className={styles.researchCtaAction}>
+                            <a href="https://www.theyogainstitute.org/events" target="_blank" rel="noopener noreferrer" className={styles.researchCtaLink}>www.theyogainstitute.org/events</a>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="#FF6347" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    );
+};
 
 
 const PublicationsPage = () => {
@@ -16,8 +221,18 @@ const PublicationsPage = () => {
             <Header />
 
             <main className={styles.mainContent}>
-                {/* Hero Section - Hide for Research as it has its own hero */}
-                {activeTab !== 'research' && (
+                {/* Hero Section - Show research hero for 'research' tab, default hero otherwise */}
+                {activeTab === 'research' ? (
+                    <section className={styles.researchHero}>
+                        <div className={styles.researchHeroContent}>
+                            <span className={styles.researchHeroLabel}>OUR RESEARCH</span>
+                            <h1 className={styles.researchHeroTitle}>Research in Yoga</h1>
+                            <p className={styles.researchHeroDescription}>
+                                With over 94 years of dedicated research, we seamlessly blend ancient yogic traditions with modern scientific methodologies—creating a strong foundation of knowledge that is both timeless and evidence-based.
+                            </p>
+                        </div>
+                    </section>
+                ) : (
                     <section className={styles.heroSection}>
                         <div className={styles.heroContentGroup}>
                             <div className={styles.heroTextFrame}>
@@ -142,12 +357,162 @@ const PublicationsPage = () => {
 
 
                         {activeTab === 'library' && (
-                            <div className={styles.journalContentRow}>
-                                <div className={styles.journalDetails}>
-                                    <h2 className={styles.journalTitle}>Library</h2>
-                                    <p className={styles.journalOverview}>Explore our extensive collection of yoga literature and research papers.</p>
+                            <div className={styles.libraryContentRow}>
+                                {/* Left: Library Hero Image */}
+                                <div className={styles.libraryImageWrapper}>
+                                    <Image
+                                        src="/publications/libraryherobg.webp"
+                                        alt="A Timeless Treasury of Wisdom at The Yoga Institute"
+                                        width={712}
+                                        height={492}
+                                        style={{ borderRadius: '20px', objectFit: 'cover' }}
+                                    />
+                                </div>
+
+                                {/* Right: Library Details */}
+                                <div className={styles.libraryDetails}>
+                                    <div className={styles.libraryTextGroup}>
+                                        <h2 className={styles.libraryTitle}>A Timeless Treasury of Wisdom at The Yoga Institute</h2>
+                                        <div className={styles.libraryDescriptionGroup}>
+                                            <p className={styles.libraryOverview}>
+                                                A treasure of priceless books. The Yoga Institute contains a magnificent selection of books by famous authors from all domains. It has a wide range of books, from 1000 years old authored books to modern publications. Philosophy, health & wellness, yoga & mind, spirituality, and ancient scriptures are just a few of the categories available in the extensive collection.
+                                            </p>
+                                            <p className={styles.libraryOverview}>
+                                                This rich repository serves as a gateway to profound learning and reflection, supporting students, researchers, and seekers on their journey of self-discovery. Carefully preserved and thoughtfully curated, the collection not only safeguards ancient knowledge but also inspires contemporary understanding, bridging generations through the timeless power of written wisdom.
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+                        )}
+
+                        {activeTab === 'library' && (
+                            <div className={styles.facilitiesSection}>
+                                <div className={styles.facilitiesHeader}>
+                                    <h2 className={styles.facilitiesTitle}>Facilities of Library</h2>
+                                    <p className={styles.facilitiesSubtitle}>Spaces designed to support learning, practice, and inner growth</p>
+                                </div>
+                                
+                                <div className={styles.facilitiesGrid}>
+                                    {[
+                                        {
+                                            title: "Extensive Book Collection",
+                                            description: "Access a wide range of books—from ancient yogic scriptures to modern research and wellness publications.",
+                                            image: "/publications/fac1.webp"
+                                        },
+                                        {
+                                            title: "Peaceful Reading Environment",
+                                            description: "A quiet, curated library supporting deep study, reflection, and lifelong learning.",
+                                            image: "/publications/fac2.webp"
+                                        },
+                                        {
+                                            title: "Research & Learning Support",
+                                            description: "Curated resources and materials to support students, teachers, and researchers in their journey.",
+                                            image: "/publications/fac3.webp"
+                                        },
+                                        {
+                                            title: "Organized & Easy Access",
+                                            description: "Well-structured sections and categorization for quick discovery and seamless browsing.",
+                                            image: "/publications/fac4.webp"
+                                        }
+                                    ].map((facility, idx) => (
+                                        <div key={idx} className={styles.facilityCard}>
+                                            <div className={styles.facilityImageWrapper}>
+                                                <Image
+                                                    src={facility.image}
+                                                    alt={facility.title}
+                                                    width={297}
+                                                    height={173}
+                                                    style={{ objectFit: 'cover' }}
+                                                />
+                                            </div>
+                                            <div className={styles.facilityContent}>
+                                                <h3 className={styles.facilityCardTitle}>{facility.title}</h3>
+                                                <p className={styles.facilityCardDescription}>{facility.description}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* Pagination Dots */}
+                                <div className={styles.facilitiesDots}>
+                                    <div className={`${styles.facilityDot} ${styles.facilityDotActive}`} />
+                                    <div className={styles.facilityDot} />
+                                    <div className={styles.facilityDot} />
+                                    <div className={styles.facilityDot} />
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'library' && (
+                            <div className={styles.gallerySection}>
+                                <div className={styles.galleryHeader}>
+                                    <h2 className={styles.galleryTitle}>Image Gallery of Library</h2>
+                                </div>
+                                
+                                <div className={styles.galleryContainer}>
+                                    <button className={`${styles.galleryNavBtn} ${styles.prevBtn}`} aria-label="Previous image">
+                                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M18.75 22.5L11.25 15L18.75 7.5" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                        </svg>
+                                    </button>
+                                    
+                                    <div className={styles.galleryRow}>
+                                        {[
+                                            "/publications/img1.webp",
+                                            "/publications/img2.webp",
+                                            "/publications/img3.webp",
+                                            "/publications/img4.webp"
+                                        ].map((img, idx) => (
+                                            <div key={idx} className={styles.galleryCard}>
+                                                <Image
+                                                    src={img}
+                                                    alt={`Library Gallery ${idx + 1}`}
+                                                    width={360}
+                                                    height={264}
+                                                    style={{ borderRadius: '12px', objectFit: 'cover' }}
+                                                />
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    <button className={`${styles.galleryNavBtn} ${styles.nextBtn}`} aria-label="Next image">
+                                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M11.25 22.5L18.75 15L11.25 7.5" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'library' && (
+                            <section className={styles.eLibraryCta}>
+                                <div className={styles.eLibraryContainer}>
+                                    <div className={styles.eLibraryImageWrapper}>
+                                        <Image
+                                            src="/publications/e-library.webp"
+                                            alt="Step Into Our Digital E-Library"
+                                            width={261}
+                                            height={160}
+                                            style={{ objectFit: 'cover' }}
+                                        />
+                                    </div>
+                                    <div className={styles.eLibraryContent}>
+                                        <div className={styles.eLibraryTextGroup}>
+                                            <h3 className={styles.eLibraryTitle}>Step Into Our Digital E-Library</h3>
+                                            <p className={styles.eLibraryDescription}>
+                                                Explore a world of yoga wisdom, research, and timeless knowledge—accessible anytime, from anywhere. Seamlessly dive into curated books, publications, and resources designed to support your learning journey.
+                                            </p>
+                                        </div>
+                                        <div className={styles.eLibraryAction}>
+                                            <a href="#" className={styles.eLibraryLink}>Visit Our E-Library</a>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="#FF6347" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
                         )}
 
                         {activeTab === 'research' && (
@@ -156,8 +521,8 @@ const PublicationsPage = () => {
                     </div>
                 </section>
 
-                {/* Browse Section (Dynamic based on tab) - Hide for research as it has its own sections */}
-                {activeTab !== 'research' && (
+                {/* Browse Section (Dynamic based on tab) - Hide for research and library as they have their own sections */}
+                {activeTab !== 'research' && activeTab !== 'library' && (
                     <section className={styles.browseSection}>
                         <div className={styles.browseContainer}>
                             {/* Header with Title and Filter */}
