@@ -1833,7 +1833,6 @@ const ShopPage = () => {
                                                     return;
                                                 }
                                                 if (heroProductInCart) {
-                                                    toast.success("Item already in cart!");
                                                     router.push('/shop/cart');
                                                     return;
                                                 }
