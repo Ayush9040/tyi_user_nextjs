@@ -213,10 +213,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
         }} />
         
         {/* Razorpay Payment Gateway Script */}
-        <script
+        {/* <script
           src="https://checkout.razorpay.com/v1/checkout.js"
           async
-        />
+        /> */}
       </head>
       <body className={`${inter.variable} ${openSansLocal.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
         <ReduxProvider>

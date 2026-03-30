@@ -5,7 +5,7 @@ import styles from './styles.module.scss';
 
 const Certification = () => {
   const [activeCert, setActiveCert] = useState(0);
-  const scrollRef = useRef(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [activePage, setActivePage] = useState(0);
 
   const certificates = [
@@ -64,7 +64,7 @@ const Certification = () => {
     }
   };
 
-  const scrollToPage = (index) => {
+  const scrollToPage = (index: number) => {
     if (scrollRef.current) {
       const { scrollWidth, clientWidth } = scrollRef.current;
       const maxScroll = scrollWidth - clientWidth;
