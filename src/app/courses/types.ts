@@ -58,6 +58,7 @@ export interface CourseId {
     title?: string;
     courseSlug?: string;
     desc?: string;
+    courseTag?: string;
     bannerImages?: string[];
     courseCardImages?: string[];
     startDates?: string[];

@@ -6,7 +6,7 @@ const Image = ImageOriginal as any
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import './styles.scss'
-import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO } from '@/lib/endpoints'
+import { BASE_URL_BOOK_BUTTON, BASE_URL_LOGO, BASE_DEV_URL } from '@/lib/endpoints'
 import baseDomain, { homeAssets } from '@/assets/images/imageAsset'
 
 type NavSubLink = {
@@ -40,7 +40,7 @@ const navLinks: NavLink[] = [
   {
     id: 'courses',
     label: 'Courses',
-    href: `${BASE_URL_LOGO}courses`,
+    href: `${BASE_DEV_URL}courses`,
     subLinks: [
       // {
       //   id: 'courses-ttc',
@@ -65,7 +65,7 @@ const navLinks: NavLink[] = [
   {
     id: 'classes',
     label: 'Classes',
-    href: `${BASE_URL_LOGO}#`,
+    href: `${BASE_DEV_URL}#`,
     subLinks: [
       // {
       //   id: 'classes-samatvam',
@@ -90,7 +90,7 @@ const navLinks: NavLink[] = [
   {
     id: 'events',
     label: 'Events',
-    href: `${BASE_URL_LOGO}#`,
+    href: `${BASE_DEV_URL}#`,
     subLinks: [
       // {
       //   id: 'events-satsang',
@@ -138,19 +138,19 @@ const quickLinks: QuickLink[] = [
   {
     id: 'subscribe',
     label: 'Subscribe',
-    href: `${BASE_URL_LOGO}newsletter`,
+    href: `${BASE_DEV_URL}#`,
     icon: 'subscribe',
   },
   {
     id: 'volunteer',
     label: 'Volunteer',
-    href: `${BASE_URL_LOGO}volunteer`,
+    href: `${BASE_DEV_URL}#`,
     icon: 'volunteer',
   },
   {
     id: 'donate',
     label: 'Donate',
-    href: `${BASE_URL_LOGO}donations`,
+    href: `${BASE_DEV_URL}#`,
     icon: 'donate',
   },
   {
@@ -162,7 +162,7 @@ const quickLinks: QuickLink[] = [
   {
     id: 'alumni',
     label: 'Alumni',
-    href: `${BASE_URL_LOGO}alumni`,
+    href: `${BASE_DEV_URL}#`,
     icon: 'alumni',
   },
   {
@@ -265,7 +265,7 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
           </LinkComponent>
         );
       })}
-      
+
       <Link href="/shop/cart" className="tyi-header-cart-link">
         <div className="tyi-header-cart-icon-wrapper">
           <Image
@@ -314,7 +314,7 @@ const ActionButtons = ({ className }: { className?: string }) => {
     window.location.href = '/';
   };
 
-  const userName = user?.firstName 
+  const userName = user?.firstName
     ? `${user.firstName}${user.lastName ? ' ' + user.lastName : ''}`
     : (user?.full_name || user?.name || "User");
 
@@ -328,6 +328,7 @@ const ActionButtons = ({ className }: { className?: string }) => {
       </SmartLink>
 
       {isLoggedIn ? (
+<<<<<<< HEAD
         <button
           onClick={handleLogout}
           className="tyi-header-login-btn tyi-header-logout-btn"
@@ -335,6 +336,36 @@ const ActionButtons = ({ className }: { className?: string }) => {
         >
           Logout
         </button>
+=======
+        <div className="tyi-header-profile-dropdown-container">
+          <button
+            onClick={() => setDropdownOpen(!dropdownOpen)}
+            className="tyi-header-profile-btn"
+          >
+            <div className="tyi-header-profile-avatar-wrapper">
+              <Image src="/assets/header/user_login.svg" width={24} height={24} alt="" />
+            </div>
+            <div className="tyi-header-profile-text">
+              <span className="tyi-header-greeting">Namaste</span>
+              <span className="tyi-header-user-name">{userName}</span>
+            </div>
+            <Image
+              src="/assets/header/chevron-down.svg"
+              width={12}
+              height={12}
+              alt=""
+              className={`tyi-header-profile-chevron ${dropdownOpen ? 'open' : ''}`}
+            />
+          </button>
+
+          {dropdownOpen && (
+            <div className="tyi-header-profile-menu">
+              <span className="tyi-header-profile-menu-item" style={{ cursor: 'default', opacity: 0.7 }}>User Profile</span>
+              <button onClick={handleLogout} className="tyi-header-profile-menu-item logout-btn">Logout</button>
+            </div>
+          )}
+        </div>
+>>>>>>> e18e61d07a8043eb0f4c19cd4c983e5a0fed3ca1
       ) : (
         <Link href="/sign-in" className="tyi-header-login-btn">
           Login/Signup

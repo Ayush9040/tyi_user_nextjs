@@ -1095,13 +1095,21 @@ $accent: #ca4625;
   /* =======================================
      HINDI TEXT DECORATION
      ======================================= */
-  .hindiTextBar {
-    width: 100%;                     // Match parent container (1440px max)
-    position: relative;
-    display: flex;
-    justify-content: flex-end;       // Align to right
-    padding: 0 20px 0 0;             // Keep original right padding
-  }
+    .hindiTextBarWrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+    
+    .hindiTextBar {
+      width: 100%;
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 20px 0 0;
+    }
   
   .hindiTextImage {
     width: clamp(60px, 18vw, 220px); // desktop baseline, slight inset via parent padding

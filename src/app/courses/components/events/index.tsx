@@ -20,13 +20,13 @@ interface CardItemProps {
     imageSrc: string;
     title: string;
     desc: string;
-    type: string;
+    courseTag: string;
     id: string;
     upcomingDates: string;
     everyText: string;
 }
 
-const CardItem = ({ item, course, imageSrc, title, desc, type, id, upcomingDates, everyText }: CardItemProps) => {
+const CardItem = ({ item, course, imageSrc, title, desc, courseTag, id, upcomingDates, everyText }: CardItemProps) => {
     const titleRef = useRef<HTMLHeadingElement>(null);
     const [isTwoLineTitle, setIsTwoLineTitle] = useState(false);
 
@@ -63,7 +63,7 @@ const CardItem = ({ item, course, imageSrc, title, desc, type, id, upcomingDates
                         height={218}
                         className={styles.cardImage}
                     />
-                    <span className={styles.badge}>{type}</span>
+                    <span className={styles.badge}>{courseTag}</span>
                 </div>
 
                 <div className={`${styles.cardBody} ${isTwoLineTitle ? styles.cardBodyTwoLine : styles.cardBodySingleLine}`}>
@@ -155,7 +155,7 @@ const EventsCard = ({ data }: EventsCardProps) => {
                                 const imageSrc = course?.bannerImages?.[0] || '/assets/courses/hero-1.webp';
                                 const title = course?.title || 'Event';
                                 const desc = item.description || course?.desc || '';
-                                const type = course?.courseType || 'Event';
+                                const courseTag = (course as any)?.courseTag || 'NONE';
                                 const id = item._id;
 
 
@@ -194,7 +194,7 @@ const EventsCard = ({ data }: EventsCardProps) => {
                                         imageSrc={imageSrc}
                                         title={title}
                                         desc={desc}
-                                        type={type}
+                                        courseTag={courseTag}
                                         id={id}
                                         upcomingDates={upcomingDates}
                                         everyText={everyText}

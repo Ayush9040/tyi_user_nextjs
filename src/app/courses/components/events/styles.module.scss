@@ -475,14 +475,58 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
 }
 
 @media screen and (max-width: 768px) {
-  /* each slide padding + dots space */
+  .card {
+    max-width: 343px;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 17.4651px;
+  }
+
+  .cardActions {
+    gap: 19.12px;
+    height: 33.74px;
+  }
+
+  .enquireBtn,
+  .applyBtn {
+    width: 134.95px;
+    height: 33.74px;
+    font-size: 18px;
+  }
+
+  .upcomingText {
+    font-size: 18px;
+  }
   .eventsSlide {
-    padding: 0 8px 22px; /* match reference: horizontal gap + space for dots */
+    padding: 0 8px 22px;
+    display: flex !important;
+    justify-content: center;
   }
 
   .card {
-    max-width: 100%;
+    max-width: 343px;
     width: 100%;
+    margin: 0 auto;
+  }
+
+  .cardBody {
+    padding-left: 27px;  // ✅ Matches Figma left: 27px
+    padding-right: 27px; // ✅ Matches Figma (343 - 289) / 2 = 27px
+  }
+
+  .cardTitle,
+  .cardDesc,
+  .upcomingText,
+  .everyText,
+  .cardActions {
+    max-width: 289px; // ✅ Matches Figma content width
+  }
+}
+
+@media screen and (min-width: 320px) and (max-width: 364px) {
+  .card {
+    width: calc(100vw - 32px);
+    max-width: 100%;
   }
 
   .cardBody {
@@ -496,5 +540,12 @@ $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
   .everyText,
   .cardActions {
     max-width: 100%;
+    width: 100%;
+  }
+
+  .enquireBtn,
+  .applyBtn {
+    width: 120px;
+    font-size: 16px;
   }
 }

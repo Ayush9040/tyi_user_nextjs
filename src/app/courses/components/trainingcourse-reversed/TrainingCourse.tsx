@@ -367,10 +367,13 @@ export default function TrainingCourseReversed({ block }: { block: TrainingSecti
                                                     <span className={styles.metaSingleLine}>
                                                         {course.startDatesList && course.startDatesList.length > 0 ? (
                                                             <>
-                                                                Start Dates : <span style={{ fontWeight: 600 }}>{course.startDatesList[0]}</span>
-                                                                {course.startDatesList.length > 1 && (
-                                                                    <span style={{ fontWeight: 400 }}> + {course.startDatesList.length - 1} more</span>
-                                                                )}
+                                                                Start Dates :{' '}
+                                                                <span style={{ fontWeight: 600 }}>
+                                                                    {course.startDatesList.length === 1
+                                                                        ? course.startDatesList[0]
+                                                                        : `${course.startDatesList[0]} - ${course.startDatesList[course.startDatesList.length - 1]}`
+                                                                    }
+                                                                </span>
                                                             </>
                                                         ) : (
                                                             course.startDatesText

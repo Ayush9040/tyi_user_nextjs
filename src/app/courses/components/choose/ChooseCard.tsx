@@ -103,13 +103,15 @@ const ChooseCard = () => {
             </section>
 
             {/* Decorative Text Overlay */}
-            <div className={styles.decorativeText}>
-                <Image
-                    src="/assets/signature-offering/ashtang.svg"
-                    alt="Decorative Text"
-                    width={240}
-                    height={100}
-                />
+            <div className={styles.decorativeTextWrapper}>
+                <div className={styles.decorativeText}>
+                    <Image
+                        src="/assets/signature-offering/ashtang.svg"
+                        alt="Decorative Text"
+                        width={240}
+                        height={100}
+                    />
+                </div>
             </div>
         </section>
     )

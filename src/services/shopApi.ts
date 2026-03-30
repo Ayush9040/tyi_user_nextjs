@@ -17,6 +17,7 @@ export interface ShopProduct {
   special?: boolean;
   variants?: any[]; // Store raw variants for ID lookup
   productVariantId?: string; // For products with a single variant or selected variant
+  weight?: number; // Weight in grams (from API product.weight or variant.attributes.weight)
 }
 
 // Validates that a string is a usable image URL for next/image
@@ -57,6 +58,11 @@ function mapToShopProduct(item: any): ShopProduct {
   const candidates = [item.productThumbnail, ...(item.productImage || [])];
   const finalImage = candidates.find(isValidImageUrl) || FALLBACK_IMAGE;
 
+  // Extract weight: product-level weight (in grams), fallback to first variant's weight
+  const productWeight = Number(item.weight) || 0;
+  const firstVariantWeight = Number(variants[0]?.attributes?.weight) || 0;
+  const weight = productWeight || firstVariantWeight || 0;
+
   return {
     id: item._id,
     categoryId: item.categoryId?._id,
@@ -80,6 +86,7 @@ function mapToShopProduct(item: any): ShopProduct {
     group: item.categoryId?.name === 'BOOKS' ? 'bestSellerBooks' : 'popularProducts',
     special: item.isBestSeller || item.isSpecial,
     variants: item.variants,
+    weight,
   };
 }
 
