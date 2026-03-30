@@ -13,6 +13,8 @@
     background-repeat: no-repeat;
     overflow: hidden;
     position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
 
     /* Semi-transparent brownish overlay to match Figma */
     &::after {

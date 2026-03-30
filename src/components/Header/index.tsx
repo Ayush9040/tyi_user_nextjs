@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, type ReactNode } from 'react'
+import React, { useState, useEffect, type ReactNode } from 'react'
 import ImageOriginal from 'next/image'
 const Image = ImageOriginal as any
 import Link from 'next/link'
@@ -41,76 +41,19 @@ const navLinks: NavLink[] = [
     id: 'courses',
     label: 'Courses',
     href: `${BASE_DEV_URL}courses`,
-    subLinks: [
-      // {
-      //   id: 'courses-ttc',
-      //   label: 'Teachers Training',
-      //   href: `${BASE_URL_LOGO}courses/teacher-training-course`,
-      //   description: '200H · 500H · 900H certification pathways',
-      // },
-      // {
-      //   id: 'courses-better-living',
-      //   label: '21 Days Better Living',
-      //   href: `${BASE_URL_LOGO}courses/21-days-better-living-course`,
-      //   description: 'On-campus immersive foundation in classical yoga',
-      // },
-      // {
-      //   id: 'courses-online',
-      //   label: 'Online Offerings',
-      //   href: `${BASE_URL_LOGO}courses?format=online`,
-      //   description: 'Live & on-demand programs for remote learners',
-      // },
-    ],
+    subLinks: [],
   },
   {
     id: 'classes',
     label: 'Classes',
     href: `${BASE_DEV_URL}#`,
-    subLinks: [
-      // {
-      //   id: 'classes-samatvam',
-      //   label: 'Samattvam Wellness Check',
-      //   href: `${BASE_URL_LOGO}samatvam`,
-      //   description: 'Holistic diagnostics plus bespoke sadhana',
-      // },
-      // {
-      //   id: 'classes-weekend',
-      //   label: 'Weekend Intensives',
-      //   href: `${BASE_URL_LOGO}courses/weekend-yoga-asana-classes`,
-      //   description: 'Men & women specific batches during weekends',
-      // },
-      // {
-      //   id: 'classes-personal',
-      //   label: 'Personal Sessions',
-      //   href: `${BASE_URL_LOGO}personal-counselling`,
-      //   description: 'One-to-one practice curation & mentoring',
-      // },
-    ],
+    subLinks: [],
   },
   {
     id: 'events',
     label: 'Events',
     href: `${BASE_DEV_URL}#`,
-    subLinks: [
-      // {
-      //   id: 'events-satsang',
-      //   label: 'Daily Satsangs',
-      //   href: `${BASE_URL_LOGO}satsang`,
-      //   description: 'Free community practice & philosophy circles',
-      // },
-      // {
-      //   id: 'events-retreats',
-      //   label: 'Themed Retreats',
-      //   href: `${BASE_URL_LOGO}retreats`,
-      //   description: 'Weekend immersions led by senior teachers',
-      // },
-      // {
-      //   id: 'events-special',
-      //   label: 'Special Celebrations',
-      //   href: `${BASE_URL_LOGO}events?type=celebration`,
-      //   description: 'Festivals, legacy days & heritage gatherings',
-      // },
-    ],
+    subLinks: [],
   },
   {
     id: 'nutri',
@@ -230,8 +173,6 @@ const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
   ),
 }
 
-const DISABLED_HREF = '#'
-
 const SmartLink = ({
   href,
   children,
@@ -284,7 +225,6 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
 const ActionButtons = ({ className }: { className?: string }) => {
   const { isLoggedIn, user } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
-  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const handleLogout = () => {
     if (typeof window !== 'undefined') {
@@ -328,34 +268,9 @@ const ActionButtons = ({ className }: { className?: string }) => {
       </SmartLink>
 
       {isLoggedIn ? (
-        <div className="tyi-header-profile-dropdown-container">
-          <button
-            onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="tyi-header-profile-btn"
-          >
-            <div className="tyi-header-profile-avatar-wrapper">
-              <Image src="/assets/header/user_login.svg" width={24} height={24} alt="" />
-            </div>
-            <div className="tyi-header-profile-text">
-              <span className="tyi-header-greeting">Namaste</span>
-              <span className="tyi-header-user-name">{userName}</span>
-            </div>
-            <Image
-              src="/assets/header/chevron-down.svg"
-              width={12}
-              height={12}
-              alt=""
-              className={`tyi-header-profile-chevron ${dropdownOpen ? 'open' : ''}`}
-            />
-          </button>
-
-          {dropdownOpen && (
-            <div className="tyi-header-profile-menu">
-              <span className="tyi-header-profile-menu-item" style={{ cursor: 'default', opacity: 0.7 }}>User Profile</span>
-              <button onClick={handleLogout} className="tyi-header-profile-menu-item logout-btn">Logout</button>
-            </div>
-          )}
-        </div>
+        <button onClick={handleLogout} className="tyi-header-logout-btn">
+          Logout
+        </button>
       ) : (
         <Link href="/sign-in" className="tyi-header-login-btn">
           Login/Signup
@@ -368,6 +283,19 @@ const ActionButtons = ({ className }: { className?: string }) => {
 const Header = () => {
   const pathname = usePathname();
   const isSpecialPage = pathname?.startsWith('/corporate') || pathname?.startsWith('/our-branches');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
 
   return (
     <header className={`tyi-header ${isSpecialPage ? 'variant-two-tone' : ''}`} role="banner">
@@ -391,17 +319,13 @@ const Header = () => {
             </Link>
           </div>
 
-          <input
-            id="tyi-header-nav-toggle"
-            type="checkbox"
-            className="tyi-header-nav-toggle"
-            aria-label="Toggle navigation menu"
-          />
-
-          <label
-            htmlFor="tyi-header-nav-toggle"
+          {/* Burger button — React controlled, replaces the old checkbox/label */}
+          <button
+            type="button"
             className="tyi-header-burger"
             aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
           >
             <Image
               src="/assets/header/menu_mob_button.svg"
@@ -410,11 +334,15 @@ const Header = () => {
               height={40}
               aria-hidden="true"
             />
-          </label>
+          </button>
 
-          <nav className="tyi-header-nav" aria-label="Primary navigation">
+          {/* Nav — gets .open class from React state */}
+          <nav
+            className={`tyi-header-nav${menuOpen ? ' open' : ''}`}
+            aria-label="Primary navigation"
+          >
             <div className="tyi-header-nav-mobile-head">
-              <Link href={DISABLED_HREF} aria-label="The Yoga Institute home">
+              <Link href="/" aria-label="The Yoga Institute home">
                 <Image
                   src="/assets/header/logo.svg"
                   alt="The Yoga Institute logo"
@@ -423,25 +351,23 @@ const Header = () => {
                   priority
                 />
               </Link>
-              <label
-                htmlFor="tyi-header-nav-toggle"
+              <button
+                type="button"
                 className="tyi-header-nav-close"
                 aria-label="Close navigation menu"
+                onClick={() => setMenuOpen(false)}
               >
                 ×
-              </label>
+              </button>
             </div>
-
-
 
             <ul>
               {navLinks.map((link) => (
                 <li
                   key={link.id}
-                  className={`tyi-header-nav-item${link.subLinks ? ' has-children' : ''
-                    }`}
+                  className={`tyi-header-nav-item${link.subLinks && link.subLinks.length > 0 ? ' has-children' : ''}`}
                 >
-                  {link.subLinks && (
+                  {link.subLinks && link.subLinks.length > 0 && (
                     <input
                       id={`tyi-submenu-${link.id}`}
                       type="checkbox"
@@ -450,12 +376,12 @@ const Header = () => {
                     />
                   )}
                   <div className="tyi-header-nav-label">
-                    {link.subLinks ? (
+                    {link.subLinks && link.subLinks.length > 0 ? (
                       <SmartLink href={link.href}>{link.label}</SmartLink>
                     ) : (
                       <Link href={link.href}>{link.label}</Link>
                     )}
-                    {link.subLinks && (
+                    {link.subLinks && link.subLinks.length > 0 && (
                       <label
                         htmlFor={`tyi-submenu-${link.id}`}
                         className="tyi-header-nav-chevron"
@@ -471,7 +397,7 @@ const Header = () => {
                       </label>
                     )}
                   </div>
-                  {link.subLinks && (
+                  {link.subLinks && link.subLinks.length > 0 && (
                     <div className="tyi-header-submenu">
                       <SmartLink
                         href={link.href}
@@ -510,10 +436,11 @@ const Header = () => {
             <ActionButtons className="mobile-only" />
           </nav>
 
-          <label
-            htmlFor="tyi-header-nav-toggle"
-            className="tyi-header-mobile-scrim"
+          {/* Scrim — React controlled overlay behind the nav */}
+          <div
+            className={`tyi-header-mobile-scrim${menuOpen ? ' open' : ''}`}
             aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
           />
 
           <ActionButtons className="desktop-only" />
@@ -524,4 +451,3 @@ const Header = () => {
 }
 
 export default Header
-

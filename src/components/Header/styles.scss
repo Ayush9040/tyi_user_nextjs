@@ -13,13 +13,11 @@ $tyi-shadow: rgba(41, 20, 11, 0.08);
 $font-family-primary: var(--font-inter), 'Inter';
 
 .tyi-header {
-  background: $tyi-shell; // Reverted back to peach for global
-  // border-bottom: 1px solid rgba(43, 31, 25, 0.12);
-  // box-shadow: 0 12px 32px rgba(18, 6, 0, 0.08);
+  background: $tyi-shell;
   font-family: $font-family-primary;
   position: sticky;
   top: 0;
-  z-index: 10000; // Extremely high to stay above all page content
+  z-index: 10000;
   backdrop-filter: blur(10px);
   overflow: visible;
   width: 100%;
@@ -33,12 +31,10 @@ $font-family-primary: var(--font-inter), 'Inter';
     }
   }
 
-  // Ensure mobile nav can break out
   @media (max-width: 1023px) {
     overflow: visible !important;
     overflow-x: hidden !important;
-    z-index: 10001 !important; // Higher z-index on mobile to ensure nav is above everything
-    // Don't create a stacking context that constrains children
+    z-index: 10001 !important;
     isolation: auto;
   }
 }
@@ -55,19 +51,15 @@ $font-family-primary: var(--font-inter), 'Inter';
   margin: 0 auto;
   box-sizing: border-box;
   position: relative;
-  max-width: 1440px;
-  margin: 0 auto;
 
   .variant-two-tone & {
     padding: 0;
     gap: 0;
   }
 
-  // Ensure mobile nav can break out
   @media (max-width: 1023px) {
     overflow: visible !important;
     position: static;
-    // Don't create a stacking context
     z-index: auto;
   }
 }
@@ -114,7 +106,6 @@ $font-family-primary: var(--font-inter), 'Inter';
     }
   }
 
-  // Ensure mobile nav can break out
   @media (max-width: 1023px) {
     overflow: visible !important;
     position: static;
@@ -127,14 +118,13 @@ $font-family-primary: var(--font-inter), 'Inter';
   flex-shrink: 0;
 }
 
-.tyi-header-nav-toggle {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
+// Burger button — shown only on mobile
 .tyi-header-burger {
   display: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 .tyi-header-nav {
@@ -144,12 +134,16 @@ $font-family-primary: var(--font-inter), 'Inter';
   gap: 0;
   min-width: 0;
   flex: 1;
-  justify-content: center; // Correct alignment
+  justify-content: center;
   margin: 0;
   position: relative;
   overflow: visible;
   box-sizing: border-box;
   max-width: 100%;
+  z-index: 20001;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .tyi-header-nav-mobile-head {
@@ -166,7 +160,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   margin: 0;
   min-width: 0;
   justify-content: center;
-  overflow: visible; // Allow dropdowns to show (they use absolute positioning)
+  overflow: visible;
   box-sizing: border-box;
   width: auto;
   flex-wrap: nowrap;
@@ -175,19 +169,18 @@ $font-family-primary: var(--font-inter), 'Inter';
 
 .tyi-header-nav-item {
   position: relative;
-  // font-family: 'Inter';
-  font-weight: 400; // Body/B 1, Regular
-  font-size: 16px; // Body/B 1, Regular - exact size
-  line-height: 1.5em; // Body/B 1, Regular - exact line-height
-  color: $tyi-ink; // Light/Color/Text/02
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5em;
+  color: $tyi-ink;
 }
 
 .tyi-header-nav-label {
   display: inline-flex;
   flex-direction: row;
   align-items: center;
-  gap: 8px; // layout_5YHO4S - exact gap
-  padding: 8px 16px; // layout_5YHO4S - exact padding
+  gap: 8px;
+  padding: 8px 16px;
   color: inherit;
 }
 
@@ -198,7 +191,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   text-decoration: none;
 }
 
-.tyi-header-nav-item:hover>.tyi-header-nav-label a {
+.tyi-header-nav-item:hover > .tyi-header-nav-label a {
   color: $tyi-highlight;
 }
 
@@ -219,14 +212,15 @@ $font-family-primary: var(--font-inter), 'Inter';
   color: $tyi-highlight;
 }
 
-.tyi-header-nav-item.has-children .tyi-header-submenu-toggle:checked~.tyi-header-nav-label .tyi-header-nav-chevron {
+.tyi-header-nav-item.has-children .tyi-header-submenu-toggle:checked ~ .tyi-header-nav-label .tyi-header-nav-chevron {
   transform: rotate(180deg);
 }
 
 .tyi-header-submenu-toggle {
   position: absolute;
   opacity: 0;
-  pointer-events: none;
+  width: 0;
+  height: 0;
 }
 
 .tyi-header-submenu {
@@ -250,12 +244,11 @@ $font-family-primary: var(--font-inter), 'Inter';
   background-image: linear-gradient(180deg, #fffdf9 0%, #fff9f4 100%);
 }
 
-.tyi-header-nav-item.has-children:hover>.tyi-header-submenu {
+.tyi-header-nav-item.has-children:hover > .tyi-header-submenu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
-  display: none;
 }
 
 .tyi-header-submenu-entry {
@@ -308,13 +301,13 @@ $font-family-primary: var(--font-inter), 'Inter';
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 4px; // layout_NWF9IE - exact gap between icon and text
+  gap: 4px;
   padding: 0;
-  border-radius: 32px; // exact border radius
-  color: $tyi-brand-secondary; // Light/Color/Brand/secondary
-  font-weight: 600; // style_S1LSQH, style_FQSNUF, style_TSPJAP
-  font-size: 11.0625px; // style_S1LSQH - smallest size
-  line-height: 1.8079em; // style_S1LSQH
+  border-radius: 32px;
+  color: $tyi-brand-secondary;
+  font-weight: 600;
+  font-size: 11.0625px;
+  line-height: 1.8079em;
   transition: color 0.2s ease;
   text-decoration: none;
   white-space: nowrap;
@@ -374,44 +367,41 @@ $font-family-primary: var(--font-inter), 'Inter';
   line-height: 1;
 }
 
-
 .tyi-header-actions {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 12px; // gap between buttons
+  gap: 12px;
   flex-shrink: 0;
   margin-left: auto;
 }
 
 .tyi-header-login-btn,
 .tyi-header-program-btn {
-  border-radius: 999px; // exact border radius
-  padding: 10px 16px; // layout_8NX1EW, layout_F5CD85 - exact padding
-  font-weight: 600; // Button/Button 2, Demibold
-  font-size: 14px; // Button/Button 2, Demibold - exact size
-  line-height: 1em; // Button/Button 2, Demibold - exact line-height
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1em;
   letter-spacing: 0;
   text-align: center;
   display: flex;
   flex-direction: row;
-  // font-family: 'Inter';
   justify-content: center;
   align-items: center;
-  gap: 4px; // layout_8NX1EW, layout_F5CD85 - exact gap
-  // box-shadow: 0 20px 35px rgba(25, 7, 1, 0.18);
+  gap: 4px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   text-decoration: none;
 }
 
 .tyi-header-login-btn {
-  background: $tyi-ink; // #0D0D0D - dark button
-  color: $tyi-white; // Light/Color/Background/white
+  background: $tyi-ink;
+  color: $tyi-white;
 }
 
 .tyi-header-program-btn {
-  background: $tyi-highlight; // Light/Color/Brand/primary
-  color: $tyi-ink; // Reverted to dark text for default
+  background: $tyi-highlight;
+  color: $tyi-ink;
 
   .variant-two-tone & {
     color: $tyi-white;
@@ -421,9 +411,9 @@ $font-family-primary: var(--font-inter), 'Inter';
 .tyi-header-login-btn:hover,
 .tyi-header-program-btn:hover {
   transform: translateY(-2px);
-  // box-shadow: 0 22px 40px rgba(25, 7, 1, 0.25);
 }
 
+// Scrim — hidden by default globally
 .tyi-header-mobile-scrim {
   display: none;
 }
@@ -436,7 +426,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   display: none;
 }
 
-// Profile Dropdown Styles
+// Profile / Logout Styles
 .tyi-header-logout-btn {
   background: $tyi-ink !important;
   color: $tyi-white !important;
@@ -453,7 +443,6 @@ $font-family-primary: var(--font-inter), 'Inter';
   transform: translateY(-2px);
 }
 
-/* Keep existing profile styles for fallback in case anything else still references them */
 .tyi-header-profile-dropdown-container {
   display: none;
 }
@@ -464,15 +453,14 @@ $font-family-primary: var(--font-inter), 'Inter';
   align-items: center;
   gap: 10px;
   background: #FFFFFF;
-  border: 1px solid rgba(255, 99, 71, 0.5); // Salmon border from image
+  border: 1px solid rgba(255, 99, 71, 0.5);
   border-radius: 999px;
-  padding: 4px 16px 4px 6px; // Adjust padding to match image
+  padding: 4px 16px 4px 6px;
   cursor: pointer;
-  height: 44px; // Consistent height
+  height: 44px;
   transition: all 0.2s ease;
 
   &:hover {
-    // background: rgba(255, 99, 71, 0.03);
     border-color: rgba(255, 99, 71, 0.8);
   }
 }
@@ -480,7 +468,6 @@ $font-family-primary: var(--font-inter), 'Inter';
 .tyi-header-profile-avatar-wrapper {
   width: 32px;
   height: 32px;
-  // background: #FFF0ED;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -505,30 +492,24 @@ $font-family-primary: var(--font-inter), 'Inter';
 .tyi-header-greeting {
   font-size: 11px;
   font-weight: 500;
-  color: #FF8E78; // Lighter salmon for "Namaste"
+  color: #FF8E78;
 }
 
 .tyi-header-user-name {
   font-size: 15px;
   font-weight: 700;
-  color: $tyi-highlight; // Bold salmon for Name
+  color: $tyi-highlight;
   white-space: nowrap;
 }
 
 .tyi-header-profile-chevron {
   margin-left: 4px;
-  filter: brightness(0) saturate(100%) invert(48%) sepia(85%) show-header-chevron(100%) saturate(100%) hue-rotate(338deg) brightness(101%) contrast(101%); // Salmon color filter
+  filter: invert(41%) sepia(98%) saturate(1377%) hue-rotate(336deg) brightness(101%) contrast(101%);
   transition: transform 0.2s ease;
 
   &.open {
     transform: rotate(180deg);
   }
-}
-
-// Helper to make chevron salmon if it's an image
-.tyi-header-profile-chevron {
-  // If it's the standard black chevron, we tint it salmon
-  filter: invert(41%) sepia(98%) saturate(1377%) hue-rotate(336deg) brightness(101%) contrast(101%);
 }
 
 .tyi-header-profile-menu {
@@ -551,7 +532,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   padding: 12px 16px;
   font-size: 15px;
   font-weight: 600;
-  color: #FF6347; // Salmon text
+  color: #FF6347;
   text-decoration: none;
   background: none;
   border: none;
@@ -570,6 +551,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   }
 }
 
+// ─── 1280px ────────────────────────────────────────────────────────────────
 @media (max-width: 1280px) {
   .tyi-header-inner {
     padding: 10px 24px;
@@ -597,6 +579,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   }
 }
 
+// ─── 1040px ────────────────────────────────────────────────────────────────
 @media (max-width: 1040px) {
   .tyi-header-nav-item {
     font-size: 12px;
@@ -621,6 +604,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   }
 }
 
+// ─── MOBILE (≤1023px) ──────────────────────────────────────────────────────
 @media (max-width: 1023px) {
   .tyi-header-inner {
     padding: 16px 20px;
@@ -642,8 +626,8 @@ $font-family-primary: var(--font-inter), 'Inter';
     flex-wrap: nowrap;
     gap: 16px;
     width: 100%;
-    position: relative;
-    z-index: 1; // Ensure it's above page content but below mobile nav
+    position: static;
+    z-index: 1;
   }
 
   .tyi-header-brand {
@@ -655,40 +639,82 @@ $font-family-primary: var(--font-inter), 'Inter';
     width: 100%;
   }
 
+  // ── Burger button ──
+  .tyi-header-burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 46px;
+    height: 46px;
+    margin-left: auto;
+    border-radius: 12px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  // ── Nav panel — off-screen by default, slides in when .open ──
   .tyi-header-nav {
-    gap: 0;
+    // Reset desktop flex behaviour
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-width: unset;
+    max-width: 100vw;
+    overflow: visible;
+
+    // Fixed full-height drawer on the right
     position: fixed !important;
     top: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
     left: auto !important;
-    display: none;
     width: min(380px, 100vw);
-    max-width: 100vw;
     min-width: 280px;
-    z-index: 20000 !important;
-    transform: translateX(100%);
-    transition: transform 0.25s ease;
-    flex: none;
-    flex-direction: column;
-    align-items: stretch;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+
     background: $tyi-white;
     padding: 24px 20px;
-    box-shadow: -24px 0 60px rgba(18, 4, 1, 0.25);
     overflow-y: auto;
     overflow-x: hidden;
     border-radius: 0;
-    height: 100vh !important;
-    height: 100dvh !important; // Dynamic viewport height for mobile
-    margin: 0 !important;
-    max-height: 100dvh !important;
-    // Break out of any parent container constraints
+
+    // Hidden state
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: none;
+
+    z-index: 20000 !important;
     contain: none !important;
     isolation: isolate;
-    // Ensure it's above all content
     will-change: transform;
+    transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
   }
 
+  // ── Nav panel — open state ──
+  .tyi-header-nav.open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: -24px 0 60px rgba(18, 4, 1, 0.25);
+  }
+
+  // ── Mobile nav header (logo + close button) ──
   .tyi-header-nav-mobile-head {
     display: flex;
     width: 100%;
@@ -696,9 +722,7 @@ $font-family-primary: var(--font-inter), 'Inter';
     justify-content: space-between;
     font-weight: 600;
     font-size: 16px;
-    letter-spacing: 0;
     color: $tyi-ink;
-    text-transform: none;
     margin-bottom: 24px;
     padding-bottom: 16px;
     border-bottom: 1px solid rgba(43, 31, 25, 0.1);
@@ -715,6 +739,8 @@ $font-family-primary: var(--font-inter), 'Inter';
     align-items: center;
     justify-content: center;
     border-radius: 8px;
+    background: none;
+    border: none;
     transition: background-color 0.2s ease;
 
     &:hover {
@@ -722,6 +748,7 @@ $font-family-primary: var(--font-inter), 'Inter';
     }
   }
 
+  // ── Nav list ──
   .tyi-header-nav ul {
     flex-direction: column;
     align-items: stretch;
@@ -731,6 +758,7 @@ $font-family-primary: var(--font-inter), 'Inter';
     margin: 0;
   }
 
+  // ── Quick links inside nav (mobile) ──
   .tyi-header-nav .tyi-header-quick-links {
     width: 100%;
     flex: none;
@@ -750,6 +778,7 @@ $font-family-primary: var(--font-inter), 'Inter';
     border-radius: 20px;
   }
 
+  // ── Action buttons inside nav (mobile) ──
   .tyi-header-nav .tyi-header-actions {
     width: 100%;
     flex-direction: column;
@@ -758,7 +787,7 @@ $font-family-primary: var(--font-inter), 'Inter';
     padding-top: 24px;
     border-top: 1px solid rgba(43, 31, 25, 0.1);
     position: relative;
-    z-index: 1; // Ensure buttons are above nav content
+    z-index: 1;
   }
 
   .tyi-header-nav .tyi-header-login-btn,
@@ -766,9 +795,10 @@ $font-family-primary: var(--font-inter), 'Inter';
     width: 100%;
     justify-content: center;
     position: relative;
-    z-index: 1; // Ensure buttons are clickable and visible
+    z-index: 1;
   }
 
+  // ── Nav items ──
   .tyi-header-nav-item {
     width: 100%;
     border-bottom: 1px solid rgba(43, 31, 25, 0.08);
@@ -801,10 +831,11 @@ $font-family-primary: var(--font-inter), 'Inter';
     transition: transform 0.3s ease;
   }
 
-  .tyi-header-nav-item.has-children .tyi-header-submenu-toggle:checked~.tyi-header-nav-label .tyi-header-nav-chevron {
+  .tyi-header-nav-item.has-children .tyi-header-submenu-toggle:checked ~ .tyi-header-nav-label .tyi-header-nav-chevron {
     transform: rotate(180deg);
   }
 
+  // ── Submenu (accordion on mobile) ──
   .tyi-header-submenu {
     position: static;
     opacity: 1;
@@ -823,12 +854,12 @@ $font-family-primary: var(--font-inter), 'Inter';
     width: 100%;
   }
 
-  .tyi-header-submenu-toggle:not(:checked)+.tyi-header-nav-label+.tyi-header-submenu {
+  .tyi-header-submenu-toggle:not(:checked) + .tyi-header-nav-label + .tyi-header-submenu {
     max-height: 0;
     padding: 0;
   }
 
-  .tyi-header-submenu-toggle:checked+.tyi-header-nav-label+.tyi-header-submenu {
+  .tyi-header-submenu-toggle:checked + .tyi-header-nav-label + .tyi-header-submenu {
     max-height: 1000px;
     padding: 8px 0 16px 0;
     margin-top: 0;
@@ -855,7 +886,7 @@ $font-family-primary: var(--font-inter), 'Inter';
   }
 
   .tyi-header-submenu-entry.highlight {
-    display: none; // Hide "Explore" link in mobile
+    display: none;
   }
 
   .tyi-header-submenu-title {
@@ -872,67 +903,35 @@ $font-family-primary: var(--font-inter), 'Inter';
     margin-top: 2px;
   }
 
-  .tyi-header-burger {
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    width: 46px;
-    height: 46px;
-    margin-left: auto;
-    border-radius: 12px;
-    // border: 1px solid rgba(26, 12, 7, 0.2);
-    cursor: pointer;
-    // background: #fff;
-  }
-
-  .tyi-header-burger span {
-    width: 22px;
-    height: 2px;
-    background: $tyi-ink;
-    border-radius: 999px;
-
-    .variant-two-tone & {
-      @media (max-width: 1023px) {
-        background: $tyi-highlight;
-      }
-    }
-  }
-
+  // ── Scrim ──
   .tyi-header-mobile-scrim {
-    display: none; // Hidden by default
+    display: none;
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
+    width: 100vw;
+    height: 100vh;
     background: rgba(12, 4, 2, 0.55);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
-    z-index: 19999 !important; // Below nav but above all other content
+    z-index: 19999 !important;
     margin: 0 !important;
-    // Ensure it covers everything
+    border: none;
+    cursor: pointer;
     will-change: opacity;
   }
 
-  // Fix the selector to target nav when toggle is checked
-  #tyi-header-nav-toggle:checked~.tyi-header-nav {
-    display: flex;
-    transform: translateX(0);
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  // Target scrim when toggle is checked (now scrim is sibling of nav)
-  #tyi-header-nav-toggle:checked~.tyi-header-mobile-scrim {
-    display: block; // Show when menu is open
+  .tyi-header-mobile-scrim.open {
+    display: block;
     opacity: 1;
     pointer-events: auto;
   }
 }
 
+// ─── 640px ─────────────────────────────────────────────────────────────────
 @media (max-width: 640px) {
   .tyi-header-inner {
     padding: 16px 18px;
@@ -945,18 +944,5 @@ $font-family-primary: var(--font-inter), 'Inter';
 
   .tyi-header-nav {
     justify-content: flex-start;
-  }
-}
-
-@media (max-width: 1023px) {
-
-  /* When closed, no shadow should bleed into viewport */
-  .tyi-header-nav {
-    box-shadow: none !important;
-  }
-
-  /* When open, add shadow */
-  #tyi-header-nav-toggle:checked~.tyi-header-nav {
-    box-shadow: -24px 0 60px rgba(18, 4, 1, 0.25) !important;
   }
 }

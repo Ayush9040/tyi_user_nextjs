@@ -305,9 +305,7 @@
     --avatar-size-side: 100px;
   }
 
-  .viewport {
-    height: 43vh;
-  }
+  
 
   /* hide outermost slots so DOM still has 5 slots but visually only 3 appear */
   .slot0,
@@ -426,3 +424,34 @@
     height: 12vh;
   }
 }
+
+@media (max-width: 600px) {
+  .viewport {
+    height: 25vh;
+  }
+}
+
+@media (max-width: 500px) {
+  .viewport {
+    height: 25vh;
+  }
+}
+
+@media (max-width: 400px) {
+  .viewport {
+    height: 28vh;
+  }
+}
+
+@media (max-width: 376px) {
+  .viewport {
+    height: 36vh;
+  }
+}
+
+@media (max-width: 361px) {
+  .viewport {
+    height: 32vh;
+  }
+}
+
