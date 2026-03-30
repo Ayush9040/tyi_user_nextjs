@@ -328,15 +328,6 @@ const ActionButtons = ({ className }: { className?: string }) => {
       </SmartLink>
 
       {isLoggedIn ? (
-<<<<<<< HEAD
-        <button
-          onClick={handleLogout}
-          className="tyi-header-login-btn tyi-header-logout-btn"
-          aria-label="Logout"
-        >
-          Logout
-        </button>
-=======
         <div className="tyi-header-profile-dropdown-container">
           <button
             onClick={() => setDropdownOpen(!dropdownOpen)}
@@ -365,7 +356,6 @@ const ActionButtons = ({ className }: { className?: string }) => {
             </div>
           )}
         </div>
->>>>>>> e18e61d07a8043eb0f4c19cd4c983e5a0fed3ca1
       ) : (
         <Link href="/sign-in" className="tyi-header-login-btn">
           Login/Signup
