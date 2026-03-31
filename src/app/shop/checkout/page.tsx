@@ -142,20 +142,9 @@ const CheckoutPage = () => {
 
         setIsPlacingOrder(true);
 
-        if (isFreeOrder) {
-            try {
-                // For free orders, simulate an API call and show success
-                await new Promise(resolve => setTimeout(resolve, 1500));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                setIsOrderPlaced(true);
-                clearCart();
-                toast.success('Order placed successfully! 🎉', { id: 'order-success' });
-            } catch (err) {
-                console.error('Failed to place free order:', err);
-                toast.error('Failed to process order. Please try again.');
-            } finally {
-                setIsPlacingOrder(false);
-            }
+        if (isFreeOrder || finalOrderAmount === 0) {
+            toast.error("Orders with ₹0 price cannot be placed.");
+            setIsPlacingOrder(false);
             return;
         }
 
@@ -506,11 +495,11 @@ const CheckoutPage = () => {
                                         Return to Cart
                                     </Link>
                                     <button
-                                        className={styles.btnPlaceOrder}
+                                        className={`${styles.btnPlaceOrder} ${finalOrderAmount === 0 ? styles.btnDisabled : ''}`}
                                         onClick={handlePlaceOrder}
-                                        disabled={isPlacingOrder}
+                                        disabled={isPlacingOrder || finalOrderAmount === 0}
                                     >
-                                        {isPlacingOrder ? 'Placing...' : (isFreeOrder ? 'Confirm Order' : 'Place Order')}
+                                        {isPlacingOrder ? 'Placing...' : (finalOrderAmount === 0 ? 'Cannot Place Free Order' : 'Place Order')}
                                     </button>
                                 </div>
 
