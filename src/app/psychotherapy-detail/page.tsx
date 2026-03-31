@@ -258,13 +258,44 @@ const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/';
 
     const currentModule = moduleData[activeTab as keyof typeof moduleData];
 
-    const upcomingDates = [
-        { date: "20th Apr to 13th Jun 2026", mode: "Online & OnCampus", active: false },
-        { date: "22nd Jun to 15th Aug 2026", mode: "Online & OnCampus", active: false },
-        { date: "17th Aug to 10th Oct 2026", mode: "Online & OnCampus", active: false },
-        { date: "12th Oct to 5th Dec 2026", mode: "Online & OnCampus", active: true },
-        { date: "7th Dec to 30th Jan 2027", mode: "Online & OnCampus", active: false },
-    ];
+    const moduleDates: Record<string, any[]> = {
+        'enrollment/swadhyaya-and-emo-energy-reset-basic-online': [
+            { date: "Jun 15th to Jul 3rd 2026", mode: "Online", active: true },
+            { date: "Aug 3rd to Aug 21st 2026", mode: "Online", active: false },
+            { date: "Sep 21st to Oct 9th 2026", mode: "Online", active: false },
+        ],
+        'enrollment/swadhyaya-and-emo-energy-reset-basic-offline': [
+            { date: "May 2nd to May 8th 2026", mode: "Offline", active: true },
+        ],
+        'enrollment/integral-chakra-psychology-advanced-module': [
+            { date: "Mar 23rd to Apr 24th 2026", mode: "Online & OnCampus", active: true },
+            { date: "Nov 16th to Dec 18th 2026", mode: "Online & OnCampus", active: false },
+        ],
+        'enrollment/higher-diploma-in-yoga-psychotherapy-Counselling': [
+            { date: "Jun 13th to Jun 14th 2026", mode: "Online & OnCampus", active: true },
+            { date: "Jun 13th to Aug 2nd 2026", mode: "Online & OnCampus", active: false },
+            { date: "Jun 20th to Jun 21st 2026", mode: "Online & OnCampus", active: false },
+            { date: "Jun 27th to Jun 28th 2026", mode: "Online & OnCampus", active: false },
+            { date: "Jul 4th to Jul 5th 2026", mode: "Online & OnCampus", active: false },
+            { date: "Jul 11th to Jul 12th 2026", mode: "Online & OnCampus", active: false },
+            { date: "Jul 18th to Jul 19th 2026", mode: "Online & OnCampus", active: false },
+            { date: "Jul 25th to Jul 26th 2026", mode: "Online & OnCampus", active: false },
+            { date: "Aug 1st to Aug 2nd 2026", mode: "Online & OnCampus", active: false },
+        ],
+        'default': [
+            { date: "20th Apr to 13th Jun 2026", mode: "Online & OnCampus", active: false },
+            { date: "22nd Jun to 15th Aug 2026", mode: "Online & OnCampus", active: false },
+            { date: "17th Aug to 10th Oct 2026", mode: "Online & OnCampus", active: false },
+            { date: "12th Oct to 5th Dec 2026", mode: "Online & OnCampus", active: true },
+            { date: "7th Dec to 30th Jan 2027", mode: "Online & OnCampus", active: false },
+        ]
+    };
+
+
+
+    const upcomingDates = moduleDates[selectedModuleUrl] || moduleDates['default'];
+
+
 
     return (
         <div className="psychotherapy-detail-page">
@@ -349,7 +380,7 @@ const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/';
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Online)</span> <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/swadhyaya-and-emo-energy-reset-basic-online'); setIsModalOpen(true); }}>View Dates</span></h4>
+                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Online)</span> <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/swadhyaya-and-emo-energy-reset-basic-online'); setIsModalOpen(true); setSelectedDateIndex(0); }}>View Dates</span></h4>
                                                 <p className="module-name">Swadhyaya & Emo-Energy Reset</p>
                                                 <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
                                                 <p className="module-price">₹19,000 (standalone)</p>
@@ -374,7 +405,7 @@ const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/';
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Advanced Module <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/integral-chakra-psychology-advanced-module'); setIsModalOpen(true); }}>View Dates</span></h4>
+                                                <h4 className="module-title">Advanced Module <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/integral-chakra-psychology-advanced-module'); setIsModalOpen(true); setSelectedDateIndex(0); }}>View Dates</span></h4>
                                                 <p className="module-name">Integral Chakra Psychology</p>
                                                 <p className="module-description">Unlocking Your Highest Potentials</p>
                                                 <p className="module-price">₹30,000 (standalone)</p>
@@ -455,7 +486,7 @@ const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/';
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Offline)</span> <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/swadhyaya-and-emo-energy-reset-basic-offline'); setIsModalOpen(true); }}>View Dates</span></h4>
+                                                <h4 className="module-title">Basic Module <span style={{ color: '#CC4625', fontWeight: '700' }}>(Offline)</span> <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/swadhyaya-and-emo-energy-reset-basic-offline'); setIsModalOpen(true); setSelectedDateIndex(0); }}>View Dates</span></h4>
                                                 <p className="module-name">Swadhyaya & Emo-Energy Reset</p>
                                                 <p className="module-description">Recoding the Subconscious for Emotional Rebalancing</p>
                                                 <p className="module-price">₹21,000 (standalone)</p>
@@ -479,7 +510,7 @@ const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/';
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Advanced Module <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/integral-chakra-psychology-advanced-module'); setIsModalOpen(true); }}>View Dates</span></h4>
+                                                <h4 className="module-title">Advanced Module <span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/integral-chakra-psychology-advanced-module'); setIsModalOpen(true); setSelectedDateIndex(0); }}>View Dates</span></h4>
                                                 <p className="module-name">Integral Chakra Psychology</p>
                                                 <p className="module-description">Unlocking Your Highest Potentials</p>
                                                 <p className="module-price">₹30,000 (standalone)</p>
@@ -557,10 +588,11 @@ const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/';
                                                 </svg>
                                             </span>
                                             <div className="text-content">
-                                                <h4 className="module-title">Higher Diploma in Yoga<span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/higher-diploma-in-yoga-psychotherapy-Counselling'); setIsModalOpen(true); }}>View Dates</span> Psychotherapy & Counselling </h4>
+                                                <h4 className="module-title">Higher Diploma in Yoga<span className="view-dates-link" onClick={() => { setSelectedModuleUrl('enrollment/higher-diploma-in-yoga-psychotherapy-Counselling'); setIsModalOpen(true); setSelectedDateIndex(3); }}>View Dates</span> Psychotherapy & Counselling </h4>
                                                 <p className="module-name">Professional Diploma in Holistic Healing</p>
                                                 <p className="module-price">₹45,000</p>
                                             </div>
+
                                         </div>
                                         <div className="module-actions">
                                             <Link className="book-now-button" href={`${BASE_URL_BOOK_BUTTON}enrollment/higher-diploma-in-yoga-psychotherapy-Counselling`}>Book Now <span className="arrow-icon">

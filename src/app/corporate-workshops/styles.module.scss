@@ -240,13 +240,12 @@
     }
 }
 
-.heroImage {
+.heroImageWrapper {
     width: 100%;
     max-width: 1236px;
     height: 652px;
-    background-image: url('/corporate/heroimage.webp');
-    background-size: cover;
-    background-position: center;
+    position: relative;
+    overflow: hidden;
     border-radius: 16px;
 
     /* Inside auto layout */
@@ -258,7 +257,6 @@
         width: 100%;
         max-width: 1100px;
         height: 500px;
-        border-radius: 16px;
     }
 
     @media (max-width: 640px) {
@@ -266,7 +264,10 @@
         max-width: 343px;
         border-radius: 12px;
     }
+}
 
+.heroImage {
+    object-fit: cover;
 }
 
 .trustedSection {

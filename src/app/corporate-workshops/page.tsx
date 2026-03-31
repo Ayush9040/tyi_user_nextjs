@@ -91,10 +91,15 @@ const CorporatePage = () => {
                                 </div>
                             </div>
                         </div>
-                        <div
-                            className={styles.heroImage}
-                            aria-label="Women meditating together in a park"
-                        />
+                        <div className={styles.heroImageWrapper}>
+                            <Image
+                                src="/corporate/heroimage.webp"
+                                alt="Women meditating together in a park"
+                                fill
+                                priority
+                                className={styles.heroImage}
+                            />
+                        </div>
                     </div>
                 </section>
 
@@ -111,6 +116,7 @@ const CorporatePage = () => {
                                             src={`/corporate/company${i}.webp`}
                                             alt={`Company ${i}`}
                                             className={styles.companyLogo}
+                                            loading="lazy"
                                         />
                                     </div>
                                 ))}
@@ -168,6 +174,7 @@ const CorporatePage = () => {
                                             src={`/corporate/icons/${feature.icon}`}
                                             alt={feature.title}
                                             className={styles.featureIcon}
+                                            loading="lazy"
                                         />
                                     </div>
                                     <div className={styles.featureTextWrapper}>
@@ -194,7 +201,7 @@ const CorporatePage = () => {
                     >
                         {offers.map((offer, idx) => (
                             <div key={idx} className={`${styles.offerCard} ${offer.theme}`}>
-                                <img src={offer.icon} alt="" className={styles.cardBgImage} />
+                                <img src={offer.icon} alt="" className={styles.cardBgImage} loading="lazy" />
                                 <div className={styles.cardContent}>
                                     <div className={styles.cardTop}>
                                         <h3 className={styles.cardTitle}>{offer.title}</h3>
@@ -272,6 +279,7 @@ const CorporatePage = () => {
                                 src="/corporate/icons/tyiwhitelogo.svg"
                                 alt="The Yoga Institute"
                                 className={styles.footerLogoImage}
+                                loading="lazy"
                             />
                         </div>
                         <div className={styles.contactFormContainer}>

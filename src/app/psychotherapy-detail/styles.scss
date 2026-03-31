@@ -2763,11 +2763,23 @@
     background: #ffffff;
     width: 90%;
     max-width: 860px;
+    max-height: 90vh;
+    overflow-y: auto;
     border-radius: 40px;
     padding: 48px;
     position: relative;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+
+    @media (min-width: 1440px) {
+        max-width: 1180px;
+    }
+
+
+    @media (max-width: 640px) {
+        padding: 24px;
+    }
 
     .modal-header {
         display: flex;
@@ -2780,6 +2792,10 @@
             font-size: 32px;
             font-weight: 600;
             color: #101828;
+
+            @media (max-width: 640px) {
+                font-size: 24px;
+            }
         }
 
         .close-button {
@@ -2799,21 +2815,27 @@
         }
     }
 
+
     .dates-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 24px;
         margin-bottom: 40px;
 
+        @media (min-width: 1440px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
         @media (max-width: 640px) {
             grid-template-columns: 1fr;
         }
+
 
         .date-card {
             background: #FFFFFF;
             border: 1.5px solid #D0D5DD; // Darker border
             border-radius: 16px;
-            padding: 24px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 16px;
