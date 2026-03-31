@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 import './styles.scss'
 import Link from 'next/link'
 
-import { BASE_URL_LOGO, BASE_URL_BOOK_BUTTON } from '@/lib/endPoints'
+
 
 export default function PsychotherapyDetail() {
     const [activeTab, setActiveTab] = useState('basic');
@@ -16,6 +16,10 @@ export default function PsychotherapyDetail() {
     const [selectedDateIndex, setSelectedDateIndex] = useState(3);
     const [isMobile, setIsMobile] = useState(false);
     const [selectedModuleUrl, setSelectedModuleUrl] = useState('');
+
+    
+const BASE_URL_BOOK_BUTTON = 'https://tyi-test.theyogainstitute.org/';
+const BASE_URL_LOGO = 'https://tyi-test.theyogainstitute.org/';
 
     useEffect(() => {
         const handleResize = () => {
