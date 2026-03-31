@@ -88,17 +88,35 @@ function SignIn() {
     // ---- Redirect helper ----
     const handleRedirectAfterLogin = () => {
         const sp = new URLSearchParams(window.location.search);
-        const redirectLocation = sp.get('location');
-        if (redirectLocation === 'shop') { navigate('/shop'); return; }
-        if (page) {
-            if (page === 'blog_comment') {
-                navigate(sp.get('returnUrl') || '/blogs');
-            } else if (page !== 'cart') {
-                navigate(`/enrollment/${page}`);
-            } else {
-                navigate('/shop/checkout');
+        
+        // Priority logic: Use '?redirect=' param if it exists, fallback to 'location' or 'returnUrl'
+        const redirectPath = sp.get('redirect') || sp.get('returnUrl') || sp.get('location');
+
+        if (redirectPath) {
+            // Handle specific legacy "location" values
+            if (redirectPath === 'shop') { 
+                navigate('/shop'); 
+                return; 
             }
+            if (redirectPath === 'cart') {
+                navigate('/shop/checkout');
+                return;
+            }
+            if (redirectPath === 'blog_comment') {
+                navigate(sp.get('returnUrl') || '/blogs');
+                return;
+            }
+
+            // If redirectPath is just a slug (legacy enrollment check), prefix it
+            if (page && !redirectPath.includes('/')) {
+                navigate(`/enrollment/${redirectPath}`);
+                return;
+            }
+
+            // Otherwise, navigate to the exact path provided
+            navigate(decodeURIComponent(redirectPath));
         } else {
+            // Default fallback to homepage
             navigate('/');
         }
     };
@@ -526,8 +544,15 @@ function SignIn() {
     useEffect(() => {
         localStorage.removeItem('userAppId');
         setSetselectDate(searchParams.get('date'));
-        setPage(searchParams.get('location'));
-        if (searchParams.get('location') === 'cart') setIsLocationCart(true);
+        const locationParam = searchParams.get('location');
+        const redirectParam = searchParams.get('redirect');
+        
+        // Set page state from location or redirect if it looks like a slug
+        setPage(redirectParam || locationParam);
+        
+        if (locationParam === 'cart' || redirectParam?.includes('/cart')) {
+            setIsLocationCart(true);
+        }
     }, []);
 
     useEffect(() => { window.scrollTo(0, 0); }, []);

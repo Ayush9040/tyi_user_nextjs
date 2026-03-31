@@ -758,7 +758,6 @@ export default function AboutUsPage() {
                       alt="Yoga Institute event"
                       fill
                       priority
-                      unoptimized
                       className={styles.collageImage}
                       sizes="(max-width: 768px) 100vw, 40vw"
                     />
@@ -768,7 +767,7 @@ export default function AboutUsPage() {
                       src="/about-us/hero-2.svg"
                       alt="National Campaign on Yoga"
                       fill
-                      unoptimized
+                      priority
                       className={styles.collageImage}
                       sizes="(max-width: 768px) 100vw, 40vw"
                     />
@@ -779,7 +778,7 @@ export default function AboutUsPage() {
                     src="/about-us/hero-3.svg"
                     alt="Yoga teaching session"
                     fill
-                    unoptimized
+                    priority
                     className={styles.collageImage}
                     sizes="(max-width: 768px) 100vw, 40vw"
                   />
@@ -799,9 +798,9 @@ export default function AboutUsPage() {
                   src="/about-us/the_yoga_institute1.webp"
                   alt="The Yoga Institute outdoor event"
                   fill
-                  unoptimized
+                  priority
                   className={styles.instituteImage}
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 534px"
                 />
               </div>
             </div>
@@ -813,14 +812,20 @@ export default function AboutUsPage() {
             {/* Mobile Image - Only visible on responsive breakpoints (s, m, l) - Placed after 1st paragraph */}
             <div className={styles.instituteMobileImageArea}>
               <div className={styles.instituteMobileImageWrapper}>
-                <Image
+                {/* <Image
                   src="/about-us/mobile/yoga_insitution_mobile.webp"
                   alt="The Yoga Institute outdoor event"
                   fill
-                  unoptimized
                   className={styles.instituteMobileImage}
                   sizes="(max-width: 1023px) 100vw, 0vw"
-                />
+                /> */}
+                <Image
+  src="/about-us/mobile/yoga_insitution_mobile.webp"
+  alt="The Yoga Institute outdoor event"
+  fill
+  className={styles.instituteMobileImage}
+  sizes="(max-width: 768px) 100vw, 400px"
+/>
               </div>
             </div>
           </div>
@@ -874,16 +879,14 @@ export default function AboutUsPage() {
                         src={legacy.image}
                         alt={legacy.name}
                         fill
-                        unoptimized
                         className={`${styles.legacyImage} ${styles.legacyImageDesktop}`}
-                        sizes="(max-width: 1023px) 0vw, 40vw"
+                        sizes="(max-width: 1023px) 0vw, (max-width: 1200px) 40vw, 500px"
                       />
                       {/* Mobile Image - Only visible on responsive breakpoints */}
                       <Image
                         src={legacy.mobileImage || legacy.image}
                         alt={legacy.name}
                         fill
-                        unoptimized
                         className={`${styles.legacyImage} ${styles.legacyImageMobile}`}
                         sizes="(max-width: 1023px) 100vw, 0vw"
                       />

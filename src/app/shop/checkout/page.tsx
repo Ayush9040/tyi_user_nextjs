@@ -136,7 +136,7 @@ const CheckoutPage = () => {
         const token = getAuthToken();
         if (!token) {
             toast.error('Session expired. Please login again.', { id: 'checkout-auth-order' });
-            router.push(`/sign-in?returnUrl=${encodeURIComponent('/shop/checkout')}`);
+            router.push(`/sign-in?redirect=${encodeURIComponent('/shop/checkout')}`);
             return;
         }
 

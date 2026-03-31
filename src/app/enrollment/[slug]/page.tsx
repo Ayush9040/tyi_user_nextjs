@@ -83,7 +83,7 @@ export default function EnrollmentPage() {
     // Auth Guard: Redirect if not logged in
     useEffect(() => {
         if (isInitialized && !isAuthLoading && !isLoggedIn) {
-            router.push(`/sign-in?location=${slug}`)
+            router.push(`/sign-in?redirect=${encodeURIComponent(`/enrollment/${slug}`)}`)
         }
     }, [isLoggedIn, isAuthLoading, isInitialized, router, slug])
 

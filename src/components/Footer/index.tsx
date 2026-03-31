@@ -34,6 +34,7 @@ const Footer = () => {
                   width={150}
                   height={60}
                   className="footer__logo"
+                  unoptimized
                 />
               </a>
             </div>
@@ -291,11 +292,12 @@ const Footer = () => {
           <div className="footer-mobile__logo-wrapper">
             <a href="https://theyogainstitute.org/" className="footer-mobile__logo-link">
               <Image
-                src={`${baseDomain}${homeAssets.homeAsset70}`}
+                src='/assets/footer/footer_new_logo.svg'
                 alt="The Yoga Institute Logo"
                 width={150}
                 height={60}
                 className="footer-mobile__logo"
+                unoptimized
               />
             </a>
           </div>
