@@ -151,6 +151,9 @@ export const calculateSubtotal = (cartItems: CartItem[]): number => {
 const FREE_SHIPPING_THRESHOLD = 5000;
 
 export const calculateShipping = (subtotalINR: number, apiShipping?: number, phoneNumber?: string): number => {
+    // If subtotal is 0, no shipping should be charged
+    if (subtotalINR === 0) return 0;
+
     // 1. If shipping_charge exists in API response, use it
     if (apiShipping !== undefined && apiShipping !== null && apiShipping > 0) {
         return Number(apiShipping);
@@ -497,7 +500,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         const totalQty = (cartItems || []).reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
         
         let shippingINR = 0;
-        if (cartItems.length > 0) {
+        if (cartItems.length > 0 && subtotalINR > 0) {
             // Priority 1: API shipping charge
             if (shippingAmount > 0) {
                 shippingINR = shippingAmount;
@@ -514,7 +517,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             }
         }
 
-        const grandTotalINR = apiGrandTotal > 0 ? apiGrandTotal : (subtotalINR + shippingINR);
+        // REQUIREMENT: If subtotal is 0, Grand Total must be 0
+        const grandTotalINR = subtotalINR > 0 
+            ? (apiGrandTotal > 0 ? apiGrandTotal : (subtotalINR + shippingINR)) 
+            : 0;
 
         return {
             subtotal: subtotalINR * conversionRate,

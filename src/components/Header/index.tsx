@@ -124,6 +124,7 @@ const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
       width={16}
       height={16}
       aria-hidden="true"
+      unoptimized
     />
   ),
   volunteer: (
@@ -133,6 +134,7 @@ const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
       width={18}
       height={16}
       aria-hidden="true"
+      unoptimized
     />
   ),
   donate: (
@@ -142,6 +144,7 @@ const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
       width={14}
       height={14}
       aria-hidden="true"
+      unoptimized
     />
   ),
   corporate: (
@@ -151,6 +154,7 @@ const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
       width={16}
       height={16}
       aria-hidden="true"
+      unoptimized
     />
   ),
   alumni: (
@@ -160,6 +164,7 @@ const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
       width={18}
       height={18}
       aria-hidden="true"
+      unoptimized
     />
   ),
   shop: (
@@ -169,6 +174,7 @@ const quickLinkIcons: Record<QuickLink['icon'], ReactNode> = {
       width={16}
       height={16}
       aria-hidden="true"
+      unoptimized
     />
   ),
 }
@@ -214,6 +220,7 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
             alt="Cart"
             width={24}
             height={24}
+            unoptimized
           />
           {cartCount > 0 && <span className="tyi-header-cart-badge">{cartCount}</span>}
         </div>
@@ -225,6 +232,11 @@ const QuickLinksRow = ({ className }: { className?: string }) => {
 const ActionButtons = ({ className }: { className?: string }) => {
   const { isLoggedIn, user } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
+<<<<<<< HEAD
+=======
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const pathname = usePathname();
+>>>>>>> origin/dev_likhi_27-03-2026
 
   const handleLogout = () => {
     if (typeof window !== 'undefined') {
@@ -251,12 +263,19 @@ const ActionButtons = ({ className }: { className?: string }) => {
       Cookies.remove('refreshToken', { path: '/' });
     }
     dispatch(logoutUser());
-    window.location.href = '/';
+    // Stay on the same page after logout. 
+    // If it's a protected page, the page's own guard will redirect to login with the correct redirect param.
+    window.location.reload();
   };
 
   const userName = user?.firstName
     ? `${user.firstName}${user.lastName ? ' ' + user.lastName : ''}`
     : (user?.full_name || user?.name || "User");
+
+  // Construct login URL with redirect parameter
+  const loginUrl = pathname && pathname !== '/sign-in' 
+    ? `/sign-in?redirect=${encodeURIComponent(pathname)}`
+    : '/sign-in';
 
   return (
     <div className={className ? `tyi-header-actions ${className}` : 'tyi-header-actions'}>
@@ -272,7 +291,7 @@ const ActionButtons = ({ className }: { className?: string }) => {
           Logout
         </button>
       ) : (
-        <Link href="/sign-in" className="tyi-header-login-btn">
+        <Link href={loginUrl} className="tyi-header-login-btn">
           Login/Signup
         </Link>
       )}
@@ -315,6 +334,7 @@ const Header = () => {
                 width={131}
                 height={48}
                 priority
+                unoptimized
               />
             </Link>
           </div>
@@ -333,6 +353,7 @@ const Header = () => {
               width={40}
               height={40}
               aria-hidden="true"
+              unoptimized
             />
           </button>
 
@@ -349,6 +370,7 @@ const Header = () => {
                   width={131}
                   height={48}
                   priority
+                  unoptimized
                 />
               </Link>
               <button

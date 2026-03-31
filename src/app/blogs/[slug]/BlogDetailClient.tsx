@@ -259,7 +259,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
   const handleSubmitComment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isLoggedIn) {
-      router.push('/user/sign-in?location=blog_comment');
+      router.push(`/sign-in?redirect=${encodeURIComponent(pathname)}`);
       return;
     }
     const errors = validateForm();
@@ -785,7 +785,7 @@ const BlogDetailClient: React.FC<BlogDetailClientProps> = ({ blog, slug }) => {
                 </button>
                 <button
                   className="login-modal-button primary"
-                  onClick={() => router.push(`/user/sign-in?location=blog_comment&returnUrl=${typeof window !== 'undefined' ? encodeURIComponent(window.location.pathname) : ''}`)}
+                  onClick={() => router.push(`/sign-in?redirect=${encodeURIComponent(pathname)}`)}
                 >
                   Sign In
                 </button>

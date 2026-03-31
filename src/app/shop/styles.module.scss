@@ -3646,6 +3646,14 @@
     color: #595959; // Solid gray like Image 1
 }
 
+.outOfStockText {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #000000; 
+}
+
 .tShirtLongDesc {
     width: 100%;
     max-width: 556px;
@@ -4447,7 +4455,8 @@
     overflow: visible; // Allow buttons/shadows to show
     cursor: pointer;
 
-    &:hover, &.active, &.relatedCardSelected {
+    // &:hover, &.active, &.relatedCardSelected {   
+    &.active, &.relatedCardSelected {
         border: 2px solid #FF6347 !important;
         background: #FFFBFA !important;
         box-shadow: 0 4px 16px rgba(255, 99, 71, 0.10);

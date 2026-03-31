@@ -10,6 +10,11 @@ const nextConfig = {
   // Enable compression
   compress: true,
 
+   experimental: {
+    browsersListForSwc: true,  // use browserslist for SWC
+    legacyBrowsers: false,     // disable legacy browser support
+  },
+
   // Optimize images for better performance
   images: {
     // Enable image optimization for better performance
@@ -17,7 +22,7 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'], // Use modern formats
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60, // Cache images for 60 seconds
+    minimumCacheTTL: 31536000, // Cache images for 60 seconds
 
     remotePatterns: [
       {

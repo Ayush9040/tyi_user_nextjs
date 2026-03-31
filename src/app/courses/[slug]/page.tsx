@@ -900,7 +900,14 @@ export default function CourseDetailPage() {
     }
 
     const programDetails = getSection(CourseSectionType.OVERVIEW)
-    const mainBanner = courseData.bannerImages?.[0] || '/course-detail/hero_section.webp'
+    // const mainBanner = courseData.bannerImages?.[0] || '/course-detail/hero_section.webp'
+    const overviewSection = getSection(CourseSectionType.OVERVIEW)
+    const mainBanner = courseData.bannerImages?.[0] || 
+                      courseData.courseCardImages?.[0] || 
+                      (courseData.category && typeof courseData.category !== 'string' ? courseData.category.bannerImages?.[0] : null) ||
+                      overviewSection?.imageURL ||
+                      overviewSection?.image ||
+                      '/course-detail/courseherobg.webp'
     const rawNextBatchDate = courseData.startDates?.[0] || 'TBA'
     // Format date to match img1 feel (concise, if it's a range just show the start)
     const nextBatchDate = rawNextBatchDate.includes(' to ') 
@@ -1001,12 +1008,12 @@ export default function CourseDetailPage() {
                                         priority
                                         draggable={false}
                                     />
-                                    <div className={styles.playButtonIcon}>
+                                    {/* <div className={styles.playButtonIcon}>
                                         <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <circle cx="24" cy="24" r="24" fill="white" />
                                             <path d="M31.5 24L19.5 31V17L31.5 24Z" fill="#FF6347" />
                                         </svg>
-                                    </div>
+                                    </div> */}
                                 </div>
 
                                 {/* Course Overview Box - Slider for mobile */}
@@ -1291,12 +1298,12 @@ export default function CourseDetailPage() {
                                                 priority
                                             />
                                             {/* Play Button Overlay */}
-                                            <div className={styles.playButtonIcon}>
+                                            {/* <div className={styles.playButtonIcon}>
                                                 <svg width="73" height="73" viewBox="0 0 73 73" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <circle cx="36.5" cy="36.5" r="36.5" fill="white" />
                                                     <path d="M48 36.5L31 46.5V26.5L48 36.5Z" fill="#FF6636" />
                                                 </svg>
-                                            </div>
+                                            </div> */}
                                         </div>
                                     </div>
                                 </div>
@@ -2120,10 +2127,14 @@ export default function CourseDetailPage() {
                         )}
                     </div>
                 </section>
-
+{/* 
                 <section className={styles.certificationSection}>
                     <Certification />
-                </section>
+                </section> */}
+
+                <section id="certification" className={styles.certificationSection}>
+    <Certification />
+</section>
 
                 {/* FAQ Section */}
                 {faqSection && (

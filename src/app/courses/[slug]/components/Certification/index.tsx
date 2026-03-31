@@ -95,14 +95,22 @@ const Certification = () => {
 
         <div className={styles.certMainArea}>
           <div className={styles.certMainImageWrapper}>
-            <Image
+            {/* <Image
               src={certificates[activeCert].image}
               alt={certificates[activeCert].name}
               fill
               className={styles.certMainImage}
               priority
               unoptimized
-            />
+            /> */}
+            <Image
+  src={certificates[activeCert].image}
+  alt={certificates[activeCert].name}
+  fill
+  className={styles.certMainImage}
+  priority
+  sizes="(max-width: 768px) 100vw, 582px"
+/>
           </div>
 
           {/* Web View Logos Section (Untouched) */}

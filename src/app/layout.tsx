@@ -1,23 +1,9 @@
-import { Urbanist, Merriweather, Poppins, Inter, Joti_One } from "next/font/google";
+import { Urbanist, Merriweather, Poppins, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.scss";
 import { ReactNode } from "react";
 
-// Open Sans local font (using files in public/assets/font/Open_Sans/)
-const openSansLocal = localFont({
-  src: [
-    {
-      path: "../assets/font/Open_Sans/OpenSans-VariableFont_wdth,wght.ttf",
-      style: "normal",
-    },
-    {
-      path: "../assets/font/Open_Sans/OpenSans-Italic-VariableFont_wdth,wght.ttf",
-      style: "italic",
-    },
-  ],
-  variable: "--font-open-sans",
-  display: "swap",
-});
+
 
 // Inter font - exact font from Figma design (CRITICAL - preload only this)
 const inter = Inter({
@@ -59,15 +45,7 @@ const poppins = Poppins({
   adjustFontFallback: true,
 });
 
-// Joti One - decorative font (load on demand)
-const jotiOne = Joti_One({
-  variable: "--font-joti-one",
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-  preload: false, // Load on demand
-  adjustFontFallback: true,
-});
+
 
 export const viewport = {
   width: 'device-width',
@@ -139,7 +117,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html lang="en">
       <head>
         {/* Favicon is automatically served from public/favicon.ico by Next.js */}
+        {/* next/font/google handles preconnect to fonts.googleapis.com & fonts.gstatic.com automatically */}
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://tyi-test.theyogainstitute.org" crossOrigin="anonymous" />
 
+<<<<<<< HEAD
         {/* Resource hints trimmed to avoid render-blocking on mobile */}
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//fonts.gstatic.com" />
@@ -150,6 +132,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <link rel="preconnect" href="https://purecatamphetamine.github.io" />
         <link rel="preconnect" href="https://www.googleapis.com" />
 
+=======
+        {/* Note: Next.js automatically preloads its own CSS and JS chunks per-page. Do NOT hardcode build hashes here. */}
+>>>>>>> origin/dev_likhi_27-03-2026
         {/* Critical CSS inline to avoid render blocking */}
         <style dangerouslySetInnerHTML={{
           __html: `
@@ -217,14 +202,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
             }
           `
         }} />
-        
-        {/* Razorpay Payment Gateway Script */}
-        {/* <script
-          src="https://checkout.razorpay.com/v1/checkout.js"
-          async
-        /> */}
+
       </head>
-      <body className={`${inter.variable} ${openSansLocal.variable} ${urbanist.variable} ${merriweather.variable} ${poppins.variable} ${jotiOne.variable} site`}>
+      <body className={`${inter.variable} site`}>
         <ReduxProvider>
           <AuthInitializer />
           <CartProvider>

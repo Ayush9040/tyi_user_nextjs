@@ -209,9 +209,19 @@ const CartPage = () => {
                                             </svg>
                                         </div>
                                     </div>
-                                    <Link href="/shop/checkout">
-                                        <button className={styles.btnCheckout}>Proceed to checkout</button>
-                                    </Link>
+                                    <button 
+                                        className={styles.btnCheckout}
+                                        onClick={(e) => {
+                                            if (grandTotal === 0) {
+                                                e.preventDefault();
+                                                toast.error("Orders with ₹0 price cannot be placed.");
+                                                return;
+                                            }
+                                            router.push('/shop/checkout');
+                                        }}
+                                    >
+                                        Proceed to checkout
+                                    </button>
                                 </div>
                             </div>
                         </div>
